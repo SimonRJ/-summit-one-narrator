@@ -1,0 +1,45 @@
+{
+  "reviewedOn": "2026-11-29",
+  "basis": "Only immutable releases whose narration, captions, encoded motion, mathematics and learner routes passed are assigned here. S026 is deliberately excluded because its released recording omits a required sentence.",
+  "profiles": [
+    "iphone-portrait",
+    "iphone-landscape",
+    "ipad-portrait",
+    "ipad-landscape",
+    "pc"
+  ],
+  "films": {
+    "S022": {
+      "title": "The ribbon cutting table",
+      "release": "s022-ribbon-table-20261125-069f069e2eb7",
+      "renderRun": 45491882289,
+      "sha256": "279a132fec77ef9623872ced0d9c825b46711296cd9fe35e1cfc167441f0b387",
+      "lessonSlots": [22, 233, 324],
+      "maths": "Six centimetres is one quarter of the post-red remainder, so that remainder is 24 cm; restoring the missing fifth gives 30 cm. The forward cut is 6 + 18 + 6 = 30."
+    },
+    "S023": {
+      "title": "The four signal flags",
+      "release": "s023-signal-flags-20261125-069f069e2eb7",
+      "renderRun": 45491882362,
+      "sha256": "5c4e61a77962be48322b9905fe4e69e83bac17644b6f27a8bb250df91ce801d6",
+      "lessonSlots": [23, 353],
+      "maths": "There are 24 flag rows; each forbidden adjacent pair occupies 12, and the intersection occupies 8. Inclusion-exclusion gives 24 - 12 - 12 + 8 = 8."
+    },
+    "S025": {
+      "title": "The print shop discount wheel",
+      "release": "s025-print-shop-20261125-144685774720",
+      "renderRun": 45491886462,
+      "sha256": "d8ba8c1d67e23b832dc978645bf6d7779615789c74ab3eac1ddedfbe4e9c7117",
+      "lessonSlots": [25, 347],
+      "maths": "Three of 20 is 15%, four of 25 is 16%, and a rise from $80 to $100 is reversed by removing $20, which is 20% of the new base."
+    },
+    "S027": {
+      "title": "Two shelves in the pottery kiln",
+      "release": "s027-pottery-kiln-20261125-144685774720",
+      "renderRun": 45491886536,
+      "sha256": "ab2886570d97a8b8dd67b13ef44035a247cacbcc3cf7f60263a0499a0da99a01",
+      "lessonSlots": [27, 297],
+      "maths": "The first shelves have 5 glazed pieces among 16. The sample crates have 8 among 24, or one third. A 40-piece pale baseline has 10 dots; four four-piece swaps add 8 dots, so 16 pieces are dark."
+    }
+  }
+}
