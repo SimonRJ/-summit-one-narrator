@@ -1,0 +1,22 @@
+name: The painted-cube sorting museum
+on:
+  push:
+    branches: [production/s089-painted-core-museum-20261129]
+    paths:
+      - .github/workflows/s089-painted-core.yml
+      - .github/workflows/produce-original-study.yml
+      - production/lesson-films/painted_core_museum.py
+      - production/lesson-films/render_recorded.py
+      - production/scripts/S089.json
+  workflow_dispatch:
+jobs:
+  study:
+    permissions:
+      actions: read
+      contents: write
+    uses: ./.github/workflows/produce-original-study.yml
+    with:
+      lesson: S089
+      release_slug: s089-painted-core-museum
+      release_title: 'The painted-cube sorting museum'
+      release_notes: 'Classify original painted positions, count parallel edge interiors, and adapt the method when the bottom face stays bare.'

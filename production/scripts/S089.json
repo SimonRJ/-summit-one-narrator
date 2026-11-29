@@ -1,0 +1,63 @@
+{
+  "id": "S089",
+  "course_slot": 89,
+  "title": "The painted-cube sorting museum",
+  "scenes": [
+    {
+      "n": 1,
+      "title": "Paint belongs to positions",
+      "heading": "Paint belongs to positions",
+      "stage": "BASIC",
+      "narration": "A museum coats the outside of a cube display, then separates it into unit cubes. Do not count the new cut surfaces. Paint belongs only to the original outside faces. Your first job is to classify a cube by where it sat: corner, edge, face interior, or hidden core."
+    },
+    {
+      "n": 2,
+      "title": "Four position classes",
+      "heading": "Four position classes",
+      "stage": "BASIC",
+      "narration": "At a corner, three outside faces meet, so a corner cube has three painted faces. Along an edge but away from its endpoints, two meet. Inside one large face, exactly one is painted. A core cube touches no outside face. Position determines the paint count before any multiplication begins."
+    },
+    {
+      "n": 3,
+      "title": "Find the clean core",
+      "heading": "Find the clean core",
+      "stage": "MEDIUM",
+      "narration": "Start with a three by three by three display painted on all six sides. Remove one outside layer from the left and right, front and back, top and bottom. Only a one by one by one core remains. Therefore exactly one unit cube has no paint. This trimming method works in every dimension."
+    },
+    {
+      "n": 4,
+      "title": "Count edge interiors",
+      "heading": "Count edge interiors",
+      "stage": "MEDIUM",
+      "narration": "Now use a five by four by three block, painted all over. Cubes with exactly two painted faces lie inside the twelve large edges, but never at a corner. A length-five edge contributes three. A length-four edge contributes two. A length-three edge contributes one. There are four parallel copies of each length."
+    },
+    {
+      "n": 5,
+      "title": "Group parallel edges",
+      "heading": "Group parallel edges",
+      "stage": "MEDIUM",
+      "narration": "Group the edges by direction so none are missed or counted twice. Four times three, plus four times two, plus four times one, gives twelve plus eight plus four, which is twenty-four. A quick check is four times the sum of the three reduced lengths. The corners were excluded before multiplying."
+    },
+    {
+      "n": 6,
+      "title": "One face stays bare",
+      "heading": "One face stays bare",
+      "stage": "HARD",
+      "narration": "For a harder restoration, a seven by five by four block has its top and four side faces coated, but its bottom is left bare. The rule has changed. Bottom corners now touch only two painted side faces, while top corners touch three painted faces. Separate vertical edges from the border of the top."
+    },
+    {
+      "n": 7,
+      "title": "Build the five-face count",
+      "heading": "Build the five-face count",
+      "stage": "HARD",
+      "narration": "Each vertical edge contributes three qualifying cubes: the bottom corner and two cubes above it. Stop before the top corner. Four vertical edges give twelve. On the top, remove its four corners from the perimeter. Two times five, plus two times three, gives sixteen. Altogether, twenty-eight cubes have exactly two painted faces."
+    },
+    {
+      "n": 8,
+      "title": "Classify, exclude, multiply",
+      "heading": "Classify, exclude, multiply",
+      "stage": "RECAP",
+      "narration": "For every painted-solid problem, first mark which large faces are actually painted. Next classify the required position. Then remove corners or bare-face cases before multiplying repeated lengths or areas. Finally test one corner, one edge cube and one face-interior cube against your rule. Classify first, and the arithmetic becomes a reliable final step."
+    }
+  ]
+}
