@@ -1,0 +1,63 @@
+{
+  "id": "S094",
+  "course_slot": 94,
+  "title": "The blueprint rail laboratory",
+  "scenes": [
+    {
+      "n": 1,
+      "title": "Lines, crossings and cells",
+      "heading": "Lines, crossings and cells",
+      "stage": "BASIC",
+      "narration": "A blueprint table carries six vertical rails and four horizontal rails. Rails cross at points, while the gaps between adjacent rails are cells. Six times four gives twenty-four crossings. Because gaps are one fewer in each direction, the same drawing has five columns and three rows of cells. Count lines and spaces separately."
+    },
+    {
+      "n": 2,
+      "title": "Choose four boundary rails",
+      "heading": "Choose four boundary rails",
+      "stage": "BASIC",
+      "narration": "Every grid rectangle is fixed by two vertical boundary rails and two horizontal boundary rails. On a board with three columns and two rows, there are four vertical rails and three horizontal rails. Choose two of four, giving six vertical pairs. Choose two of three, giving three horizontal pairs. Six times three gives eighteen rectangles."
+    },
+    {
+      "n": 3,
+      "title": "Apply the width restriction",
+      "heading": "Apply the width restriction",
+      "stage": "MEDIUM",
+      "narration": "A safety panel must use the full height of a four-column board and be at least two columns wide. Its top and bottom rails are fixed. Among the ten pairs of vertical rails, four adjacent pairs make width one and are forbidden. Ten minus four leaves six panels. Apply restrictions before multiplying. A fixed boundary contributes one choice."
+    },
+    {
+      "n": 4,
+      "title": "Add one new rail",
+      "heading": "Add one new rail",
+      "stage": "MEDIUM",
+      "narration": "Now a four-column by three-row blueprint receives one new vertical rail on its right. Every new rectangle must use that rail as its right boundary. Any of the five older vertical rails can be its left boundary. The four horizontal rails provide six top-and-bottom pairs. Five times six creates thirty new rectangles."
+    },
+    {
+      "n": 5,
+      "title": "Count squares by size",
+      "heading": "Count squares by size",
+      "stage": "MEDIUM",
+      "narration": "Squares need equal width and height, so do not choose the vertical and horizontal spans independently. On a five-column by four-row board, unit squares contribute five times four, which is twenty. Side two contributes twelve, side three contributes six, and side four contributes two. Adding twenty, twelve, six and two gives forty squares."
+    },
+    {
+      "n": 6,
+      "title": "Fix the perimeter",
+      "heading": "Fix the perimeter",
+      "stage": "HARD",
+      "narration": "For a harder blueprint, count rectangles of perimeter twelve on a six-column by five-row board. If width is w and height is h, twice the sum of w and h is twelve, so w plus h is six. The five ordered side pairs contribute six, ten, twelve, twelve and ten placements. Their total is fifty. Changing the orientation changes the placement count."
+    },
+    {
+      "n": 7,
+      "title": "Combine area with a fixed edge",
+      "heading": "Combine area with a fixed edge",
+      "stage": "HARD",
+      "narration": "A display frame has area eight and its top edge must lie on the top of a seven-column by four-row board. The usable side pairs are width two with height four, and width four with height two. The first has six horizontal positions. The second has four. The fixed top removes every vertical shift, so ten frames qualify."
+    },
+    {
+      "n": 8,
+      "title": "Audit the four boundaries",
+      "heading": "Audit the four boundaries",
+      "stage": "RECAP",
+      "narration": "For any grid outline, name its left, right, top and bottom rails. Count free choices and give fixed rails one choice. If width and height are linked by a square, area or perimeter rule, list the allowed size pairs first. For a new rail, require every new rectangle to use it. Then multiply within each case and add the cases."
+    }
+  ]
+}
