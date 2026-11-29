@@ -1,0 +1,200 @@
+name: Repair and verify the ticket and seam spoken endings
+on:
+  push:
+    branches: [production/ticket-seam-spoken-repair-20261130]
+    paths:
+      - production/lesson-films/repair_ticket_seam_stutters.py
+      - .github/workflows/ticket-seam-spoken-repair.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ticket-seam-spoken-repair
+  cancel-in-progress: true
+env:
+  TAG: ticket-seam-workshop-20261125-893684bf0504
+  HF_HUB_DISABLE_XET: '1'
+  TOKENIZERS_PARALLELISM: 'false'
+
+jobs:
+  voice:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - film: S095
+            scene: 3
+          - film: S097
+            scene: 5
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            production
+            data
+            media/voice-audition
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Record only the faulty scene with the approved voice
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg libsndfile1
+          pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install 'transformers>=4.45,<5' 'huggingface-hub<1' einops pydantic soundfile librosa safetensors tqdm numpy scipy inflect addict argbind
+          pip install --no-deps 'git+https://github.com/OpenBMB/VoxCPM.git@300e4260b509066151d623dc9c0aa922cf82232b'
+          python production/t01-studio/synth.py --lesson '${{ matrix.film }}' --scene '${{ matrix.scene }}' --threads 4 --seed-offset 137
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.film }}-replacement-scene
+          path: build/t01-studio/${{ matrix.film }}-*
+          if-no-files-found: error
+          retention-days: 30
+
+  repair:
+    needs: voice
+    strategy:
+      fail-fast: false
+      matrix:
+        film: [S095, S097]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FILM: ${{ matrix.film }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            production
+            data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ${{ matrix.film }}-replacement-scene
+          merge-multiple: true
+          path: build/t01-studio
+      - name: Download the exact checked source edition
+        run: |
+          mkdir -p source
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir source \
+            --pattern "$FILM.mp4" --pattern "$FILM-recording.zip" \
+            --pattern "$FILM-guide.json" --pattern "$FILM-poster.jpg"
+      - name: Replace the spoken scene and prove the picture stream is unchanged
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg libsndfile1
+          pip install numpy==2.2.6 soundfile num2words faster-whisper
+          python production/lesson-films/repair_ticket_seam_stutters.py "$FILM" source release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: repaired-${{ matrix.film }}-candidate
+          path: release/
+          if-no-files-found: error
+          retention-days: 30
+
+  playback:
+    needs: repair
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [iphone-portrait, iphone-landscape, ipad-portrait, ipad-landscape, pc]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            data
+            tools
+            figures
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: repaired-S0*-candidate
+          merge-multiple: true
+          path: build/candidate
+      - run: python -m pip install 'playwright==1.58.0' aiohttp
+      - if: matrix.profile != 'pc'
+        run: python -m playwright install --with-deps webkit
+      - name: Exercise both repaired films through every learner surface
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          cpath=Path('data/recorded-studies.json')
+          rpath=Path('data/read-watch-practise-later.json')
+          catalog=json.loads(cpath.read_text()); readings=json.loads(rpath.read_text())
+          for film in ('S095','S097'):
+              guide=json.loads(Path('build/candidate',film+'-guide.json').read_text())
+              guide['release']='http://127.0.0.1:8765/build/candidate/'
+              catalog['lessons'][film]=guide
+              lesson=next(v for v in readings['lessons'] if v['slot']==int(film[1:]))
+              lesson.update(bridge=guide['bridge'],videoTitle=guide['title'],movie=guide['release']+film+'.mp4',filmUse='dedicated')
+          cpath.write_text(json.dumps(catalog)); rpath.write_text(json.dumps(readings))
+          PY
+          python - <<'PY' > "$RUNNER_TEMP/study-server.log" 2>&1 &
+          from aiohttp import web
+          from pathlib import Path
+          root=Path.cwd();app=web.Application()
+          async def index(request): return web.FileResponse(root/'index.html')
+          app.router.add_get('/',index);app.router.add_static('/',root)
+          web.run_app(app,host='127.0.0.1',port=8765)
+          PY
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --fail --silent --retry 15 --retry-connrefused http://127.0.0.1:8765/ -o /dev/null
+          for film in S095 S097; do
+            python tools/check_lesson_film_routes.py --lesson "$film" --site http://127.0.0.1:8765/ --profile "$PROFILE" --output "build/device/$film"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ticket-seam-spoken-repair-${{ matrix.profile }}
+          path: build/device/
+          if-no-files-found: warn
+          retention-days: 30
+
+  release:
+    needs: playback
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: repaired-S0*-candidate
+          merge-multiple: true
+          path: verified
+      - name: Publish and compare every returned repaired asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="ticket-seam-spoken-repair-20261130-${GITHUB_SHA:0:12}"
+          if ! gh release view "$tag" > /dev/null 2>&1; then
+            gh release create "$tag" --draft --target "$GITHUB_SHA" \
+              --title 'Ticket ledger and domino seam spoken-word repair' \
+              --notes 'Audio-only repair of two repeated end words. The accepted H.264 picture streams are copied unchanged, then both films are rechecked on iPhone, iPad and PC learner surfaces.'
+          fi
+          draft=$(gh release view "$tag" --json isDraft --jq .isDraft)
+          if [[ "$draft" == true ]]; then gh release upload "$tag" verified/* --clobber; fi
+          mkdir -p returned
+          gh release download "$tag" --dir returned
+          for asset in verified/*; do cmp "$asset" "returned/${asset##*/}"; done
+          if [[ "$draft" == true ]]; then gh release edit "$tag" --draft=false --latest=false; fi
+          test "$(gh release view "$tag" --json isDraft --jq .isDraft)" = false
+          cat verified/S0*-qa.json
