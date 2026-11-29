@@ -1,0 +1,147 @@
+name: Repair the painted-cube museum timing
+on:
+  push:
+    branches: [production/s089-painted-core-repair-20261129]
+    paths:
+      - .github/workflows/s089-visual-repair.yml
+      - production/lesson-films/painted_core_museum.py
+      - production/lesson-films/render_recorded.py
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            production
+            data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reuse the exact approved narration and redraw the corrected scene
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get install -y ffmpeg fonts-open-sans fonts-dejavu-core
+          python -m pip install 'numpy==2.2.6' 'pillow==11.3.0' num2words soundfile
+          mkdir -p build/source build/recording build/candidate build/stills
+          gh release download s089-painted-core-museum-bcbb28b3d99c --repo "$GITHUB_REPOSITORY" --pattern S089-recording.zip --dir build/source
+          unzip -q build/source/S089-recording.zip -d build/recording
+          cmp production/scripts/S089.json build/recording/script.json
+          python production/lesson-films/render_recorded.py S089 build/recording
+          python production/lesson-films/verify_recorded.py S089 build/recording
+          python production/lesson-films/render_recorded.py S089 build/recording --previews build/stills
+          cp media/lesson-films/S089.mp4 media/lesson-films/S089-poster.jpg build/candidate/
+          cp production/lesson-films/S089/guide.json production/lesson-films/S089/qa.json build/candidate/
+          cp build/recording/captions.vtt build/candidate/S089.vtt
+          cp build/source/S089-recording.zip build/candidate/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: S089-corrected-candidate
+          path: build/candidate/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: S089-corrected-stills
+          path: build/stills/
+          if-no-files-found: error
+          retention-days: 30
+
+  playback:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [iphone-portrait, iphone-landscape, ipad-portrait, ipad-landscape, pc]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            data
+            tools
+            figures
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: S089-corrected-candidate
+          path: build/candidate
+      - run: python -m pip install 'playwright==1.58.0' aiohttp
+      - if: matrix.profile != 'pc'
+        run: python -m playwright install --with-deps webkit
+      - name: Exercise the corrected candidate through every learner route
+        env:
+          LESSON: S089
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          guide=json.loads(Path('build/candidate/S089-guide.json').read_text())
+          guide['release']='http://127.0.0.1:8765/build/candidate/'
+          catalogue=Path('data/recorded-studies.json')
+          data=json.loads(catalogue.read_text())
+          data['lessons']['S089']=guide
+          catalogue.write_text(json.dumps(data))
+          source=Path('data/read-watch-practise-later.json')
+          data=json.loads(source.read_text())
+          for lesson in data['lessons']:
+              if lesson.get('videoId') == 'S089':
+                  lesson.update(bridge=guide['bridge'], videoTitle=guide['title'], movie=guide['release']+'S089.mp4')
+          source.write_text(json.dumps(data))
+          PY
+          python - <<'PY' > "$RUNNER_TEMP/study-server.log" 2>&1 &
+          from aiohttp import web
+          from pathlib import Path
+          root=Path.cwd(); app=web.Application()
+          app.router.add_get('/',lambda request:web.FileResponse(root/'index.html'))
+          app.router.add_static('/',root)
+          web.run_app(app,host='127.0.0.1',port=8765)
+          PY
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --fail --silent --retry 15 --retry-connrefused http://127.0.0.1:8765/ -o /dev/null
+          python tools/check_lesson_film_routes.py --lesson S089 --site http://127.0.0.1:8765/ --profile "$PROFILE" --output build/device
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: S089-corrected-${{ matrix.profile }}
+          path: build/device/
+          if-no-files-found: warn
+          retention-days: 30
+
+  release:
+    needs: playback
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: S089-corrected-candidate
+          path: verified
+      - name: Publish only after all corrected device routes pass
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="s089-painted-core-museum-${GITHUB_SHA:0:12}"
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'The painted-cube sorting museum' --notes 'Corrected scene-seven timing using the exact approved Voice C recording.' verified/* --latest=false
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --dir returned
+          for asset in verified/*; do cmp "$asset" "returned/${asset##*/}"; done

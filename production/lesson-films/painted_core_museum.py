@@ -132,7 +132,9 @@ def draw(a, n, c):
         cube(a,856,493,78,3); text(a,'top corner: 3',934,498,27,CORAL)
     elif n == 7:
         text(a,'Vertical seams',92,188,30,MINT)
-        vertical=c.reveal('Four vertical edges')
+        # Show the first vertical seam while it is being explained; the four copies
+        # then remain visible when their combined count is spoken.
+        vertical=c.reveal('Each vertical edge')
         for k in range(4): edge_bar(a,92+k*154,236,4,MINT,vertical)
         text(a,'4 × 3 = 12',792,253,42,MINT,c.reveal('give twelve'))
         text(a,'Top border without corners',92,376,30,SKY)
