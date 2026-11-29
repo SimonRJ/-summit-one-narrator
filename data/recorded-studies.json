@@ -1362,6 +1362,60 @@
       ],
       "bridge": "At the quarry, the top drill and the tunnel both pass through floor two. Which column and row identify the cube they share? Check your answer on each slide-out floor.",
       "sha256": "3b488eafe48991fcd05a31b9bb9000608beacc54947e3a01ff8b2915fc7b9cf3"
+    },
+    "S087": {
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s087-survey-yard-2625c5f6a756/",
+      "title": "The survey of the L-shaped yard",
+      "seconds": 149.733333,
+      "chapters": [
+        { "title": "A camera sees an outline", "start": 0.0 },
+        { "title": "Turn the camera", "start": 17.08 },
+        { "title": "A yard shaped like an L", "start": 32.44 },
+        { "title": "Read the front camera", "start": 52.57 },
+        { "title": "Read the side camera", "start": 71.13 },
+        { "title": "Rebuild every possible yard", "start": 87.61 },
+        { "title": "Use the survey weight", "start": 106.64 },
+        { "title": "What would the camera notice?", "start": 125.52 }
+      ],
+      "transcript": [
+        "A survey camera looks across a model yard made of cube stacks. A short stack stands directly behind a taller one. From this camera position, how could workers raise the short stack without changing the photograph? A height can change while the outline stays put.",
+        "The front camera looks along each column. Move the camera to the side and it looks along the rows instead. Write the camera name on each set of measurements. An empty floor square is known to be empty. A marked stack position always contains at least one cube.",
+        "The real survey marked five occupied positions on a three by three plan. The back row has a stack in all three columns. The front and middle rows each have a stack only in column A. All other positions are empty. Keep the plan fixed while comparing the views.",
+        "From the front, columns A, B and C reach heights four, two and three. Column B has only its back stack, so that stack must be two high. Column C has just its back stack too. Set it to three. Column A still contains three possible contributors to its peak.",
+        "The side camera records heights two, four and three, reading the rows from front to back. The front row holds just one stack, so set it to two. The middle row has only one, so set it to four. Which height in the back row does either camera still leave open?",
+        "The unmeasured stack stands in the back left corner. It must be positive. The back row can reach only three, so the unknown height can be one, two or three. Try each. The middle stack already gives column A its height of four. The back right stack already gives its row the height of three.",
+        "The four known stacks contain eleven cubes in total. The possible yard totals are twelve, thirteen and fourteen. A scale records thirteen cubes for this model. That extra measurement fixes the corner: thirteen minus eleven gives a height of two. Check both outlines after placing it.",
+        "Try adding one cube to that back left stack. It becomes three high. Neither outline changes, although the scale would read one more cube. Add a second cube. Now the side camera’s back row rises to four. Identify the other stack that already sets a peak before deciding whether a change will be visible."
+      ],
+      "bridge": "One stack in the L-shaped yard can change without either camera noticing. Which neighbours set the back-row and column-A outlines, and what does the scale add?",
+      "sha256": "69ee6ea9d9cc71891c0ed268e0b5fc7fe600a48b05f259013199eed119786969"
+    },
+    "S088": {
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s088-parade-gate-2625c5f6a756/",
+      "title": "The gap at the parade gate",
+      "seconds": 150.5,
+      "chapters": [
+        { "title": "Two breaks on a straight route", "start": 0.0 },
+        { "title": "When the ends open", "start": 18.36 },
+        { "title": "Bend the route into a loop", "start": 37.24 },
+        { "title": "Pin the bell at the gate", "start": 58.0 },
+        { "title": "Two named vans enter", "start": 73.52 },
+        { "title": "The closing gap counts", "start": 91.89 },
+        { "title": "Rebuild the full parade", "start": 108.69 },
+        { "title": "Change just the van labels", "start": 127.09 }
+      ],
+      "transcript": [
+        "Three performances follow a straight route in the order bell, sail, drum. Put two identical breaks into the programme. Breaks must go between performances, and they cannot touch. How many programmes are possible? Draw a space between the bell and sail, and another between the sail and drum.",
+        "Each of the two inside spaces must take one break. There is just one programme. Now allow a break at the beginning or at the end as well. There are four available spaces. Pick two different spaces. Four times three divided by two gives six choices, because the breaks look identical.",
+        "A parade has four different floats: bell, sail, moon and drum. The route forms a circle. We record the clockwise order, so moving the starting mark leaves the same parade. Going the opposite way may change it. How many different orders can the floats make without any vans?",
+        "Rotate each arrangement until the bell is at the gate. Now the positions clockwise from the bell can take any of the other three floats. Three choices, then two, then one give six orders. Turning the drawing has not produced an extra order.",
+        "A red van and a blue van must join the same circular parade. Either can go between any two floats, but the vans must stay apart. In one fixed float order, how many gaps are available? Remember the part of the route that crosses your starting mark.",
+        "Follow the circle from the bell. There is one gap after each of the four floats, including the last float before you return to the bell. Choose any of the four gaps for the red van. Three different gaps remain for the blue van. That gives twelve placements per float order.",
+        "Each of the six clockwise float orders has twelve legal van placements. Their product is seventy two parades. To check for double counting, take any completed parade and remove both vans. You recover exactly one float order and exactly the gaps that held red and blue.",
+        "Suppose both vans are plain white and look identical. Choosing the two gaps in the opposite order now describes the same parade. The twelve placements become six for each float order, so thirty six parades remain. Before you count gaps, decide where the route closes and whether the objects can be told apart."
+      ],
+      "bridge": "Pin the bell float at the gate so a rotation counts only once. Follow the route past the last float. Where is the gap that a straight-line count misses?",
+      "sha256": "7b3bed73c8bb5380e86d70c61661e3c6f204cc7f062abf4c00332ab8f5de1999"
     }
   }
 }

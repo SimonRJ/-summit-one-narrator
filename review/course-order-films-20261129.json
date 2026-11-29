@@ -104,6 +104,22 @@
       "sha256": "3b488eafe48991fcd05a31b9bb9000608beacc54947e3a01ff8b2915fc7b9cf3",
       "lessonSlots": [72, 195, 345],
       "maths": "The first model contains 9 + 8 = 17 cubes and hides eight bottom cubes. The quarry has 12 + 12 + 8 + 4 = 36 cubes; a four-cube shaft and four-cube tunnel overlap once, so seven cubes are removed and 29 remain. Floor counts 11 + 8 + 7 + 3 independently confirm 29."
+    },
+    "S087": {
+      "title": "The survey of the L-shaped yard",
+      "release": "s087-survey-yard-2625c5f6a756/S087",
+      "renderRun": 45491524217,
+      "sha256": "69ee6ea9d9cc71891c0ed268e0b5fc7fe600a48b05f259013199eed119786969",
+      "lessonSlots": [87, 163, 286],
+      "maths": "The four known stacks total 11. The unmeasured back-left stack can be 1, 2 or 3 without changing the front or side maxima; a scale total of 13 forces height 2. Height 3 stays hidden by existing maxima and height 4 raises the back-row outline."
+    },
+    "S088": {
+      "title": "The gap at the parade gate",
+      "release": "s088-parade-gate-2625c5f6a756/S088",
+      "renderRun": 45491524274,
+      "sha256": "7b3bed73c8bb5380e86d70c61661e3c6f204cc7f062abf4c00332ab8f5de1999",
+      "lessonSlots": [88, 171],
+      "maths": "Fixing the bell removes rotational duplicates, leaving 3! = 6 circular float orders. Distinct vans fill different gaps in 4 × 3 = 12 ways for 72 parades; identical vans use C(4,2) = 6 gap pairs for 36."
     }
   }
 }
