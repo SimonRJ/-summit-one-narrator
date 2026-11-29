@@ -4,6 +4,7 @@ on:
     branches: [production/s099-truth-signal-switchboard-20261130]
     paths:
       - .github/workflows/s099-trimmed-ending.yml
+      - production/lesson-films/truth_signal_switchboard.py
   workflow_dispatch:
 permissions:
   contents: read
