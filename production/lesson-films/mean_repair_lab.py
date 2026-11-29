@@ -123,7 +123,7 @@ def draw(a, n, c):
         text(a, '6 × 14 = 84', 356, 359, 36, SKY, c.reveal('eighty-four'), align='center')
         text(a, '5 × 18 = 90', 926, 359, 36, GOLD, c.reveal('ninety'), align='center')
         text(a, '9 × 16 = 144', 640, 467, 39, MINT, c.reveal('one hundred and forty-four'), align='center')
-        text(a, '6 + 5 − 9 = 2 shared', 640, 564, 38, PAPER, c.reveal('overlap count of two'), align='center')
+        text(a, '6 + 5 − 9 = 2 shared', 640, 564, 38, PAPER, c.reveal('share exactly two'), align='center')
 
     elif n == 7:
         text(a, 'Blue total', 220, 196, 27, SKY)
