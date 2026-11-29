@@ -1,0 +1,63 @@
+{
+  "id": "S092",
+  "course_slot": 92,
+  "title": "The mean-repair control room",
+  "scenes": [
+    {
+      "n": 1,
+      "title": "Keep total and count together",
+      "heading": "Keep total and count together",
+      "stage": "BASIC",
+      "narration": "A control room receives several sensor readings and displays their mean. A mean is not a loose middle guess. It is the total of every reading divided by the number of readings. Keep those two quantities together: total and count. When either one changes, rebuild the mean from both."
+    },
+    {
+      "n": 2,
+      "title": "Repair the missing reading",
+      "heading": "Repair the missing reading",
+      "stage": "BASIC",
+      "narration": "Five pressure readings have mean twenty-four, so their combined total must be five times twenty-four, or one hundred and twenty. Four visible readings are nineteen, twenty-two, twenty-five and twenty-seven. They total ninety-three. The hidden reading is therefore one hundred and twenty minus ninety-three, which is twenty-seven."
+    },
+    {
+      "n": 3,
+      "title": "Remove an outlier safely",
+      "heading": "Remove an outlier safely",
+      "stage": "MEDIUM",
+      "narration": "Seven temperature reports have mean eighteen. Their total is one hundred and twenty-six. A faulty report of thirty is removed, so subtract thirty from the total and one from the count. Ninety-six shared across six reports gives a corrected mean of sixteen. Never subtract the outlier from the mean itself."
+    },
+    {
+      "n": 4,
+      "title": "Plan a target mean",
+      "heading": "Plan a target mean",
+      "stage": "MEDIUM",
+      "narration": "Eight battery tests average fifteen minutes. Two new tests must raise the ten-test mean to seventeen. The existing total is eight times fifteen, or one hundred and twenty. The target total is ten times seventeen, or one hundred and seventy. The two new results must therefore contribute fifty minutes altogether."
+    },
+    {
+      "n": 5,
+      "title": "The pair needs a total",
+      "heading": "The pair needs a total",
+      "stage": "MEDIUM",
+      "narration": "The two new batteries need an average of twenty-five because their total is fifty. They do not both need to equal twenty-five. Results of twenty-three and twenty-seven also work. Check the whole system: one hundred and twenty plus fifty is one hundred and seventy, and one hundred and seventy divided by ten is seventeen."
+    },
+    {
+      "n": 6,
+      "title": "Two rosters overlap",
+      "heading": "Two rosters overlap",
+      "stage": "HARD",
+      "narration": "Now two maintenance rosters overlap. Six blue inspections have mean fourteen, giving total eighty-four. Five gold inspections have mean eighteen, giving total ninety. There are nine different inspections altogether with mean sixteen, giving union total one hundred and forty-four. Because six plus five minus nine is two, exactly two inspections belong to both rosters."
+    },
+    {
+      "n": 7,
+      "title": "Recover the shared average",
+      "heading": "Recover the shared average",
+      "stage": "HARD",
+      "narration": "Adding the roster totals counts every shared inspection twice. Subtract the union total once. Eighty-four plus ninety minus one hundred and forty-four leaves thirty for the two shared inspections. Their mean is thirty divided by two, which is fifteen. The overlap correction repairs both the total and the count."
+    },
+    {
+      "n": 8,
+      "title": "Write the ledger first",
+      "heading": "Write the ledger first",
+      "stage": "RECAP",
+      "narration": "For every average problem, write a two-column ledger: count and total. Convert each mean into a total before adding, removing or overlapping groups. Update the count at the same moment. For a target mean, work backwards from the target total. For overlapping groups, subtract the repeated part. Then divide only once, at the end."
+    }
+  ]
+}
