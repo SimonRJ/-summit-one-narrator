@@ -32,7 +32,7 @@ def editions(catalogue):
     for identifier, lessons in sorted(assigned.items()):
         if identifier in recorded['lessons']:
             guide = recorded['lessons'][identifier]
-            url = (guide.get('release') or recorded['release']) + identifier + '.mp4'
+            url = (guide.get('release') or recorded['release']) + guide.get('fileStem', identifier) + '.mp4'
             duration, chapters, digest = guide['seconds'], guide['chapters'], guide.get('sha256')
         elif int(identifier[1:]) <= 6:
             page = (ROOT / ('watch-intro-' + identifier.lower() + '.html')).read_text()

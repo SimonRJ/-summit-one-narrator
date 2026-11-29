@@ -14,7 +14,7 @@ function checkFilm(lesson) {
   assert(lesson.videoTitle && lesson.movie.includes(id+'-Intro'));
   return;
  }
- assert.equal(lesson.movie,(guide.release || recorded.release)+id+'.mp4');
+ assert.equal(lesson.movie,(guide.release || recorded.release)+(guide.fileStem || id)+'.mp4');
  assert.equal(lesson.videoTitle,guide.title);
  if (Number(id.slice(1)) === lesson.slot) {
   assert.equal(lesson.filmUse,'dedicated');

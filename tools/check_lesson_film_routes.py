@@ -142,8 +142,9 @@ async def verify(site, lesson, profile, digest, output, *, consumer_slot=None):
         assert consumer['videoId'] == lesson and consumer['filmUse'] == 'technique'
         bridge = consumer['bridge']
     base = guide.get('release') or catalog['release']
-    movie = urljoin(site, base + lesson + '.mp4')
-    poster = urljoin(site, base + lesson + '-poster.jpg')
+    stem = guide.get('fileStem', lesson)
+    movie = urljoin(site, base + stem + '.mp4')
+    poster = urljoin(site, base + stem + '-poster.jpg')
     digest = digest or guide.get('sha256')
     assert digest and re.fullmatch('[0-9a-f]{64}', digest), 'Supply the exact SHA-256 of the reviewed master'
     with urlopen(movie, timeout=90) as response:

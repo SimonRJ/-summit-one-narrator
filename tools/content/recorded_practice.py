@@ -8,7 +8,8 @@ def apply_recorded_film(lesson, catalogue):
 
     guide = films[film_id]
     release = guide.get('release') or catalogue['release']
-    lesson.update(videoId=film_id, videoTitle=guide['title'], movie=release + film_id + '.mp4')
+    file_stem = guide.get('fileStem', film_id)
+    lesson.update(videoId=film_id, videoTitle=guide['title'], movie=release + file_stem + '.mp4')
     if film_id == own_id:
         lesson['bridge'] = guide['bridge']
         lesson['filmUse'] = 'dedicated'

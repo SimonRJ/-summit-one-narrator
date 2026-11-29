@@ -11,7 +11,7 @@ export function introductionCatalogueComplete() {
 
 function loadRecordedStudies() {
   if (recordedCatalogue) return recordedCatalogue;
-  recordedCatalogue = fetch(new URL("./data/recorded-studies.json?v=course-order-films-20261129c", import.meta.url), {signal: AbortSignal.timeout(5500)})
+  recordedCatalogue = fetch(new URL("./data/recorded-studies.json?v=course-order-films-20261129d", import.meta.url), {signal: AbortSignal.timeout(5500)})
     .then(response => {
       if (!response.ok) throw Error("Recorded lesson guides are unavailable");
       return response.json();
@@ -19,7 +19,7 @@ function loadRecordedStudies() {
     .then(catalogue => {
       for (const [id, guide] of Object.entries(catalogue.lessons)) {
         const slot = Number(id.slice(1));
-        const base = (guide.release || catalogue.release) + id;
+        const base = (guide.release || catalogue.release) + (guide.fileStem || id);
         recorded.set(slot, {id, slot, status: "verified", ...guide,
           movie: base + ".mp4", poster: base + "-poster.jpg"});
       }

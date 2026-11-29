@@ -47,8 +47,9 @@ async def check_course_players(browser, site, lesson, guide, release):
                 await expect(page.locator('.rwl-bridge')).to_contain_text(guide['bridge'])
                 await page.locator('[data-screen-next]').tap()
                 player = page.locator('#openingVideo')
-            await expect(player).to_have_attribute('src', release + lesson + '.mp4')
-            await expect(player).to_have_attribute('poster', release + lesson + '-poster.jpg')
+            stem = guide.get('fileStem', lesson)
+            await expect(player).to_have_attribute('src', release + stem + '.mp4')
+            await expect(player).to_have_attribute('poster', release + stem + '-poster.jpg')
             await player.evaluate('async video => { video.muted = true; await video.play(); }')
             await page.wait_for_function("""id => {
                 const v = document.getElementById(id);
@@ -88,8 +89,9 @@ async def run(site, engine):
                 await expect(buttons).to_have_count(len(guide['chapters']))
                 film = page.locator('#introFilm')
                 release = guide.get('release') or catalogue['release']
-                await expect(film.locator('source')).to_have_attribute('src', release + lesson + '.mp4')
-                await expect(film).to_have_attribute('poster', release + lesson + '-poster.jpg')
+                stem = guide.get('fileStem', lesson)
+                await expect(film.locator('source')).to_have_attribute('src', release + stem + '.mp4')
+                await expect(film).to_have_attribute('poster', release + stem + '-poster.jpg')
                 await film.evaluate('v => { v.muted = true; }')
                 await page.wait_for_function("""() => {
                     const v = document.getElementById('introFilm');
