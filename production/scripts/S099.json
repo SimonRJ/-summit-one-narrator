@@ -1,0 +1,63 @@
+{
+  "id": "S099",
+  "course_slot": 99,
+  "title": "The truth-signal switchboard",
+  "scenes": [
+    {
+      "n": 1,
+      "title": "A truthful claim joins matching signals",
+      "heading": "A truthful claim joins matching signals",
+      "stage": "BASIC",
+      "narration": "At the truth-signal switchboard, green means truthful and coral means liar. Pia says, Quin is truthful. If Pia is truthful, her claim is true, so Quin is truthful too. If Pia is lying, her claim is false, so Quin is also a liar. Either way, their signals match. A speaker who says someone is truthful creates a same-type link."
+    },
+    {
+      "n": 2,
+      "title": "A lying claim crosses the signals",
+      "heading": "A lying claim crosses the signals",
+      "stage": "BASIC",
+      "narration": "Now Quin says, Rafi is lying. If Quin is truthful, Rafi must be a liar. If Quin is lying, that claim is false, so Rafi is truthful. Their signals must be opposite. A statement that another person lies creates an opposite-type link. Translate the words into a link before guessing any colours."
+    },
+    {
+      "n": 3,
+      "title": "Anchor a short signal chain",
+      "heading": "Anchor a short signal chain",
+      "stage": "BASIC",
+      "narration": "Link the two claims. Pia says Quin is truthful, so Pia and Quin have the same type. Quin says Rafi lies, so Quin and Rafi have opposite types. The final lamp tells us Rafi is truthful. Work backwards: Quin is a liar, and therefore Pia is a liar. One anchored signal fixes the entire chain."
+    },
+    {
+      "n": 4,
+      "title": "Check every complete statement",
+      "heading": "Check every complete statement",
+      "stage": "MEDIUM",
+      "narration": "Never stop after colouring the lamps. Test the words. Liar Pia says Quin is truthful, but Quin is a liar, so Pia's claim is false. Liar Quin says truthful Rafi is lying, which is also false. Rafi's known truthful signal is respected. Every speaker now behaves consistently. This final audit catches a reversed link."
+    },
+    {
+      "n": 5,
+      "title": "Separate a speaker from a hidden key",
+      "heading": "Separate a speaker from a hidden key",
+      "stage": "MEDIUM",
+      "narration": "Exactly one of Sela and Tao is truthful. Sela says, Tao is truthful and the key is in box B. Tao says, the key is in box A. Test box A first. Tao's claim is true, making Tao truthful. Sela's joined claim is false because the key is not in B, so Sela is the liar. Exactly one signal is green, and the key is in A."
+    },
+    {
+      "n": 6,
+      "title": "Handle and without overcorrecting",
+      "heading": "Handle and without overcorrecting",
+      "stage": "MEDIUM",
+      "narration": "Why does Sela's claim fail even though Tao is truthful? A statement joined by and is true only when both parts are true. A liar's joined statement needs at least one false part, not necessarily two. If the key were in B, Tao's box-A claim would be false and Sela's first part would also be false, leaving no truthful speaker. Box A is the only consistent case."
+    },
+    {
+      "n": 7,
+      "title": "Solve a four-person signal circuit",
+      "heading": "Solve a four-person signal circuit",
+      "stage": "HARD",
+      "narration": "On a harder circuit, Noor says Oli is truthful. Oli says Pia lies. Pia says Remy and Noor have the same type. Remy says Pia is truthful. The links force Noor and Oli to match, Oli and Pia to differ, and Remy to match Pia. Try Noor and Oli as truthful. Then Pia and Remy are liars, and Pia's same-type claim about Remy and Noor is false. Every claim checks."
+    },
+    {
+      "n": 8,
+      "title": "Transfer the method to a parcel puzzle",
+      "heading": "Transfer the method to a parcel puzzle",
+      "stage": "RECAP",
+      "narration": "For the final parcel, exactly two speakers are truthful. Lio says, Mina lies and the parcel is east. Mina says Niko is truthful. Niko says the parcel is not east. If the parcel is west, Niko and Mina are truthful while Lio's joined claim is false. That gives exactly two truthful speakers. Build links, test hidden choices, count the required signals, and audit every full statement."
+    }
+  ]
+}
