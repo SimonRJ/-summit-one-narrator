@@ -1,0 +1,22 @@
+name: The mean-repair control room
+on:
+  push:
+    branches: [production/s092-mean-repair-20261129]
+    paths:
+      - .github/workflows/s092-mean-repair.yml
+      - .github/workflows/produce-original-study.yml
+      - production/lesson-films/mean_repair_lab.py
+      - production/lesson-films/render_recorded.py
+      - production/scripts/S092.json
+  workflow_dispatch:
+jobs:
+  study:
+    permissions:
+      actions: read
+      contents: write
+    uses: ./.github/workflows/produce-original-study.yml
+    with:
+      lesson: S092
+      release_slug: s092-mean-repair-control-room
+      release_title: 'The mean-repair control room'
+      release_notes: 'Rebuild totals and counts, plan a target mean, remove an outlier, and correct two overlapping rosters.'
