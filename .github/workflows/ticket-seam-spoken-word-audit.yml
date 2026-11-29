@@ -1,0 +1,49 @@
+name: Audit ticket and seam spoken words
+on:
+  push:
+    branches: [review/ticket-seam-spoken-word-audit-20261130]
+    paths: [.github/workflows/ticket-seam-spoken-word-audit.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: production/scripts
+      - name: Restore the exact published recording timelines
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ticket-seam-workshop-20261125-893684bf0504
+        run: |
+          set -euo pipefail
+          for film in S095 S097; do
+            mkdir -p "audit/$film"
+            gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$film-recording.zip" --dir "audit/$film"
+            unzip -q "audit/$film/$film-recording.zip" -d "audit/$film/recording"
+          done
+      - name: Compare every recognised chapter with the approved script
+        run: |
+          python - <<'PY'
+          import difflib, json, re
+          from pathlib import Path
+          def words(text):
+              return re.findall(r"[a-z0-9]+", text.lower())
+          for film in ("S095","S097"):
+              script=json.loads(Path(f"production/scripts/{film}.json").read_text())
+              timeline=json.loads(Path(f"audit/{film}/recording/timeline.json").read_text())
+              print(f"=== {film} ===")
+              for expected, actual in zip(script["scenes"],timeline["scenes"],strict=True):
+                  wanted=words(expected["narration"])
+                  heard=words(actual["recognized_speech"])
+                  ratio=difflib.SequenceMatcher(a=wanted,b=heard).ratio()*100
+                  print(f"Scene {expected['n']} stored_match={actual['match_percent']:.2f}% token_ratio={ratio:.2f}%")
+                  print("EXPECTED:",expected["narration"])
+                  print("HEARD:   ",actual["recognized_speech"])
+                  if wanted != heard:
+                      print("DIFF:    "," ".join(difflib.ndiff(wanted,heard)))
+          PY
