@@ -42,7 +42,8 @@ jobs:
           python production/lesson-films/verify_recorded.py S089 build/recording
           python production/lesson-films/render_recorded.py S089 build/recording --previews build/stills
           cp media/lesson-films/S089.mp4 media/lesson-films/S089-poster.jpg build/candidate/
-          cp production/lesson-films/S089/guide.json production/lesson-films/S089/qa.json build/candidate/
+          cp production/lesson-films/S089/guide.json build/candidate/S089-guide.json
+          cp production/lesson-films/S089/qa.json build/candidate/S089-qa.json
           cp build/recording/captions.vtt build/candidate/S089.vtt
           cp build/source/S089-recording.zip build/candidate/
       - uses: actions/upload-artifact@v4
