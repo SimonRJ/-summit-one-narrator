@@ -1,0 +1,22 @@
+name: The blueprint rail laboratory
+on:
+  push:
+    branches: [production/s094-blueprint-rail-20261129]
+    paths:
+      - .github/workflows/s094-blueprint-rail.yml
+      - .github/workflows/produce-original-study.yml
+      - production/lesson-films/blueprint_rail_lab.py
+      - production/lesson-films/render_recorded.py
+      - production/scripts/S094.json
+  workflow_dispatch:
+jobs:
+  study:
+    permissions:
+      actions: read
+      contents: write
+    uses: ./.github/workflows/produce-original-study.yml
+    with:
+      lesson: S094
+      release_slug: s094-blueprint-rail-laboratory
+      release_title: 'The blueprint rail laboratory'
+      release_notes: 'Separate rails, crossings and cells; count free rectangle boundaries; and handle squares, perimeter, area and new-line restrictions.'
