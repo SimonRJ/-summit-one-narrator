@@ -44,7 +44,7 @@ jobs:
           meta['narration_sha256']=hashlib.sha256(narration.encode()).hexdigest()
           with wave.open('build/t01-studio/S099-07.wav','rb') as wav:
               meta['duration_seconds']=round(wav.getnframes()/wav.getframerate(),6)
-          meta_path.write_text(json.dumps(meta)+'\\n')
+          meta_path.write_text(json.dumps(meta)+'\n')
           assert not narration.endswith('Every claim checks.')
           PY
       - uses: actions/upload-artifact@v4
