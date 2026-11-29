@@ -67,6 +67,12 @@ SPOKEN_FORMS = {
     "routes": "roots",
     "along": "a long",
     "nonzero": "non zero",
+    # Stable phonetic forms used by the S099 Voice C recording.
+    "quin": "quinn",
+    "rafi": "raffi",
+    "ruffy": "raffi",
+    "sela": "cellar",
+    "tao": "tau",
 }
 
 
