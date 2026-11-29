@@ -196,7 +196,7 @@ def draw(a, n, c):
         text(a, 'FALSE CLAIM ✓', 915, 448, 36, GREEN,
              c.reveal('claim about Remy and Noor is false'), align='center')
         text(a, 'T   T   L   L', 915, 526, 34, PAPER,
-             c.reveal('Every claim checks'), align='center')
+             c.reveal('Pia and Remy are liars'), align='center')
 
     else:
         show = c.reveal('final parcel')
