@@ -36,13 +36,11 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p build/t01-studio
-          gh api repos/${GITHUB_REPOSITORY}/actions/runs/46278761719/artifacts --paginate \
-            --jq '.artifacts[] | select(.name | startswith("S094-voice-")) | .id' > "$RUNNER_TEMP/artifact-ids"
-          test "$(wc -l < "$RUNNER_TEMP/artifact-ids")" = 4
-          while read -r id; do
-            gh api repos/${GITHUB_REPOSITORY}/actions/artifacts/"$id"/zip > "$RUNNER_TEMP/$id.zip"
-            unzip -qo "$RUNNER_TEMP/$id.zip" -d build/t01-studio
-          done < "$RUNNER_TEMP/artifact-ids"
+          id="$(gh api repos/${GITHUB_REPOSITORY}/actions/runs/46282766563/artifacts --paginate \
+            --jq '.artifacts[] | select(.name == "S094-repaired-voice") | .id')"
+          test -n "$id"
+          gh api repos/${GITHUB_REPOSITORY}/actions/artifacts/"$id"/zip > "$RUNNER_TEMP/$id.zip"
+          unzip -qo "$RUNNER_TEMP/$id.zip" -d build/t01-studio
           for scene in {1..8}; do test -f "build/t01-studio/S094-$(printf '%02d' "$scene").wav"; done
       - name: Record only the remaining faulty chapters
         run: |
