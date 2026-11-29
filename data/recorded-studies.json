@@ -1308,6 +1308,33 @@
       ],
       "bridge": "In the five-digit puzzle, start with one choice of the first two digits. Why can both 0 and 9 sometimes work in the centre? Explain how to count that second choice without counting a palindrome twice.",
       "sha256": "3bbac53a9e3f058ebf62b03d1816dfa01797835c60767b38182266fb730e02cd"
+    },
+    "S057": {
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/sorting-drawers-20261125-8eb693176926/",
+      "title": "The sorting drawers",
+      "seconds": 153.8,
+      "chapters": [
+        { "title": "Choose the first digit", "start": 0.0 },
+        { "title": "Finish every digit drawer", "start": 14.06 },
+        { "title": "Read two labelled counters", "start": 31.18 },
+        { "title": "List each ordered pair", "start": 46.03 },
+        { "title": "Open three labelled boxes", "start": 59.47 },
+        { "title": "Set the limits of each row", "start": 78.64 },
+        { "title": "Count the fourteen triples", "start": 100.23 },
+        { "title": "Pack two unlabelled parcels", "start": 115.11 }
+      ],
+      "transcript": [
+        "Use two different digits chosen from one, two and three. List all the possible two-digit numbers in increasing order. Think about which position decides the order first.",
+        "Start with tens digit one. The other two digits are the only possible ones digits, so write those endings in order. Repeat with each remaining tens digit. The complete list is twelve, thirteen, twenty-one, twenty-three, thirty-one and thirty-two.",
+        "Two numbered counters A and B show whole numbers from one to eight. Their values sum to thirteen. How many possible ordered pairs of readings are there? A and B are distinct counters.",
+        "B equals thirteen minus A. Since B is at most eight, A must be at least five. The cap on A is eight. Every integer in that inclusive range gives one legal B, for four pairs.",
+        "Three labelled boxes A, B and C contain a total of eleven tokens. Each holds between one and six tokens inclusive. A holds an even number. Count the different ordered triples of box sizes. The boxes keep their labels.",
+        "The possible values for A are two, four and six. Make a row for each one. In each row B plus C is eleven minus A. Requiring C to be at most six gives a lower bound on B. Requiring C to be positive gives the upper bound. Use the cap of six on B as well, then count the range inclusively.",
+        "The row counts are four, six and four, so there are fourteen triples altogether. Each legal triple has exactly one value for A. Within that row a legal B fixes C, so every triple is covered exactly once.",
+        "Two unlabelled parcels are chosen from weights of one, two, four and five kilograms. The post office accepts a pair when the weights match or differ by three kilograms. Swapping parcels makes the same load. How many loads pass? First open the matching drawer. Each of the four weights gives one double. Now open the difference drawer. With the lighter weight first, one pairs with four and two pairs with five. Starting at four or five would require a weight outside the list. The two drawers cannot overlap, so four plus two gives six loads."
+      ],
+      "bridge": "Follow one drawer all the way across before opening the next. In the last chapter, check how the list changes when the two parcels can swap places.",
+      "sha256": "e054a0d140053afff18e546eb719c576d55fc079d30a1dca5cd4d568ad138922"
     }
   }
 }
