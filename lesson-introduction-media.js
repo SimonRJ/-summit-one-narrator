@@ -11,7 +11,7 @@ export function introductionCatalogueComplete() {
 
 function loadRecordedStudies() {
   if (recordedCatalogue) return recordedCatalogue;
-  recordedCatalogue = fetch(new URL("./data/recorded-studies.json?v=course-order-films-20261130c", import.meta.url), {signal: AbortSignal.timeout(5500)})
+  recordedCatalogue = fetch(new URL("./data/recorded-studies.json?v=course-order-films-20261130d", import.meta.url), {signal: AbortSignal.timeout(5500)})
     .then(response => {
       if (!response.ok) throw Error("Recorded lesson guides are unavailable");
       return response.json();
