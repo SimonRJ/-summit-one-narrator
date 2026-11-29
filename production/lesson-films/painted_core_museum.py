@@ -135,7 +135,13 @@ def draw(a, n, c):
         # Show the first vertical seam while it is being explained; the four copies
         # then remain visible when their combined count is spoken.
         vertical=c.reveal('Each vertical edge')
-        for k in range(4): edge_bar(a,92+k*154,236,4,MINT,vertical)
+        # The bottom corner qualifies because the base is bare; only the top
+        # endpoint has three painted faces and must be excluded.
+        for k in range(4):
+            x=92+k*154
+            for i in range(4):
+                a.box(x+i*45,236,37,37,fill=MINT if i<3 else CORAL,
+                      edge=INK,radius=5,opacity=vertical)
         text(a,'4 × 3 = 12',792,253,42,MINT,c.reveal('give twelve'))
         text(a,'Top border without corners',92,376,30,SKY)
         border=c.reveal('On the top')
