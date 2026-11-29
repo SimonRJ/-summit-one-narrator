@@ -1,0 +1,42 @@
+name: Publish the checked ticket and seam spoken repairs
+on:
+  push:
+    branches: [production/ticket-seam-spoken-repair-20261130]
+    paths: [.github/workflows/ticket-seam-repair-release-only.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          repository: SimonRJ/-summit-one-narrator
+          run-id: 46296768433
+          github-token: ${{ github.token }}
+          pattern: repaired-S0*-candidate
+          merge-multiple: true
+          path: verified
+      - name: Publish and compare the exact device-checked artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: SimonRJ/-summit-one-narrator
+          TAG: ticket-seam-spoken-repair-20261130-26833debd617
+          TARGET: 26833debd617dd8ff63f252febb477da8d467548
+        run: |
+          set -euo pipefail
+          if ! gh release view "$TAG" --repo "$REPO" > /dev/null 2>&1; then
+            gh release create "$TAG" --repo "$REPO" --draft --target "$TARGET" \
+              --title 'Ticket ledger and domino seam spoken-word repair' \
+              --notes 'Audio-only repair of two repeated end words. The accepted H.264 picture streams are copied unchanged, then both films are rechecked on iPhone, iPad and PC learner surfaces.'
+          fi
+          draft=$(gh release view "$TAG" --repo "$REPO" --json isDraft --jq .isDraft)
+          if [[ "$draft" == true ]]; then gh release upload "$TAG" verified/* --repo "$REPO" --clobber; fi
+          mkdir -p returned
+          gh release download "$TAG" --repo "$REPO" --dir returned
+          for asset in verified/*; do cmp "$asset" "returned/${asset##*/}"; done
+          if [[ "$draft" == true ]]; then gh release edit "$TAG" --repo "$REPO" --draft=false --latest=false; fi
+          test "$(gh release view "$TAG" --repo "$REPO" --json isDraft --jq .isDraft)" = false
+          cat verified/S0*-qa.json
