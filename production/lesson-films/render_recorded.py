@@ -24,6 +24,7 @@ from stage import Stage, Moment, WHITE, between, blend, clamp, ease, lettering, 
 
 LESSONS = {
     "S092": "mean_repair_lab",
+    "S094": "blueprint_rail_lab",
     "S008": "folding_number_press",
     "S009": "carry_counter",
     "S010": "reversal_line",
