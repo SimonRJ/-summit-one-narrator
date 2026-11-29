@@ -1,0 +1,22 @@
+name: The truth-signal switchboard
+on:
+  push:
+    branches: [production/s099-truth-signal-switchboard-20261130]
+    paths:
+      - .github/workflows/s099-truth-signal-switchboard.yml
+      - .github/workflows/produce-original-study.yml
+      - production/lesson-films/truth_signal_switchboard.py
+      - production/lesson-films/render_recorded.py
+      - production/scripts/S099.json
+  workflow_dispatch:
+jobs:
+  study:
+    permissions:
+      actions: read
+      contents: write
+    uses: ./.github/workflows/produce-original-study.yml
+    with:
+      lesson: S099
+      release_slug: s099-truth-signal-switchboard
+      release_title: 'The truth-signal switchboard'
+      release_notes: 'Translate full claims into same-type and opposite-type links, test hidden choices, and audit every speaker.'
