@@ -1,7 +1,7 @@
-name: Repair S094 chapter-two and chapter-seven narration
+name: Repair S094 chapter-six and chapter-seven narration
 on:
   push:
-    branches: [production/s094-blueprint-rail-voice-fix-20261129]
+    branches: [production/s094-blueprint-rail-voice-fix2-20261130]
     paths:
       - .github/workflows/s094-blueprint-rail-voice-fix.yml
       - production/scripts/S094.json
@@ -30,7 +30,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Restore all eight recordings from the first S094 run
+      - name: Restore the first repaired S094 recording set
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -44,7 +44,7 @@ jobs:
             unzip -qo "$RUNNER_TEMP/$id.zip" -d build/t01-studio
           done < "$RUNNER_TEMP/artifact-ids"
           for scene in {1..8}; do test -f "build/t01-studio/S094-$(printf '%02d' "$scene").wav"; done
-      - name: Record only the two faulty chapters
+      - name: Record only the remaining faulty chapters
         run: |
           set -euo pipefail
           sudo apt-get update -qq
@@ -54,12 +54,12 @@ jobs:
           pip install --no-deps 'git+https://github.com/OpenBMB/VoxCPM.git@300e4260b509066151d623dc9c0aa922cf82232b'
           python - <<'PY'
           import json
-          json.dump([{"lesson":"S094","scene":2},{"lesson":"S094","scene":7}],open("sequence.json","w"))
+          json.dump([{"lesson":"S094","scene":6},{"lesson":"S094","scene":7}],open("sequence.json","w"))
           PY
-          python production/t01-studio/synth.py --sequence sequence.json --threads 4 --seed-offset 31
+          python production/t01-studio/synth.py --sequence sequence.json --threads 4 --seed-offset 67
       - uses: actions/upload-artifact@v4
         with:
-          name: S094-repaired-voice
+          name: S094-repaired-voice2
           path: build/t01-studio/S094-*
           if-no-files-found: error
           retention-days: 30
@@ -80,7 +80,7 @@ jobs:
           python-version: '3.11'
       - uses: actions/download-artifact@v4
         with:
-          name: S094-repaired-voice
+          name: S094-repaired-voice2
           path: build/t01-studio
       - name: Align every spoken word and reject any added speech
         run: |
@@ -121,13 +121,13 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: S094-corrected-candidate
+          name: S094-corrected2-candidate
           path: build/candidate/
           if-no-files-found: error
           retention-days: 30
       - uses: actions/upload-artifact@v4
         with:
-          name: S094-corrected-stills
+          name: S094-corrected2-stills
           path: build/stills/
           if-no-files-found: error
           retention-days: 30
@@ -153,7 +153,7 @@ jobs:
           python-version: '3.12'
       - uses: actions/download-artifact@v4
         with:
-          name: S094-corrected-candidate
+          name: S094-corrected2-candidate
           path: build/candidate
       - run: python -m pip install 'playwright==1.58.0' aiohttp
       - if: matrix.profile != 'pc'
@@ -194,7 +194,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: S094-corrected-${{ matrix.profile }}
+          name: S094-corrected2-${{ matrix.profile }}
           path: build/device/
           if-no-files-found: warn
           retention-days: 30
@@ -207,7 +207,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: S094-corrected-candidate
+          name: S094-corrected2-candidate
           path: verified
       - name: Publish only the exact corrected edition
         env:
@@ -217,7 +217,7 @@ jobs:
           tag="s094-blueprint-rail-laboratory-${GITHUB_SHA:0:12}"
           gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title 'The blueprint rail laboratory' \
-            --notes 'Exact chapter-two and chapter-seven speech repair; the other six approved Voice C recordings are reused unchanged.' \
+            --notes 'Exact chapter-six and chapter-seven speech repair; all previously exact Voice C recordings are reused unchanged.' \
             verified/* --latest=false
           gh release download "$tag" --repo "$GITHUB_REPOSITORY" --dir returned
           for asset in verified/*; do cmp "$asset" "returned/${asset##*/}"; done
