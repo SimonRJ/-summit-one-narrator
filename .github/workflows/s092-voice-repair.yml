@@ -1,7 +1,7 @@
 name: Repair S092 chapter-six narration
 on:
   push:
-    branches: [production/s092-mean-repair-voice-fix3-20261129]
+    branches: [production/s092-mean-repair-voice-fix4-20261129]
     paths:
       - .github/workflows/s092-voice-repair.yml
       - production/scripts/S092.json
@@ -54,7 +54,7 @@ jobs:
           pip install 'transformers>=4.45,<5' 'huggingface-hub<1' einops pydantic soundfile librosa safetensors tqdm numpy scipy inflect addict argbind
           pip install --no-deps 'git+https://github.com/OpenBMB/VoxCPM.git@300e4260b509066151d623dc9c0aa922cf82232b'
           python -c 'import json;json.dump([{"lesson":"S092","scene":6}],open("sequence.json","w"))'
-          python production/t01-studio/synth.py --sequence sequence.json --threads 4 --seed-offset 3
+          python production/t01-studio/synth.py --sequence sequence.json --threads 4 --seed-offset 4
           test -f build/t01-studio/S092-06.wav
       - uses: actions/upload-artifact@v4
         with:
