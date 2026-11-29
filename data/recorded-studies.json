@@ -1521,6 +1521,108 @@
       ],
       "bridge": "The blueprint rail lab pairs boundaries before it multiplies. Which rails are fixed, which remain free, and does the restriction link width to height?",
       "sha256": "fe8f5669eb2a8643ddd19aa978878b1124070930f08fe29e9df1bf76a2182c4e"
+    },
+    "S095": {
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/ticket-seam-spoken-repair-20261130-26833debd617/",
+      "title": "The ticket-office ledger",
+      "seconds": 139.133333,
+      "chapters": [
+        {
+          "title": "Count the two ticket colours",
+          "start": 0
+        },
+        {
+          "title": "Unfold five matching groups",
+          "start": 11.64
+        },
+        {
+          "title": "Price a bundle in points",
+          "start": 27.48
+        },
+        {
+          "title": "Change one ticket at a time",
+          "start": 44.73
+        },
+        {
+          "title": "Sort three kinds of travel ticket",
+          "start": 62.33
+        },
+        {
+          "title": "Match the extra seats",
+          "start": 78.14
+        },
+        {
+          "title": "Audit both columns of the ledger",
+          "start": 96.06
+        },
+        {
+          "title": "Catch a report that cannot balance",
+          "start": 114.62
+        }
+      ],
+      "transcript": [
+        "A ticket envelope holds twenty tickets. For every blue ticket there are three yellow tickets. How many tickets of each colour are inside? Choose a group that uses both clues.",
+        "Put one blue ticket beside three yellow tickets. That makes a group of four. Twenty tickets make five complete groups. Count five blue tickets and fifteen yellow tickets. Fifteen is three times five, and the envelope holds twenty.",
+        "At the next window, a plain ticket is worth one point and a star ticket is worth four points. Seven tickets together are worth nineteen points. How many carry a star? Try making all seven plain first.",
+        "Seven plain tickets would give seven points. The bundle needs twelve more. Replace one plain ticket with a star. You gain three points, because the old ticket was already worth one. Four replacements supply twelve points. Four stars and three plain tickets make nineteen.",
+        "A train sold sixteen tickets for thirty six seats. A ticket covers one seat, two seats or four seats. Just as many two seat tickets as four seat tickets were sold. Find the three ticket counts.",
+        "Give every ticket one seat first. That accounts for sixteen seats and leaves twenty extra seats. Match each two seat ticket with a four seat ticket. Above the first seat, the pair adds one plus three extra seats. Twenty divided by four gives five pairs.",
+        "Five two seat tickets and five four seat tickets account for ten tickets. The remaining six are single tickets. Now check the seats. Six singles, ten seats from the doubles and twenty seats from the fours make thirty six. Each extra group of four was forced, so the counts are unique.",
+        "Three stalls report their ticket counts in pairs. The three pair totals are twelve, fifteen and twenty. Could every report be right? Adding all three counts each stall twice. Yet the reports add to forty seven, an odd number. Twice a whole number must be even. At least one report is wrong."
+      ],
+      "bridge": "Watch what changes when a plain ticket becomes a star ticket. Later, use the same idea to count only the extra seats in each matched pair.",
+      "sha256": "550f6a1658dfbc1c6c4c278d515c89dc5aa4b23d2b3d92e5e410f4f37084a457"
+    },
+    "S097": {
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/ticket-seam-spoken-repair-20261130-26833debd617/",
+      "title": "The domino seam workshop",
+      "seconds": 146.333333,
+      "chapters": [
+        {
+          "title": "Start at a notched corner",
+          "start": 0
+        },
+        {
+          "title": "Fit the three forced pieces",
+          "start": 13.56
+        },
+        {
+          "title": "Work around a glued domino",
+          "start": 30.52
+        },
+        {
+          "title": "Count the three remaining patterns",
+          "start": 46.65
+        },
+        {
+          "title": "Require a crossing at the seam",
+          "start": 65.04
+        },
+        {
+          "title": "Prove why a second crossing is forced",
+          "start": 81.01
+        },
+        {
+          "title": "Multiply the choices in the two rooms",
+          "start": 99.09
+        },
+        {
+          "title": "Keep upright dominoes apart",
+          "start": 117.17
+        }
+      ],
+      "transcript": [
+        "Take a board with two rows and four columns. Lift the first and last squares of the top row. Each domino covers two cells sharing an edge. Which way can a domino go from the bottom left corner?",
+        "There is no square above the bottom left corner. Its domino must point right. At the bottom right corner the domino must point left. Only the two middle squares in the top row remain. One last horizontal domino fills them. Every placement was forced.",
+        "A new board has two rows and five columns. One upright domino is glued into the second column. It must stay there. How many ways can you fill the rest? Look at the parts on either side of the fixed piece.",
+        "The single column on the left needs one upright domino. The three columns on the right have three patterns. Use three upright dominoes, or put a horizontal pair before one upright domino, or put the pair after it. These are the only patterns because a horizontal domino forces its partner.",
+        "A longer board has two rows and six columns. Draw a seam between columns three and four. Count the tilings in which at least one domino crosses the seam. Could exactly one domino cross?",
+        "Suppose only the top domino crosses. It covers one cell of the six on the left. Five cells would still need covering on that side. Dominoes cover cells in pairs, so five is impossible. The lower domino must cross as well. Two square rooms are left, one on each side.",
+        "In either two by two room, use two upright dominoes or two horizontal dominoes. Either choice on the left can go with either choice on the right. Two times two gives four tilings. The fixed crossing pair separates the rooms, so none of the four is counted twice.",
+        "Try a strip with two rows and seven columns. Use exactly three upright dominoes, with no two in neighbouring columns. Four columns remain for two horizontal pairs. Lay down those two pairs first. There are three gaps: before, between and after. Each gap can hold at most one upright domino. All three gaps must be filled. There is exactly one tiling."
+      ],
+      "bridge": "Trace the seam between columns three and four. If just one domino crossed it, how many cells would still need covering on the left?",
+      "sha256": "292b520c754c207bb395ccfff0f8875c7b57acc99a2f827689cc54521db7b30c"
     }
   }
 }

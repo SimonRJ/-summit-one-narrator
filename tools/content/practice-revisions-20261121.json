@@ -476,6 +476,7 @@
       "bridge": "Make a row for each permitted arrangement of colours in the exhibit rooms. Mark which rows allow B and which positions can hold A before multiplying choices."
     },
     "S095": {
+      "bridge": "Watch what changes when a plain ticket becomes a star ticket. Later, use the same idea to count only the extra seats in each matched pair.",
       "example": {
         "prompt": "The larger of two bowls holds four more cherries than the smaller. It also holds twice as many as the smaller. How many cherries are in the two bowls altogether?",
         "steps": [
@@ -1192,7 +1193,7 @@
       }
     },
     "S097": {
-      "bridge": "With the leftmost column empty, draw one horizontal domino in its top row. Look at the square immediately below its left end. Which placement is still possible there, and how many columns does the pair fill?",
+      "bridge": "Trace the seam between columns three and four. If just one domino crossed it, how many cells would still need covering on the left?",
       "example": {
         "prediction": "What choice, if any, is there for the domino covering the leftmost cell?"
       }
