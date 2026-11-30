@@ -11,7 +11,7 @@ export function introductionCatalogueComplete() {
 
 function loadRecordedStudies() {
   if (recordedCatalogue) return recordedCatalogue;
-  recordedCatalogue = fetch(new URL("./data/recorded-studies.json?v=course-order-films-20261130g", import.meta.url), {signal: AbortSignal.timeout(5500)})
+  recordedCatalogue = fetch(new URL("./data/recorded-studies.json?v=lesson-replay-20261130h", import.meta.url), {signal: AbortSignal.timeout(5500)})
     .then(response => {
       if (!response.ok) throw Error("Recorded lesson guides are unavailable");
       return response.json();
@@ -26,6 +26,11 @@ function loadRecordedStudies() {
       studiesLoaded = true;
     }).catch(() => { recordedCatalogue = undefined; });
   return recordedCatalogue;
+}
+
+export async function loadRecordedIntroduction(slot) {
+  await loadRecordedStudies();
+  return recorded.get(slot);
 }
 const repository = "SimonRJ/-summit-one-narrator";
 const catalogueRoot = "https://raw.githubusercontent.com/" + repository

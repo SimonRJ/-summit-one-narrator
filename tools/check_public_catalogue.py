@@ -33,6 +33,7 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 async def exercise(page, base):
     mode = 'healthy'
+    external_release = asyncio.Event()
     loads = []
     gallery = page.locator('#introGallery')
     film = page.locator('#introFilm')
@@ -45,6 +46,8 @@ async def exercise(page, base):
             guides = {**GUIDES, 'S137': {**GUIDES['S137'], 'release': ALTERNATE}}
             return await route.fulfill(json={**CATALOGUE, 'lessons': guides})
         if url.hostname == 'raw.githubusercontent.com':
+            if mode == 'slow-external':
+                await external_release.wait()
             if mode == 'offline' or not url.path.endswith('/lesson-intros-live.json'):
                 return await route.abort()
             return await route.fulfill(json={'version':1, 'entries':[
@@ -80,8 +83,17 @@ async def exercise(page, base):
     await expect(film).to_be_hidden()
     await expect(retry).to_be_hidden()
     assert not any(PENDING_ID in url for url in loads)
+    # The recorded film and transcript must be usable while the secondary
+    # catalogue request is still outstanding. Navigation can finish afterwards.
+    mode = 'slow-external'
     await visit(f'watch-lesson-intro.html?slot={int(RECORDED_ID[1:])}')
-    await expect(page.locator('#introTitle')).to_have_text(GUIDES[RECORDED_ID]['title'])
+    try:
+        await expect(page.locator('#introTitle')).to_have_text(GUIDES[RECORDED_ID]['title'], timeout=3000)
+        await expect(page.locator('#introContents')).to_be_visible(timeout=3000)
+    finally:
+        external_release.set()
+    await expect(page.locator('#introNavigation a[rel="next"]')).to_be_visible()
+    mode = 'healthy'
     recorded_release = GUIDES[RECORDED_ID].get('release') or CATALOGUE['release']
     await expect(film.locator('source')).to_have_attribute('src', f'{recorded_release}{RECORDED_ID}.mp4')
     await visit(f'watch-lesson-intro.html?slot={VERIFIED_SLOT}')

@@ -126,7 +126,19 @@ async def verify_revised_lessons(browser):
   assert await video.get_attribute('controls') is not None
   assert 'Watch' in await page.locator('[aria-current="step"]').inner_text()
   await fits()
+ # Keep the written guide usable while a failed video request is retried.
+ film_route='**/media/S001-Intro.mp4*'
+ await page.route(film_route,lambda route:route.fulfill(status=503,headers={'Cache-Control':'no-store'}))
  await play_phase(1)
+ retry=page.get_by_role('button',name='Retry video')
+ guide=page.get_by_role('link',name='Chapters and transcript')
+ await expect(retry).to_be_visible()
+ await expect(guide).to_have_attribute('href','watch-intro-s001.html')
+ await page.unroute(film_route)
+ await retry.click()
+ await page.wait_for_function('document.querySelector("#openingVideo").currentTime>0')
+ await expect(retry).to_be_hidden()
+ await expect(guide).to_be_visible()
  await next_button.click()
  await page.locator('.rwl-form').wait_for()
  assert 'Practise' in await page.locator('[aria-current="step"]').inner_text()
@@ -216,6 +228,27 @@ async def verify_revised_lessons(browser):
  for width,height in [(320,568),(390,844),(820,1180),(1024,768),(1366,768)]:
   await page.set_viewport_size({'width':width,'height':height})
   await fits()
+ # Every diagram supplied with a practice prompt must also be available in the saved notebook.
+ volume=json.loads((ROOT/'data/read-watch-practise-later.json').read_text())
+ illustrated=[(lesson['slot'],q) for lesson in volume['lessons'] for q in lesson['questions'] if q.get('figure')]
+ assert illustrated
+ records=[{'session_number':slot,'completed_at':'2026-01-01T00:00:00Z','immutable':True,
+           'summary':{},'working':{},'evidence':{},'answers':{q['id']:{'response':'12','correct':True}}}
+          for slot,q in illustrated]
+ await page.evaluate('rows=>fixture.records.push(...rows)',records)
+ await page.locator('#menuToggle').click()
+ await page.locator('[data-menu-action="review"]').click()
+ for slot,q in illustrated:
+  record=page.locator(f'[data-review-session="{slot}"]')
+  if not await record.evaluate('item=>item.open'):
+   await record.locator(':scope > summary').click()
+  article=record.locator('article').filter(has=page.get_by_role('heading',name=q['title'],exact=True))
+  image=article.locator('img.rwl-opening-figure')
+  await expect(image).to_have_attribute('src',q['figure']['src'])
+  await expect(image).to_have_attribute('alt',q['figure']['alt'])
+  await article.locator('.fv-open').click()
+  await expect(page.get_by_role('dialog',name='Enlarged diagram')).to_be_visible()
+  await page.get_by_role('button',name='Close',exact=True).click()
  await ctx.close()
  assert not errors,errors
  print(f'PASS: revised S001 Read → Watch → Practise through all {len(question_ids)} attempts, gated solutions, saved results, lock and S002 opening.',flush=True)

@@ -88,7 +88,7 @@ The continuation contains 912 new questions with hints and protected worked solu
 | S156 | Count time between events | [S030](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S030-Intro-Illustrated.mp4) · Technique film | A row of lamps | 6 |
 | S157 | Work back one move | [S052](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S052-Intro-Illustrated.mp4) · Technique film | The password strip | 5 |
 | S158 | Find a bound before testing | [S074](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S074-Intro-Illustrated.mp4) · Technique film | Check every triangle | 5 |
-| S159 | A bound needs a placement | [S127](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S127-Intro.mp4) · Technique film | Do not cross the seam | 6 |
+| S159 | A bound needs a placement | [S159](https://simonrj.github.io/-summit-one-narrator/media/lesson-films/S159-mosaic-2ec09fe8bda4.mp4) · Dedicated film | Do not cross the seam | 6 |
 | S162 | Count the ends, then the links | [S065](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S065-Intro-Illustrated.mp4) · Technique film | The sign-up board | 6 |
 | S163 | Change between a plan and its layers | [S087](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S087-Intro-Illustrated.mp4) · Technique film | Solid staircase | 5 |
 | S164 | Give the front position its own rule | [S004](https://simonrj.github.io/-summit-one-narrator/media/S004-Intro.mp4) · Technique film | A zero and a boundary | 6 |

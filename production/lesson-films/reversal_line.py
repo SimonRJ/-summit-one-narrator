@@ -96,11 +96,18 @@ def draw(a,n,t):
         row(a,'62 − 26 = 36',707,505,45,CREAM,t.reveal('Sixty two minus'))
     elif n==7:
         ticket(a,82,174,576,329,'NEW OUTWARD / RETURN TICKET')
-        move=t.reveal('Check the journey',1.4)
-        solved=t.reveal('smaller digit is four')
-        for digit,side in [('4',1),('7',-1)]:
-            x=370-side*88*cos(pi*move); y=351+side*46*sin(pi*move)
-            tile(a,x,y,digit if solved>.5 else '?')
+        reverse = t.reveal('Check the journey', 1.4)
+        return_to_start = t.reveal('The ticket gaining value', 1.2)
+        turn = reverse - return_to_start
+        solved = t.reveal('smaller digit is four')
+        for digit, side in [('4', 1), ('7', -1)]:
+            x = 370 - side * 88 * cos(pi * turn)
+            y = 351 + side * 46 * sin(pi * turn)
+            tile(a, x, y, digit if solved > .5 else '?')
+        # Keep the requested starting ticket distinct from the reversed check.
+        if solved > .5:
+            label = 'REVERSED TICKET' if turn > .5 else 'STARTING TICKET'
+            a.text(label, 370, 453, 29, INK, bold=True, opacity=solved * abs(2 * turn - 1))
         row(a,'Gain: 27',711,214,39,MUSTARD,t.reveal('gains twenty seven'))
         row(a,'Sum: 11',711,283,39,BLUE,t.reveal('add to eleven'))
         row(a,'27 ÷ 9 = 3',711,360,38,CREAM,t.reveal('Divide the gain'))

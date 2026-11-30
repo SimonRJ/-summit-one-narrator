@@ -1,4 +1,4 @@
-import {introductionCatalogueComplete,introMediaSource,loadIntroductionCatalogue,loadIntroductionDetails} from "./lesson-introduction-media.js?v=course-order-films-20261130g";
+import {introductionCatalogueComplete,introMediaSource,loadIntroductionCatalogue,loadIntroductionDetails,loadRecordedIntroduction} from "./lesson-introduction-media.js?v=lesson-replay-20261130h";
 
 const formatTime = value => Math.floor(value / 60) + ":" + String(Math.floor(value % 60)).padStart(2,"0");
 const watchHref = slot => "watch-lesson-intro.html?slot=" + slot;
@@ -59,8 +59,9 @@ async function showVideo(route) {
   }
   const retry = document.getElementById("introRetry");
   retry.addEventListener("click", () => window.location.reload());
-  const catalogue = await loadIntroductionCatalogue();
-  const entry = catalogue.find(item => item.slot === slot && item.status === "verified");
+  const catalogueReady = loadIntroductionCatalogue();
+  const entry = await loadRecordedIntroduction(slot)
+    ?? (await catalogueReady).find(item => item.slot === slot && item.status === "verified");
   if (!entry) {
     const complete = introductionCatalogueComplete();
     status.textContent = complete
@@ -124,7 +125,7 @@ async function showVideo(route) {
     retry.hidden = false;
   }
 
-  const next = catalogue.find(item => item.slot > entry.slot && item.status === "verified");
+  const next = (await catalogueReady).find(item => item.slot > entry.slot && item.status === "verified");
   if (next) {
     const link = element("a", "Next lesson →");
     link.rel = "next";

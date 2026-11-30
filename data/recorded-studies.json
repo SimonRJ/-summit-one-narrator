@@ -531,8 +531,8 @@
         "A fresh ticket gains twenty seven when you reverse its digits. The digits add to eleven. What is the ticket? Divide the gain by nine. The digits differ by three. Set three aside from eleven, then halve the eight left. The smaller digit is four, the larger seven. Check the journey: seventy four minus forty seven equals twenty seven. The ticket gaining value starts with the smaller digit."
       ],
       "bridge": "Follow the two digits when the ticket turns. At inspection, compare both the printed sum and the letters that received its digits.",
-      "sha256": "5369c10e51e6ac79a925d04566ebe6780735de2069fb10f20d6242b4137a1a8a",
-      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/stable-captions-20261125-2cde68c0f046/"
+      "sha256": "8032988b797959624a96a8d28ce36935b4a8aea11b784dbca778820fc4927fe6",
+      "release": "https://simonrj.github.io/-summit-one-narrator/media/lesson-films/s010-8032988b7979/"
     },
     "S012": {
       "id": "S012",
@@ -2109,6 +2109,59 @@
       "bridge": "Compare the two stopwatch strips. If a flash occurs at zero, how many six-second gaps lead to the third mark?",
       "sha256": "d49b7913bb397d22583130bf004c1ebfd055ee1023a1f5b9c8d9a7aa53ea6e3e",
       "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/signal-chart-20261125-6c8f88d1d66d/"
+    },
+    "S159": {
+      "id": "S159",
+      "title": "The mosaic maker’s six dominoes",
+      "seconds": 148.233333,
+      "chapters": [
+        {
+          "title": "A narrow offcut",
+          "start": 0.0
+        },
+        {
+          "title": "The empty middle",
+          "start": 18.68
+        },
+        {
+          "title": "Walk the ring",
+          "start": 35.61
+        },
+        {
+          "title": "Two chipped corners",
+          "start": 48.89
+        },
+        {
+          "title": "Inventory the two colours",
+          "start": 66.78
+        },
+        {
+          "title": "Give a bound and a layout",
+          "start": 85.66
+        },
+        {
+          "title": "Move the second chip",
+          "start": 105.49
+        },
+        {
+          "title": "Two parts of a maximum",
+          "start": 125.49
+        }
+      ],
+      "transcript": [
+        "A mosaic maker has a strip of five square spaces and a tray of dominoes. Each domino covers two neighbouring squares. Two dominoes slide in and leave one space bare. Counting area gives an upper limit. Seeing the two pieces actually fit proves that limit is possible.",
+        "Cut the centre from a three by three square. Eight spaces remain around the hole. Could four dominoes run around the rim? Pick the top left corner. Try a domino pointing right, then turn the next one down the right side.",
+        "Keep turning round the outside. The third domino lies along the bottom, and the fourth points up the left side. All eight spaces are covered once. The central hole looks awkward, but a drawing settles this case.",
+        "A different panel is four squares across and four down. Its top left and bottom right corner squares are chipped away. What is the largest number of dominoes you can actually fit? Fourteen spaces remain. Seven is a tempting guess.",
+        "Colour the uncut panel like a chessboard, starting with a dark square at top left. There were eight dark and eight light. Trace the diagonal. Both chipped corners are dark, leaving six dark and eight light. Turn a domino either way. Its two neighbouring cells always have opposite colours.",
+        "Every domino needs a dark square of its own, so at most six dominoes fit. Now watch six pieces go into the panel. Two light spaces remain, at the top right and in the bottom row. Count the six joined pairs. No pairs overlap, and no pair covers a chip. Six is achievable.",
+        "Put back the bottom right corner and chip the top right instead. This time the two missing corners have opposite colours. Equal colour counts pass one test. Do seven dominoes really fit? Join the two middle squares in the top row. Each of the other three rows takes two horizontal dominoes.",
+        "The second panel fits seven while the first fits only six, although both have fourteen spaces. For a new packing question, try to rule out anything bigger, then draw a legal arrangement that reaches your bound. Matching colours alone promises no arrangement. A drawing supplies the missing proof."
+      ],
+      "bridge": "Watch the maker chip two corners from a four-by-four panel. How can you prove the largest number of dominoes that fit?",
+      "sha256": "2ec09fe8bda41bb94ce059c04aadcc6e8d4025db539abfec494dbf788f539007",
+      "release": "https://simonrj.github.io/-summit-one-narrator/media/lesson-films/",
+      "fileStem": "S159-mosaic-2ec09fe8bda4"
     }
   }
 }

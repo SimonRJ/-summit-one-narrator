@@ -363,17 +363,21 @@
     {
       "slot": 9,
       "headline": "Listen to what the carry tells you",
-      "intro": "In a letter sum, AB represents a number with A tens and B ones. Every appearance of A represents the same digit. When two ones digits add to ten or more, carry one ten into the next column.",
+      "intro": "In a letter sum, each letter keeps the same digit wherever it appears. If A is 5 and B is 2, AB means 52. Each time you gather ten ones, you can exchange them for one ten.",
       "example": {
-        "prompt": "A two-digit number has 2 tens and an unknown units digit A. Adding 7 gives 31. What is A?",
+        "prompt": "A number has 2 tens and A ones. Adding 7 gives 31. What digit is A?",
         "steps": [
-          "The units must end in 1. Since A + 7 is between 7 and 16, the only possible total ending in 1 is 11.",
-          "This makes A = 4. The 11 units supply one ten and one unit, and 24 + 7 = 31."
+          "There are 2 tens above the line and 3 below it. The extra ten came from the ones. One new ten and one leftover unit make 11 ones.",
+          "This gives A = 11 − 7 = 4. Putting 4 back into the sum gives 24 + 7 = 31."
         ],
-        "prediction": "What units total could end in 1 and still send a carry to the tens column?"
+        "prediction": "Look at the tens column. What tells you that the ones must have made a new ten?",
+        "figure": {
+          "src": "figures/read-practice/S009.svg",
+          "alt": "Column addition. The first row has 2 tens and A ones. The second row adds 7 ones. The answer has 3 tens and 1 one."
+        }
       },
       "bridge": "Track the sleeve that crosses from the units drawer into the tens drawer. Later, read the hundreds drawer first.",
-      "recap": "Write the units digit and mark the carry above the tens column. When the sum of two two-digit numbers has three digits, the hundreds digit must be 1. Put the completed numbers back into the original sum and check the rules about different letters.",
+      "recap": "Two units digits total at most 18, so they can send at most 1 ten to the next column. Three units digits can total 27 and send 2 tens. Include that carry in the tens column. Substitute your digits into the whole sum and check that different letters have different digits when the puzzle requires it.",
       "skill": "DIG-05",
       "videoId": "S009",
       "videoTitle": "The carry counter",
@@ -427,7 +431,7 @@
       "skill": "DIG-05",
       "videoId": "S010",
       "videoTitle": "The reversal line",
-      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/stable-captions-20261125-2cde68c0f046/S010.mp4",
+      "movie": "https://simonrj.github.io/-summit-one-narrator/media/lesson-films/s010-8032988b7979/S010.mp4",
       "retained": [
         "O010X"
       ],

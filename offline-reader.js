@@ -1,13 +1,13 @@
 import {enableFigureViewing} from './figure-viewer.js?v=deeper-20261121';
-import {readCard, readingAvailable} from './reviewed-lesson.js?v=full-lessons-20261125';
+import {readCard, readingAvailable} from './reviewed-lesson.js?v=lesson-replay-20261130h';
 import {mountLessonModel} from './lesson-models.js?v=powers-20261122';
 
 const status = document.querySelector('#readerStatus');
 const picker = document.querySelector('#readerLesson');
 const reading = document.querySelector('#reading');
 const editions = [
-  './data/read-watch-practise.json?v=course-order-films-20261130g',
-  './data/read-watch-practise-later.json?v=course-order-films-20261130g',
+  './data/read-watch-practise.json?v=lesson-replay-20261130h',
+  './data/read-watch-practise-later.json?v=lesson-replay-20261130h',
 ];
 
 async function prepareOffline() {

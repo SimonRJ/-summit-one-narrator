@@ -16,12 +16,43 @@ function rememberReading(slot) {
   localStorage.setItem('summit-one-reading:last', String(slot));
  } catch { /* The signed-in lesson remains usable with storage disabled. */ }
 }
+export function lessonFigureImage(figure) {
+ return figure ? `<img class="rwl-opening-figure" src="${escape(figure.src)}" alt="${escape(figure.alt)}">` : '';
+}
+
+export function enableLessonFilmRetry(film, note) {
+ if (!film || !note) return;
+ const message = document.createElement('span');
+ message.setAttribute('role', 'status');
+ const retry = document.createElement('button');
+ retry.type = 'button';
+ retry.className = 'secondary';
+ retry.textContent = 'Retry video';
+ retry.hidden = true;
+ note.append(' ', message, ' ', retry);
+ function failed() {
+  message.textContent = 'The video could not be loaded.';
+  retry.hidden = false;
+ }
+ film.addEventListener('error', failed);
+ film.addEventListener('loadedmetadata', () => {
+  message.textContent = '';
+  retry.hidden = true;
+ });
+ retry.addEventListener('click', () => {
+  film.focus({preventScroll: true});
+  retry.hidden = true;
+  message.textContent = 'Loading video…';
+  film.load();
+  film.play().catch(() => { if (film.error) failed(); });
+ });
+ if (film.error) failed();
+}
+
 export function readCard(lesson) {
  const { example } = lesson;
  const group = 'rwl-example-' + escape(lesson.slot);
- const figure = example.figure
-  ? `<img class="rwl-opening-figure" src="${escape(example.figure.src)}" alt="${escape(example.figure.alt)}">`
-  : '';
+ const figure = lessonFigureImage(example.figure);
  const alternative = exampleMethods.get(example.prompt);
  const secondMethod = alternative ? `<details class="rwl-second-method">
   <summary>Another way — ${escape(alternative.method)}</summary>
@@ -107,14 +138,14 @@ export function renderReviewedLesson({app,s,l,questions,draft,locked=false,video
    enableFigureViewing(stage);
    mountLessonModel(stage.querySelector('[data-lesson-model]'), l);
   }
-  else if(page===1){stage.innerHTML=`<article class="opening-film rwl-film"><div class="eyebrow">WATCH THE IDEA IN ACTION</div><h2>${escape(l.videoTitle||s.focus)}</h2>${l.filmUse==="technique"?`<p class="muted">Technique film from lesson ${escape(l.videoId)}.</p>`:""}<div class="opening-video-wrap">${video()}</div><p class="muted rwl-video-note">${escape(l.bridge)}${filmGuide ? ` <a target="_blank" rel="noopener" href="${escape(filmGuide)}" aria-label="Chapters and transcript (opens in a new tab)">Chapters and transcript</a>` : ''}</p></article>`;const film=stage.querySelector('video');if(film){let watched=0,last=null,marked=false;film.addEventListener('timeupdate',()=>{const t=film.currentTime;if(!film.paused&&last!==null&&t>=last&&t-last<2)watched+=t-last;last=t;if(!marked&&film.duration>0&&watched>=.8*film.duration){marked=true;recordWatch({position_seconds:t,duration_seconds:film.duration,completed_80_percent:true,media_mode:'finished_video'})}});film.addEventListener('error',()=>{if(!stage.contains(film))return;stage.querySelector('.rwl-video-note').textContent='The film could not be loaded. Check your connection and reopen this screen to retry.'})}}
+  else if(page===1){stage.innerHTML=`<article class="opening-film rwl-film"><div class="eyebrow">WATCH THE IDEA IN ACTION</div><h2>${escape(l.videoTitle||s.focus)}</h2>${l.filmUse==="technique"?`<p class="muted">Technique film from lesson ${escape(l.videoId)}.</p>`:""}<div class="opening-video-wrap">${video()}</div><p class="muted rwl-video-note">${escape(l.bridge)}${filmGuide ? ` <a target="_blank" rel="noopener" href="${escape(filmGuide)}" aria-label="Chapters and transcript (opens in a new tab)">Chapters and transcript</a>` : ''}</p></article>`;const film=stage.querySelector('video');if(film){let watched=0,last=null,marked=false;film.addEventListener('timeupdate',()=>{const t=film.currentTime;if(!film.paused&&last!==null&&t>=last&&t-last<2)watched+=t-last;last=t;if(!marked&&film.duration>0&&watched>=.8*film.duration){marked=true;recordWatch({position_seconds:t,duration_seconds:film.duration,completed_80_percent:true,media_mode:'finished_video'})}});enableLessonFilmRetry(film,stage.querySelector('.rwl-video-note'))}}
   else if(page===questions.length+2){const correct=questions.filter(x=>draft.answers[x.id]?.correct===true).length;stage.innerHTML=`<article class="rwl-copy"><div class="eyebrow">TAKE IT WITH YOU</div><h2>For the next unfamiliar problem</h2><p class="rwl-bridge math-copy">${escape(l.recap)}</p><p><strong>${correct} of ${questions.length} correct</strong> on your recorded answers.</p><p class="muted">Choose a question to revisit your method and compare it with the worked solution.</p><div class="rwl-results">${questions.map((q,i)=>`<button class="ghost" data-revisit="${i+2}"><span>${i+1}. ${escape(q.title)}</span><b>${recordedResult(draft.answers[q.id],draft.evidence['application:'+q.id])}</b></button>`).join('')}</div>${extension ? '<details class="rwl-extension"><summary>Try a further challenge</summary>'+extension()+'</details>' : ''}</article>`;stage.querySelectorAll('[data-revisit]').forEach(b=>b.onclick=()=>move(Number(b.dataset.revisit)))}
   else mountProblem(questions[page-2]);
   stage.scrollTop=0;syncNav();changedSize?.();
  }
  function mountProblem(q){
   const i=page-2,last=i===questions.length-1,key='rwl-hint:'+q.id,answer=draft.answers[q.id],prompt=q.prompt,stamp=generation;
-  const hint=q.hint;stage.innerHTML=`<article class="rwl-copy rwl-problem"><div class="eyebrow">${i===0?'FIRST PRACTICE':last?'UNFAMILIAR CHALLENGE':'YOUR TURN'}</div><h2>${escape(q.title)}</h2>${q.learning?figure(q):''}<p class="problem-prompt math-copy">${escape(prompt)}</p>${q.figure?`<img class="rwl-opening-figure" src="${escape(q.figure.src)}" alt="${escape(q.figure.alt)}">`:''}<form class="rwl-form"><label class="answer-label">Final answer<input type="text" class="final-answer-input" maxlength="90" autocomplete="off" autocapitalize="none" spellcheck="false" required></label><button type="submit" class="primary">Check answer</button></form><label class="support-choice rwl-help"><input type="checkbox"> I used help with this question</label>${hint?`<details class="rwl-hint"><summary>A first hint</summary><p class="math-copy">${escape(hint)}</p></details>`:''}<p class="rwl-feedback" role="status"></p><details class="rwl-rethink" hidden><summary>Try a next step on paper</summary><p class="math-copy"></p></details><button class="secondary rwl-solution" type="button" hidden>See worked solution</button><div class="rwl-steps math-copy" hidden></div></article>`;
+  const hint=q.hint;stage.innerHTML=`<article class="rwl-copy rwl-problem"><div class="eyebrow">${i===0?'FIRST PRACTICE':last?'UNFAMILIAR CHALLENGE':'YOUR TURN'}</div><h2>${escape(q.title)}</h2>${q.learning?figure(q):''}<p class="problem-prompt math-copy">${escape(prompt)}</p>${lessonFigureImage(q.figure)}<form class="rwl-form"><label class="answer-label">Final answer<input type="text" class="final-answer-input" maxlength="90" autocomplete="off" autocapitalize="none" spellcheck="false" required></label><button type="submit" class="primary">Check answer</button></form><label class="support-choice rwl-help"><input type="checkbox"> I used help with this question</label>${hint?`<details class="rwl-hint"><summary>A first hint</summary><p class="math-copy">${escape(hint)}</p></details>`:''}<p class="rwl-feedback" role="status"></p><details class="rwl-rethink" hidden><summary>Try a next step on paper</summary><p class="math-copy"></p></details><button class="secondary rwl-solution" type="button" hidden>See worked solution</button><div class="rwl-steps math-copy" hidden></div></article>`;
   enableFigureViewing(stage);
   const form=stage.querySelector('form'),field=form.querySelector('input'),check=form.querySelector('button'),feedback=stage.querySelector('.rwl-feedback'),reveal=stage.querySelector('.rwl-solution'),solution=stage.querySelector('.rwl-steps'),details=stage.querySelector('.rwl-hint'),helpLabel=stage.querySelector('.rwl-help'),helpBox=helpLabel.querySelector('input');
   const keep='draft-answer:'+q.id;field.value=answer?.response||draft.working[keep]||'';field.oninput=()=>{draft.working[keep]=field.value;markLocal()};
