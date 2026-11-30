@@ -145,5 +145,74 @@
       }
     }
   ],
-  "remaining": "Final editorial listening and viewing on the published edition."
+  "remaining": "Final editorial listening and viewing on the published edition.",
+  "production_check": {
+    "site": "https://simonrj.github.io/-summit-one-narrator/",
+    "movie": "https://simonrj.github.io/-summit-one-narrator/media/lesson-films/S159-mosaic-2ec09fe8bda4.mp4",
+    "sha256": "2ec09fe8bda41bb94ce059c04aadcc6e8d4025db539abfec494dbf788f539007",
+    "sha256_matched_downloaded_bytes": true,
+    "verified_on": "2026-11-30",
+    "profiles": [
+      {
+        "profile": "ipad-landscape",
+        "engine": "webkit",
+        "chapters": 8,
+        "normal_speed_unmuted_to_ended": false,
+        "practice_grading": "isolated fixture",
+        "immutable_replay": true,
+        "worked_example": {
+          "chapter": "Move the second chip",
+          "decoded_media_time": 120.5
+        }
+      },
+      {
+        "profile": "ipad-portrait",
+        "engine": "webkit",
+        "chapters": 8,
+        "normal_speed_unmuted_to_ended": false,
+        "practice_grading": "isolated fixture",
+        "immutable_replay": true,
+        "worked_example": {
+          "chapter": "Move the second chip",
+          "decoded_media_time": 120.533333
+        }
+      },
+      {
+        "profile": "iphone-landscape",
+        "engine": "webkit",
+        "chapters": 8,
+        "normal_speed_unmuted_to_ended": false,
+        "practice_grading": "isolated fixture",
+        "immutable_replay": true,
+        "worked_example": {
+          "chapter": "Move the second chip",
+          "decoded_media_time": 120.5
+        }
+      },
+      {
+        "profile": "iphone-portrait",
+        "engine": "webkit",
+        "chapters": 8,
+        "normal_speed_unmuted_to_ended": true,
+        "practice_grading": "isolated fixture",
+        "immutable_replay": true,
+        "worked_example": {
+          "chapter": "Move the second chip",
+          "decoded_media_time": 120.5
+        }
+      },
+      {
+        "profile": "pc",
+        "engine": "chromium",
+        "chapters": 8,
+        "normal_speed_unmuted_to_ended": false,
+        "practice_grading": "isolated fixture",
+        "immutable_replay": true,
+        "worked_example": {
+          "chapter": "Move the second chip",
+          "decoded_media_time": 120.5
+        }
+      }
+    ]
+  }
 }

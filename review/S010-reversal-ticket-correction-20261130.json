@@ -1,0 +1,222 @@
+{
+  "lesson": "S010",
+  "title": "The reversal line",
+  "liveCommit": "4e37110486679f4537879d0218ffaad65ff3c624",
+  "recordedAtUTC": "2026-11-30T07:54:26+00:00",
+  "sourceMovie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/stable-captions-20261125-2cde68c0f046/S010.mp4",
+  "reviewedMovie": "https://simonrj.github.io/-summit-one-narrator/media/lesson-films/s010-8032988b7979/S010.mp4",
+  "movieBytes": 7186904,
+  "deliveredSHA256": "8032988b797959624a96a8d28ce36935b4a8aea11b784dbca778820fc4927fe6",
+  "finding": "At the closing cue, the previous picture stayed on 74 while the narrator identified the ticket beginning with the smaller digit. The new drawing labels 47 as the starting ticket, turns it to 74 for the subtraction check and returns it to 47 on the concluding cue. The printed difference stays visible.",
+  "maths": {
+    "digitSum8Gain36": [
+      26
+    ],
+    "distinctLetterFirstAddends": [
+      61,
+      71,
+      81
+    ],
+    "lowestValidSum": "61 + 69 = 130",
+    "nearMiss": "51 + 59 = 110 assigns both B and D the digit 1.",
+    "digitSum11Gain27": [
+      47
+    ]
+  },
+  "encoding": {
+    "sha256": "8032988b797959624a96a8d28ce36935b4a8aea11b784dbca778820fc4927fe6",
+    "decoded_reference_comparisons": 141,
+    "picture_comparison_period_seconds": 1,
+    "maximum_picture_mean_channel_error_0_to_255": 1.784,
+    "maximum_caption_region_mean_channel_error_0_to_255": 1.554,
+    "minimum_source_audio_correlation_per_scene": 0.999767,
+    "recorded_scenes_checked": 7,
+    "timed_caption_phrases": 62,
+    "spoken_words": 357,
+    "source_voice_reference_sha256": "0f3304a393ee504e9fa22537267ac03f150569a5fab0859616f261d009513362",
+    "source_word_alignment_percent": 97.39
+  },
+  "audioPackets": {
+    "source_movie_sha256": "5369c10e51e6ac79a925d04566ebe6780735de2069fb10f20d6242b4137a1a8a",
+    "candidate_before_audio_copy_sha256": "d910168cfd5d5ae9b4c8072be3311cb1e8718c6f63be860b498ace7f95eda4e2",
+    "candidate_sha256": "8032988b797959624a96a8d28ce36935b4a8aea11b784dbca778820fc4927fe6",
+    "source_aac_packets": 6584,
+    "source_aac_packet_records_sha256": "fe90e933e46b481a9eedd79c344e9cf74280aeb0d0002ec02a0626d021061322",
+    "candidate_picture_packets": 4213,
+    "aac_bytes_and_timestamps_identical": true,
+    "picture_bytes_and_timestamps_unchanged": true,
+    "new_audio_encoding": false
+  },
+  "comparisonToPreviousEdition": {
+    "movie_frames_sampled": 141,
+    "maximum_mean_pixel_difference_before_new_labels_0_through_124_seconds": 0.0,
+    "maximum_caption_band_mean_difference_across_whole_film": 0.0945
+  },
+  "independentTranscription": {
+    "method": "faster-whisper base.en on 16 kHz mono decoded from the published-edition AAC, with no supplied script or prompt",
+    "chapters": 7,
+    "mathsRecovered": [
+      "eight and four",
+      "gain of nine and thirty-six",
+      "62 minus 26 is 36",
+      "two two-digit numbers cannot reach 200; B is 1",
+      "51 plus 59 equals 110; reject that ticket",
+      "61 plus 69 makes 130; smallest legal first ticket is 61",
+      "the difference is three; 74 minus 47 equals 27; the starting ticket has the smaller tens digit"
+    ],
+    "note": "The recogniser formatted one tens digit as 110’s digit. This machine transcription is separate from a listening review."
+  },
+  "routeTests": {
+    "backend": "isolated in-memory grading fixtures, no real learner writes",
+    "devices": "Playwright emulation with WebKit and desktop headless Chromium",
+    "candidatePassed": 7,
+    "live": [
+      {
+        "slot": 10,
+        "profile": "ipad-landscape",
+        "engine": "webkit",
+        "viewport": {
+          "width": 1080,
+          "height": 810
+        },
+        "site": "https://simonrj.github.io/-summit-one-narrator/",
+        "duration": 140.433333,
+        "chapters": 7,
+        "normal_speed_unmuted_to_ended": false,
+        "immutable_replay": true,
+        "worked_example": {
+          "chapter": "Admit the next ticket",
+          "decoded_media_time": 105.566666
+        }
+      },
+      {
+        "slot": 10,
+        "profile": "ipad-portrait",
+        "engine": "webkit",
+        "viewport": {
+          "width": 810,
+          "height": 1080
+        },
+        "site": "https://simonrj.github.io/-summit-one-narrator/",
+        "duration": 140.433333,
+        "chapters": 7,
+        "normal_speed_unmuted_to_ended": false,
+        "immutable_replay": true,
+        "worked_example": {
+          "chapter": "Admit the next ticket",
+          "decoded_media_time": 105.5
+        }
+      },
+      {
+        "slot": 319,
+        "profile": "ipad-portrait",
+        "engine": "webkit",
+        "viewport": {
+          "width": 810,
+          "height": 1080
+        },
+        "site": "https://simonrj.github.io/-summit-one-narrator/",
+        "duration": 140.433333,
+        "chapters": 7,
+        "normal_speed_unmuted_to_ended": false,
+        "immutable_replay": true,
+        "worked_example": {
+          "chapter": "Admit the next ticket",
+          "decoded_media_time": 105.6
+        }
+      },
+      {
+        "slot": 10,
+        "profile": "iphone-landscape",
+        "engine": "webkit",
+        "viewport": {
+          "width": 664,
+          "height": 390
+        },
+        "site": "https://simonrj.github.io/-summit-one-narrator/",
+        "duration": 140.433333,
+        "chapters": 7,
+        "normal_speed_unmuted_to_ended": false,
+        "immutable_replay": true,
+        "worked_example": {
+          "chapter": "Admit the next ticket",
+          "decoded_media_time": 105.566666
+        }
+      },
+      {
+        "slot": 10,
+        "profile": "iphone-portrait",
+        "engine": "webkit",
+        "viewport": {
+          "width": 390,
+          "height": 664
+        },
+        "site": "https://simonrj.github.io/-summit-one-narrator/",
+        "duration": 140.433333,
+        "chapters": 7,
+        "normal_speed_unmuted_to_ended": true,
+        "immutable_replay": true,
+        "worked_example": {
+          "chapter": "Admit the next ticket",
+          "decoded_media_time": 105.5
+        }
+      },
+      {
+        "slot": 10,
+        "profile": "pc",
+        "engine": "chromium",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "site": "https://simonrj.github.io/-summit-one-narrator/",
+        "duration": 140.433333,
+        "chapters": 7,
+        "normal_speed_unmuted_to_ended": false,
+        "immutable_replay": true,
+        "worked_example": {
+          "chapter": "Admit the next ticket",
+          "decoded_media_time": 105.5
+        }
+      },
+      {
+        "slot": 319,
+        "profile": "pc",
+        "engine": "chromium",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "site": "https://simonrj.github.io/-summit-one-narrator/",
+        "duration": 140.433333,
+        "chapters": 7,
+        "normal_speed_unmuted_to_ended": false,
+        "immutable_replay": true,
+        "worked_example": {
+          "chapter": "Admit the next ticket",
+          "decoded_media_time": 105.5
+        }
+      }
+    ],
+    "liveIPhonePortraitClosingFrames": [
+      {
+        "decodedMediaTime": 126.7,
+        "visibleTicket": "47 / STARTING TICKET"
+      },
+      {
+        "decodedMediaTime": 130.666666,
+        "visibleTicket": "74 / REVERSED TICKET"
+      },
+      {
+        "decodedMediaTime": 135.666666,
+        "visibleTicket": "47 / STARTING TICKET",
+        "checkVisible": "74 − 47 = 27"
+      }
+    ],
+    "retryObservations": [
+      "During parallel pre-release Chrome checks, two renderer processes crashed. Both routes passed with unchanged assertions on sequential runs using two CPUs.",
+      "On the first deployed run the iPad portrait canonical browser closed while opening the notebook and the PC technique-consumer renderer crashed in the gallery. Both isolated retries passed the same assertions."
+    ]
+  },
+  "fullAudibleEditorialSignoff": false
+}

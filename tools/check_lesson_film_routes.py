@@ -35,19 +35,29 @@ async def fits(page):
     assert dims['footerTop'] >= -2 and dims['footerBottom'] <= dims['height'] + 2, dims
 
 
+AUTHORED_TEXT = """node => {
+    const copy = node.cloneNode(true);
+    for (const math of copy.querySelectorAll('[data-math-source]')) {
+      const source = math.dataset.mathSource;
+      const annotation = math.querySelector('.katex-mathml annotation[encoding="application/x-tex"]');
+      if (math.getAttribute('aria-label') !== source ||
+          (annotation ? annotation.textContent !== math.dataset.tex :
+            !math.classList.contains('math-fallback') || math.textContent !== source))
+        throw Error('Rendered mathematics differs from its preserved source');
+      // KaTeX contains both accessible MathML and visual HTML. Compare the one
+      // exact authored expression, rather than their combined textContent.
+      math.replaceWith(document.createTextNode(source));
+    }
+    return copy.textContent;
+  }"""
+
+
 async def expect_bridge(page, bridge):
-    # KaTeX retains MathML, its TeX annotation and visual HTML for one expression.
-    # Read the authored expression once; raw textContent repeats those layers.
     await page.wait_for_function("""expected => {
-      const source = document.querySelector('.rwl-bridge');
-      if (!source) return false;
-      const copy = source.cloneNode(true);
-      for (const math of copy.querySelectorAll('.katex')) {
-        const annotation = math.querySelector('annotation[encoding="application/x-tex"]');
-        if (annotation) math.replaceWith(document.createTextNode(annotation.textContent));
-      }
-      const normalise = text => text.replace(/\\s+/g, ' ').trim();
-      return normalise(copy.textContent).includes(normalise(expected));
+      const node = document.querySelector('.rwl-bridge');
+      if (!node) return false;
+      const authoredText = """ + AUTHORED_TEXT + """;
+      return authoredText(node).trim() === 'As you watch: ' + expected.trim();
     }""", arg=bridge, timeout=20000)
 
 

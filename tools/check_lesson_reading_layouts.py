@@ -6,7 +6,7 @@ from pathlib import Path
 
 from playwright.async_api import async_playwright
 from browser_lesson_fixed import MOCK
-from check_lesson_film_routes import PROFILES
+from check_lesson_film_routes import AUTHORED_TEXT, PROFILES
 
 MEASURE = """async () => {
   const {renderReviewedLesson} = await import('./reviewed-lesson.js');
@@ -16,21 +16,7 @@ MEASURE = """async () => {
   const lessons = volumes.flatMap(v => v.lessons);
   const app = document.querySelector('#app');
   const readings = [];
-  const authoredText = node => {
-    const copy = node.cloneNode(true);
-    for (const math of copy.querySelectorAll('[data-math-source]')) {
-      const source = math.dataset.mathSource;
-      const annotation = math.querySelector('.katex-mathml annotation[encoding="application/x-tex"]');
-      if (math.getAttribute('aria-label') !== source ||
-          (annotation ? annotation.textContent !== math.dataset.tex :
-            !math.classList.contains('math-fallback') || math.textContent !== source))
-        throw Error('Rendered mathematics differs from its preserved source');
-      // KaTeX contains both accessible MathML and visual HTML. Compare the one
-      // exact authored expression, rather than their combined textContent.
-      math.replaceWith(document.createTextNode(source));
-    }
-    return copy.textContent;
-  };
+  const authoredText = """ + AUTHORED_TEXT + """;
   for (const lesson of lessons) {
     const session = {slot:lesson.slot, focus:lesson.headline};
     const draft = {summary:{}, answers:{}, working:{}, evidence:{}};

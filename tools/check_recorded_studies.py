@@ -7,6 +7,7 @@ from pathlib import Path
 from playwright.async_api import async_playwright, expect
 
 from browser_lesson_fixed import MOCK
+from check_lesson_film_routes import expect_bridge
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,7 +45,7 @@ async def check_course_players(browser, site, lesson, guide, release):
                 player = page.locator('#replayIntroVideo')
             else:
                 await page.locator('#continue').tap()
-                await expect(page.locator('.rwl-bridge')).to_contain_text(guide['bridge'])
+                await expect_bridge(page, guide['bridge'])
                 await page.locator('[data-screen-next]').tap()
                 player = page.locator('#openingVideo')
             stem = guide.get('fileStem', lesson)
