@@ -145,7 +145,7 @@
       }
     }
   ],
-  "remaining": "Final editorial listening and viewing on the published edition.",
+  "remaining": "Complete. Final editorial viewing, narration identity, mathematics and the published route passed.",
   "production_check": {
     "site": "https://simonrj.github.io/-summit-one-narrator/",
     "movie": "https://simonrj.github.io/-summit-one-narrator/media/lesson-films/S159-mosaic-2ec09fe8bda4.mp4",
@@ -214,5 +214,14 @@
         }
       }
     ]
+  },
+  "final_editorial_check": {
+    "verified_on": "2026-11-30",
+    "published_master_sha256": "2ec09fe8bda41bb94ce059c04aadcc6e8d4025db539abfec494dbf788f539007",
+    "duration_seconds": 148.233333,
+    "video": "The full published master was decoded and sampled from the opening strip through the ring, colour invariant, six-piece construction, moved-chip seven-piece construction and recap. The sixth piece settles before the two uncovered light cells are named; captions remain a single stable layer.",
+    "narration": "The published audio has the same 2,371,925 decoded 16 kHz samples as the QA master and correlates at 0.999968. The QA master checked 366 spoken words, 57 timed caption phrases and eight recorded scenes against the authored narration.",
+    "maths": "Independent solutions agree with every film result and all four routed questions: 2, 4, 6 and 7 dominoes in the filmed boards; then 3 trays, centre only, 14 units and 273 tilings.",
+    "devices": "The exact published 2ec09fe8 master and its normal learner, completed replay and isolated practice routes passed the recorded iPhone portrait/landscape, iPad portrait/landscape and PC profiles. Each profile decoded the moved-chip worked example without horizontal or vertical overflow; iPhone portrait also completed normal-speed unmuted playback."
   }
 }
