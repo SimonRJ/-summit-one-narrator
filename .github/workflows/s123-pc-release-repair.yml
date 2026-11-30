@@ -1,0 +1,119 @@
+name: Repair S123 PC verification and release
+on:
+  push:
+    branches: [production/spinner-and-product-studies]
+    paths:
+      - .github/workflows/s123-pc-release-repair.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify-pc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            data
+            tools
+            figures
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: S123-reviewed-candidate
+          path: build/candidate
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: 45495884460
+      - run: python -m pip install 'playwright==1.58.0' aiohttp
+      - name: Exercise the retained candidate on PC
+        env:
+          LESSON: S123
+          PROFILE: pc
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          lesson_id = os.environ["LESSON"]
+          guide = json.loads((Path('build/candidate')/(lesson_id+'-guide.json')).read_text())
+          guide['release'] = 'http://127.0.0.1:8765/build/candidate/'
+          catalogue = Path('data/recorded-studies.json')
+          data = json.loads(catalogue.read_text())
+          data['lessons'][lesson_id] = guide
+          catalogue.write_text(json.dumps(data))
+          slot = int(lesson_id[1:])
+          candidates = [Path('data/read-watch-practise.json'), Path('data/read-watch-practise-later.json')]
+          for source in candidates:
+              reading = json.loads(source.read_text())
+              lesson = next((row for row in reading['lessons'] if row['slot'] == slot), None)
+              if lesson is not None:
+                  break
+          else:
+              raise ValueError(f'Missing reading for slot {slot}')
+          lesson.update(videoId=lesson_id, bridge=guide['bridge'], videoTitle=guide['title'],
+                        movie=guide['release'] + lesson_id+'.mp4', filmUse='dedicated')
+          source.write_text(json.dumps(reading))
+          PY
+          python - <<'PY' > "$RUNNER_TEMP/study-server.log" 2>&1 &
+          from aiohttp import web
+          from pathlib import Path
+          root = Path.cwd()
+          app = web.Application()
+          async def index(request):
+              return web.FileResponse(root / 'index.html')
+          app.router.add_get('/', index)
+          app.router.add_static('/', root)
+          web.run_app(app, host='127.0.0.1', port=8765)
+          PY
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --fail --silent --retry 15 --retry-connrefused http://127.0.0.1:8765/ -o /dev/null
+          python tools/check_lesson_film_routes.py --lesson "$LESSON" --site http://127.0.0.1:8765/ --profile "$PROFILE" --output build/device
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: S123-candidate-pc-repaired
+          path: build/device/
+          if-no-files-found: warn
+          retention-days: 30
+
+  release:
+    needs: verify-pc
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: S123-reviewed-candidate
+          path: verified
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: 45495884460
+      - name: Publish the retained checked edition and compare every returned asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SOURCE_SHA: 65e56acdc6f80c3d48f94f84e401fd6b69b76baa
+          TAG: s123-correction-squares-65e56acdc6f8
+        run: |
+          set -euo pipefail
+          if ! gh release view "$TAG" > /dev/null 2>&1; then
+            gh release create "$TAG" --draft --target "$SOURCE_SHA" \
+              --title 'The missing corner of a product' \
+              --notes 'Reassemble the area around a square, find the small corner corrections, and compare two products from the size of their missing squares.'
+          fi
+          draft=$(gh release view "$TAG" --json isDraft --jq .isDraft)
+          if [[ "$draft" == true ]]; then gh release upload "$TAG" verified/* --clobber; fi
+          rm -rf returned
+          gh release download "$TAG" --dir returned
+          for asset in verified/*; do cmp "$asset" "returned/${asset##*/}"; done
+          if [[ "$draft" == true ]]; then gh release edit "$TAG" --draft=false --latest=false; fi
+          test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = false
+          echo "Released $TAG"
