@@ -1,0 +1,63 @@
+{
+  "review_version": 1,
+  "lesson": "S165",
+  "title": "The refill bench",
+  "status": "accepted_exact_published_candidate",
+  "reviewed_on": "2026-12-01",
+  "source": {
+    "branch": "production/ticket-refill-frame-cabinet-20261124",
+    "commit": "0ea76fe77423fd259ef848761d10fcb37fbe3efa",
+    "workflow": ".github/workflows/s165-refill-bench.yml",
+    "render_run": 45494024990
+  },
+  "release": {
+    "tag": "s165-refill-bench-0ea76fe77423",
+    "published_at": "2026-11-25T01:26:53Z",
+    "url": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s165-refill-bench-0ea76fe77423/S165.mp4",
+    "sha256": "3ec705519d1c9df497774ff6f525d058b3d753efaf2609b61fb128007a1347d2",
+    "bytes": 8986546,
+    "duration_seconds": 158.033333,
+    "video": "H.264 1920x1080",
+    "audio": "AAC mono 48000 Hz"
+  },
+  "release_assets": {
+    "guide_sha256": "cd2de5fd220c54d09dfb42193b1b48d58a8fafd28b229db78fa246b26352ccc3",
+    "qa_sha256": "539e6719913c38744b1593c8839f9f5ca9aa12091ac522da520a1dada064d2a0",
+    "vtt_sha256": "8f9f971b0d8f1921af07efd6d689333c9844559eb132d9f817c16889c8d6c0e4",
+    "recording_zip_sha256": "ac2be1e90a68f8dddc8c0d96a31e3e07d7a3f08e518a68848f60e2867c9de4ec"
+  },
+  "chapters": [
+    "Two labels use different wholes",
+    "Fill the first jug",
+    "Change the second price",
+    "Put equal volumes on the bench",
+    "The order must use whole bottles",
+    "Fill the school order",
+    "Where did forty cents come from?",
+    "An order that exactly fits"
+  ],
+  "render_qa": {
+    "decoded_reference_comparisons": 159,
+    "picture_comparison_period_seconds": 1,
+    "maximum_picture_mean_channel_error_per_255": 1.929,
+    "maximum_caption_region_mean_channel_error_per_255": 2.433,
+    "scene_count": 8,
+    "timed_caption_phrases": 61,
+    "spoken_words": 385,
+    "minimum_source_audio_correlation_per_scene": 0.999719,
+    "source_word_alignment_percent": 94,
+    "independent_vtt_script_match": "word-for-word after normalization"
+  },
+  "independent_visual_review": "The released master uses a dedicated refill-bench visual grammar rather than a repeated course template. It progressively fills a 600 mL jug to 900 mL, reduces $2.40 by 80 cents, compares nine and four equal-volume groups, counts whole bottles, visualises the 200 mL and 300 mL surpluses, and closes with equal 3600 mL orders. The motion, visible quantities and single caption layer match the eight-scene narration.",
+  "independent_maths_review": {
+    "film": "The large bottle becomes 900 mL for $3.60 and the small bottle becomes 400 mL for $1.60, so both cost 40 cents per 100 mL. The 2500 mL threshold requires three large bottles for $10.80 or seven small bottles for $11.20. The surplus difference is 100 mL, worth 40 cents. At 3600 mL, four large bottles and nine small bottles both cost $14.40.",
+    "routed_practice": {
+      "A": "72: a 20% discount removes $18 from $90.",
+      "B": "10: the packs cost 50 cents and 40 cents per eraser.",
+      "C": "72: $54 is 75% of the original price.",
+      "D": "2: Deal A costs $54, while four Deal B groups cost $56."
+    }
+  },
+  "release_route_evidence": "review/S165-live-routes-20261201.json",
+  "final_decision": "No fault requiring a rerender was found. Accept the existing immutable release and record it as the 54th fully reviewed lesson introduction."
+}

@@ -1,0 +1,76 @@
+{
+  "lesson": "S165",
+  "route_commit": "d8677ca5fc2051e4caebf279c64d28cef0af7aeb",
+  "pages_workflow": 46453735231,
+  "film_url": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s165-refill-bench-0ea76fe77423/S165.mp4",
+  "sha256": "3ec705519d1c9df497774ff6f525d058b3d753efaf2609b61fb128007a1347d2",
+  "duration_seconds": 158.033333,
+  "routes": [
+    "public gallery to eight chapter jumps and transcript",
+    "active lesson with matching opening bridge and video",
+    "correct and incorrect practice responses using an isolated fixture",
+    "completed notebook replay with unchanged saved record"
+  ],
+  "browser_profiles": {
+    "ipad-landscape": {
+      "engine": "webkit",
+      "viewport": {
+        "width": 1080,
+        "height": 810
+      },
+      "decoded_worked_example_seconds": 129.366666,
+      "normal_speed_unmuted_to_ended": false,
+      "immutable_completed_replay": true
+    },
+    "ipad-portrait": {
+      "engine": "webkit",
+      "viewport": {
+        "width": 810,
+        "height": 1080
+      },
+      "decoded_worked_example_seconds": 129.466666,
+      "normal_speed_unmuted_to_ended": false,
+      "immutable_completed_replay": true
+    },
+    "iphone-landscape": {
+      "engine": "webkit",
+      "viewport": {
+        "width": 664,
+        "height": 390
+      },
+      "decoded_worked_example_seconds": 129.366666,
+      "normal_speed_unmuted_to_ended": false,
+      "immutable_completed_replay": true
+    },
+    "iphone-portrait": {
+      "engine": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 664
+      },
+      "decoded_worked_example_seconds": 129.366666,
+      "normal_speed_unmuted_to_ended": true,
+      "immutable_completed_replay": true
+    },
+    "pc": {
+      "engine": "chromium",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "decoded_worked_example_seconds": 129.366667,
+      "normal_speed_unmuted_to_ended": false,
+      "immutable_completed_replay": true
+    }
+  },
+  "device_scope": "Emulated browser profiles on the exact released candidate; the current deployed Pages route was then opened against that identical SHA-256 master.",
+  "final_editorial_check": {
+    "status": "complete",
+    "verified_on": "2026-12-01",
+    "exact_published_sha256": "3ec705519d1c9df497774ff6f525d058b3d753efaf2609b61fb128007a1347d2",
+    "audiovisual": "The full 158.033-second live master was decoded and sampled across all eight chapters. Jug levels, percentage-price changes, equal-volume blocks, bottle counts, target surpluses and the exact 3600 mL order all build progressively on their spoken cues. Captions use one stable, readable layer.",
+    "narration": "The immutable released audio stream is present and continuous apart from intentional chapter pauses. Render QA compared the encoded track with the verified source recording in every scene, checked 385 spoken words and 61 timed caption phrases, and found minimum per-scene correlation 0.999719. The released VTT matched the full normalized eight-scene script word for word.",
+    "mathematics": "Independent solutions agree with every film result and the routed answers 72, 10, 72 and 2.",
+    "devices": "The exact released master passed public gallery, active lesson, isolated correct/incorrect practice and immutable completed replay on iPhone portrait/landscape, iPad portrait/landscape and PC. Every profile decoded the 40-cent surplus explanation; iPhone portrait also completed normal-speed unmuted playback."
+  }
+}
