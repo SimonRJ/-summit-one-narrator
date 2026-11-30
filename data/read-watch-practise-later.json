@@ -3956,7 +3956,7 @@
       "slot": 163,
       "headline": "Change between a plan and its layers",
       "intro": "From a numbered plan of heights, a position belongs to layer k exactly when its height is at least k. This test even works when the upper floors have different shapes.",
-      "bridge": "Read the L-shaped yard as a stack plan. If you add a cube at the back left, which horizontal floor gains a position? Decide whether either camera will see the change.",
+      "bridge": "The missing photograph is a horizontal slice. Which of its marks are forced by the three marks on the sheet above it?",
       "recap": "For each layer, count the stacks that reach it. Summing those layer counts reproduces the total.",
       "example": {
         "prompt": "Four stacks have heights 1, 3, 3 and 2. How many cubes are in the third layer?",
@@ -3967,10 +3967,10 @@
         "prediction": "Which stack heights reach layer three at all?"
       },
       "skill": "SOLID-01",
-      "videoId": "S087",
-      "videoTitle": "The survey of the L-shaped yard",
-      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s087-survey-yard-2625c5f6a756/S087.mp4",
-      "filmUse": "technique",
+      "videoId": "S163",
+      "videoTitle": "Tomography of a cube sculpture",
+      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/cube-scanner-20261125-0975227ec8d1/S163.mp4",
+      "filmUse": "dedicated",
       "retained": [
         "O163T"
       ],
@@ -4009,7 +4009,7 @@
       "slot": 164,
       "headline": "Give the front position its own rule",
       "intro": "When digit cards form a number, zero can sit inside it or at the end. It cannot start a number that is supposed to have the full number of digits.",
-      "bridge": "In the film's three-digit numbers, keep an eye on zero. Ask why a choice allowed in the last place might fail in the first place.",
+      "bridge": "When the first ticket wheel shows 2, which choice is forced at the far right? Find the ticket that uses all the right digits but misses the lower stop.",
       "recap": "Choose the most restricted place early. After each choice, cross out any digit that cannot be used again.",
       "example": {
         "prompt": "How many two-digit numbers can you make using two different cards from 0, 3 and 8?",
@@ -4020,10 +4020,10 @@
         "prediction": "Try putting the zero card in the tens place. Would the result still have two digits?"
       },
       "skill": "DIG-02",
-      "videoId": "S004",
-      "videoTitle": "Digits, zero and positional constraints",
-      "movie": "https://simonrj.github.io/-summit-one-narrator/media/S004-Intro.mp4",
-      "filmUse": "technique",
+      "videoId": "S164",
+      "videoTitle": "The ticket number wheels",
+      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s164-ticket-wheels-0ea76fe77423/S164.mp4",
+      "filmUse": "dedicated",
       "retained": [
         "O164T",
         "O164X"
@@ -4063,7 +4063,7 @@
       "slot": 165,
       "headline": "Choose a common basis for comparison",
       "intro": "Two offers can use different descriptions of a saving. Compare the final prices for the same item, or the price per equal amount.",
-      "bridge": "In the packing contest, blue fills more orders correctly. What changes when you compare the fraction each team gets right? Then look at the bicycle tickets and track which price each percentage uses.",
+      "bridge": "Place 100 mL from each offer side by side. Why can two offers have the same price for that amount but different bills for the school’s 2500 mL order?",
       "recap": "Before calling one offer better, ask whether both calculations used the same item, amount and starting price.",
       "example": {
         "prompt": "A $60 jacket is reduced by a quarter. How much does it cost now?",
@@ -4074,10 +4074,10 @@
         "prediction": "Does the quarter describe what you pay or what the shop takes off?"
       },
       "skill": "FRAC-03",
-      "videoId": "S029",
-      "videoTitle": "The price ticket drawer",
-      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s029-price-ticket-20261125-e4d7059a51d9/S029.mp4",
-      "filmUse": "technique",
+      "videoId": "S165",
+      "videoTitle": "The refill bench",
+      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s165-refill-bench-0ea76fe77423/S165.mp4",
+      "filmUse": "dedicated",
       "retained": [
         "O165T",
         "O165X"
@@ -4117,7 +4117,7 @@
       "slot": 166,
       "headline": "Recover the step from two landmarks",
       "intro": "Two terms in a constant-step sequence reveal the difference even if neither is first. Divide the change in their values by the number of gaps between their positions.",
-      "bridge": "In the film’s term-number puzzle, count the gaps before multiplying by the common difference. The same gap count lets you recover a missing difference.",
+      "bridge": "When the animator measures from frame 4 to frame 10, count the joins between those drawings. On the second reel, can a reading follow the seven-millimetre step and still lie beyond the last frame?",
       "recap": "Use term-number differences to count jumps. With the step recovered, move in either direction and check both given landmarks.",
       "example": {
         "prompt": "A plant is 18 cm tall at the end of week 2 and 30 cm at the end of week 5. It grows by the same amount each week. How much per week?",
@@ -4128,10 +4128,10 @@
         "prediction": "How many week-to-week gaps lie between the two readings?"
       },
       "skill": "SEQ-01",
-      "videoId": "S134",
-      "videoTitle": "Arithmetic sequences and fixed increments",
-      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S134-Intro.mp4",
-      "filmUse": "technique",
+      "videoId": "S166",
+      "videoTitle": "The animator’s missing frames",
+      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s166-animator-frames-0ea76fe77423/S166.mp4",
+      "filmUse": "dedicated",
       "retained": [
         "O166T",
         "O166X"
@@ -4171,7 +4171,7 @@
       "slot": 167,
       "headline": "Use the most restrictive comparison",
       "intro": "One clue may eliminate several possibilities at once. Combine clues about the same person, time or number before listing the rest.",
-      "bridge": "In the film schedule, put Jack in the end position allowed by the clues. When the Grace–Hugo–Ivy block is placed last, what happens to Finn?",
+      "bridge": "Try the shell in drawer 2 and move the moon as far away as the clues require. Which two drawers are left, and why do those two spaces settle the case?",
       "recap": "Use the largest or smallest allowed value to test an ordering before making a long list.",
       "example": {
         "prompt": "Three numbers are 2, 5 and 8. Mira’s number is above 2 but below Sol’s. Which number belongs to Mira?",
@@ -4182,10 +4182,10 @@
         "prediction": "Try giving Mira the largest number. Could Sol still satisfy the clue?"
       },
       "skill": "LOGIC-02",
-      "videoId": "S135",
-      "videoTitle": "Constraint elimination and logical deduction",
-      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S135-Intro.mp4",
-      "filmUse": "technique",
+      "videoId": "S167",
+      "videoTitle": "The cabinet of four keepsakes",
+      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s167-keepsake-cabinet-0ea76fe77423/S167.mp4",
+      "filmUse": "dedicated",
       "retained": [
         "O167T",
         "O167X"
@@ -4278,7 +4278,7 @@
       "slot": 170,
       "headline": "Give the unknown a clear meaning",
       "intro": "An unknown might represent one item, a fixed fee or an entire group. State its meaning first so every term in your equation has the same units.",
-      "bridge": "The film chooses an unknown for the ticket problem. Ask what the other ticket count becomes once the total number sold is known.",
+      "bridge": "Compare the two repair slips. Which tiles can you lift from both? When the bench changes to an eight-space tray, explain why the gold count must be eight minus the blue count.",
       "recap": "Substitute the value into the original sentence. It should answer the exact quantity asked for, with its unit.",
       "example": {
         "prompt": "A ticket plus a $3 booking fee costs $11. How much is the ticket?",
@@ -4289,10 +4289,10 @@
         "prediction": "Which part of the $11 would you pay even if you set the ticket price aside?"
       },
       "skill": "ALG-01",
-      "videoId": "S038",
-      "videoTitle": "One- and two-variable word equations",
-      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S038-Intro-Illustrated.mp4",
-      "filmUse": "technique",
+      "videoId": "S170",
+      "videoTitle": "The enamel tile repair",
+      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s170-enamel-tiles-383b897946ef/S170.mp4",
+      "filmUse": "dedicated",
       "retained": [
         "O170X"
       ],
@@ -4331,7 +4331,7 @@
       "slot": 171,
       "headline": "Find the cases that break the rule",
       "intro": "When separated objects are hard to count directly, count all arrangements and remove the forbidden ones. Define touching to mean immediately beside each other.",
-      "bridge": "At the parade gate, compare placing the blue van in the red van’s gap with placing it in a different gap. Which case breaks the rule? Check how turning the road into a loop changes the available gaps.",
+      "bridge": "Read the stage from the audience’s left. Owl then fox is forbidden. Fox then owl is allowed by the neighbour rule. Which end position can break both rules at once?",
       "recap": "Subtract an unwanted arrangement only once. With two forbidden pairs, inspect orders that break both rules.",
       "example": {
         "prompt": "In the six orders of A, B, C, how many keep A and B apart?",
@@ -4342,10 +4342,10 @@
         "prediction": "If A and B are apart in three places, where must C sit?"
       },
       "skill": "COUNT-03",
-      "videoId": "S088",
-      "videoTitle": "The gap at the parade gate",
-      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s088-parade-gate-2625c5f6a756/S088.mp4",
-      "filmUse": "technique",
+      "videoId": "S171",
+      "videoTitle": "The puppet theatre curtain call",
+      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s171-puppet-call-383b897946ef/S171.mp4",
+      "filmUse": "dedicated",
       "retained": [
         "O171T",
         "O171X"
@@ -4385,7 +4385,7 @@
       "slot": 172,
       "headline": "Count groups that move together",
       "intro": "A symmetry rule can force several cells to have one shared colour. Look for the smallest group whose members must agree.",
-      "bridge": "When the coloured square must satisfy two reflections, watch why cells have to be chosen in whole groups.",
+      "bridge": "In the three-by-five window, why does an order for five amber panes force the centre to be amber? Find two different ways the remaining four panes can be grouped.",
       "recap": "After applying a symmetry, collect positions into whole groups before counting colour choices.",
       "example": {
         "prompt": "A row of five cells is symmetric about its middle. How many cells can be coloured independently?",
@@ -4396,10 +4396,10 @@
         "prediction": "Fold the row along the middle cell. Which colours will the fold force?"
       },
       "skill": "GEO-04",
-      "videoId": "S083",
-      "videoTitle": "Symmetry, transformations and tessellation",
-      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S083-Intro-Illustrated.mp4",
-      "filmUse": "technique",
+      "videoId": "S172",
+      "videoTitle": "The glassmaker’s colour order",
+      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s172-glass-order-20261125-012dd82ec740/S172.mp4",
+      "filmUse": "dedicated",
       "retained": [
         "O172T",
         "O172X"
@@ -4439,7 +4439,7 @@
       "slot": 173,
       "headline": "Compare rates on unequal intervals",
       "intro": "A larger rise can take a longer time. To compare steepness, divide each change by the horizontal interval. A flat section means the recorded quantity did not change.",
-      "bridge": "The longest interval adds twenty-four visitors, while the first interval adds twelve. How many minutes did each rise take, and which has the greater average rate?",
+      "bridge": "The winch’s last segment slopes downward. Which interval is fastest when direction is ignored, and which is fastest upward? Keep the two waiting seconds when you average the whole log.",
       "recap": "For each interval, form the change in the vertical quantity per one unit horizontally. Keep the units the same when comparing.",
       "example": {
         "prompt": "A cyclist's distance readings are 0 km at 0 min, 4 km at 10 min and 9 km at 30 min. Which interval is faster?",
@@ -4454,10 +4454,10 @@
         "prediction": "Do both readings cover the same number of minutes? What could you compare instead?"
       },
       "skill": "DATA-03",
-      "videoId": "S045",
-      "videoTitle": "The climbing hall counter",
-      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s045-climbing-counter-20261125-2115dd7d2904/S045.mp4",
-      "filmUse": "technique",
+      "videoId": "S173",
+      "videoTitle": "The winch operator’s log",
+      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s173-winch-log-20261125-012dd82ec740/S173.mp4",
+      "filmUse": "dedicated",
       "retained": [
         "O173T",
         "O173X"
@@ -4497,7 +4497,7 @@
       "slot": 174,
       "headline": "Build the whole from what survived",
       "intro": "When a final amount is known, work backwards through the fractions that remained. Knowing that two thirds stayed is enough to reconstruct the earlier amount.",
-      "bridge": "In the film's final pile, the gift is added between two fractional changes. Start at the end and decide when the gift must be taken back.",
+      "bridge": "The stock books end with the same twenty-two metres. At which point do you subtract the delivery when it came before both cuts, and when it came between them?",
       "recap": "Check your reconstructed starting amount by acting out the story forwards, using the current amount at every step.",
       "example": {
         "prompt": "After a third of a bag of marbles is removed, 10 marbles remain. How many were in the bag?",
@@ -4508,10 +4508,10 @@
         "prediction": "Draw a bar in three parts. How many parts stand for the ten remaining marbles?"
       },
       "skill": "FRAC-01",
-      "videoId": "S142",
-      "videoTitle": "Parts and wholes, including remaining fractions",
-      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S142-Intro-Illustrated.mp4",
-      "filmUse": "technique",
+      "videoId": "S174",
+      "videoTitle": "The ribbon cupboard",
+      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s174-ribbon-books-20261125-012dd82ec740/S174.mp4",
+      "filmUse": "dedicated",
       "retained": [
         "O174T"
       ],
@@ -4550,7 +4550,7 @@
       "slot": 177,
       "headline": "Separate positions from dimensions",
       "intro": "Knowing a rectangle’s width and height does not usually determine its location. Slide its lower-left corner across the grid and count where the far edge still fits.",
-      "bridge": "The film lets the sides of a frame move around a marked cell. Watch which edge positions continue to fit as the frame slides.",
+      "bridge": "Watch the two marked animals. What does a point on the smaller map stand for, and why do four points have two colours?",
       "recap": "For a fixed size, count legal starts separately in each direction and multiply.",
       "example": {
         "prompt": "A block of length 2 slides along a row of 5 cells. In how many positions does it fit?",
@@ -4561,10 +4561,10 @@
         "prediction": "If the block started in the fifth cell, where would its other end go?"
       },
       "skill": "SPATIAL-02",
-      "videoId": "S118",
-      "videoTitle": "Grid lines, crossings and coordinates",
-      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S118-Intro.mp4",
-      "filmUse": "technique",
+      "videoId": "S177",
+      "videoTitle": "The wildlife photographer’s crop",
+      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s177-wildlife-contact-sheet-20261125-6a1059d44c70/S177.mp4",
+      "filmUse": "dedicated",
       "retained": [
         "O177X"
       ],
@@ -4603,7 +4603,7 @@
       "slot": 178,
       "headline": "Pair factors from opposite ends",
       "intro": "Every divisor of a positive integer has a partner. Search for the smaller member of each pair up to the square root. A square root that is a whole number pairs with itself.",
-      "bridge": "In the film, try to test 37 for a factor before the prime check finishes. Then see why counting the divisors of 60 needs a different list.",
+      "bridge": "Watch the two gauge drawers meet in the centre. Why does a prime middle gauge make the inventory stop at three lengths?",
       "recap": "Pair each smaller divisor with the larger divisor it gives. If the number is a perfect square, its square root pairs with itself. Count that divisor once.",
       "example": {
         "prompt": "How many factor pairs of 24 are there, counting swapped order as the same pair?",
@@ -4614,10 +4614,10 @@
         "prediction": "When do the factor pairs of 24 start returning in the opposite order?"
       },
       "skill": "DIV-01",
-      "videoId": "S011",
-      "videoTitle": "Primes, factors and factorisation",
-      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S011-Intro-Illustrated.mp4",
-      "filmUse": "technique",
+      "videoId": "S178",
+      "videoTitle": "Antenna gauges in the restoration lab",
+      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s178-antenna-gauges-20261125-6a1059d44c70/S178.mp4",
+      "filmUse": "dedicated",
       "retained": [
         "O178T",
         "O178X"
@@ -5087,7 +5087,7 @@
       "slot": 190,
       "headline": "Separate a turn from an angle inside",
       "intro": "As you walk around a polygon, the turn at a corner and the angle inside that corner usually have different sizes. Mark the original direction of travel before measuring the turn.",
-      "bridge": "In the film, extending a side creates an exterior turn. Mark the interior angle next to it before following the bisectors.",
+      "bridge": "Trace the L-shaped yard in the direction of travel. What sign belongs to the change of heading at its notch, and which part of the full circle lies inside there?",
       "recap": "Keep straight-line, interior and exterior angles labelled separately on your sketch.",
       "example": {
         "prompt": "A walker turns 90° at each corner of a square. How much has she turned after three corners in the same direction?",
@@ -5098,10 +5098,10 @@
         "prediction": "Keep track of the turns themselves. How many quarter-turns has the walker made?"
       },
       "skill": "GEO-03",
-      "videoId": "S131",
-      "videoTitle": "Angle and polygon reasoning",
-      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S131-Intro-Illustrated.mp4",
-      "filmUse": "technique",
+      "videoId": "S190",
+      "videoTitle": "The surveyor’s turning wheel",
+      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s190-survey-wheel-20261125-5052d20dd479/S190.mp4",
+      "filmUse": "dedicated",
       "retained": [
         "O190T"
       ],
@@ -5140,7 +5140,7 @@
       "slot": 191,
       "headline": "Separate frequency from value",
       "intro": "When the same reading appears several times, a frequency table stores its value once and says how often to use it. Add the frequencies to find the number of observations.",
-      "bridge": "Watch how the film attaches a count to a mean when it reconstructs totals. A frequency does the same job for repeated copies of a single reading.",
+      "bridge": "Put the empty pod in the count of observations. In the tray with a missing frequency, how much surplus does one five-seed pod contribute above the required mean?",
       "recap": "Read a frequency as the number of copies. Check your total both across the rows and against the number of observations.",
       "example": {
         "prompt": "Two pupils score 3 and three pupils score 8. What is the mean?",
@@ -5151,10 +5151,10 @@
         "prediction": "Should the score 8 go into the total once or three times?"
       },
       "skill": "DATA-02",
-      "videoId": "S132",
-      "videoTitle": "Averages, weighted means and simple distributions",
-      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S132-Intro.mp4",
-      "filmUse": "technique",
+      "videoId": "S191",
+      "videoTitle": "The seed tray ledger",
+      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s191-seed-ledger-20261125-5052d20dd479/S191.mp4",
+      "filmUse": "dedicated",
       "retained": [],
       "questions": [
         {
@@ -5191,7 +5191,7 @@
       "slot": 193,
       "headline": "Subtract equal parts to expose a difference",
       "intro": "Two bundles can contain an identical part. Subtract their totals and that part disappears, leaving only the difference between the bundles.",
-      "bridge": "Watch the bun-and-drink orders. Cross out the drinks common to both before you ask what the difference in price buys.",
+      "bridge": "When the two parcel loads both contain five objects, what stays on each scale after you cancel every exact match? Use the remaining swap to reconstruct a single mass.",
       "recap": "Before subtracting, point to the objects that match exactly. The remaining objects must explain the entire difference in totals.",
       "example": {
         "prompt": "A sandwich and two juices cost $13. The same sandwich and one juice cost $9. What does a juice cost?",
@@ -5202,10 +5202,10 @@
         "prediction": "Line up the two receipts. Which item appears on only the more expensive one?"
       },
       "skill": "ALG-03",
-      "videoId": "S050",
-      "videoTitle": "Eliminating an unknown by differences",
-      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S050-Intro-Illustrated.mp4",
-      "filmUse": "technique",
+      "videoId": "S193",
+      "videoTitle": "The parcel scale",
+      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s193-parcel-scale-20261125-5052d20dd479/S193.mp4",
+      "filmUse": "dedicated",
       "retained": [
         "O193T"
       ],
@@ -5244,7 +5244,7 @@
       "slot": 194,
       "headline": "Change the unit you count",
       "intro": "A pair can overlap several groups. Count small objects inside each group and compare that total with how often each object appears across the whole system.",
-      "bridge": "In the film’s tournament, count a missed meeting from each participant’s side. Watch where dividing by two turns player reports into actual missed meetings.",
+      "bridge": "On the ten-card roster, how many times does the pair Ada and Ben appear? Decide when your unit is a pair, an appearance of a pair, or a whole soundcheck.",
       "recap": "Decide whether your unit is a person, a pair or a group membership. A pair inside two groups contributes twice to a count of memberships.",
       "example": {
         "prompt": "Four children form every possible three-person group. How many groups contain one particular pair?",
@@ -5255,10 +5255,10 @@
         "prediction": "Put the required pair into the group first. Who could fill its last place?"
       },
       "skill": "COUNT-05",
-      "videoId": "S065",
-      "videoTitle": "Double-counting and shared objects",
-      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S065-Intro-Illustrated.mp4",
-      "filmUse": "technique",
+      "videoId": "S194",
+      "videoTitle": "The soundcheck roster",
+      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s194-soundcheck-roster-20261125-5052d20dd479/S194.mp4",
+      "filmUse": "dedicated",
       "retained": [
         "O194X"
       ],

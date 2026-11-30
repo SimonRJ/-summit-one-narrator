@@ -2214,6 +2214,838 @@
       "bridge": "Each rooftop counts its entrance signs. When the last bridge reaches the mainland, which end is missing from the gardeners’ reports?",
       "sha256": "603a0f842711206f2afb9a7de547e0c14a56baa318ad9f11e9edb993276356bf",
       "release": "https://simonrj.github.io/-summit-one-narrator/media/lesson-films/s162-603a0f842711/"
+    },
+    "S163": {
+      "id": "S163",
+      "title": "Tomography of a cube sculpture",
+      "seconds": 146.166667,
+      "chapters": [
+        {
+          "title": "The scanner photographs a level",
+          "start": 0.0
+        },
+        {
+          "title": "Two stacks cast four marks",
+          "start": 15.8
+        },
+        {
+          "title": "Slide the photographs apart",
+          "start": 34.65
+        },
+        {
+          "title": "The middle photograph is missing",
+          "start": 52.89
+        },
+        {
+          "title": "Balance the missing sheet",
+          "start": 72.38
+        },
+        {
+          "title": "Tell the stack heights",
+          "start": 89.34
+        },
+        {
+          "title": "Could a smudged scan be right?",
+          "start": 109.01
+        },
+        {
+          "title": "Read a stack in either direction",
+          "start": 126.45
+        }
+      ],
+      "transcript": [
+        "A museum scanner photographs a sculpture built from unit cubes. Each stack stands upright on the floor. A coloured square in a scan means one cube occupies that position at that height. A tall stack can appear in several different photographs.",
+        "Place one single cube beside a stack of three. The floor scan has two marks. The next scan has one, and the top scan has one. Are we counting that tall stack too often when we add all four marks? Announce which actual cube each mark records.",
+        "Slide the three transparent photographs sideways. A point above the tall stack becomes three separate marks, one from each height. Each stands for a different cube. Two plus one plus one is four cubes. Counting only the occupied squares on the floor would give two stacks instead.",
+        "A packing slip says a larger sculpture contains fourteen cubes. Its bottom scan has six marks. The third scan has three, and the fourth has one. There are no cubes higher than that. The second scan is missing. How many marks must it have?",
+        "Lay out four sheets with one space empty. The known scans account for six plus three plus one, which is ten cubes. Four cubes remain for the missing sheet. A higher sheet may never contain a position missing from the sheet below, because each stack starts on the floor.",
+        "Six positions appear at the bottom and four survive at height two, so exactly two stacks are only one cube high. Four survive at height two and three at height three. Exactly one stops at two. Two more stop at three, and one reaches four. The heights add back to fourteen.",
+        "Suppose a new second photograph shows only two marks while the third still shows three. Could it be a differently arranged sculpture? Follow the three cube positions down one level. Each needs a different supporting cube directly below. Two positions cannot support all three.",
+        "To find the number of cubes, add the marks on all horizontal scans. To find how many stacks end at one height, compare that scan with the next. Before doing arithmetic, check that every upper footprint fits inside the one below it."
+      ],
+      "bridge": "The missing photograph is a horizontal slice. Which of its marks are forced by the three marks on the sheet above it?",
+      "sha256": "4f65d66b44087311accf77594f6fb53b18c1c067a5c9e705a401676f387c0384",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/cube-scanner-20261125-0975227ec8d1/"
+    },
+    "S164": {
+      "id": "S164",
+      "title": "The ticket number wheels",
+      "seconds": 157.4,
+      "chapters": [
+        {
+          "title": "A printed zero has two jobs",
+          "start": 0.0
+        },
+        {
+          "title": "Place the end wheel first",
+          "start": 19.64
+        },
+        {
+          "title": "The museum changes its order",
+          "start": 36.6
+        },
+        {
+          "title": "Open with two",
+          "start": 56.57
+        },
+        {
+          "title": "Open with five",
+          "start": 77.04
+        },
+        {
+          "title": "Inspect the printed strips",
+          "start": 95.92
+        },
+        {
+          "title": "Why one plausible strip fails",
+          "start": 114.48
+        },
+        {
+          "title": "Move the lower stop",
+          "start": 134.16
+        }
+      ],
+      "transcript": [
+        "A ticket machine has four number wheels. A museum case displays the strip zero, two, five, seven. Is that a four-character code or an ordinary four-digit number? Read from the left. A leading zero can be part of a code, but the ordinary number on this strip is two hundred and fifty seven.",
+        "The machine must print an even four-digit number using zero, two, five and seven once each. The units wheel must show zero or two. Park that wheel first. Check which cards remain for the thousands place. A zero there would shorten the number.",
+        "A curator wants every even ticket number strictly between two thousand six hundred and six thousand, still using all four digits once. How many strips should the machine print? Before arranging the middle wheels, decide which digit can open a number in this interval.",
+        "The first digit can be two or five. Begin with two. The even final wheel must now be zero. The hundreds wheel must carry us past two thousand six hundred. Of the remaining five and seven, only seven works there. Five takes the tens position. The strip reads two seven five zero.",
+        "Start with five instead. Every number beginning with five already lies inside the interval. If zero is last, the middle wheels hold two and seven in either order. If two is last, the middle wheels hold zero and seven in either order. The middle zero keeps its place in the number.",
+        "Read the tray. The first branch printed one strip. The second printed two strips ending in zero and two ending in two. Together that makes five. Sort the tray first by its leading digit and then by its final digit. Each printed strip sits in exactly one compartment.",
+        "The machine also offers two five seven zero. It is even and uses every wheel correctly. But it lies below two thousand six hundred. Another offer begins with zero. That is a useful four-wheel code, but its ordinary numerical value is too small. Check the range as well as the digits.",
+        "Suppose the lower stop moves down to two thousand five hundred. Everything beginning with five still works. In the branch beginning with two, the previously rejected strip two five seven zero now clears the lower stop. Only one extra strip appears. Which decision in the original list changed?"
+      ],
+      "bridge": "When the first ticket wheel shows 2, which choice is forced at the far right? Find the ticket that uses all the right digits but misses the lower stop.",
+      "sha256": "a0183a0dd004c34ad38e3e2b12248a5759e4fe08b918020c8734b0ccade97838",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s164-ticket-wheels-0ea76fe77423/"
+    },
+    "S165": {
+      "id": "S165",
+      "title": "The refill bench",
+      "seconds": 158.033333,
+      "chapters": [
+        {
+          "title": "Two labels use different wholes",
+          "start": 0.0
+        },
+        {
+          "title": "Fill the first jug",
+          "start": 19.15
+        },
+        {
+          "title": "Change the second price",
+          "start": 37.23
+        },
+        {
+          "title": "Put equal volumes on the bench",
+          "start": 55.63
+        },
+        {
+          "title": "The order must use whole bottles",
+          "start": 73.39
+        },
+        {
+          "title": "Fill the school order",
+          "start": 93.52
+        },
+        {
+          "title": "Where did forty cents come from?",
+          "start": 114.95
+        },
+        {
+          "title": "An order that exactly fits",
+          "start": 133.99
+        }
+      ],
+      "transcript": [
+        "At the soap refill bench, one offer gives extra liquid and another reduces the price. A bottle holding six hundred millilitres comes with half as much extra liquid for the same money. Another label offers one third off the usual price. Which parts of those two offers could you actually compare?",
+        "The large bottle originally contains six hundred millilitres and costs three dollars sixty. Half as much extra adds three hundred millilitres. You now get nine hundred millilitres for three dollars sixty. The extra half refers to the original liquid, and the whole price stays the same.",
+        "The small bottle normally holds four hundred millilitres for two dollars forty. One third of the price is eighty cents. The sale price is one dollar sixty. Its liquid stays at four hundred millilitres. Which offer buys more soap for each dollar? Try finding a price for one hundred millilitres.",
+        "The large bottle contains nine groups of one hundred millilitres. Divide three hundred and sixty cents by nine to get forty cents per group. The small bottle has four such groups. One hundred and sixty cents divided by four also gives forty. Their prices per equal amount match.",
+        "A school needs at least two thousand five hundred millilitres. The bench sells only whole bottles, and each order must use just one of the offers. The soap costs the same per hundred millilitres. Does that guarantee the two orders cost the same? Count the bottles before comparing the bills.",
+        "Two large bottles hold eighteen hundred millilitres, which is too little. Three hold twenty seven hundred and cost ten dollars eighty. Six small bottles hold twenty four hundred, just short of the target. Seven hold twenty eight hundred and cost eleven dollars twenty. The large-bottle order costs forty cents less.",
+        "Both orders pass the same target. The large bottles supply two hundred surplus millilitres. The small bottles supply three hundred surplus millilitres. The difference between those surpluses is one hundred millilitres, exactly forty cents of soap. The unit-price calculation and the two bills agree.",
+        "Change the order to thirty six hundred millilitres. Four large bottles fill it exactly. Nine small bottles also fill it exactly. Each bill is fourteen dollars forty. When comparing percentages, identify the quantity being changed. When comparing purchases, check what quantity the school must take home."
+      ],
+      "bridge": "Place 100 mL from each offer side by side. Why can two offers have the same price for that amount but different bills for the school’s 2500 mL order?",
+      "sha256": "3ec705519d1c9df497774ff6f525d058b3d753efaf2609b61fb128007a1347d2",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s165-refill-bench-0ea76fe77423/"
+    },
+    "S166": {
+      "id": "S166",
+      "title": "The animator’s missing frames",
+      "seconds": 155.0,
+      "chapters": [
+        {
+          "title": "Freeze the moving mark",
+          "start": 0.0
+        },
+        {
+          "title": "Count joins between drawings",
+          "start": 19.8
+        },
+        {
+          "title": "Rewind from a known position",
+          "start": 38.51
+        },
+        {
+          "title": "A reel running the other way",
+          "start": 55.31
+        },
+        {
+          "title": "Recover a descending step",
+          "start": 77.52
+        },
+        {
+          "title": "One drawing is on the wrong step",
+          "start": 96.88
+        },
+        {
+          "title": "The reel has an end",
+          "start": 115.11
+        },
+        {
+          "title": "Check distance and position",
+          "start": 133.82
+        }
+      ],
+      "transcript": [
+        "An animator draws a trolley on a transparent strip. A ruler underneath measures the position of its front wheel. Every new frame moves the wheel the same distance. Frame four shows twenty two millimetres. Frame ten shows forty six. How far does the wheel travel between two neighbouring frames?",
+        "Lay frames four through ten side by side. There are seven drawings, but six joins between them. The wheel travels forty six minus twenty two, or twenty four millimetres, across the six joins. It travels four millimetres per frame. Use a small arrow at each join to show the movements.",
+        "Wind the strip back from frame four to frame one. Three joins are crossed, so the wheel moves back twelve millimetres. It was at ten millimetres in frame one. Check by moving forwards nine joins from frame one to frame ten. Ten plus thirty six gives forty six.",
+        "A second reel has exactly ten frames. The wheel travels towards the zero end of the ruler. In frame three it is at sixty eight millimetres. In frame nine it is at twenty six. Three loose drawings show readings of fifty three, forty and five millimetres. Which could belong to this reel?",
+        "From frame three to frame nine there are six joins. Across them the reading falls by forty two millimetres. Each new frame is seven millimetres lower. Draw the following readings after sixty eight: sixty one, fifty four, forty seven, forty, thirty three and twenty six.",
+        "Fifty three cannot occur. It lies between the neighbouring readings fifty four and forty seven. Forty does occur, four joins after frame three, so it belongs to frame seven. Five looks promising because it is twenty one below twenty six. Would that put its frame inside the reel?",
+        "Twenty one is three steps of seven. Starting from frame nine, three more joins would reach frame twelve. The reel stops at frame ten, where the wheel is at nineteen millimetres. Five fits the constant step only on an imaginary extension. Forty is the only eligible loose drawing.",
+        "Use two checks on a loose drawing. First, the distance from a known mark must be a whole number of steps. Then its frame number must actually exist. Turn the reel round and the sign of each step changes. The number of joins between the two labelled drawings stays the same."
+      ],
+      "bridge": "When the animator measures from frame 4 to frame 10, count the joins between those drawings. On the second reel, can a reading follow the seven-millimetre step and still lie beyond the last frame?",
+      "sha256": "47855288c6ad5841a58a4eabafa130e073145af9a3ba0cf79083bbd16a51918f",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s166-animator-frames-0ea76fe77423/"
+    },
+    "S167": {
+      "id": "S167",
+      "title": "The cabinet of four keepsakes",
+      "seconds": 150.033333,
+      "chapters": [
+        {
+          "title": "Read down the cabinet",
+          "start": 0.0
+        },
+        {
+          "title": "Hang the three clues",
+          "start": 19.64
+        },
+        {
+          "title": "Start with just two cases",
+          "start": 39.45
+        },
+        {
+          "title": "Test the spaces left behind",
+          "start": 55.77
+        },
+        {
+          "title": "Move the shell to the bottom",
+          "start": 72.09
+        },
+        {
+          "title": "Fit the two-drawer pair",
+          "start": 88.73
+        },
+        {
+          "title": "Separate existence from uniqueness",
+          "start": 105.69
+        },
+        {
+          "title": "Loosen one word",
+          "start": 125.05
+        }
+      ],
+      "transcript": [
+        "A curator numbers four drawers from top to bottom. A clue says one keepsake lies immediately below another. Put your finger on drawer two. The drawer immediately below is three. A clue saying only below would also allow drawer four. Sketch the drawers so that the direction stays clear.",
+        "The cabinet holds a shell, a moon, a leaf and a star, one per drawer. The shell is in an even numbered drawer. The star is immediately below the leaf. The moon is never next to the shell. Can you reconstruct the cabinet without trying all twenty four orders?",
+        "The shell can occupy only drawer two or drawer four. Try drawer two first. Draw a mark beside its two neighbours, drawers one and three. The moon cannot use either of them. With the shell already in two, the moon would have to occupy drawer four.",
+        "With the shell in two and the moon in four, drawers one and three remain for the leaf and star. Those drawers do not touch. The star cannot be immediately below the leaf. That rejects the whole case, including both possible orders of those remaining keepsakes.",
+        "The shell must therefore be in drawer four. The moon cannot go next to it in drawer three. It might occupy drawer one or drawer two. Before choosing, look at the two spaces each choice would leave for the leaf and star. Which choice leaves a consecutive pair?",
+        "If the moon sat in drawer two, the remaining spaces would be one and three again. They cannot hold the consecutive pair. So the moon is in drawer one. Only drawers two and three remain. The leaf must be in two and the star directly below it in three.",
+        "Open the drawers from the top. Moon, leaf, star, shell. The shell is in even drawer four. The star is immediately below the leaf. The moon and shell are far apart. This proves the arrangement works. The rejected branches explain why a different cabinet cannot also obey the clues.",
+        "Suppose the curator changes immediately below to immediately beside, meaning the leaf and star occupy consecutive drawers in either order. The rejected pairs of spaces are still separated by a gap. The shell and moon stay fixed. But the leaf and star may now switch places. Two cabinets fit the changed clues."
+      ],
+      "bridge": "Try the shell in drawer 2 and move the moon as far away as the clues require. Which two drawers are left, and why do those two spaces settle the case?",
+      "sha256": "17e4a001d6d2bc2fd1a446f4fdf20bd9854b94223886f1e16169e597801520f8",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s167-keepsake-cabinet-0ea76fe77423/"
+    },
+    "S170": {
+      "id": "S170",
+      "title": "The enamel tile repair",
+      "seconds": 156.4,
+      "chapters": [
+        {
+          "title": "Two tiles for a mosaic",
+          "start": 0.0
+        },
+        {
+          "title": "Read two repair slips",
+          "start": 18.51
+        },
+        {
+          "title": "Lift off the matching tiles",
+          "start": 37.23
+        },
+        {
+          "title": "Price the remaining group",
+          "start": 56.43
+        },
+        {
+          "title": "A tray with a fixed length",
+          "start": 79.59
+        },
+        {
+          "title": "Give each term its units",
+          "start": 98.3
+        },
+        {
+          "title": "Start with eight gold tiles",
+          "start": 117.02
+        },
+        {
+          "title": "Try naming the other count",
+          "start": 137.17
+        }
+      ],
+      "transcript": [
+        "At a mosaic repair bench, every blue enamel tile has the same price. Every gold tile has a second fixed price. An invoice lists only a total in dollars. If a letter stands for a price, it must mean the price of one particular kind of tile. Let us recover both prices.",
+        "The first delivery has four blue tiles and three gold tiles. It costs fifty eight dollars. The second has seven blue tiles and three gold tiles. It costs seventy nine dollars. Lay the slips side by side. What changed in the second delivery and what stayed exactly the same?",
+        "Remove the four blue and three gold tiles that the two deliveries share. The second delivery has three extra blue tiles. Its bill is twenty one dollars higher. Three blue tiles cost twenty one dollars, so one blue tile costs seven dollars. The gold price was unnecessary for this comparison.",
+        "Return to the first delivery. Four blue tiles cost twenty eight dollars. Subtract twenty eight from fifty eight. Thirty dollars bought all three gold tiles, so one gold tile costs ten dollars. Check the second delivery: seven blue tiles cost forty nine, and the gold tiles add thirty.",
+        "A packed repair tray contains exactly eight tiles. Its total value is sixty five dollars. Both tile colours may be used. This time the prices are known and the counts are hidden. Let x be the number of blue tiles. How can we describe the number of gold tiles using the same letter?",
+        "The tray has eight spaces, so the gold count is eight minus x. Seven times x gives the dollars for the blue tiles. Ten times the quantity eight minus x gives the dollars for the gold tiles. Their sum is sixty five dollars. Every term now measures money.",
+        "Imagine at first that all eight tiles are gold. That tray would cost eighty dollars. Each exchange of one gold tile for one blue tile reduces the value by three dollars and fills the same space. To lose fifteen dollars, make five exchanges. The actual tray has five blue tiles and three gold tiles.",
+        "Instead, let y be the number of gold tiles. The blue count is eight minus y. Start with eight blue tiles worth fifty six dollars. Changing a blue tile to gold adds three dollars. Nine dollars more takes three changes. The two letters had different meanings and described the same tray."
+      ],
+      "bridge": "Compare the two repair slips. Which tiles can you lift from both? When the bench changes to an eight-space tray, explain why the gold count must be eight minus the blue count.",
+      "sha256": "ecf98bfdaf46d79e4f20beed746ca8521e5ac7cdc7c8fe5b8c5e4b4deaf4c310",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s170-enamel-tiles-383b897946ef/"
+    },
+    "S171": {
+      "id": "S171",
+      "title": "The puppet theatre curtain call",
+      "seconds": 150.3,
+      "chapters": [
+        {
+          "title": "Five marked places",
+          "start": 0.0
+        },
+        {
+          "title": "Count all the bows",
+          "start": 17.72
+        },
+        {
+          "title": "Count the forbidden ends",
+          "start": 35.64
+        },
+        {
+          "title": "Treat the bow pair as one",
+          "start": 51.48
+        },
+        {
+          "title": "Find the double crossing",
+          "start": 73.52
+        },
+        {
+          "title": "Restore one crossing",
+          "start": 91.91
+        },
+        {
+          "title": "Check from the inside",
+          "start": 109.83
+        },
+        {
+          "title": "Change the stage direction",
+          "start": 128.86
+        }
+      ],
+      "transcript": [
+        "Five different puppets line up for a curtain call. Their painted places run from one to five, from the audience’s left to its right. The owl and fox have special directions. The other three puppets are a bear, a hare and a mouse. Switching any two puppets changes the bow order.",
+        "Before the directions arrive, there are five choices for the first place, four for the second, then three, two and one. That gives one hundred and twenty orders. The director now says the owl must avoid both end places, and the fox must never stand immediately to the right of the owl.",
+        "Imagine crossing out every order that puts the owl on an end. There are two choices for its end. The other four puppets can fill their places in twenty four orders. This crosses out forty eight orders. Keep a separate pencil mark for the other forbidden pattern.",
+        "An owl followed immediately by a fox forms one ordered pair. Slide a single bracket around them. The bracket and the other three puppets give four objects to arrange, so twenty four orders contain the forbidden pair. The fox has to stand on the right. Reversing the pair does not break this direction.",
+        "Some orders receive both pencil marks. The owl must be on an end and the fox must be immediately to its right. The right end has no place to its right. Only owl first, fox second is possible. The three remaining puppets can be ordered six ways. These six orders were crossed out twice.",
+        "Start with one hundred and twenty. Subtract forty eight for the end positions and twenty four for the directed pair. Add back the six orders that received both marks. There are fifty four allowed bows. Adding back one copy of each double crossing removes exactly one extra subtraction.",
+        "Count the allowed bows directly. Choose one of the three interior places for the owl. Of the four empty places, just the one on its right is barred to the fox. The fox has three choices. The remaining puppets have six orders. Three times three times six again makes fifty four.",
+        "Change the direction so the fox may stand on neither side immediately beside the owl. The owl still has three interior choices, but each has two neighbouring places. Only two of the four empty places are allowed for the fox. Three times two times six gives thirty six bows. One word about direction changes the count."
+      ],
+      "bridge": "Read the stage from the audience’s left. Owl then fox is forbidden. Fox then owl is allowed by the neighbour rule. Which end position can break both rules at once?",
+      "sha256": "1bac2e42e0e3282c455752e8d48c3dc76f224615c5878b4099fdf221126aefd8",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s171-puppet-call-383b897946ef/"
+    },
+    "S172": {
+      "id": "S172",
+      "title": "The glassmaker’s colour order",
+      "seconds": 145.2,
+      "chapters": [
+        {
+          "title": "A strip in the mirror",
+          "start": 0.0
+        },
+        {
+          "title": "One choice per group",
+          "start": 19.61
+        },
+        {
+          "title": "Two mirrors in one window",
+          "start": 42.8
+        },
+        {
+          "title": "Find all the groups",
+          "start": 65.16
+        },
+        {
+          "title": "An exact colour order",
+          "start": 81.64
+        },
+        {
+          "title": "Spend the odd pane",
+          "start": 95.4
+        },
+        {
+          "title": "Count the two routes",
+          "start": 109.64
+        },
+        {
+          "title": "Check the actual glass",
+          "start": 126.12
+        }
+      ],
+      "transcript": [
+        "The glassmaker lays seven blank panes in one row. She can paint each pane amber or blue. The finished strip must look identical in a vertical mirror through its centre. If she paints the first pane amber, which other pane has she already decided?",
+        "Pane seven must match pane one. Two matches six, and three matches five. The middle pane stands alone. Three pairs and a single pane give four independent colour choices. If no pane is prescribed, two colours for each of four groups make sixteen strips. Fixing the first pane as amber leaves three independent choices, giving eight strips.",
+        "A new window has three rows and five columns. Now both the vertical and the horizontal centre lines must be mirrors. Imagine touching the top left pane with your brush. Follow its vertical reflection, then reflect both touched panes across the horizontal line. How many corners share one colour choice?",
+        "The four corners move together. The top and bottom panes just inside those corners form a second group of four. On the middle row there are two reflected pairs. The top and bottom panes of the middle column make a third pair. Only the very centre stands alone.",
+        "The customer wants exactly five amber panes. Every other pane must be blue. Both mirrors still apply. Can the glassmaker leave the centre blue? Use the group sizes before trying any coloured drawings.",
+        "Every group except the centre has an even number of panes. Five is odd, so the centre must be amber. Four amber panes remain to place. She can colour one four pane group, or she can colour two separate pairs.",
+        "There are two choices for the single group of four. For the pair route there are three pairs available. Choose the one pair that stays blue. That gives three choices. A four pane group and two pairs cannot describe the same window. Two plus three gives five orders.",
+        "A legal order covers five amber panes and survives both reflections. Count a group once even if several reflections lead to its panes. With an exact colour total, add the sizes of the selected groups before counting the drawings."
+      ],
+      "bridge": "In the three-by-five window, why does an order for five amber panes force the centre to be amber? Find two different ways the remaining four panes can be grouped.",
+      "sha256": "86fb1d42f330ecb7d1d9e12a4a2dfb69374c5f860e8eef8633460380f821bd70",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s172-glass-order-20261125-012dd82ec740/"
+    },
+    "S173": {
+      "id": "S173",
+      "title": "The winch operator’s log",
+      "seconds": 146.633333,
+      "chapters": [
+        {
+          "title": "The winch clock",
+          "start": 0.0
+        },
+        {
+          "title": "Level each interval",
+          "start": 18.97
+        },
+        {
+          "title": "The largest lift",
+          "start": 36.4
+        },
+        {
+          "title": "Compare the climbs",
+          "start": 53.81
+        },
+        {
+          "title": "A level line and a drop",
+          "start": 69.65
+        },
+        {
+          "title": "Keep the direction",
+          "start": 86.13
+        },
+        {
+          "title": "Two averages for one log",
+          "start": 105.64
+        },
+        {
+          "title": "Read the question first",
+          "start": 126.12
+        }
+      ],
+      "transcript": [
+        "A winch lifts a marked load. At zero seconds the load hangs two metres above the floor. At three seconds it hangs fourteen metres up. What changed during those three seconds? A height reading contains the starting height as well as any rise.",
+        "The load rose twelve metres in three seconds, or four metres per second. The operator draws straight segments between log entries because the winch moves steadily within each recorded interval. A segment rising four metres in one second would have the same slope.",
+        "At nine seconds the height reaches thirty two metres. That second rise is eighteen metres, larger than the first rise of twelve. Did the winch climb faster? Mark the duration of each climb on the time axis before answering.",
+        "The first climb covers twelve metres in three seconds, giving four metres per second. The next covers eighteen metres in six seconds, giving three metres per second. The longer climb gained more height at the lower rate. The first climb was faster.",
+        "The load stays at thirty two metres until eleven seconds. Then it descends to twelve metres at fifteen seconds. Which interval gives the greatest speed, including downward travel? Which gives the greatest upward rate? Those questions use direction differently.",
+        "The level part has rate zero. The last part changes by twelve minus thirty two, or negative twenty metres, in four seconds. Its signed rate is negative five metres per second. Its speed is five. The descent is the fastest motion, while the first climb still has the greatest upward rate.",
+        "Across all fifteen seconds, the ending height is ten metres above the starting height. That gives an average upward change of two thirds of a metre per second. For average speed count every metre travelled. Twelve up, eighteen up and twenty down make fifty metres travelled. Include the two waiting seconds.",
+        "Fifty metres divided by fifteen seconds gives an average speed of three and one third metres per second. Net height change and total travel use different numerators. A flat stretch adds nothing to the distance, but it still adds time."
+      ],
+      "bridge": "The winch’s last segment slopes downward. Which interval is fastest when direction is ignored, and which is fastest upward? Keep the two waiting seconds when you average the whole log.",
+      "sha256": "839323182f0ec6589f11cc13c3c74a96cbc912304d942b607d6252ee5c973c11",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s173-winch-log-20261125-012dd82ec740/"
+    },
+    "S174": {
+      "id": "S174",
+      "title": "The ribbon cupboard",
+      "seconds": 144.9,
+      "chapters": [
+        {
+          "title": "The cut end",
+          "start": 0.0
+        },
+        {
+          "title": "Restore a whole roll",
+          "start": 18.17
+        },
+        {
+          "title": "Three entries in the stock book",
+          "start": 33.37
+        },
+        {
+          "title": "Walk back to the delivery",
+          "start": 50.14
+        },
+        {
+          "title": "Undo the first cut",
+          "start": 67.74
+        },
+        {
+          "title": "The moved delivery slip",
+          "start": 85.82
+        },
+        {
+          "title": "Same ending, another start",
+          "start": 104.37
+        },
+        {
+          "title": "Check both stock books",
+          "start": 121.97
+        }
+      ],
+      "transcript": [
+        "A shop cuts away one quarter of a ribbon roll. The three equal quarters still in the cupboard measure twenty one metres together. If you put the cut quarter back, how long was the whole roll? Keep one box for each equal quarter.",
+        "Three boxes measure twenty one metres. One box measures seven. Four boxes measure twenty eight. The piece cut off was one quarter of the original roll. Adding one quarter of the surviving twenty one metres would use the wrong whole.",
+        "On another day the shop keeps three quarters of its starting ribbon, adds six metres from a delivery, then keeps two thirds of that new stock. The final shelf holds twenty two metres. How much ribbon was on the shelf before the first cut?",
+        "The final twenty two metres fill two of three equal boxes. Each box holds eleven metres. Before that last cut the shelf therefore held thirty three metres. The six metre delivery is already in that thirty three. Reverse that fixed addition before rebuilding the first roll.",
+        "Take away the six delivered metres. Twenty seven metres remain from the first cut. They filled three of four old quarters, so one old quarter was nine metres. Four quarters were thirty six metres. Check forwards: twenty seven, then thirty three, then twenty two.",
+        "A second stock book ends at the same twenty two metres. Its delivery slip comes first. It adds six metres before either cut, then keeps three quarters and finally two thirds. Should the reconstructed starting stock still be thirty six metres? Trace where the six belongs.",
+        "As before, undo the last cut to get thirty three metres. This time those thirty three metres are three quarters of the stock after delivery. Four equal quarters made forty four metres. Remove the six metre delivery last. The original shelf held thirty eight metres.",
+        "For the second book, thirty eight plus six is forty four. Three quarters leaves thirty three, and two thirds leaves twenty two. The first book began at thirty six and ended at the same amount. Write each fixed delivery at its own moment and label the whole for every fractional cut."
+      ],
+      "bridge": "The stock books end with the same twenty-two metres. At which point do you subtract the delivery when it came before both cuts, and when it came between them?",
+      "sha256": "05fd0455c4fef132a55d3120af54625b2695f05b9bdc0fcc319e4e26c9f630ea",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s174-ribbon-books-20261125-012dd82ec740/"
+    },
+    "S177": {
+      "id": "S177",
+      "title": "The wildlife photographer’s crop",
+      "seconds": 161.033333,
+      "chapters": [
+        {
+          "title": "Slide the viewfinder",
+          "start": 0.0
+        },
+        {
+          "title": "Count the corner marks",
+          "start": 19.48
+        },
+        {
+          "title": "Print one animal",
+          "start": 44.11
+        },
+        {
+          "title": "Put the seal in the window",
+          "start": 65.35
+        },
+        {
+          "title": "Let the ray into the frame",
+          "start": 81.99
+        },
+        {
+          "title": "Why subtract four twice?",
+          "start": 100.87
+        },
+        {
+          "title": "The empty photograph",
+          "start": 121.82
+        },
+        {
+          "title": "Move the camera, keep the corner map",
+          "start": 142.94
+        }
+      ],
+      "transcript": [
+        "A wildlife photographer is choosing part of a contact sheet to print. Every crop follows the grid lines. A strip has six squares. Put a three-square window over the first three. Slide it right by one square until the window can go no farther. Its left edge has four starting places.",
+        "The full contact sheet has eight columns and five rows. Keep the camera window four columns wide and three rows tall. With its top edge in the first row, there are five possible left edges. With its left edge in the first column, there are three possible top edges. Mark the top left corner of each legal crop. Five columns of three marks give fifteen crops.",
+        "There is a seal in column three, row two, and a ray in column five, row three. Count the crops with exactly one animal. Keep the window the same way up. On a second, smaller diagram, a dot now means a possible starting corner, not an animal or a cell in the photograph.",
+        "For the seal to appear, start the window in column one, two or three. Start its top in row one or two. A start in column four is already to the right of the seal. Three possible columns times two rows give six corners. Colour those marks copper.",
+        "The ray is in column five. A window starting in column one ends at four, so it misses the ray. Columns two, three, four and five all work. All three starting rows reach row three. Colour these twelve possible corners blue. Keep the copper marks visible.",
+        "Four corners carry both marks. They start in column two or three, and in row one or two. Adding six and twelve counts each of these four twice, but the photographer needs them zero times. Subtract four twice. Ten crops show exactly one animal. You can see two copper-only marks and eight blue-only marks.",
+        "Change the commission. The photographer now wants a crop with neither animal. Begin with all fifteen possible corners. Ten show exactly one animal and four show both. That leaves one empty crop. Follow its corner back to the sheet: it starts in column one, row three. Can you see how its edge misses each animal?",
+        "If the customer turns the print upright, the window becomes three columns wide and four rows tall. Rebuild the corner map. There are now six possible starting columns and two starting rows, giving twelve crops before checking the animals. Treat every allowed orientation as its own map."
+      ],
+      "bridge": "Watch the two marked animals. What does a point on the smaller map stand for, and why do four points have two colours?",
+      "sha256": "33111c680570bfae20401d9a0f9ad605f3038e4ca5e003009d260847967046b7",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s177-wildlife-contact-sheet-20261125-6a1059d44c70/"
+    },
+    "S178": {
+      "id": "S178",
+      "title": "Antenna gauges in the restoration lab",
+      "seconds": 161.8,
+      "chapters": [
+        {
+          "title": "Gauges that fit end to end",
+          "start": 0.0
+        },
+        {
+          "title": "Start at the short end",
+          "start": 20.44
+        },
+        {
+          "title": "The entry that has no twin",
+          "start": 38.2
+        },
+        {
+          "title": "Close the middle drawer once",
+          "start": 59.29
+        },
+        {
+          "title": "Identify the unlabelled antenna",
+          "start": 75.77
+        },
+        {
+          "title": "Three lengths force a prime square",
+          "start": 96.7
+        },
+        {
+          "title": "Test the museum inventory",
+          "start": 117.17
+        },
+        {
+          "title": "Would a square label be enough?",
+          "start": 141.16
+        }
+      ],
+      "transcript": [
+        "A radio museum has a straight antenna rod twelve centimetres long. The restorer places equal whole-centimetre gauges end to end along it, with no gap or overhang. Gauges of length three fit four times. Turn that statement around: length four fits three times. The two lengths are partners.",
+        "Which gauge lengths fit a thirty-centimetre rod? Pair one with thirty, two with fifteen, three with ten, and five with six. Four leaves a gap. Once the smaller trial length has passed the square root of thirty, every pair you can reach has already appeared in the other order.",
+        "The next rod is thirty six centimetres long. Keep a register of the gauge lengths, one entry per length. One pairs with thirty six, two with eighteen, three with twelve, four with nine, and six with six. How many distinct lengths belong in that register?",
+        "The four unequal pairs give eight lengths. Six is its own partner, so it gives just one more. There are nine lengths. See the gap between the two moving pointers close on a single drawer. An odd number of positive divisors tells you the rod length is a perfect square.",
+        "One antenna has lost its label. Its length is a whole number of centimetres between one hundred and two hundred. Exactly three whole-centimetre gauge lengths fit. The middle gauge length has two digits with a digit sum of four. Can you recover the rod length and prove that every clue fits?",
+        "Length one and the full rod always fit. With only a single entry between them, its partner must be itself. Call the middle length p. The rod is p times p. If p had a smaller divisor greater than one, that smaller gauge would also fit the rod: a fourth entry. So p must be prime.",
+        "The possible middle lengths are eleven, twelve, thirteen and fourteen. Ten squared is one hundred; fifteen squared is already two hundred and twenty five. Only thirteen has digit sum four, and thirteen is prime. Thirteen squared is one hundred and sixty nine. Its three gauge lengths are one, thirteen, and one hundred and sixty nine.",
+        "A second restorer suggests fourteen squared, because every square has an unpaired divisor. Test a two-centimetre gauge: it fits one hundred and ninety six. So do seven and fourteen. That rod has more than three entries. The single middle drawer explains the odd count. A prime middle drawer explains exactly three."
+      ],
+      "bridge": "Watch the two gauge drawers meet in the centre. Why does a prime middle gauge make the inventory stop at three lengths?",
+      "sha256": "1fe0094eebef64ddf80d9dcf1b7c87c95465b670f766dbc38f0593c86a0f21ac",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s178-antenna-gauges-20261125-6a1059d44c70/"
+    },
+    "S190": {
+      "id": "S190",
+      "title": "The surveyor’s turning wheel",
+      "seconds": 140.233333,
+      "chapters": [
+        {
+          "title": "Mark the old heading",
+          "start": 0.0
+        },
+        {
+          "title": "The two angles at a corner",
+          "start": 17.85
+        },
+        {
+          "title": "Around the bandstand",
+          "start": 34.8
+        },
+        {
+          "title": "One full turn",
+          "start": 53.17
+        },
+        {
+          "title": "The indented yard",
+          "start": 71.08
+        },
+        {
+          "title": "One turn goes back",
+          "start": 86.44
+        },
+        {
+          "title": "Which angle is inside?",
+          "start": 102.28
+        },
+        {
+          "title": "Keep two separate records",
+          "start": 117.64
+        }
+      ],
+      "transcript": [
+        "The surveyor wheels a measuring trolley straight along a wall. At the corner she steers sixty five degrees to her right. Before moving the old arrow, extend the incoming track past the corner. Which two arrows show her turn?",
+        "Her turn runs from the forward extension to the new track. That angle is sixty five degrees. The interior angle uses the wall she came along, pointing back from the corner. The adjacent angles fill a straight line, so the inside angle is one hundred and fifteen degrees.",
+        "A second path follows a regular bandstand. Each interior angle is one hundred and thirty five degrees. The trolley turns the same amount at every corner. How many corners take it once around? Start by finding one change of heading.",
+        "One hundred and eighty minus one hundred and thirty five gives a forty five degree turn. Eight right turns of forty five degrees add to three hundred and sixty. Eight corners take the trolley once around the bandstand. The sum uses heading changes, not the larger angles inside.",
+        "The next path follows an L shaped yard. Start along the long top edge. Keep the yard on your right. At most corners the trolley turns right. At the inward notch it must turn left. Count the changes while walking the entire outline.",
+        "Five right turns add five quarter turns. The left turn at the notch removes one quarter turn. The net result is four right quarter turns, one complete rotation. Counting every corner as a right turn would give the wrong change of heading.",
+        "At the notch the trolley wheels through a left turn of ninety degrees. The interior of the yard fills the large angle on the right of the path. A full turn less the small ninety degree opening gives an interior angle of two hundred and seventy degrees.",
+        "The five ordinary corners have interior angles of ninety degrees. The notch contributes two hundred and seventy. Together the interior angles total seven hundred and twenty degrees. The signed changes of heading still total three hundred and sixty. Label which quantity you are adding."
+      ],
+      "bridge": "Trace the L-shaped yard in the direction of travel. What sign belongs to the change of heading at its notch, and which part of the full circle lies inside there?",
+      "sha256": "ceb5e6828c66553fb08b9a494b1875911e2e5b4560d81bf50b3bb52a58417531",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s190-survey-wheel-20261125-5052d20dd479/"
+    },
+    "S191": {
+      "id": "S191",
+      "title": "The seed tray ledger",
+      "seconds": 140.266667,
+      "chapters": [
+        {
+          "title": "A pod that holds nothing",
+          "start": 0.0
+        },
+        {
+          "title": "Make every copy visible",
+          "start": 18.33
+        },
+        {
+          "title": "What the row label misses",
+          "start": 36.41
+        },
+        {
+          "title": "Give the pod its vote",
+          "start": 53.18
+        },
+        {
+          "title": "The missing frequency",
+          "start": 68.54
+        },
+        {
+          "title": "Measure a shortfall",
+          "start": 85.18
+        },
+        {
+          "title": "Balance the surplus",
+          "start": 101.98
+        },
+        {
+          "title": "Check the ledger",
+          "start": 119.1
+        }
+      ],
+      "transcript": [
+        "At the seed bank, one pod is empty, three pods hold two seeds apiece and two pods hold five apiece. An empty pod gets its own row in the ledger. Does it contribute to the number of seeds, the number of pods, or both?",
+        "The empty pod adds zero seeds and one pod. Three copies of two contribute six seeds. Two copies of five contribute ten. There are sixteen seeds shared across six pods. The mean is sixteen divided by six, or two and two thirds seeds per pod.",
+        "Suppose you average the three printed row labels, zero, two and five. Their sum is seven and you divide by three. Which sample could that describe? Compare those three equal weights with the actual numbers of pods.",
+        "Averaging the labels would describe one pod of each kind. Our trays contain one, three and two. Write the frequency beside each value. Add the numbers of pods for the denominator, and add the products of value and frequency for the numerator.",
+        "A fresh tray has one empty pod, five pods with two seeds each, and some pods with five seeds each. The mean is exactly two and a half seeds per pod. The count of five seed pods is smudged. Can you recover it without guessing possible tray sizes?",
+        "Compare each observed pod with the mean of two and a half. The empty pod is short by two and a half seeds. Each two seed pod is short by half a seed. The five together are short by another two and a half. The combined shortfall is five seeds.",
+        "A five seed pod contributes two and a half seeds above the mean. Two such pods balance the five seed shortfall. The missing frequency is two. Verify the ordinary way: one plus five plus two makes eight pods, and their seed total is twenty.",
+        "Twenty divided by eight is two and a half. The fractional mean describes an equal share. Individual pods can still contain whole seeds. A zero reading adds one observation, and a missing frequency tells you how many copies of one reading to restore."
+      ],
+      "bridge": "Put the empty pod in the count of observations. In the tray with a missing frequency, how much surplus does one five-seed pod contribute above the required mean?",
+      "sha256": "36de419085b1b9ef2cb8fe86abb0dc87527011a158f439c8616148a9b129965d",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s191-seed-ledger-20261125-5052d20dd479/"
+    },
+    "S193": {
+      "id": "S193",
+      "title": "The parcel scale",
+      "seconds": 146.8,
+      "chapters": [
+        {
+          "title": "An extra foam pad",
+          "start": 0.0
+        },
+        {
+          "title": "Lift off matching objects",
+          "start": 19.13
+        },
+        {
+          "title": "A different pair of loads",
+          "start": 35.61
+        },
+        {
+          "title": "A swap has a price",
+          "start": 58.61
+        },
+        {
+          "title": "Trade tins for discs",
+          "start": 74.77
+        },
+        {
+          "title": "Recover one mass",
+          "start": 91.73
+        },
+        {
+          "title": "Run the scales again",
+          "start": 107.41
+        },
+        {
+          "title": "Name the leftover objects",
+          "start": 124.53
+        }
+      ],
+      "transcript": [
+        "Two identical empty carriers arrive at the parcel scale. A carrier with two foam pads weighs five hundred and twenty grams. A carrier with one matching pad weighs four hundred and ten grams. Which objects match exactly across the two weighings?",
+        "Remove one carrier and one pad from each side of the comparison. The heavier load has one extra pad. The difference is one hundred and ten grams, so that is the mass of a pad. The carrier alone weighs three hundred grams. Check both original loads.",
+        "Now weigh tins and metal discs on the empty scale, with no carrier. Two tins and three discs weigh four hundred and seventy grams. Three tins and two discs weigh five hundred and thirty grams. The heavier load has the same total number of objects. What does the sixty gram difference actually measure?",
+        "Cross out two tins and two discs from each load. One disc is left in the lighter load and one tin in the heavier load. The sixty gram difference says that a tin weighs sixty grams more than a disc. It cannot tell you the mass of either object on its own.",
+        "Return to the lighter load of two tins and three discs. Imagine replacing each tin by one disc plus its sixty gram excess. You now have five identical discs and two excess weights. How much of the original four hundred and seventy grams belongs to the five discs?",
+        "Two excess weights make one hundred and twenty grams. The discs therefore weigh three hundred and fifty grams altogether. Divide by five. One disc weighs seventy grams. Add the sixty gram excess to find the tin: one hundred and thirty grams.",
+        "Check the lighter load. Two times one hundred and thirty, plus three times seventy, makes four hundred and seventy. For the heavier one, three tins weigh three hundred and ninety. Two discs add one hundred and forty. The total is five hundred and thirty.",
+        "Subtracting loads compares whatever is left after every exact match has gone. With the foam pads only one object remained. With the tins and discs an object remained on both sides. That second difference described a swap. Use an original load to recover an individual mass."
+      ],
+      "bridge": "When the two parcel loads both contain five objects, what stays on each scale after you cancel every exact match? Use the remaining swap to reconstruct a single mass.",
+      "sha256": "ae2376762101eaecb975756a93fd861acba74c06b5a7da381529bc6ac3d4afb9",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s193-parcel-scale-20261125-5052d20dd479/"
+    },
+    "S194": {
+      "id": "S194",
+      "title": "The soundcheck roster",
+      "seconds": 136.266667,
+      "chapters": [
+        {
+          "title": "One trio, three pairs",
+          "start": 0.0
+        },
+        {
+          "title": "List each pair once",
+          "start": 18.01
+        },
+        {
+          "title": "Fix the pair first",
+          "start": 33.37
+        },
+        {
+          "title": "Which number repeats?",
+          "start": 50.94
+        },
+        {
+          "title": "Audit a six singer roster",
+          "start": 66.14
+        },
+        {
+          "title": "Start with all pairs",
+          "start": 81.82
+        },
+        {
+          "title": "Count inside the rehearsals",
+          "start": 97.02
+        },
+        {
+          "title": "Read the units",
+          "start": 113.18
+        }
+      ],
+      "transcript": [
+        "Ada, Ben and Cora share one soundcheck. During the trio, each singer hears each of the other two. The director counts unordered pairs of singers who rehearse together. How many different pairs occur during this one rehearsal?",
+        "The pairs are Ada with Ben, Ada with Cora, and Ben with Cora. Each singer could name two partners, making six personal reports. Each pair is reported by its two members. Dividing six by two gives three pairs.",
+        "Five singers join a festival. The organiser schedules every possible trio once. How many of those trios contain Ada and Ben together? Keep those two places fixed. The third place can go to any of the other three singers.",
+        "The pair Ada and Ben appears in three different trios. The same count applies to any chosen pair among five singers. Changing the third singer changes the trio, but the fixed pair still counts as just one distinct pair.",
+        "In another choir there are six singers. Every soundcheck has three singers. The director has arranged that every unordered pair will share exactly two soundchecks. How many soundchecks must be on the roster? Count appearances of pairs in two ways.",
+        "Each of six singers can name five partners. Thirty personal reports count each pair twice, so there are fifteen distinct pairs. Each pair appears at two soundchecks. That makes thirty pair appearances across the whole roster.",
+        "One trio produces three pair appearances. The roster therefore needs thirty divided by three, or ten soundchecks. Look up Ada and Ben on this completed roster. They appear with Fay once and with Dan once, just as the director required.",
+        "Six musicians, fifteen different pairs, thirty pair appearances and ten soundchecks describe the same plan. The factor of two came from the repeats required for each pair. The division by three came from the three pairs inside one trio. Write those units beside the numbers."
+      ],
+      "bridge": "On the ten-card roster, how many times does the pair Ada and Ben appear? Decide when your unit is a pair, an appearance of a pair, or a whole soundcheck.",
+      "sha256": "8b8f9dd9189fcb056f47f2fab004f6afc30adf50f0ac0ba13f80e622fb499855",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s194-soundcheck-roster-20261125-5052d20dd479/"
     }
   }
 }

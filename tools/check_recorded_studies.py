@@ -64,7 +64,7 @@ async def check_course_players(browser, site, lesson, guide, release):
         await context.close()
 
 
-async def run(site, engine):
+async def run(site, engine, shard=None):
     catalogue = json.loads((ROOT / 'data/recorded-studies.json').read_text())
     async with async_playwright() as playwright:
         browser = await (playwright.webkit.launch() if engine == 'webkit'
@@ -82,6 +82,8 @@ async def run(site, engine):
                 await expect(page.locator(f'li[data-intro-slot="{slot}"] a')).to_contain_text(guide['title'])
 
             for index, (lesson, guide) in enumerate(catalogue['lessons'].items()):
+                if shard is not None and index % 2 != shard:
+                    continue
                 slot = int(lesson[1:])
                 await page.goto(site + f'watch-lesson-intro.html?slot={slot}', wait_until='domcontentloaded')
                 await expect(page.locator('#introTitle')).to_have_text(guide['title'])
@@ -111,7 +113,7 @@ async def run(site, engine):
                 assert width <= 1, (lesson, width)
                 await check_course_players(browser, site, lesson, guide, release)
                 print(lesson, engine, 'played and sought to', guide['chapters'][chapter]['title'], flush=True)
-                await page.set_viewport_size({'width': 844, 'height': 390} if index % 2 == 0
+                await page.set_viewport_size({'width': 844, 'height': 390} if (index if shard is None else index // 2) % 2 == 0
                                              else {'width': 390, 'height': 844})
         finally:
             await browser.close()
@@ -121,5 +123,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--site', default='http://127.0.0.1:8765/')
     parser.add_argument('--engine', choices=['chromium', 'webkit'], required=True)
+    parser.add_argument('--shard', type=int, choices=[0, 1], help='Run one of two alternating groups of films')
     args = parser.parse_args()
-    asyncio.run(run(args.site.rstrip('/') + '/', args.engine))
+    asyncio.run(run(args.site.rstrip('/') + '/', args.engine, args.shard))

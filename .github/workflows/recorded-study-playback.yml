@@ -14,6 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         engine: [chromium, webkit]
+        shard: [0, 1]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,17 +24,19 @@ jobs:
       - if: matrix.engine == 'webkit'
         run: python -m playwright install --with-deps webkit
       - name: Check published, pending and unavailable lesson routes
+        if: matrix.shard == 0
         run: python tools/check_public_catalogue.py --engine "${{ matrix.engine }}"
       - name: Play and seek every published study at phone width
         env:
+          SHARD: ${{ matrix.shard }}
           ENGINE: ${{ matrix.engine }}
           EVENT: ${{ github.event_name }}
         run: |
           if [[ "$EVENT" == workflow_dispatch ]]; then
-            python tools/check_recorded_studies.py --engine "$ENGINE" --site 'https://simonrj.github.io/-summit-one-narrator/'
+            python tools/check_recorded_studies.py --shard "$SHARD" --engine "$ENGINE" --site 'https://simonrj.github.io/-summit-one-narrator/'
           else
             python -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/course.log" 2>&1 &
             server_pid=$!
             trap 'kill "$server_pid"' EXIT
-            python tools/check_recorded_studies.py --engine "$ENGINE"
+            python tools/check_recorded_studies.py --shard "$SHARD" --engine "$ENGINE"
           fi
