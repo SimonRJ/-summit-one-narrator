@@ -300,6 +300,18 @@
         162
       ],
       "maths": "Three roofs in a triangle have six entrance signs but three bridges. Degrees 3, 2, 2 and 1 sum to 8 ends, so there are 4 bridges. Eight bridges on six roofs have 16 ends; four degree-2 roofs and one degree-3 roof account for 11, so the final roof has degree 5 and, in a simple graph, reaches every other roof. Adding one garden-to-mainland bridge gives 17 garden reports plus the missing mainland end, hence (17 + 1) ÷ 2 = 9 bridges. All four routed questions were independently checked: 9 bridges, 21 races, 4 ends and 4 pupils."
+    },
+    "S163": {
+      "title": "Tomography of a cube sculpture",
+      "release": "cube-scanner-20261125-0975227ec8d1",
+      "renderRun": 45493131971,
+      "routeCommit": "d8677ca5fc2051e4caebf279c64d28cef0af7aeb",
+      "pagesWorkflow": 46420438209,
+      "sha256": "4f65d66b44087311accf77594f6fb53b18c1c067a5c9e705a401676f387c0384",
+      "lessonSlots": [
+        163
+      ],
+      "maths": "The one-cube and three-cube stacks contain 2 + 1 + 1 = 4 cubes when read as horizontal scans. A 14-cube sculpture with known layer counts 6, 3 and 1 must have 14 − (6 + 3 + 1) = 4 marks on layer 2. Consecutive layer counts 6, 4, 3 and 1 give exact-height counts 2, 1, 2 and 1, whose cube total is 2 × 1 + 1 × 2 + 2 × 3 + 1 × 4 = 14. A two-position layer cannot support the three distinct positions directly above it. All four routed questions were independently checked: 3 occupied positions, 6 cubes above water, height 7 and 3 × (1 + 2 + ⋯ + 7) = 84 cubes."
     }
   }
 }

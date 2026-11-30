@@ -1,0 +1,101 @@
+{
+  "lesson": "S163",
+  "review_date_perth": "2026-11-30",
+  "source_release": "https://github.com/SimonRJ/-summit-one-narrator/releases/tag/cube-scanner-20261125-0975227ec8d1",
+  "source_workflow": "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/45493131971",
+  "source_commit": "0975227ec8d179e02970ef759a4f66ad210cf599",
+  "delivered_movie_sha256": "4f65d66b44087311accf77594f6fb53b18c1c067a5c9e705a401676f387c0384",
+  "duration_seconds": 146.166667,
+  "render_qa": {
+    "decoded_reference_comparisons": 147,
+    "picture_comparison_period_seconds": 1,
+    "maximum_picture_mean_channel_error_0_to_255": 1.847,
+    "maximum_caption_region_mean_channel_error_0_to_255": 2.126,
+    "minimum_source_audio_correlation_per_scene": 0.99971,
+    "recorded_scenes_checked": 8,
+    "timed_caption_phrases": 52,
+    "spoken_words": 365,
+    "source_word_alignment_percent": 99.61
+  },
+  "visual_review": "The actual live film was reviewed chapter by chapter and as a 5-second contact sheet. Distinct diagrams show the initial 1-and-3 stack model, three horizontal sheets, four-layer scan reconstruction, a six-stack solid, exact-height highlights, the invalid 2-below-3 scan and the two recap operations. No repeated template, static mismatch or caption overlap remains.",
+  "maths": "The scan totals and support constraints are correct: 2 + 1 + 1 = 4; 14 − (6 + 3 + 1) = 4; layer counts 6, 4, 3, 1 imply exact-height counts 2, 1, 2, 1 and total 14; a two-position lower layer cannot support three distinct positions above. The four routed answers are 3, 6, 7 and 84.",
+  "candidate_routes": {
+    "ipad-landscape": {
+      "engine": "webkit",
+      "viewport": {
+        "width": 1080,
+        "height": 810
+      },
+      "chapters": 8,
+      "normal_speed_unmuted_to_ended": false,
+      "immutable_replay": true,
+      "worked_example": {
+        "chapter": "Could a smudged scan be right?",
+        "decoded_media_time": 122.433333
+      }
+    },
+    "ipad-portrait": {
+      "engine": "webkit",
+      "viewport": {
+        "width": 810,
+        "height": 1080
+      },
+      "chapters": 8,
+      "normal_speed_unmuted_to_ended": false,
+      "immutable_replay": true,
+      "worked_example": {
+        "chapter": "Could a smudged scan be right?",
+        "decoded_media_time": 122.433333
+      }
+    },
+    "iphone-landscape": {
+      "engine": "webkit",
+      "viewport": {
+        "width": 664,
+        "height": 390
+      },
+      "chapters": 8,
+      "normal_speed_unmuted_to_ended": false,
+      "immutable_replay": true,
+      "worked_example": {
+        "chapter": "Could a smudged scan be right?",
+        "decoded_media_time": 122.433333
+      }
+    },
+    "iphone-portrait": {
+      "engine": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 664
+      },
+      "chapters": 8,
+      "normal_speed_unmuted_to_ended": true,
+      "immutable_replay": true,
+      "worked_example": {
+        "chapter": "Could a smudged scan be right?",
+        "decoded_media_time": 122.433333
+      }
+    },
+    "pc": {
+      "engine": "chromium",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "chapters": 8,
+      "normal_speed_unmuted_to_ended": false,
+      "immutable_replay": true,
+      "worked_example": {
+        "chapter": "Could a smudged scan be right?",
+        "decoded_media_time": 122.433333
+      }
+    }
+  },
+  "route_scope": "Local HTTP candidate with isolated practice and notebook fixtures, followed by direct inspection of the identical live master on the deployed Pages watch route.",
+  "editorial_status": "Final editorial review complete. Progressive motion, stable captions, verified recorded speech, mathematics and the exact published learner/replay routes passed.",
+  "final_acceptance": {
+    "accepted_on": "2026-11-30",
+    "published_sha256": "4f65d66b44087311accf77594f6fb53b18c1c067a5c9e705a401676f387c0384",
+    "decision": "accepted"
+  }
+}
