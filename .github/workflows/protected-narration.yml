@@ -2,7 +2,7 @@ name: Record private challenge narration
 on:
   push:
     branches: [main]
-    paths: ['production/private-narration-request.json']
+    paths: ['production/private-narration-request.json', 'postproduction/private_narration_queue.py']
   workflow_dispatch:
     inputs:
       batch:

@@ -16,8 +16,10 @@ REFERENCE = '0f3304a393ee504e9fa22537267ac03f150569a5fab0859616f261d009513362'
 
 
 def database(params, update=None):
-    base = os.environ['SUPABASE_URL'].rstrip('/')
-    token = os.environ['SUPABASE_SERVICE_ROLE_KEY']
+    base = (os.environ.get('SUPABASE_URL') or 'https://dyidjdagwdvsczudkryt.supabase.co').rstrip('/')
+    token = os.environ.get('SUPABASE_SERVICE_ROLE_KEY')
+    if not token:
+        raise SystemExit('Configure the GitHub Actions secret SUPABASE_SERVICE_ROLE_KEY to record private narration.')
     headers = {'apikey': token, 'Authorization': 'Bearer '+token, 'Content-Type': 'application/json'}
     if update is not None:
         headers['Prefer'] = 'return=minimal'
