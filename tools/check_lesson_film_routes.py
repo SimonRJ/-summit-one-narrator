@@ -189,7 +189,7 @@ async def verify(site, lesson, profile, digest, output):
               copy.querySelectorAll('.katex-mathml, script, style').forEach(node => node.remove());
               return copy.innerText;
             }""")
-            canonical = lambda value: re.sub(r'\\s+', '', value).replace('\\\\times', '×').lower()
+            canonical = lambda value: re.sub(r'\s+', '', value).replace('\\times', '×').lower()
             assert canonical(guide['bridge']) in canonical(actual_bridge), (guide['bridge'], actual_bridge)
             diagram = page.locator('.rwl-opening-figure')
             if await diagram.count():
