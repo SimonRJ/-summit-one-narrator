@@ -180,7 +180,17 @@ async def verify(site, lesson, profile, digest, output):
                                              timeout=(guide['seconds'] + 40) * 1000)
             await page.goto(site + f'?fixtureSlot={slot}', wait_until='domcontentloaded')
             await page.locator('#continue').click()
-            await expect(page.locator('.rwl-bridge')).to_contain_text(guide['bridge'], timeout=20000)
+            bridge = page.locator('.rwl-bridge')
+            await bridge.wait_for(timeout=20000)
+            # KaTeX exposes both MathML and visual text. Compare the visible copy after
+            # removing its hidden accessibility duplicate, then ignore typography spaces.
+            actual_bridge = await bridge.evaluate("""element => {
+              const copy = element.cloneNode(true);
+              copy.querySelectorAll('.katex-mathml, script, style').forEach(node => node.remove());
+              return copy.innerText;
+            }""")
+            canonical = lambda value: re.sub(r'\\s+', '', value).replace('\\\\times', '×').lower()
+            assert canonical(guide['bridge']) in canonical(actual_bridge), (guide['bridge'], actual_bridge)
             diagram = page.locator('.rwl-opening-figure')
             if await diagram.count():
                 await diagram.evaluate('async figure => { await figure.decode(); }')
