@@ -1923,6 +1923,73 @@
       ],
       "bridge": "The switchboard turns each complete claim into a same-type or opposite-type link. Which signal can you anchor, and does every full statement survive the final audit?",
       "sha256": "d8b266a15acd86b5008a749034b853cc1329f58b5c3aa467c497f37f8ab38c54"
+    },
+    "S101": {
+      "id": "S101",
+      "title": "The spinner table and the counter bag",
+      "seconds": 183.766667,
+      "chapters": [
+        {
+          "title": "What counts as one outcome?",
+          "start": 0
+        },
+        {
+          "title": "Start with equal chances",
+          "start": 16.44
+        },
+        {
+          "title": "Five equal sectors",
+          "start": 34.84
+        },
+        {
+          "title": "Count the two green sectors",
+          "start": 47.78
+        },
+        {
+          "title": "Two spinners, two readings",
+          "start": 59.78
+        },
+        {
+          "title": "The four pairs that sum to five",
+          "start": 77.19
+        },
+        {
+          "title": "Three draws without replacement",
+          "start": 91.11
+        },
+        {
+          "title": "Count sets of three counters",
+          "start": 108.52
+        },
+        {
+          "title": "Check all three colour orders",
+          "start": 129.16
+        },
+        {
+          "title": "After each draw",
+          "start": 148.68
+        },
+        {
+          "title": "Choose the outcomes first",
+          "start": 163.24
+        }
+      ],
+      "transcript": [
+        "Probability compares favourable outcomes with all possible outcomes when each outcome being counted is equally likely. First choose outcomes you can count fairly. With more than one draw, check whether drawing one object changes the choices on the next draw.",
+        "AMC Upper Primary practice may use spinners, dice or draws from a bag. List ordered pairs if the individual choices are independent. A Mawa style solution may ask you to justify the counting method. Explain why each choice in your denominator is equally likely.",
+        "A fair spinner has five equal sectors, two of them green. What is the probability it stops on green? Use each sector as one equally likely outcome.",
+        "There are five possible sectors, and two satisfy the condition. The probability is the green count over the whole count. As a fraction in simplest form that is two over five.",
+        "Two fair independent spinners each have equal sectors numbered one to four. What is the probability their numbers sum to five? Make a row for every number on the first spinner, and a column for every number on the second.",
+        "There are sixteen equally likely ordered pairs. In each row use a second reading of five minus the first reading, if it is present. There are four favourable pairs. Dividing by the total gives one over four.",
+        "A bag contains four red counters and three blue counters. Draw three counters at random without replacing any of them. What is the probability of getting exactly two red counters? Any order of colours is allowed.",
+        "Think of the counters as distinct. Each set of three is equally likely because each can be drawn in the same six orders. There are thirty-five sets altogether. A favourable set chooses two of the four reds and one of the three blues. There are eighteen favourable sets. The probability is eighteen over thirty-five.",
+        "Check with ordered draws. Red, red, blue has probability four over seven, times three over six, times three over five. Red, blue, red and blue, red, red have the same three factors in the numerators, just in another order. The three outcomes are distinct.",
+        "A sum of two spinners is usually not equally likely with every other sum. Count the independent pairs that produce it. Without replacement, the bag becomes smaller after each draw. Update the denominator and the count of eligible colours.",
+        "Write the event exactly, especially whether it says at least or exactly. Decide which equally likely outcomes you will count. Compare your answer with zero and one. For a difficult draw problem, check against ordered or unordered counting with the same assumptions."
+      ],
+      "bridge": "At the spinners, notice what one square of the outcome table represents. At the bag of counters, ask what replaces those squares as the equally likely outcomes.",
+      "sha256": "d17da3f241bd787e8b59b2a4101f5f528998c638ac0ffc1a1b9bb69dd3710cf2",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s101-spinner-bag-65e56acdc6f8/"
     }
   }
 }
