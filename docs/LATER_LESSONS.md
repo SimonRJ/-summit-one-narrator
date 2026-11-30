@@ -11,7 +11,7 @@ Individual written review covered S069 and S071–S074. All 25 active graded pro
 
 The 228 teaching sessions from S069 through S370 follow Read → Watch → Practise. S371 is an investigation and S372 is a mixed workshop. The [earlier lesson guide](READ_WATCH_PRACTISE.md) covers the first 55 teaching sessions.
 
-Each lesson opens with a short explanation, a worked example and a prompt about its assigned film. The 58 lessons with a published session introduction use that introduction. At the other 170 lessons, the Watch screen credits the earlier film that teaches that session’s technique. For a capstone, the film revisits the main technique and practice combines it with a second one. The final problem asks the learner to choose and apply a method in a less familiar setting.
+Each lesson opens with a short explanation, a worked example and a prompt about its assigned film. The 69 lessons with a published session introduction use that introduction. At the other 159 lessons, the Watch screen credits the earlier film that teaches that session’s technique. For a capstone, the film revisits the main technique and practice combines it with a second one. The final problem asks the learner to choose and apply a method in a less familiar setting.
 
 The continuation contains 912 new questions with hints and protected worked solutions and 362 selected challenges from the existing bank. Each new answer was independently checked. The protected grader release has fingerprint `cdef4cbe1788bea9735184f9b26c5710`.
 
@@ -70,7 +70,7 @@ The continuation contains 912 new questions with hints and protected worked solu
 | S132 | Let group sizes set their influence | [S132](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S132-Intro.mp4) · Its own introduction | Unlabelled crates | 5 |
 | S134 | Count the gaps between term numbers | [S134](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S134-Intro.mp4) · Its own introduction | Reverse the labels | 6 |
 | S135 | Treat immediate neighbours as a block | [S135](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S135-Intro.mp4) · Its own introduction | A short screening schedule | 5 |
-| S137 | A reversed digit changes its job | [S010](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S010-Intro-Illustrated.mp4) · Technique film | Two clues in the code book | 6 |
+| S137 | A reversed digit changes its job | [S010](../watch-lesson-intro.html?slot=10) · Technique film | Two clues in the code book | 6 |
 | S138 | A rate can take work away | [S106](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S106-Intro.mp4) · Technique film | Hidden leak | 5 |
 | S139 | Track the entire display | [S139](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S139-Intro.mp4) · Its own introduction | Three gears | 6 |
 | S141 | Read the scale before the height | [S104](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S104-Intro.mp4) · Technique film | The changed scale | 5 |
@@ -89,7 +89,7 @@ The continuation contains 912 new questions with hints and protected worked solu
 | S157 | Work back one move | [S052](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S052-Intro-Illustrated.mp4) · Technique film | The password strip | 5 |
 | S158 | Find a bound before testing | [S074](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S074-Intro-Illustrated.mp4) · Technique film | Check every triangle | 5 |
 | S159 | A bound needs a placement | [S159](https://simonrj.github.io/-summit-one-narrator/media/lesson-films/S159-mosaic-2ec09fe8bda4.mp4) · Dedicated film | Do not cross the seam | 6 |
-| S162 | Count the ends, then the links | [S065](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S065-Intro-Illustrated.mp4) · Technique film | The sign-up board | 6 |
+| S162 | Count the ends, then the links | [S162](https://simonrj.github.io/-summit-one-narrator/media/lesson-films/s162-603a0f842711/S162.mp4) · Its own introduction | The sign-up board | 6 |
 | S163 | Change between a plan and its layers | [S087](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S087-Intro-Illustrated.mp4) · Technique film | Solid staircase | 5 |
 | S164 | Give the front position its own rule | [S004](https://simonrj.github.io/-summit-one-narrator/media/S004-Intro.mp4) · Technique film | A zero and a boundary | 6 |
 | S165 | Choose a common basis for comparison | [S029](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S029-Intro-Illustrated.mp4) · Technique film | Buy three or buy four | 6 |
@@ -140,7 +140,7 @@ The continuation contains 912 new questions with hints and protected worked solu
 | S223 | Undo a replacement or removal | [S103](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S103-Intro.mp4) · Technique film | Swap between crews | 5 |
 | S226 | Keep all surviving arrangements | [S071](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S071-Intro-Illustrated.mp4) · Technique film | Which clue is sufficient? | 5 |
 | S227 | Split the walk at a checkpoint | [S093](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S093-Intro-Illustrated.mp4) · Technique film | An authorised river crossing | 6 |
-| S228 | Track the carry as a second clue | [S009](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S009-Intro-Illustrated.mp4) · Technique film | Leading digit forced | 6 |
+| S228 | Track the carry as a second clue | [S009](../watch-lesson-intro.html?slot=9) · Technique film | Leading digit forced | 6 |
 | S229 | Infer a worker from two teams | [S031](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S031-Intro-Illustrated.mp4) · Technique film | Minutes for the third worker | 5 |
 | S230 | Follow the position, not the label | [S107](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S107-Intro.mp4) · Technique film | A coloured exception | 6 |
 | S232 | Find the crossover between two plans | [S104](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S104-Intro.mp4) · Technique film | A capped fare | 4 |
@@ -209,7 +209,7 @@ The continuation contains 912 new questions with hints and protected worked solu
 | S314 | Use bounds to test an average | [S026](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S026-Intro-Illustrated.mp4) · Technique film | Can the average be right? | 4 |
 | S317 | Combine facts before making cases | [S071](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S071-Intro-Illustrated.mp4) · Technique film | The five speakers | 6 |
 | S318 | Block a point or a single edge? | [S093](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S093-Intro-Illustrated.mp4) · Technique film | Visit exactly one checkpoint | 6 |
-| S319 | Filter digit assignments column by column | [S010](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S010-Intro-Illustrated.mp4) · Technique film | The mirror receipt | 6 |
+| S319 | Filter digit assignments column by column | [S010](../watch-lesson-intro.html?slot=10) · Technique film | The mirror receipt | 6 |
 | S321 | Count hits in a shifted cycle | [S139](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S139-Intro.mp4) · Technique film | The joint warning | 6 |
 | S323 | Reconstruct a table from its margins | [S045](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S045-Intro-Illustrated.mp4) · Technique film | Find the row size | 4 |
 | S324 | Translate changes into an opening share | [S022](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S022-Intro-Illustrated.mp4) · Technique film | Unexpected equal shares | 5 |

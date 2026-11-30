@@ -1,0 +1,147 @@
+{
+  "checked_utc": "2026-11-30T07:45:35+00:00",
+  "film": "S009 — The carry counter",
+  "deployment": "https://simonrj.github.io/-summit-one-narrator/",
+  "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/stable-captions-20261125-2cde68c0f046/S009.mp4",
+  "sha256": "999aba1a891fffeafe82e3c3b9e537d0b261a0332d507e967a199890f0a3d123",
+  "duration_seconds": 132.433333,
+  "gallery_and_chapter_count": 7,
+  "browsers": "Playwright WebKit 26.5 phone/tablet emulation and Chromium 156 desktop on Linux. The course backend was replaced with the repository grading fixture. No real learner account involved. Service workers blocked.",
+  "checks": "Live gallery, all 7 chapter labels and jumps, exact displayed transcript, exact movie and poster URLs, 1920×1080 decode, geometry, Read/Watch bridge, worked example at inline size, correct and incorrect fixture submissions, help after a wrong answer, and immutable-notebook replay. The canonical iPhone portrait browser also completed unmuted, normal-speed playback through ended.",
+  "prior_attempts": "The initial PC startup and proxy certificate required local browser setup. Earlier concurrent browser processes crashed on iPhone portrait after its end-to-end watch and on the PC technique-consumer gallery. Each affected case passed on a fresh run with identical learner assertions. The PC consumer used a narrower CPU affinity and software decode.",
+  "profiles": [
+    {
+      "slot": 9,
+      "profile": "ipad-landscape",
+      "engine": "webkit",
+      "viewport": {
+        "width": 1080,
+        "height": 810
+      },
+      "worked_example_frame_seconds": 98.733333,
+      "unmuted_to_ended": false,
+      "active_frame_clipping_px": [
+        0,
+        0
+      ],
+      "notebook_frame_clipping_px": [
+        0,
+        0
+      ]
+    },
+    {
+      "slot": 9,
+      "profile": "ipad-portrait",
+      "engine": "webkit",
+      "viewport": {
+        "width": 810,
+        "height": 1080
+      },
+      "worked_example_frame_seconds": 98.733333,
+      "unmuted_to_ended": false,
+      "active_frame_clipping_px": [
+        0,
+        0
+      ],
+      "notebook_frame_clipping_px": [
+        0,
+        0
+      ]
+    },
+    {
+      "slot": 9,
+      "profile": "iphone-landscape",
+      "engine": "webkit",
+      "viewport": {
+        "width": 664,
+        "height": 390
+      },
+      "worked_example_frame_seconds": 98.733333,
+      "unmuted_to_ended": false,
+      "active_frame_clipping_px": [
+        0,
+        0
+      ],
+      "notebook_frame_clipping_px": [
+        0,
+        0
+      ]
+    },
+    {
+      "slot": 9,
+      "profile": "iphone-portrait",
+      "engine": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 664
+      },
+      "worked_example_frame_seconds": 98.733333,
+      "unmuted_to_ended": true,
+      "active_frame_clipping_px": [
+        0,
+        0
+      ],
+      "notebook_frame_clipping_px": [
+        0,
+        0
+      ]
+    },
+    {
+      "slot": 9,
+      "profile": "pc",
+      "engine": "chromium",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "worked_example_frame_seconds": 98.733333,
+      "unmuted_to_ended": false,
+      "active_frame_clipping_px": [
+        0,
+        0
+      ],
+      "notebook_frame_clipping_px": [
+        0,
+        0
+      ]
+    },
+    {
+      "slot": 228,
+      "profile": "ipad-portrait",
+      "engine": "webkit",
+      "viewport": {
+        "width": 810,
+        "height": 1080
+      },
+      "worked_example_frame_seconds": 98.733333,
+      "unmuted_to_ended": false,
+      "active_frame_clipping_px": [
+        0,
+        0
+      ],
+      "notebook_frame_clipping_px": [
+        0,
+        0
+      ]
+    },
+    {
+      "slot": 228,
+      "profile": "pc",
+      "engine": "chromium",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "worked_example_frame_seconds": 98.733333,
+      "unmuted_to_ended": false,
+      "active_frame_clipping_px": [
+        0,
+        0
+      ],
+      "notebook_frame_clipping_px": [
+        0,
+        0
+      ]
+    }
+  ]
+}

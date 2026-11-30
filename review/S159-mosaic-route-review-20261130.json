@@ -1,0 +1,149 @@
+{
+  "id": "S159",
+  "date": "2026-11-30",
+  "master_sha256": "2ec09fe8bda41bb94ce059c04aadcc6e8d4025db539abfec494dbf788f539007",
+  "prior_release": "mosaic-panels-20261125-6c8f88d1d66d",
+  "prior_master_sha256": "cc4e9adc6781d26a8c6e4c7ebc39e455bd05eebe30d5fc65ab6c75192ab7d411",
+  "change": "The sixth domino settles before the two remaining light cells are named. The checkerboard diagonal, domino rotation and moved chip are shown at their spoken cues. Captions use a single stable text layer.",
+  "independent_maths": "Exhaustive packings give 2 dominoes on the five-cell strip, 4 on the eight-cell ring, 6 after opposite corner chips and 7 after same-edge corner chips. The four follow-up answers are 3 trays, the centre as the only uncovered square, 14 perimeter units, and 13 × 21 = 273 tilings.",
+  "device_check": "Candidate served from a local static host. Browser device emulation, isolated correct/incorrect responses, original learner state untouched.",
+  "checker": "tools/check_lesson_film_routes.py",
+  "profiles": [
+    {
+      "profile": "ipad-landscape",
+      "engine": "webkit",
+      "viewport": {
+        "width": 1080,
+        "height": 810
+      },
+      "chapters": 8,
+      "normal_speed_unmuted_to_ended": false,
+      "immutable_replay": true,
+      "worked_example": {
+        "chapter": "Move the second chip",
+        "decoded_media_time": 120.833333
+      },
+      "active_frame_css_pixels": {
+        "width": 597.390625,
+        "height": 336.03125,
+        "horizontal": 0,
+        "vertical": 0
+      },
+      "notebook_frame_css_pixels": {
+        "width": 958,
+        "height": 381.03125,
+        "horizontal": 0,
+        "vertical": 0
+      }
+    },
+    {
+      "profile": "ipad-portrait",
+      "engine": "webkit",
+      "viewport": {
+        "width": 810,
+        "height": 1080
+      },
+      "chapters": 8,
+      "normal_speed_unmuted_to_ended": false,
+      "immutable_replay": true,
+      "worked_example": {
+        "chapter": "Move the second chip",
+        "decoded_media_time": 120.6
+      },
+      "active_frame_css_pixels": {
+        "width": 663.125,
+        "height": 373,
+        "horizontal": 0,
+        "vertical": 0
+      },
+      "notebook_frame_css_pixels": {
+        "width": 733.125,
+        "height": 665.359375,
+        "horizontal": 0,
+        "vertical": 0
+      }
+    },
+    {
+      "profile": "iphone-landscape",
+      "engine": "webkit",
+      "viewport": {
+        "width": 664,
+        "height": 390
+      },
+      "chapters": 8,
+      "normal_speed_unmuted_to_ended": false,
+      "immutable_replay": true,
+      "worked_example": {
+        "chapter": "Move the second chip",
+        "decoded_media_time": 120.566666
+      },
+      "active_frame_css_pixels": {
+        "width": 353.96875,
+        "height": 199.09375,
+        "horizontal": 0,
+        "vertical": 0
+      },
+      "notebook_frame_css_pixels": {
+        "width": 395.515625,
+        "height": 222.46875,
+        "horizontal": 0,
+        "vertical": 0
+      }
+    },
+    {
+      "profile": "iphone-portrait",
+      "engine": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 664
+      },
+      "chapters": 8,
+      "normal_speed_unmuted_to_ended": true,
+      "immutable_replay": true,
+      "worked_example": {
+        "chapter": "Move the second chip",
+        "decoded_media_time": 120.5
+      },
+      "active_frame_css_pixels": {
+        "width": 333.21875,
+        "height": 187.421875,
+        "horizontal": 0,
+        "vertical": 0
+      },
+      "notebook_frame_css_pixels": {
+        "width": 340,
+        "height": 264.609375,
+        "horizontal": 0,
+        "vertical": 0
+      }
+    },
+    {
+      "profile": "pc",
+      "engine": "chromium",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "chapters": 8,
+      "normal_speed_unmuted_to_ended": false,
+      "immutable_replay": true,
+      "worked_example": {
+        "chapter": "Move the second chip",
+        "decoded_media_time": 120.5
+      },
+      "active_frame_css_pixels": {
+        "width": 654,
+        "height": 367.875,
+        "horizontal": 0,
+        "vertical": 0
+      },
+      "notebook_frame_css_pixels": {
+        "width": 958,
+        "height": 462.65625,
+        "horizontal": 0,
+        "vertical": 0
+      }
+    }
+  ],
+  "remaining": "Final editorial listening and viewing on the published edition."
+}

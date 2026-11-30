@@ -2,6 +2,13 @@
 
 The [live progress bar](../review/course-progress.html) reads the current [review scope](../review/course-review-scope.json), [lesson film register](lesson-introduction-review-register-20261116.csv) and [companion film register](teaching-video-review-register-20261116.csv). Signed-in learners can see every released practice set in [the exam centre](../tests.html).
 
+## Lesson update — 30 November 2026
+
+- [S009](../watch-lesson-intro.html?slot=9) now introduces carrying with a column diagram. Its recap compares the possible carry from two addends with the carry from three. The [live route check](../review/S009-live-routes-20261130.json) covers the released film in S009 and its use in S228.
+- [S010](../watch-lesson-intro.html?slot=10) now returns the reversed ticket to 47 as the narrator identifies the starting number. S319 uses the same revision. The original audio and chapter times are preserved.
+- [S159](../watch-lesson-intro.html?slot=159) and [S162](../watch-lesson-intro.html?slot=162) now use dedicated films. S159 shows both the colour bound and a placement of six dominoes. S162 pairs eight entrance signs into four bridges, then shows how to account for a bridge to the mainland. See the [domino checks](../review/S159-mosaic-route-review-20261130.json) and [bridge checks](../review/S162-rooftop-bridge-pairs.json). Final editorial listening review is still open.
+- Reviewed lessons keep the transcript link if the video fails. The learner can retry the video in place. Saved practice answers now show their original diagrams with the same enlargement control as the active problem.
+
 ## Priority repair pass — 25 November 2026
 
 This revision brings the learner player back into agreement with the already published companion editions for T05.2, T05.3, T06.1, T06.3 and T16.3. The missing T16.3 mapping suppressed its finished video in the optional lesson review; the other four mappings retained older cache tokens. The app and service-worker revisions change together so existing installations fetch the corrected routes. `tools/check_companion_release_routes.mjs` now checks all 72 public watch pages against the catalogue and learner resolver during release QA, including rejection of protected or unpublished film IDs.

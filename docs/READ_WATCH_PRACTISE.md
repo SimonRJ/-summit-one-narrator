@@ -56,8 +56,8 @@ The problem count includes both new and retained practice. Film links point to t
 | [S005](https://simonrj.github.io/-summit-one-narrator/media/S005-Intro.mp4) | Are you counting numbers or marks? | Ticket printer | 5 |
 | [S006](https://simonrj.github.io/-summit-one-narrator/media/S006-Intro.mp4) | Slice a stack into floors | The crossing tunnels | 6 |
 | [S008](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S008-Intro-Illustrated.mp4) | Build only half a mirror number | A mirror-code display | 6 |
-| [S009](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S009-Intro-Illustrated.mp4) | Listen to what the carry tells you | Three copies | 6 |
-| [S010](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S010-Intro-Illustrated.mp4) | How far does a reversal move a number? | The reversed total | 5 |
+| [S009](../watch-lesson-intro.html?slot=9) | Listen to what the carry tells you | Three copies | 6 |
+| [S010](../watch-lesson-intro.html?slot=10) | How far does a reversal move a number? | The reversed total | 5 |
 | [S011](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S011-Intro-Illustrated.mp4) | Keep a record of prime copies | Square mosaics | 5 |
 | [S012](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S012-Intro-Illustrated.mp4) | Which earlier values do you need? | A long strip | 6 |
 | [S013](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S013-Intro-Illustrated.mp4) | Must it divide both, or be divisible by both? | Partners | 6 |

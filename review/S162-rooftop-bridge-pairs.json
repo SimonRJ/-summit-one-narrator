@@ -1,0 +1,88 @@
+{
+  "lesson": "S162",
+  "review_date_perth": "2026-11-30",
+  "source_release": "https://github.com/SimonRJ/-summit-one-narrator/releases/tag/roof-bridges-20261125-0975227ec8d1",
+  "source_workflow": "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/45493131936",
+  "source_movie_sha256": "66ad1cca523d541351ed65c3f5bb99fae35d29fb4f9d01bb8c97b19a45754de0",
+  "source_recording_zip_sha256": "4192ed578724adfba56142a8ac2cab2c9360f782885e333fb5fd50ab5fb98e0c",
+  "delivered_movie_sha256": "603a0f842711206f2afb9a7de547e0c14a56baa318ad9f11e9edb993276356bf",
+  "original_AAC_packets_preserved_with_timestamps": 6658,
+  "reason": "The previous third chapter spoke of sliding eight signs into pairs while its picture only drew four bridges. The previous caption renderer cross-faded regular and bold glyphs.",
+  "revision": "The eight individual signs move into the four pairs AB, AC, AD and BC. Each later bridge appears on its spoken cue, residual entrance counts decrease, and the missing mainland sign is added before the total is halved. All chapters use a single stable caption layer.",
+  "maths": "The degree counts 3, 2, 2, 1 sum to eight ends and therefore four spans. Enumerating all eight-edge simple graphs on six labelled roofs finds six that satisfy the five known reports; every one connects the remaining roof to all five others. The mainland example has seventeen garden reports plus one outside entrance, giving nine bridges. The four existing written problems were independently solved.",
+  "audio_review": "An independent base.en transcription of the corrected MP4 covered all eight chapters and agreed on the counts, ordered roof pairs, final degree and mainland adjustment.",
+  "candidate_routes": {
+    "ipad-landscape": {
+      "engine": "webkit",
+      "viewport": {
+        "width": 1080,
+        "height": 810
+      },
+      "chapters": 8,
+      "normal_speed_unmuted_to_ended": false,
+      "immutable_replay": true,
+      "worked_example": {
+        "chapter": "One bridge leaves the gardens",
+        "decoded_media_time": 119.366666
+      }
+    },
+    "ipad-portrait": {
+      "engine": "webkit",
+      "viewport": {
+        "width": 810,
+        "height": 1080
+      },
+      "chapters": 8,
+      "normal_speed_unmuted_to_ended": false,
+      "immutable_replay": true,
+      "worked_example": {
+        "chapter": "One bridge leaves the gardens",
+        "decoded_media_time": 119.366666
+      }
+    },
+    "iphone-landscape": {
+      "engine": "webkit",
+      "viewport": {
+        "width": 664,
+        "height": 390
+      },
+      "chapters": 8,
+      "normal_speed_unmuted_to_ended": false,
+      "immutable_replay": true,
+      "worked_example": {
+        "chapter": "One bridge leaves the gardens",
+        "decoded_media_time": 119.366666
+      }
+    },
+    "iphone-portrait": {
+      "engine": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 664
+      },
+      "chapters": 8,
+      "normal_speed_unmuted_to_ended": true,
+      "immutable_replay": true,
+      "worked_example": {
+        "chapter": "One bridge leaves the gardens",
+        "decoded_media_time": 119.366666
+      }
+    },
+    "pc": {
+      "engine": "chromium",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "chapters": 8,
+      "normal_speed_unmuted_to_ended": false,
+      "immutable_replay": true,
+      "worked_example": {
+        "chapter": "One bridge leaves the gardens",
+        "decoded_media_time": 119.366667
+      }
+    }
+  },
+  "route_scope": "Local HTTP candidate with isolated practice and notebook fixtures. Browser device profiles were emulated.",
+  "editorial_status": "Final editorial acceptance remains pending."
+}
