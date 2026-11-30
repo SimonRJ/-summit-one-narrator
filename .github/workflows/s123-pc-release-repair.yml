@@ -4,6 +4,7 @@ on:
     branches: [production/spinner-and-product-studies]
     paths:
       - .github/workflows/s123-pc-release-repair.yml
+      - tools/check_lesson_film_routes.py
 permissions:
   contents: read
   actions: read
