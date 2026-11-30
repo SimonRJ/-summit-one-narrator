@@ -1,5 +1,5 @@
 {
-  "reviewedOn": "2026-11-30",
+  "reviewedOn": "2026-12-01",
   "basis": "Only immutable releases whose narration, captions, encoded motion, mathematics and learner routes passed are assigned here. S026 is deliberately excluded because its released recording omits a required sentence.",
   "profiles": [
     "iphone-portrait",
@@ -312,6 +312,18 @@
         163
       ],
       "maths": "The one-cube and three-cube stacks contain 2 + 1 + 1 = 4 cubes when read as horizontal scans. A 14-cube sculpture with known layer counts 6, 3 and 1 must have 14 − (6 + 3 + 1) = 4 marks on layer 2. Consecutive layer counts 6, 4, 3 and 1 give exact-height counts 2, 1, 2 and 1, whose cube total is 2 × 1 + 1 × 2 + 2 × 3 + 1 × 4 = 14. A two-position layer cannot support the three distinct positions directly above it. All four routed questions were independently checked: 3 occupied positions, 6 cubes above water, height 7 and 3 × (1 + 2 + ⋯ + 7) = 84 cubes."
+    },
+    "S164": {
+      "title": "The ticket number wheels",
+      "release": "s164-ticket-wheels-0ea76fe77423",
+      "renderRun": 45494025092,
+      "routeCommit": "d8677ca5fc2051e4caebf279c64d28cef0af7aeb",
+      "pagesWorkflow": 46453735231,
+      "sha256": "a0183a0dd004c34ad38e3e2b12248a5759e4fe08b918020c8734b0ccade97838",
+      "lessonSlots": [
+        164
+      ],
+      "maths": "Using 0, 2, 5 and 7 once, the even tickets strictly between 2600 and 6000 are 2750, 5270, 5720, 5072 and 5702, so there are 5. Moving the lower stop to 2500 adds only 2570, giving 6. All four routed questions were independently checked: 609 is the smallest three-digit arrangement of 0, 6 and 9; 3 × 3 × 2 = 18 valid three-digit numbers use distinct digits from 0, 1, 2 and 4; 18 − 3! = 12 contain zero; and the >500, final-zero constraint gives 2 × 2 = 4 numbers."
     }
   }
 }

@@ -1,0 +1,54 @@
+{
+  "review_version": 1,
+  "lesson": "S164",
+  "title": "The ticket number wheels",
+  "status": "accepted_exact_published_candidate",
+  "reviewed_on": "2026-12-01",
+  "source": {
+    "branch": "production/ticket-refill-frame-cabinet-20261124",
+    "commit": "0ea76fe77423fd259ef848761d10fcb37fbe3efa",
+    "workflow": ".github/workflows/s164-ticket-wheels.yml",
+    "render_run": 45494025092
+  },
+  "release": {
+    "tag": "s164-ticket-wheels-0ea76fe77423",
+    "url": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s164-ticket-wheels-0ea76fe77423/S164.mp4",
+    "sha256": "a0183a0dd004c34ad38e3e2b12248a5759e4fe08b918020c8734b0ccade97838",
+    "bytes": 8776077,
+    "duration_seconds": 157.4,
+    "video": "H.264 1920x1080",
+    "audio": "AAC mono 48000 Hz"
+  },
+  "chapters": [
+    "A printed zero has two jobs",
+    "Place the end wheel first",
+    "The museum changes its order",
+    "Open with two",
+    "Open with five",
+    "Inspect the printed strips",
+    "Why one plausible strip fails",
+    "Move the lower stop"
+  ],
+  "render_qa": {
+    "decoded_reference_comparisons": 158,
+    "maximum_picture_mean_channel_error_per_255": 2.171,
+    "maximum_caption_region_mean_channel_error_per_255": 2.091,
+    "scene_count": 8,
+    "timed_caption_phrases": 58,
+    "spoken_words": 390,
+    "minimum_source_audio_correlation_per_scene": 0.999737,
+    "source_word_alignment_percent": 97.22
+  },
+  "independent_visual_review": "The released master uses a dedicated ticket-wheel visual grammar rather than a repeated course template. It progressively shows the code/number distinction, even-units constraint, open-with-two and open-with-five branches, a five-strip tray, the 2570 rejection and the lower-stop change. The motion, visible numbers and single caption layer match the eight-scene narration.",
+  "independent_maths_review": {
+    "film": "With leading 2, parity forces final 0 and the lower bound forces 7 in the hundreds place, giving 2750. With leading 5, final 0 or 2 leaves two middle orders in each case, giving 5270, 5720, 5072 and 5702. Total 5. Lowering 2600 to 2500 admits only 2570, so the total becomes 6.",
+    "routed_practice": {
+      "A": "609: the hundreds digit cannot be zero, so 6 then 0 then 9 is minimal.",
+      "B": "18: 3 non-zero hundreds choices, then 3 and 2 remaining choices.",
+      "C": "12: subtract the 3! = 6 zero-free arrangements from 18.",
+      "D": "4: the hundreds digit is 5 or 8 and the tens digit has 2 remaining choices before final 0."
+    }
+  },
+  "release_route_evidence": "review/S164-live-routes-20261201.json",
+  "final_decision": "No fault requiring a rerender was found. Accept the existing immutable release and record it as the 53rd fully reviewed lesson introduction."
+}
