@@ -1,0 +1,63 @@
+{
+  "id": "S026",
+  "course_slot": 26,
+  "title": "The ballast-testing gantry",
+  "scenes": [
+    {
+      "n": 1,
+      "title": "Balance the full load",
+      "heading": "Balance the full load",
+      "stage": "BASIC",
+      "narration": "At a ballast-testing gantry, three hanging loads weigh six, ten and fourteen kilograms. Their total is thirty kilograms. Sharing thirty equally across three hooks gives ten kilograms per hook. The mean is the equal-share level: total divided by count. Keep both quantities visible before changing any reading."
+    },
+    {
+      "n": 2,
+      "title": "Recover the hidden crate",
+      "heading": "Recover the hidden crate",
+      "stage": "BASIC",
+      "narration": "Five crates have mean mass eighteen kilograms, so together they weigh ninety kilograms. Four labels show eleven, sixteen, nineteen and twenty-three kilograms. Those visible masses total sixty-nine. The hidden crate must weigh ninety minus sixty-nine, which is twenty-one kilograms. Restore the required total before searching for the missing value."
+    },
+    {
+      "n": 3,
+      "title": "Two decks have different counts",
+      "heading": "Two decks have different counts",
+      "stage": "MEDIUM",
+      "narration": "The upper deck carries three crates with mean mass twelve kilograms. Its total is thirty-six. The lower deck carries seven crates with mean mass eighteen kilograms. Its total is one hundred and twenty-six. Together the ten crates weigh one hundred and sixty-two kilograms. Their combined mean is sixteen point two kilograms."
+    },
+    {
+      "n": 4,
+      "title": "Do not average the two means",
+      "heading": "Do not average the two means",
+      "stage": "MEDIUM",
+      "narration": "Simply averaging twelve and eighteen gives fifteen, but that gives both decks equal weight. The lower deck contains seven of the ten crates, so the combined mean must sit closer to eighteen. The total calculation gives sixteen point two. Group means can be averaged directly only when their group counts are equal."
+    },
+    {
+      "n": 5,
+      "title": "Use symmetry in an odd run",
+      "heading": "Use symmetry in an odd run",
+      "stage": "HARD",
+      "narration": "Seven consecutive odd sensor readings have mean thirty-one. Because the readings are equally spaced and there are an odd number of them, the mean is the middle reading. Place thirty-one in the centre, then step by two in both directions. This reveals the whole run without first calculating its total."
+    },
+    {
+      "n": 6,
+      "title": "Build the seven readings",
+      "heading": "Build the seven readings",
+      "stage": "HARD",
+      "narration": "Three odd readings below thirty-one are twenty-nine, twenty-seven and twenty-five. Three above are thirty-three, thirty-five and thirty-seven. Opposite pairs each total sixty-two, twice the mean, while the centre is thirty-one. The seven readings total two hundred and seventeen, and two hundred and seventeen divided by seven checks the mean."
+    },
+    {
+      "n": 7,
+      "title": "Track one changed reading",
+      "heading": "Track one changed reading",
+      "stage": "HARD",
+      "narration": "Suppose one sensor reading increases by fourteen while the other six stay fixed. The total rises from two hundred and seventeen to two hundred and thirty-one, but the count remains seven. The mean therefore rises by fourteen divided by seven, which is two. The new mean is thirty-three. Track the total change and the count separately."
+    },
+    {
+      "n": 8,
+      "title": "Choose the shortest reliable route",
+      "heading": "Choose the shortest reliable route",
+      "stage": "RECAP",
+      "narration": "For a missing value, rebuild the required total. For unequal groups, recover each group total and combine the counts. For equally spaced values, look for symmetry around the mean. When one reading changes, divide the total change by the number of readings. Always check that the answer lies where the distribution says it should."
+    }
+  ]
+}

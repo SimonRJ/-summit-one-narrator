@@ -1,0 +1,22 @@
+name: The ballast-testing gantry
+on:
+  push:
+    branches: [production/s026-ballast-gantry-20261202]
+    paths:
+      - .github/workflows/s026-ballast-gantry.yml
+      - .github/workflows/produce-original-study.yml
+      - production/lesson-films/ballast_gantry.py
+      - production/lesson-films/render_recorded.py
+      - production/scripts/S026.json
+  workflow_dispatch:
+jobs:
+  study:
+    permissions:
+      actions: read
+      contents: write
+    uses: ./.github/workflows/produce-original-study.yml
+    with:
+      lesson: S026
+      release_slug: s026-ballast-testing-gantry
+      release_title: 'The ballast-testing gantry'
+      release_notes: 'A new eight-chapter study of missing values, unequal group sizes, structured odd runs and mean changes.'
