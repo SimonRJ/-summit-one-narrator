@@ -1,0 +1,63 @@
+{
+  "review_version": 1,
+  "lesson": "S167",
+  "title": "The cabinet of four keepsakes",
+  "status": "accepted_exact_published_candidate",
+  "reviewed_on": "2026-12-01",
+  "source": {
+    "branch": "production/ticket-refill-frame-cabinet-20261124",
+    "commit": "0ea76fe77423fd259ef848761d10fcb37fbe3efa",
+    "workflow": ".github/workflows/s167-keepsake-cabinet.yml",
+    "render_run": 45494025123
+  },
+  "release": {
+    "tag": "s167-keepsake-cabinet-0ea76fe77423",
+    "published_at": "2026-11-25T01:30:58Z",
+    "url": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s167-keepsake-cabinet-0ea76fe77423/S167.mp4",
+    "sha256": "17e4a001d6d2bc2fd1a446f4fdf20bd9854b94223886f1e16169e597801520f8",
+    "bytes": 8256435,
+    "duration_seconds": 150.033333,
+    "video": "H.264 1920x1080",
+    "audio": "AAC mono 48000 Hz"
+  },
+  "release_assets": {
+    "guide_sha256": "ad803bc3d0e89c871a536994edf5568d514a6f0f64c1931e3468009b66f9f492",
+    "qa_sha256": "3824f0ad9eaa037e91acbb8691a6686c08b256b5c8e1d592444f8bbab271aa83",
+    "vtt_sha256": "7be883e37a99937da202c52a9f82d16dcd62ebf518c2158e557462fa3abf1007",
+    "recording_zip_sha256": "d2c21ca0b68cdb2e1de4a10b2320ed558822bb135478c21975a5f0d93b20a27f"
+  },
+  "chapters": [
+    "Read down the cabinet",
+    "Hang the three clues",
+    "Start with just two cases",
+    "Test the spaces left behind",
+    "Move the shell to the bottom",
+    "Fit the two-drawer pair",
+    "Separate existence from uniqueness",
+    "Loosen one word"
+  ],
+  "render_qa": {
+    "decoded_reference_comparisons": 151,
+    "picture_comparison_period_seconds": 1,
+    "maximum_picture_mean_channel_error_per_255": 2.077,
+    "maximum_caption_region_mean_channel_error_per_255": 2.117,
+    "scene_count": 8,
+    "timed_caption_phrases": 55,
+    "spoken_words": 388,
+    "minimum_source_audio_correlation_per_scene": 0.999735,
+    "source_word_alignment_percent": 95.17,
+    "independent_vtt_script_match": "word-for-word after normalization"
+  },
+  "independent_visual_review": "The released master uses a dedicated cabinet-and-drawer visual grammar rather than a repeated course template. It distinguishes below from immediately below, places the three clues, reduces the shell to two cases, marks excluded neighbours, rejects separated leaf-star spaces, fits the surviving consecutive pair, verifies the unique cabinet and finishes by switching the pair under the loosened clue. Drawer contents, exclusions and the single caption layer build progressively with the eight-scene narration.",
+  "independent_maths_review": {
+    "film": "Shell 2 forces moon 4 and leaves drawers 1 and 3 for leaf-star, which is impossible because they are not consecutive. Shell 4 excludes moon 3; moon 2 again leaves 1 and 3, so moon must be 1, leaf 2 and star 3. The unique order is Moon, Leaf, Star, Shell. Replacing immediately below with immediately beside permits leaf-star or star-leaf in drawers 2 and 3, giving exactly two arrangements.",
+    "routed_practice": {
+      "A": "13:00: the departure strictly after 11:00 and before the last 16:00 departure.",
+      "B": "Nia: Pia < Nia < Oli < Quin.",
+      "C": "8: the third-smallest digit is 5, the second-largest is 10, and the remaining first and last digits are 8 and 7 with first greater than last.",
+      "D": "Position 3: the LM and OP blocks plus N after L and before P force L-M-N-O-P."
+    }
+  },
+  "release_route_evidence": "review/S167-live-routes-20261201.json",
+  "final_decision": "No fault requiring a rerender was found. Accept the existing immutable release and record it as the 56th fully reviewed lesson introduction."
+}

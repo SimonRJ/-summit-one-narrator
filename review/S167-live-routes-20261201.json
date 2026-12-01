@@ -1,0 +1,61 @@
+{
+  "lesson": "S167",
+  "route_commit": "d8677ca5fc2051e4caebf279c64d28cef0af7aeb",
+  "pages_workflow": 46453735231,
+  "film_url": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s167-keepsake-cabinet-0ea76fe77423/S167.mp4",
+  "sha256": "17e4a001d6d2bc2fd1a446f4fdf20bd9854b94223886f1e16169e597801520f8",
+  "duration_seconds": 150.033333,
+  "routes": [
+    "public gallery to eight chapter jumps and transcript",
+    "active lesson with matching opening bridge and video",
+    "correct and incorrect practice responses using an isolated fixture",
+    "completed notebook replay with unchanged saved record"
+  ],
+  "browser_profiles": {
+    "ipad-landscape": {
+      "engine": "webkit",
+      "viewport": {"width": 1080, "height": 810},
+      "decoded_worked_example_seconds": 120.3,
+      "normal_speed_unmuted_to_ended": false,
+      "immutable_completed_replay": true
+    },
+    "ipad-portrait": {
+      "engine": "webkit",
+      "viewport": {"width": 810, "height": 1080},
+      "decoded_worked_example_seconds": 120.3,
+      "normal_speed_unmuted_to_ended": false,
+      "immutable_completed_replay": true
+    },
+    "iphone-landscape": {
+      "engine": "webkit",
+      "viewport": {"width": 664, "height": 390},
+      "decoded_worked_example_seconds": 120.3,
+      "normal_speed_unmuted_to_ended": false,
+      "immutable_completed_replay": true
+    },
+    "iphone-portrait": {
+      "engine": "webkit",
+      "viewport": {"width": 390, "height": 664},
+      "decoded_worked_example_seconds": 120.3,
+      "normal_speed_unmuted_to_ended": true,
+      "immutable_completed_replay": true
+    },
+    "pc": {
+      "engine": "chromium",
+      "viewport": {"width": 1440, "height": 900},
+      "decoded_worked_example_seconds": 120.3,
+      "normal_speed_unmuted_to_ended": false,
+      "immutable_completed_replay": true
+    }
+  },
+  "device_scope": "Emulated browser profiles on the exact released candidate; the current deployed Pages route was then opened against that identical SHA-256 master.",
+  "final_editorial_check": {
+    "status": "complete",
+    "verified_on": "2026-12-01",
+    "exact_published_sha256": "17e4a001d6d2bc2fd1a446f4fdf20bd9854b94223886f1e16169e597801520f8",
+    "audiovisual": "The full 150.033-second live master was decoded and sampled across all eight chapters. Drawer positions, neighbour exclusions, rejected cases, the surviving leaf-star pair and the final two-cabinet variant build progressively on their spoken cues. Captions use one stable, readable layer.",
+    "narration": "The immutable released audio stream is present and continuous apart from intentional chapter pauses. Render QA compared the encoded track with the verified source recording in every scene, checked 388 spoken words and 55 timed caption phrases, and found minimum per-scene correlation 0.999735. The released VTT matched the full normalized eight-scene script word for word.",
+    "mathematics": "Independent enumeration agrees with the unique cabinet, the two-cabinet variant and the routed answers 13:00, Nia, 8 and position 3.",
+    "devices": "The exact released master passed public gallery, active lesson, isolated correct/incorrect practice and immutable completed replay on iPhone portrait/landscape, iPad portrait/landscape and PC. Every profile decoded the uniqueness proof; iPhone portrait also completed normal-speed unmuted playback."
+  }
+}
