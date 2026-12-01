@@ -48,12 +48,48 @@ jobs:
           fixed = '"S017": "tile_framer",\n    "S026": "ballast_gantry",'
           assert source.count(broken) == 1, 'Expected exactly one escaped-newline insertion fault'
           path.write_text(source.replace(broken, fixed))
+
+          art = Path('production/lesson-films/ballast_gantry.py')
+          source = art.read_text()
+          broken = "c.reveal(str(value)) if value in (31,) else c.reveal('Three odd readings')"
+          fixed = "c.reveal('thirty-one') if value == 31 else c.reveal('Three odd readings')"
+          assert source.count(broken) == 1, 'Expected the held scene-six numeric cue'
+          art.write_text(source.replace(broken, fixed))
           PY
           python -m py_compile production/lesson-films/render_recorded.py production/lesson-films/ballast_gantry.py
           sudo apt-get -o Acquire::Retries=3 update -qq
           sudo apt-get install -y ffmpeg fonts-open-sans fonts-dejavu-core
           python -m pip install 'numpy==2.2.6' 'pillow==11.3.0' num2words soundfile
           mv build/original-recording build/recording
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import soundfile as sf
+
+          root = Path('build/recording')
+          audio_path = root / 'narration.flac'
+          audio, rate = sf.read(audio_path)
+          start, end = round(85.57 * rate), round(86.66 * rate)
+          assert end <= len(audio) and end > start
+          audio[start:end] = 0
+          sf.write(audio_path, audio, rate, subtype='PCM_16')
+
+          timeline_path = root / 'timeline.json'
+          timeline = json.loads(timeline_path.read_text())
+          scene = timeline['scenes'][3]
+          assert scene['n'] == 4 and scene['recognized_speech'].endswith(' Cool.')
+          scene['recognized_speech'] = scene['recognized_speech'][:-6]
+          scene['match_percent'] = 100.0
+          scene['speech_end'] = 85.57
+          timeline['editorial_repairs'] = [{
+              'scene': 4,
+              'interval': [85.57, 86.66],
+              'action': 'silenced post-sentence generated tail',
+              'intended_words_changed': False,
+              'source_run': 46750647553
+          }]
+          timeline_path.write_text(json.dumps(timeline, ensure_ascii=False, indent=2) + '\n')
+          PY
           python - <<'PY'
           import json
           from pathlib import Path
