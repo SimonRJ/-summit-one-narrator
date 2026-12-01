@@ -1,0 +1,15 @@
+{
+  "review_version": 1,
+  "lesson": "S172",
+  "title": "The glassmaker’s colour order",
+  "status": "accepted_exact_published_candidate",
+  "reviewed_on": "2026-12-01",
+  "source": {"branch": "production/glass-winch-ribbon", "commit": "012dd82ec7409820cd67dbd1ca096b93a5a693f4", "workflow": ".github/workflows/glass-winch-ribbon.yml", "render_run": 45495598154},
+  "release": {"tag": "s172-glass-order-20261125-012dd82ec740", "published_at": "2026-11-25T01:17:08Z", "url": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s172-glass-order-20261125-012dd82ec740/S172.mp4", "sha256": "86fb1d42f330ecb7d1d9e12a4a2dfb69374c5f860e8eef8633460380f821bd70", "bytes": 8994044, "duration_seconds": 145.2, "video": "H.264 1920x1080", "audio": "AAC mono 48000 Hz"},
+  "release_assets": {"guide_sha256": "4d900452a38b9f0c05ee90e6f072fa9f6db3319c2a8d9474175026e0dc2dcae1", "qa_sha256": "f935c5d6ae6b6d380bc478cb75b626dd766e411e2009ea57d96733847ae39f09", "vtt_sha256": "bd1b46e5ac11618ba9dc8323a8188a9f3625d62265896242a659c3945fdb9587", "recording_zip_sha256": "d744c084560c6e8697936bb2d8dabe5db8cace6eaad9e365e4c21c6224182774"},
+  "render_qa": {"decoded_reference_comparisons": 146, "scene_count": 8, "timed_caption_phrases": 53, "spoken_words": 359, "minimum_source_audio_correlation_per_scene": 0.999747, "source_word_alignment_percent": 96.96, "independent_vtt_script_match": "word-for-word after normalization"},
+  "independent_visual_review": "Eight dedicated glass-window scenes animate a seven-pane mirror strip, a three-by-five two-axis orbit partition, the odd-centre argument and both exact-five-amber routes. Early/late samples differ in every scene, coloured panes match their group labels and the single caption layer stays clear.",
+  "independent_maths_review": {"film": "The seven-pane strip has four mirror groups, so 16 unrestricted patterns and 8 after fixing the first pair amber. The three-by-five window has orbit sizes 4,4,2,2,2,1. Exactly five amber forces the centre plus either one of two size-four groups or two of three size-two groups, giving 2 + 3 = 5.", "routed_practice": {"A": "4 patterns", "B": "2 arrangements", "C": "4 tiles", "D": "12 switches"}},
+  "release_route_evidence": "review/S172-live-routes-20261201.json",
+  "final_decision": "No fault requiring a rerender was found. Accept the existing immutable release after course-order S171."
+}

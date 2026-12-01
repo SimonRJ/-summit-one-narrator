@@ -1,0 +1,30 @@
+{
+  "lesson": "S171",
+  "route_commit": "d8677ca5fc2051e4caebf279c64d28cef0af7aeb",
+  "pages_workflow": 46453735231,
+  "film_url": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s171-puppet-call-383b897946ef/S171.mp4",
+  "sha256": "1bac2e42e0e3282c455752e8d48c3dc76f224615c5878b4099fdf221126aefd8",
+  "duration_seconds": 150.3,
+  "routes": [
+    "public gallery to eight chapter jumps and transcript",
+    "active lesson with matching opening bridge and video",
+    "correct and incorrect practice responses using an isolated fixture",
+    "completed notebook replay with unchanged saved record"
+  ],
+  "device_scope": "Emulated WebKit iPhone and iPad portrait/landscape profiles plus Chromium PC on the exact released candidate, followed by a live GitHub Pages check against the identical SHA-256 master.",
+  "device_results": {
+    "pc": {"viewport": "1440x900", "decoded_worked_example_seconds": 124.233333, "immutable_completed_replay": true},
+    "ipad-landscape": {"viewport": "1080x810", "decoded_worked_example_seconds": 124.233333, "immutable_completed_replay": true},
+    "ipad-portrait": {"viewport": "810x1080", "decoded_worked_example_seconds": 124.233333, "immutable_completed_replay": true},
+    "iphone-landscape": {"viewport": "664x390", "decoded_worked_example_seconds": 124.233333, "immutable_completed_replay": true},
+    "iphone-portrait": {"viewport": "390x664", "decoded_worked_example_seconds": 124.233333, "normal_speed_unmuted_to_ended": true, "immutable_completed_replay": true}
+  },
+  "final_editorial_check": {
+    "status": "complete",
+    "verified_on": "2026-12-01",
+    "audiovisual": "The full 150.3-second live master decoded without error. All eight scene pairs visibly change and progressively build both counting arguments.",
+    "narration": "QA checked 412 spoken words and 58 timed caption phrases with at least 0.999699 source-audio correlation in every scene; the VTT matches the normalized script word for word.",
+    "mathematics": "Exhaustive enumeration and both hand counts agree with 54 and 36 bows; routed answers are 12, 8, 4 and 48.",
+    "devices": "The exact master passed learner watch, isolated practice and immutable replay layouts on PC, iPad and iPhone profiles; the live Pages route loaded the same 1920x1080 release with readyState 4."
+  }
+}

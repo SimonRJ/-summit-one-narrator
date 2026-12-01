@@ -1,0 +1,15 @@
+{
+  "review_version": 1,
+  "lesson": "S169",
+  "title": "The herbarium’s torn labels",
+  "status": "accepted_exact_published_candidate",
+  "reviewed_on": "2026-12-01",
+  "source": {"branch": "production/ticket-refill-frame-cabinet-20261124", "commit": "1f2e83998f38f522660375c0ef0dac10581098b1", "workflow": ".github/workflows/herbarium-enamel-puppets.yml", "render_run": 46569927719},
+  "release": {"tag": "s169-herbarium-labels-1f2e83998f38", "published_at": "2026-12-01T04:22:05Z", "url": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s169-herbarium-labels-1f2e83998f38/S169.mp4", "sha256": "288d4c14c011983b2876e0192d761c71ce34a74531e9db5a649737e11c7675eb", "bytes": 9626666, "duration_seconds": 169.766667, "video": "H.264 1920x1080", "audio": "AAC mono 48000 Hz"},
+  "release_assets": {"guide_sha256": "2483fada3115bf96e4afe50ef703f7a4f9ed1673fcec5d522400944542fc2658", "qa_sha256": "336960ccafcad4818f9a894bf41846ed51d8084d49aba1f9671b34fd5d171053", "vtt_sha256": "a00b91372d9fa1b703ee35ede88a3bb7c86b55c50779b4cf94f1696da50ce7f7", "recording_zip_sha256": "4a04c979688f40547c0ca79b05fe9e5984cd6700ea4a14935ad42ec8f9c876c7", "poster_sha256": "20a38cf3cbdec5f140a420b1b46297a10fb362d0a53afd076440e0041f8deccc"},
+  "render_qa": {"decoded_reference_comparisons": 170, "scene_count": 8, "timed_caption_phrases": 62, "spoken_words": 437, "minimum_source_audio_correlation_per_scene": 0.999753, "source_word_alignment_percent": 95.3, "independent_vtt_script_match": "word-for-word after normalization"},
+  "independent_visual_review": "Eight dedicated herbarium scenes animate specimen cards, the tray-3 shelf sequence, progressive rejection of digit-rule candidates, a reversed two-digit copy, the eight possible endings and their remainder tests. All numbers, crossings and highlighted survivors match the narration, and the repaired timed captions remain in one readable layer.",
+  "independent_maths_review": {"film": "From 100 through 140, the tray-3 labels are 107, 115, 123, 131 and 139. From 320 through 370 they are 323, 331, 339, 347, 355 and 363, and only 363 has tens digit twice its units digit. A reversed ending that makes the copy 18 smaller has tens minus units equal to 2; among 420, 431, 442, 453, 464, 475, 486 and 497 only 475 leaves remainder 3 on division by 8, and its copy is 457.", "routed_practice": {"A": "49", "B": "11", "C": "45", "D": "7"}},
+  "release_route_evidence": "review/S169-live-routes-20261201.json",
+  "final_decision": "The failed caption timing was repaired by redistributing zero-length word runs between reliable neighbours. The new immutable release passed exact master, route and five-profile checks and is accepted after S167 in course order."
+}

@@ -1,0 +1,15 @@
+{
+  "review_version": 1,
+  "lesson": "S173",
+  "title": "The winch operator’s log",
+  "status": "accepted_exact_published_candidate",
+  "reviewed_on": "2026-12-01",
+  "source": {"branch": "production/glass-winch-ribbon", "commit": "012dd82ec7409820cd67dbd1ca096b93a5a693f4", "workflow": ".github/workflows/glass-winch-ribbon.yml", "render_run": 45495598154},
+  "release": {"tag": "s173-winch-log-20261125-012dd82ec740", "published_at": "2026-11-25T01:17:08Z", "url": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s173-winch-log-20261125-012dd82ec740/S173.mp4", "sha256": "839323182f0ec6589f11cc13c3c74a96cbc912304d942b607d6252ee5c973c11", "bytes": 8812198, "duration_seconds": 146.633333, "video": "H.264 1920x1080", "audio": "AAC mono 48000 Hz"},
+  "release_assets": {"guide_sha256": "1f9480ea23878b9fbd6f0ee871f957afa7b6ca895c7e46c8329e79ca8681382e", "qa_sha256": "f608ef32c2a9790366b7a2549f1a53f1f541ca6b1c815558b1785947bd9ca47d", "vtt_sha256": "2ab1101dda6f3f8aa83395b6a366461d2f1f6a18b29b9cf8041d39713cfe41d8", "recording_zip_sha256": "50f080a1278014c84bfa0b60437e4a5eae84b0c43b96a0ffb29c7421b412ad44", "poster_sha256": "4bc3c8584d18ec735a6da2e0b039c43480964d5c576c248bf031cb386a6ff036"},
+  "render_qa": {"decoded_reference_comparisons": 147, "scene_count": 8, "timed_caption_phrases": 54, "spoken_words": 348, "minimum_source_audio_correlation_per_scene": 0.999735, "source_word_alignment_percent": 99.59, "independent_vtt_script_match": "word-for-word after normalization"},
+  "independent_visual_review": "Eight dedicated winch-log scenes animate the height-time graph, segment gradients, the flat pause, downward travel and the distinction between displacement and total distance. Early/late samples differ in every scene, values and signs match the graph and the single caption layer remains legible.",
+  "independent_maths_review": {"film": "The recorded heights are 2 at 0 seconds, 14 at 3, 32 at 9, still 32 at 11 and 12 at 15. The segment rates are +4, +3, 0 and -5 metres per second. The greatest speed is 5 on the descent, the greatest upward rate is 4, net average velocity is 10/15 = 2/3 and average speed is 50/15 = 10/3 metres per second.", "routed_practice": {"A": "7", "B": "5", "C": "125", "D": "4"}},
+  "release_route_evidence": "review/S173-live-routes-20261201.json",
+  "final_decision": "No fault requiring a rerender was found. Accept the existing immutable release after course-order S172."
+}

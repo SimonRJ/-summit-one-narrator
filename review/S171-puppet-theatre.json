@@ -1,0 +1,50 @@
+{
+  "review_version": 1,
+  "lesson": "S171",
+  "title": "The puppet theatre curtain call",
+  "status": "accepted_exact_published_candidate",
+  "reviewed_on": "2026-12-01",
+  "source": {
+    "branch": "production/ticket-refill-frame-cabinet-20261124",
+    "commit": "383b897946ef8559fedfff60ebcae2b0df92c8e7",
+    "workflow": ".github/workflows/herbarium-enamel-puppets.yml",
+    "render_run": 45495572090
+  },
+  "release": {
+    "tag": "s171-puppet-call-383b897946ef",
+    "published_at": "2026-11-25T02:35:39Z",
+    "url": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s171-puppet-call-383b897946ef/S171.mp4",
+    "sha256": "1bac2e42e0e3282c455752e8d48c3dc76f224615c5878b4099fdf221126aefd8",
+    "bytes": 8662827,
+    "duration_seconds": 150.3,
+    "video": "H.264 1920x1080",
+    "audio": "AAC mono 48000 Hz"
+  },
+  "release_assets": {
+    "guide_sha256": "e02d2c1fa69dc67736532cd55a7d6ae0eacb98ad4dfa83dadb6e2bd068cc496e",
+    "qa_sha256": "2b1a7acfee12de75fb57165e6f7769bd1b26858520cd4a3deb0762767890ed34",
+    "vtt_sha256": "81038bac89cccf3c404f11468945523a51e5d76559ee51fe57c30c24c6d356fc",
+    "recording_zip_sha256": "94551e951642153927da1a8d541e3bb20c476f89f64e5af5c3916dfc49f5f60b"
+  },
+  "render_qa": {
+    "decoded_reference_comparisons": 151,
+    "scene_count": 8,
+    "timed_caption_phrases": 58,
+    "spoken_words": 412,
+    "minimum_source_audio_correlation_per_scene": 0.999699,
+    "source_word_alignment_percent": 98.93,
+    "independent_vtt_script_match": "word-for-word after normalization"
+  },
+  "independent_visual_review": "Eight dedicated puppet-stage scenes animate the five marked places, the two forbidden sets, the directed owl-fox block, their six-order intersection, inclusion-exclusion restoration, the direct interior-place count and the two-sided variant. Every early/late scene pair differs and the single caption layer remains readable.",
+  "independent_maths_review": {
+    "film": "Inclusion-exclusion gives 120 - 48 - 24 + 6 = 54. Direct counting gives 3 interior owl places times 3 allowed fox places times 3! remaining orders = 54. Forbidding fox on either side leaves 3 x 2 x 6 = 36.",
+    "routed_practice": {
+      "A": "12 orders",
+      "B": "8 orders",
+      "C": "4 orders",
+      "D": "48 rows"
+    }
+  },
+  "release_route_evidence": "review/S171-live-routes-20261201.json",
+  "final_decision": "No fault requiring a rerender was found. Accept the existing immutable release after course-order S170."
+}

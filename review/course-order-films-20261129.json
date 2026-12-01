@@ -360,6 +360,78 @@
         167
       ],
       "maths": "With shell restricted to even drawers, shell 2 forces moon 4 and leaves non-consecutive drawers 1 and 3 for leaf-star, so that case fails. Shell 4 then excludes moon 3; moon 2 also leaves 1 and 3, while moon 1 leaves the consecutive pair 2 and 3. The unique order is Moon, Leaf, Star, Shell. Changing immediately below to immediately beside permits the leaf-star pair in either order, giving exactly two cabinets. All four routed questions were independently checked: 13:00; Nia; code digit 8; and position 3."
+    },
+    "S169": {
+      "title": "The herbarium’s torn labels",
+      "release": "s169-herbarium-labels-1f2e83998f38",
+      "renderRun": 46569927719,
+      "routeCommit": "29c3bdd67079db5831260df80822c54d8a613f91",
+      "pagesWorkflow": 46575534776,
+      "sha256": "288d4c14c011983b2876e0192d761c71ce34a74531e9db5a649737e11c7675eb",
+      "lessonSlots": [
+        169
+      ],
+      "maths": "Tray 3 from 100 to 140 contains 107, 115, 123, 131 and 139. From 320 to 370 only 363 also has tens digit twice its units digit. A reversed ending making the copy 18 smaller has tens minus units equal to 2; only 475 of the eight candidates lies in tray 3, and its copy is 457. Routed answers are 49, 11, 45 and 7."
+    },
+    "S170": {
+      "title": "The enamel tile repair",
+      "release": "s170-enamel-tiles-383b897946ef",
+      "renderRun": 45496484520,
+      "routeCommit": "d8677ca5fc2051e4caebf279c64d28cef0af7aeb",
+      "pagesWorkflow": 46453735231,
+      "sha256": "ecf98bfdaf46d79e4f20beed746ca8521e5ac7cdc7c8fe5b8c5e4b4deaf4c310",
+      "lessonSlots": [
+        170
+      ],
+      "maths": "Comparing the two slips gives three blue tiles for $21, so blue is $7. Substitution gives gold at $10. An eight-tile tray worth $65 has five blue and three gold tiles. Routed answers are 7, 5, 17 and 5."
+    },
+    "S171": {
+      "title": "The puppet theatre curtain call",
+      "release": "s171-puppet-call-383b897946ef",
+      "renderRun": 45496484520,
+      "routeCommit": "d8677ca5fc2051e4caebf279c64d28cef0af7aeb",
+      "pagesWorkflow": 46453735231,
+      "sha256": "1bac2e42e0e3282c455752e8d48c3dc76f224615c5878b4099fdf221126aefd8",
+      "lessonSlots": [
+        171
+      ],
+      "maths": "Independent enumeration gives 54 arrangements for the directed neighbour condition and 36 after excluding both adjacency directions. Routed answers are 12, 8, 4 and 48."
+    },
+    "S172": {
+      "title": "The glassmaker’s colour order",
+      "release": "s172-glass-order-20261125-012dd82ec740",
+      "renderRun": 45495598154,
+      "routeCommit": "d8677ca5fc2051e4caebf279c64d28cef0af7aeb",
+      "pagesWorkflow": 46453735231,
+      "sha256": "86fb1d42f330ecb7d1d9e12a4a2dfb69374c5f860e8eef8633460380f821bd70",
+      "lessonSlots": [
+        172
+      ],
+      "maths": "The seven-pane mirror strip has four orbits. The 3-by-5 window has orbit sizes 4,4,2,2,2,1, so exactly five amber means the centre plus one size-4 orbit or two size-2 orbits, giving 2 + 3 = 5. Routed answers are 4, 2, 4 and 12."
+    },
+    "S173": {
+      "title": "The winch operator’s log",
+      "release": "s173-winch-log-20261125-012dd82ec740",
+      "renderRun": 45495598154,
+      "routeCommit": "d8677ca5fc2051e4caebf279c64d28cef0af7aeb",
+      "pagesWorkflow": 46453735231,
+      "sha256": "839323182f0ec6589f11cc13c3c74a96cbc912304d942b607d6252ee5c973c11",
+      "lessonSlots": [
+        173
+      ],
+      "maths": "The graph segment rates are +4, +3, 0 and -5 metres per second. The greatest speed is 5, greatest upward rate 4, average velocity 2/3 and average speed 10/3. Routed answers are 7, 5, 125 and 4."
+    },
+    "S174": {
+      "title": "The ribbon cupboard",
+      "release": "s174-ribbon-books-20261125-012dd82ec740",
+      "renderRun": 45495598154,
+      "routeCommit": "d8677ca5fc2051e4caebf279c64d28cef0af7aeb",
+      "pagesWorkflow": 46453735231,
+      "sha256": "05fd0455c4fef132a55d3120af54625b2695f05b9bdc0fcc319e4e26c9f630ea",
+      "lessonSlots": [
+        174
+      ],
+      "maths": "Three surviving quarters totalling 21 reconstruct 28. Undoing the last two-thirds, then the delivery, then the first three-quarters gives 36 for book A; moving the delivery before the cuts gives 38 for book B. Routed answers are 40, 1/3, 28 and 42."
     }
   }
 }
