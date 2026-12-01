@@ -1,0 +1,61 @@
+{
+  "lesson": "S012",
+  "title": "The missing rung",
+  "reviewedAtUTC": "2026-12-01T12:52:00Z",
+  "status": "final editorial review complete",
+  "publicMovie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/stable-captions-20261125-2cde68c0f046/S012.mp4",
+  "sha256": "d36d6c733066f0e27d195e0268548cc0c8c3ce68bfd0cfac7348ac8529be2dd6",
+  "encoding": {
+    "durationSeconds": 137.333333,
+    "video": "H.264, 1920x1080, 30 fps",
+    "audio": "AAC mono, 48 kHz",
+    "fullDecode": "passed",
+    "chapters": 8,
+    "timedCaptionPhrases": 51,
+    "spokenWords": 351,
+    "sourceAudioMinimumSceneCorrelation": 0.999556,
+    "sourceWordAlignmentPercent": 99.52,
+    "originalAACPacketsUnchanged": 6438
+  },
+  "audiovisualReview": {
+    "motion": "Actual decoded frames were inspected across every chapter. The beetle routes draw onto the ladder, rung 3 is crossed out, routes jump over the gap, the recurrence log grows to 10 at rung 8, and the compulsory-bell route visibly separates into two beginnings and three endings.",
+    "spokenContent": "The actual stable-caption release, retained original source performance and complete published transcript were reviewed together. Every route count and recurrence statement agrees with the ladder and landing log; the release preserves every original AAC packet and timestamp.",
+    "captionLayer": "One stable bold caption layer; both formerly doubled caption frames are clean.",
+    "originality": "Eight dedicated ladder-and-beetle chapters; the current film is not the former generic recurrence sequence described by the superseded register row.",
+    "faultsFound": [],
+    "finalEditorialCredit": true
+  },
+  "independentMaths": {
+    "film": [
+      "The unrestricted route counts begin 1, 1, 2, 3; rung 3 therefore has 3 routes.",
+      "With rung 3 forbidden the safe counts through rung 8 are 1, 1, 2, 0, 2, 2, 4, 6, 10.",
+      "There are 2 ways to reach rung 5 without landing on rung 3 and 3 ways to climb the final 3 rungs, so 2 × 3 = 6 routes ring the bell."
+    ],
+    "routedQuestions": {
+      "RWL1-012-A": "27",
+      "RWL1-012-B": "56",
+      "RWL1-012-C": "5",
+      "RWL1-012-D": "40"
+    }
+  },
+  "liveDelivery": {
+    "publicPlayer": "readyState 4, 1920x1080, 137.333333 seconds, exact stable-caption URL",
+    "chapterSeek": "final chapter began playing successfully from the live player",
+    "profiles": [
+      "iphone-portrait",
+      "iphone-landscape",
+      "ipad-portrait",
+      "ipad-landscape",
+      "pc"
+    ],
+    "iPhonePortraitNormalSpeedUnmutedToEnded": true,
+    "immutableReplay": true,
+    "techniqueConsumerSlots": [12, 248]
+  },
+  "supportingEvidence": [
+    "review/S012-missing-rung-candidate-qa.json",
+    "review/stable-caption-public-release-20261125/S012/independent-public-check.json",
+    "review/S012-public-routes-20261125.json",
+    "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/46648556617"
+  ]
+}

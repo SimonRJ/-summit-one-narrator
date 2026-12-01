@@ -1,0 +1,60 @@
+{
+  "lesson": "S015",
+  "title": "Two stamps for the mail train",
+  "reviewedAtUTC": "2026-12-01T12:52:00Z",
+  "status": "final editorial review complete",
+  "publicMovie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s015-numeral-timing-20261125-41b7922d37ed/S015.mp4",
+  "sha256": "19765de3ce9c28259d244c41d370cb3073513bc928124167e58cc21497098c89",
+  "encoding": {
+    "durationSeconds": 155.3,
+    "video": "H.264, 1920x1080, 30 fps",
+    "audio": "AAC mono, 48 kHz",
+    "fullDecode": "passed",
+    "chapters": 8,
+    "timedCaptionPhrases": 57,
+    "spokenWords": 380,
+    "sourceAudioMinimumSceneCorrelation": 0.999754,
+    "sourceWordAlignmentPercent": 99.34,
+    "compoundNumberGroupsChecked": 21
+  },
+  "audiovisualReview": {
+    "motion": "Actual decoded frames were inspected across every chapter. Parcel bundles establish remainder versus gap, square and triangle stamps are applied independently, both interval endpoints shift, shared stops are marked at multiples of 12, and the extra parcel is removed from all four candidates.",
+    "spokenContent": "The actual numeral-timing release, preserved lossless narration and complete published transcript were reviewed together. All compound numbers, endpoints and divisibility statements agree with the moving labels and number lines.",
+    "captionLayer": "One stable caption layer with all 21 compound-number groups held together and timed to the retained speech.",
+    "originality": "Eight dedicated mail-room chapters; the current film is distinct from the superseded generic divisibility sequence described by the earlier register row.",
+    "faultsFound": [],
+    "finalEditorialCredit": true
+  },
+  "independentMaths": {
+    "film": [
+      "324 and 384 pass divisibility by both 4 and 3; 344 fails the digit-sum test and 354 fails the last-two-digits test.",
+      "Adding one shifts 23–59 to 24–60. Multiples of lcm(4,6)=12 in that inclusive interval are 24, 36, 48 and 60, so the original loads are 23, 35, 47 and 59."
+    ],
+    "routedQuestions": {
+      "RWL1-015-A": "3",
+      "RWL1-015-B": "8",
+      "RWL1-015-C": "4",
+      "RWL1-015-D": "345"
+    }
+  },
+  "liveDelivery": {
+    "publicPlayer": "readyState 4, 1920x1080, 155.3 seconds, exact numeral-timing release URL",
+    "chapterSeek": "final chapter began playing successfully from the live player",
+    "profiles": [
+      "iphone-portrait",
+      "iphone-landscape",
+      "ipad-portrait",
+      "ipad-landscape",
+      "pc"
+    ],
+    "productionPlaybackRun": 45522486565,
+    "currentLiveRecordedPlaybackRun": 46648556617,
+    "techniqueConsumerSlots": [15, 260]
+  },
+  "supportingEvidence": [
+    "review/S015-mail-train-candidate-qa.json",
+    "review/S015-public-release-20261125.json",
+    "review/evidence/S015-numeral-timing-20261125/README.md",
+    "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/46648556617"
+  ]
+}

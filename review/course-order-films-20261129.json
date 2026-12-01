@@ -35,6 +35,32 @@
       ],
       "maths": "The digits with sum 8 and reversal gain 36 are 2 and 6. The smallest distinct-letter sum is 61 + 69 = 130 after 51 + 59 = 110 is rejected because B and D would both be 1. A gain of 27 and digit sum 11 gives starting ticket 47, reversed to 74. Routed answers are 74, 3, 4 and 68."
     },
+    "S012": {
+      "title": "The missing rung",
+      "release": "stable-captions-20261125-2cde68c0f046",
+      "renderRun": 45527881044,
+      "routeCommit": "900035e645847900726a85eb59e3a3104a6bca66",
+      "pagesWorkflow": 45530708173,
+      "sha256": "d36d6c733066f0e27d195e0268548cc0c8c3ce68bfd0cfac7348ac8529be2dd6",
+      "lessonSlots": [
+        12,
+        248
+      ],
+      "maths": "With jumps of one or two rungs, rung 3 has 3 routes. If rung 3 is forbidden, rung 4 is still reached by the two routes to rung 2 followed by a double jump; the safe-rung recurrence gives counts 1, 1, 2, 0, 2, 2, 4, 6, 10. Requiring rung 5 gives 2 beginnings times 3 endings, or 6 routes. Routed answers are 27, 56, 5 and 40."
+    },
+    "S015": {
+      "title": "Two stamps for the mail train",
+      "release": "s015-numeral-timing-20261125-41b7922d37ed",
+      "renderRun": 45522486565,
+      "routeCommit": "900035e645847900726a85eb59e3a3104a6bca66",
+      "pagesWorkflow": 45530708173,
+      "sha256": "19765de3ce9c28259d244c41d370cb3073513bc928124167e58cc21497098c89",
+      "lessonSlots": [
+        15,
+        260
+      ],
+      "maths": "Of 324, 344, 354 and 384, only 324 and 384 pass both divisibility tests. Adding one shifts the inclusive interval 23–59 to 24–60; the multiples of 12 are 24, 36, 48 and 60, so the original loads are 23, 35, 47 and 59. Routed answers are 3, 8, 4 and 345."
+    },
     "S022": {
       "title": "The ribbon cutting table",
       "release": "s022-ribbon-table-20261125-069f069e2eb7",
