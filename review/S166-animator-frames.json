@@ -1,0 +1,63 @@
+{
+  "review_version": 1,
+  "lesson": "S166",
+  "title": "The animator’s missing frames",
+  "status": "accepted_exact_published_candidate",
+  "reviewed_on": "2026-12-01",
+  "source": {
+    "branch": "production/ticket-refill-frame-cabinet-20261124",
+    "commit": "0ea76fe77423fd259ef848761d10fcb37fbe3efa",
+    "workflow": ".github/workflows/s166-animator-frames.yml",
+    "render_run": 45494025032
+  },
+  "release": {
+    "tag": "s166-animator-frames-0ea76fe77423",
+    "published_at": "2026-11-25T01:30:26Z",
+    "url": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s166-animator-frames-0ea76fe77423/S166.mp4",
+    "sha256": "47855288c6ad5841a58a4eabafa130e073145af9a3ba0cf79083bbd16a51918f",
+    "bytes": 8850219,
+    "duration_seconds": 155.0,
+    "video": "H.264 1920x1080",
+    "audio": "AAC mono 48000 Hz"
+  },
+  "release_assets": {
+    "guide_sha256": "15b999e69e5bc54d675de41acf51a3227e7ed7073d59ce5584943a323c473d63",
+    "qa_sha256": "66aedd15792b6f9a1562a281bc728a3d62d0b0b0e63e278d9f69bb7ce956d7ca",
+    "vtt_sha256": "785422045c1fa01cd12efa0553eb1ae1d24a73a0ac7c13ca92dd048404885fe7",
+    "recording_zip_sha256": "fbf41deac3084f08681f255b47d9f11efe027e9cb32e0c166c1eca9978e7c95e"
+  },
+  "chapters": [
+    "Freeze the moving mark",
+    "Count joins between drawings",
+    "Rewind from a known position",
+    "A reel running the other way",
+    "Recover a descending step",
+    "One drawing is on the wrong step",
+    "The reel has an end",
+    "Check distance and position"
+  ],
+  "render_qa": {
+    "decoded_reference_comparisons": 155,
+    "picture_comparison_period_seconds": 1,
+    "maximum_picture_mean_channel_error_per_255": 1.939,
+    "maximum_caption_region_mean_channel_error_per_255": 2.383,
+    "scene_count": 8,
+    "timed_caption_phrases": 57,
+    "spoken_words": 391,
+    "minimum_source_audio_correlation_per_scene": 0.999724,
+    "source_word_alignment_percent": 96.68,
+    "independent_vtt_script_match": "word-for-word after normalization"
+  },
+  "independent_visual_review": "The released master uses a dedicated transparent-reel and moving-trolley visual grammar rather than a repeated course template. It progressively lays out frames 4 through 10, rewinds to frame 1, reverses direction on the second reel, builds the descending readings, rejects 53 mm as off-step, rejects 5 mm as outside the ten-frame range, and closes with separate step and range checks. The moving wheel positions, visible quantities and single caption layer match the eight-scene narration.",
+  "independent_maths_review": {
+    "film": "From frame 4 at 22 mm to frame 10 at 46 mm there are 6 joins, so the step is (46 − 22) ÷ 6 = 4 mm and frame 1 is 22 − 3 × 4 = 10 mm. On the reverse reel, (26 − 68) ÷ 6 = −7 mm: frame 7 is 40 mm and frame 10 is 19 mm. The reading 53 mm is not on the sequence, while 5 mm would be frame 12 and therefore lies outside the ten-frame reel.",
+    "routed_practice": {
+      "A": "5: (44 − 19) ÷ (9 − 4) = 5.",
+      "B": "79: the tank loses 5 L per hour, so hour 0 is 64 + 3 × 5.",
+      "C": "59: the signs rise by 5 km, and sign 11 is five steps after sign 6.",
+      "D": "Day 8: line A gains 4 parts per day and line B gains 2, so A closes the 12-part day-2 gap in 6 days; both then make 52 parts."
+    }
+  },
+  "release_route_evidence": "review/S166-live-routes-20261201.json",
+  "final_decision": "No fault requiring a rerender was found. Accept the existing immutable release and record it as the 55th fully reviewed lesson introduction."
+}
