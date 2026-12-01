@@ -1,0 +1,51 @@
+{
+  "lesson": "S178",
+  "route_commit": "d8677ca5fc2051e4caebf279c64d28cef0af7aeb",
+  "pages_workflow": 46453735231,
+  "film_url": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s178-antenna-gauges-20261125-6a1059d44c70/S178.mp4",
+  "sha256": "1fe0094eebef64ddf80d9dcf1b7c87c95465b670f766dbc38f0593c86a0f21ac",
+  "duration_seconds": 161.8,
+  "routes": [
+    "public gallery to eight chapter jumps and transcript",
+    "active lesson with matching opening bridge and video",
+    "correct and incorrect practice responses using an isolated fixture",
+    "completed notebook replay with unchanged saved record"
+  ],
+  "device_scope": "Emulated WebKit iPhone and iPad portrait/landscape profiles plus Chromium PC on the exact released candidate, followed by a live GitHub Pages check against the identical SHA-256 master.",
+  "device_results": {
+    "pc": {
+      "viewport": "1440x900",
+      "decoded_worked_example_seconds": 134.666666,
+      "immutable_completed_replay": true
+    },
+    "ipad-landscape": {
+      "viewport": "1080x810",
+      "decoded_worked_example_seconds": 134.666666,
+      "immutable_completed_replay": true
+    },
+    "ipad-portrait": {
+      "viewport": "810x1080",
+      "decoded_worked_example_seconds": 134.666666,
+      "immutable_completed_replay": true
+    },
+    "iphone-landscape": {
+      "viewport": "664x390",
+      "decoded_worked_example_seconds": 134.666666,
+      "immutable_completed_replay": true
+    },
+    "iphone-portrait": {
+      "viewport": "390x664",
+      "decoded_worked_example_seconds": 134.666666,
+      "normal_speed_unmuted_to_ended": true,
+      "immutable_completed_replay": true
+    }
+  },
+  "final_editorial_check": {
+    "status": "complete",
+    "verified_on": "2026-12-01",
+    "audiovisual": "The full 161.8-second live master decoded without error and its 162 one-second reference comparisons passed.",
+    "narration": "QA checked 405 spoken words and 61 caption phrases with at least 0.999757 source-audio correlation per scene; the VTT matches the normalized transcript word for word.",
+    "mathematics": "The film correctly pairs all divisors of 30, counts nine divisors of 36 and proves that the three-divisor rod is 169 rather than 196; routed answers are 4, 4, 9 and 25.",
+    "devices": "The exact master passed learner watch, isolated practice and immutable replay layouts on PC, iPad and iPhone profiles; the live Pages route loaded the same 1920x1080 release with readyState 4."
+  }
+}

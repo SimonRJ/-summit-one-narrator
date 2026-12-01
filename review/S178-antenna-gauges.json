@@ -1,0 +1,50 @@
+{
+  "review_version": 1,
+  "lesson": "S178",
+  "title": "Antenna gauges in the restoration lab",
+  "status": "accepted_exact_published_candidate",
+  "reviewed_on": "2026-12-01",
+  "source": {
+    "branch": "production/wildlife-crops-antenna-gauges",
+    "commit": "6a1059d44c70e1b39b3c252f2264e666c6a32c6d",
+    "workflow": ".github/workflows/photo-gauges-studies.yml",
+    "render_run": 45495781620
+  },
+  "release": {
+    "tag": "s178-antenna-gauges-20261125-6a1059d44c70",
+    "url": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s178-antenna-gauges-20261125-6a1059d44c70/S178.mp4",
+    "sha256": "1fe0094eebef64ddf80d9dcf1b7c87c95465b670f766dbc38f0593c86a0f21ac",
+    "bytes": 9154263,
+    "duration_seconds": 161.8,
+    "video": "H.264 1920x1080",
+    "audio": "AAC mono 48000 Hz"
+  },
+  "release_assets": {
+    "guide_sha256": "2c176bf80403cc42820e22a4371fc8b1dce87e298f73c752e5b42125e51ab6f3",
+    "qa_sha256": "397ba0c5f67b02b379154793e4e03885c5e49439cca28b14871e7b64ef7d265d",
+    "vtt_sha256": "c6b7511dc47676ebb8130dda7bd903c99702adc4a7be03d84257ec3f3b456865",
+    "recording_zip_sha256": "0fb0a93165c73dbc64355cafe8adc9920cf6e5ae0e74b0e7b0ce8edc3beaf2dc",
+    "poster_sha256": "7d58c794e0e4c51d95c0e8f4235ac6781ea5991fcffe1239eb2fd99689a15f0f"
+  },
+  "render_qa": {
+    "decoded_reference_comparisons": 162,
+    "scene_count": 8,
+    "timed_caption_phrases": 61,
+    "spoken_words": 405,
+    "minimum_source_audio_correlation_per_scene": 0.999757,
+    "source_word_alignment_percent": 99.27,
+    "independent_vtt_script_match": "word-for-word after normalization"
+  },
+  "independent_visual_review": "Eight dedicated radio-restoration scenes animate whole-number gauges along rods, paired divisor drawers moving from opposite ends, the self-paired square-root drawer, the p-squared prime condition, the 13 selection and a fully drawn 196 counterexample. The changing gauge inventories match the narration and the single caption layer remains legible.",
+  "independent_maths_review": {
+    "film": "Thirty has factor pairs 1×30, 2×15, 3×10 and 5×6. Thirty-six has four unequal pairs plus 6×6, hence nine divisors. Exactly three divisors forces n=p² with p prime. For 100<n<200 the root lies from 11 to 14; only prime 13 has digit sum four, so n=169. The square 196 has more divisors because 14 is composite.",
+    "routed_practice": {
+      "A": "4 primes",
+      "B": "4 rectangles",
+      "C": "9 divisors",
+      "D": "25"
+    }
+  },
+  "release_route_evidence": "review/S178-live-routes-20261201.json",
+  "final_decision": "No fault requiring a rerender was found. Accept the existing immutable release after course-order S177."
+}

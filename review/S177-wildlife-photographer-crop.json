@@ -1,0 +1,50 @@
+{
+  "review_version": 1,
+  "lesson": "S177",
+  "title": "The wildlife photographer’s crop",
+  "status": "accepted_exact_published_candidate",
+  "reviewed_on": "2026-12-01",
+  "source": {
+    "branch": "production/wildlife-crops-antenna-gauges",
+    "commit": "6a1059d44c70e1b39b3c252f2264e666c6a32c6d",
+    "workflow": ".github/workflows/photo-gauges-studies.yml",
+    "render_run": 45495781620
+  },
+  "release": {
+    "tag": "s177-wildlife-contact-sheet-20261125-6a1059d44c70",
+    "url": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s177-wildlife-contact-sheet-20261125-6a1059d44c70/S177.mp4",
+    "sha256": "33111c680570bfae20401d9a0f9ad605f3038e4ca5e003009d260847967046b7",
+    "bytes": 9764249,
+    "duration_seconds": 161.033333,
+    "video": "H.264 1920x1080",
+    "audio": "AAC mono 48000 Hz"
+  },
+  "release_assets": {
+    "guide_sha256": "ac3f22ca648b3c21d501e1cc2a02a085d1ebd1c4c93dceae50d56ba7c4e63580",
+    "qa_sha256": "4d19c96bb6df759dc9f545862c56455c572c9beb284f9bbac81df9a5aa28b8f0",
+    "vtt_sha256": "f9cc279f1178b92772d0e6e4147064b4b41985c3ff86af0268549d26de7fd031",
+    "recording_zip_sha256": "64ab9ec9d20d2c24713cf3e0d470a63a0156dbc80700b13d8b5b32dc809292d6",
+    "poster_sha256": "96f57243590e623f645149ab097b6bc40b6628aeffc9d0b7456f43845356385a"
+  },
+  "render_qa": {
+    "decoded_reference_comparisons": 162,
+    "scene_count": 8,
+    "timed_caption_phrases": 63,
+    "spoken_words": 420,
+    "minimum_source_audio_correlation_per_scene": 0.999779,
+    "source_word_alignment_percent": 99.42,
+    "independent_vtt_script_match": "word-for-word after normalization"
+  },
+  "independent_visual_review": "Eight dedicated wildlife-contact-sheet scenes animate a sliding strip window, the 8-by-5 sheet, legal starting-corner maps, copper and blue reach sets, their four-point overlap, the unique empty crop and a rotated 3-by-4 crop. Window motion and the marked seal/ray positions remain spatially consistent, and the single caption layer stays legible.",
+  "independent_maths_review": {
+    "film": "A 4-by-3 crop has (8−4+1)(5−3+1)=15 starts. The seal is reached by 3×2=6, the ray by 4×3=12 and both by 2×2=4, so exactly one is 6+12−2×4=10 and neither is 15−10−4=1. A rotated 3-by-4 crop has 6×2=12 starts.",
+    "routed_practice": {
+      "A": "10 placements",
+      "B": "8 units",
+      "C": "8 placements",
+      "D": "10 placements"
+    }
+  },
+  "release_route_evidence": "review/S177-live-routes-20261201.json",
+  "final_decision": "No fault requiring a rerender was found. Accept the existing immutable release after course-order S174."
+}
