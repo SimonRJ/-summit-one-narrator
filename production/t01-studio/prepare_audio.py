@@ -178,6 +178,26 @@ def align(script, recognized, start, end):
             words[k].update(start=left + (k - cursor) * width, end=left + (k - cursor + 1) * width)
         cursor = stop
 
+    # Whisper can collapse an enumerated phrase to a single timestamp even
+    # though the complete phrase is audible. Redistribute any zero-duration
+    # run across the real gap between its reliable neighbours so that every
+    # scripted word receives a visible caption interval.
+    cursor = 0
+    while cursor < len(words):
+        if words[cursor]["end"] - words[cursor]["start"] >= 0.02:
+            cursor += 1
+            continue
+        stop = cursor
+        while stop < len(words) and words[stop]["end"] - words[stop]["start"] < 0.02:
+            stop += 1
+        left = words[cursor - 1]["end"] if cursor else start
+        right = words[stop]["start"] if stop < len(words) else end
+        if right > left:
+            width = (right - left) / (stop - cursor)
+            for k in range(cursor, stop):
+                words[k].update(start=left + (k - cursor) * width, end=left + (k - cursor + 1) * width)
+        cursor = stop
+
     last = start
     for word in words:
         word["start"] = min(end, max(last, word["start"]))

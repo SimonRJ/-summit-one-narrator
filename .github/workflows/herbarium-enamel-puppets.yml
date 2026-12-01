@@ -24,7 +24,7 @@ jobs:
       release_notes: 'Use the cabinet remainder, a torn digit clue and a transposition worth eighteen to identify two pressed specimens.'
   film170:
     needs: film169
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && !contains(github.event.head_commit.message, '[S169-only]') }}
     permissions:
       actions: read
       contents: write
@@ -36,7 +36,7 @@ jobs:
       release_notes: 'Compare two invoices, recover each tile price and reconstruct the contents of an eight-place tray.'
   film171:
     needs: film170
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && !contains(github.event.head_commit.message, '[S169-only]') }}
     permissions:
       actions: read
       contents: write
