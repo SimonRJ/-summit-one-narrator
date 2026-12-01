@@ -1,5 +1,5 @@
 {
-  "reviewedOn": "2026-12-01",
+  "reviewedOn": "2026-12-02",
   "basis": "Only immutable releases whose narration, captions, encoded motion, mathematics and learner routes passed are assigned here. S026 is deliberately excluded because its released recording omits a required sentence.",
   "profiles": [
     "iphone-portrait",
@@ -86,6 +86,17 @@
         333
       ],
       "maths": "A 3-by-3 alternating board has 5 blue and 4 gold squares, so it cannot be fully paired. Removing top-row columns 1 and 2 from a 4-by-4 board removes one of each colour; one horizontal domino covers the remaining top pair and two cover each lower row, giving 7 legal dominoes. Removing the top-left and bottom-right corners removes two blue squares and leaves 6 blue and 8 gold, so 7 dominoes cannot cover it. Routed answers are 18, no, yes and 8."
+    },
+    "S020": {
+      "title": "Clock turns and last digits",
+      "release": "s020-stable-captions-20261125-0dfec081086f",
+      "renderRun": 45503875492,
+      "sha256": "5308674d7d66dee6545d05699311a192b13e2fce2d48b6d2f560ec35ce1e57f3",
+      "lessonSlots": [
+        20,
+        283
+      ],
+      "maths": "Seventeen hours after 9 o'clock is 2 o'clock. The last digits of positive powers of 3 repeat 3, 9, 7, 1, so 3^37 ends in 3. Exponents 1 to 48 make twelve complete blocks, each summing to 20 in its last digits; exponents 49 to 51 contribute 3 + 9 + 7 = 19, so the complete sum ends in 9. Routed answers are 9, 6, 6 and 3."
     },
     "S022": {
       "title": "The ribbon cutting table",

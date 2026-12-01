@@ -1,0 +1,60 @@
+{
+  "lesson": "S020",
+  "title": "Clock turns and last digits",
+  "reviewedAtUTC": "2026-12-02T02:35:00Z",
+  "status": "final editorial review complete",
+  "publicMovie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s020-stable-captions-20261125-0dfec081086f/S020.mp4",
+  "sha256": "5308674d7d66dee6545d05699311a192b13e2fce2d48b6d2f560ec35ce1e57f3",
+  "encoding": {
+    "durationSeconds": 191.233333,
+    "video": "H.264, 1920x1080, 5,737 frames",
+    "audio": "AAC mono, 48 kHz, 8,964 packets",
+    "fullDecode": "passed",
+    "chapters": 11,
+    "originalAACPacketsUnchanged": 8964
+  },
+  "audiovisualReview": {
+    "motion": "Actual decoded frames were inspected across all eleven chapters. The clock moves through a complete turn and five further hours; the 3, 9, 7, 1 power cycle builds in order; twelve complete blocks appear separately from the three-term tail; and the exponent, cycle-position and last-digit rows reveal progressively for exponents 49, 50 and 51.",
+    "spokenContent": "The exact public release, complete published transcript and corrected scene were reviewed together. Scene 9 says that the first forty-eight powers make twelve full blocks, the next exponent is forty-nine, and its last digit is back at position one in the cycle. This matches the table and removes the held wording ambiguity without changing the correct result.",
+    "captionLayer": "One clear bold caption layer; scene 9 captions match the corrected narration and visible table.",
+    "originality": "Eleven dedicated clock-and-cycle chapters connect modular turns, last-digit powers, full blocks, a tail sum and the remainder-zero warning through distinct progressive diagrams.",
+    "faultsFound": [],
+    "finalEditorialCredit": true
+  },
+  "independentMaths": {
+    "film": [
+      "Seventeen hours after 9 o'clock is five hours after a full 12-hour turn, so the clock shows 2.",
+      "The positive powers of 3 have last digits 3, 9, 7, 1. Since 37 leaves remainder 1 on division by 4, 3^37 ends in 3.",
+      "Exponents 1 to 48 form twelve four-term blocks whose last digits sum to 20. Exponents 49 to 51 contribute 3 + 9 + 7 = 19, so the total ends in 9."
+    ],
+    "routedQuestions": {
+      "RWL1-020-A": "9",
+      "RWL1-020-B": "6",
+      "RWL1-020-C": "6",
+      "RWL1-020-D": "3"
+    }
+  },
+  "liveDelivery": {
+    "publicPlayer": "readyState 4, 1920x1080, 191.233333 seconds, exact stable-caption URL, unmuted at playbackRate 1",
+    "chapterSeek": "The corrected chapter began playing successfully from the live public player at 139.233 seconds; playback was still advancing at 144.134 seconds.",
+    "profiles": [
+      "iphone-portrait",
+      "iphone-landscape",
+      "ipad-portrait",
+      "ipad-landscape",
+      "pc"
+    ],
+    "productionProfileSuite": "GitHub Actions run 45503875492 passed all five playback profiles and the immutable release job; the later slot 283 consumer check also passed.",
+    "immutableReplay": true,
+    "techniqueConsumerSlots": [
+      20,
+      283
+    ]
+  },
+  "supportingEvidence": [
+    "review/S020-public-release-20261125.json",
+    "review/S020-staged-browser-20261125/README.md",
+    "review/evidence/S019-stable-captions-20261125/S020-compatibility.json",
+    "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/45503875492"
+  ]
+}
