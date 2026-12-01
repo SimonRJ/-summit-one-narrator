@@ -9,6 +9,32 @@
     "pc"
   ],
   "films": {
+    "S009": {
+      "title": "The carry counter",
+      "release": "stable-captions-20261125-2cde68c0f046",
+      "renderRun": 45527881044,
+      "routeCommit": "900035e645847900726a85eb59e3a3104a6bca66",
+      "pagesWorkflow": 45530708173,
+      "sha256": "999aba1a891fffeafe82e3c3b9e537d0b261a0332d507e967a199890f0a3d123",
+      "lessonSlots": [
+        9,
+        228
+      ],
+      "maths": "The units carry turns 35 + 35 into 70. In AB + AB = BCD with four distinct digits, the hundreds digit forces B = 1 and the smallest legal tens digit is A = 5, giving 51 + 51 = 102. Doubling 68 first exchanges 16 units for one ten and 6 units, then 13 tens for one hundred and 3 tens, giving 136. Routed answers are 5, 7, 6 and 41."
+    },
+    "S010": {
+      "title": "The reversal line",
+      "release": "media/lesson-films/s010-8032988b7979/S010.mp4",
+      "renderRun": 45527881044,
+      "routeCommit": "4e37110486679f4537879d0218ffaad65ff3c624",
+      "pagesWorkflow": 46375986895,
+      "sha256": "8032988b797959624a96a8d28ce36935b4a8aea11b784dbca778820fc4927fe6",
+      "lessonSlots": [
+        10,
+        319
+      ],
+      "maths": "The digits with sum 8 and reversal gain 36 are 2 and 6. The smallest distinct-letter sum is 61 + 69 = 130 after 51 + 59 = 110 is rejected because B and D would both be 1. A gain of 27 and digit sum 11 gives starting ticket 47, reversed to 74. Routed answers are 74, 3, 4 and 68."
+    },
     "S022": {
       "title": "The ribbon cutting table",
       "release": "s022-ribbon-table-20261125-069f069e2eb7",

@@ -1,0 +1,60 @@
+{
+  "lesson": "S009",
+  "title": "The carry counter",
+  "reviewedAtUTC": "2026-12-01T12:36:00Z",
+  "status": "final editorial review complete",
+  "publicMovie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/stable-captions-20261125-2cde68c0f046/S009.mp4",
+  "sha256": "999aba1a891fffeafe82e3c3b9e537d0b261a0332d507e967a199890f0a3d123",
+  "encoding": {
+    "durationSeconds": 132.433333,
+    "video": "H.264, 1920x1080, 30 fps",
+    "audio": "AAC mono, 48 kHz",
+    "fullDecode": "passed",
+    "chapters": 7,
+    "timedCaptionPhrases": 55,
+    "spokenWords": 326,
+    "sourceAudioMinimumSceneCorrelation": 0.999592,
+    "sourceWordAlignmentPercent": 96.06,
+    "originalAACPacketsUnchanged": 6209
+  },
+  "audiovisualReview": {
+    "motion": "Actual decoded frames were inspected across every chapter. Counters split between equal trays, ten units exchange for one ten, the hundreds/tens/units drawers build progressively, and the final two carries visibly finish at 136.",
+    "spokenContent": "The actual released audio, its retained source performance and the complete published transcript were reviewed together. Every consequential number and letter identity agrees with the visible arithmetic; the release retains the exact accepted AAC bytes and timestamps.",
+    "captionLayer": "One stable bold caption layer; the formerly doubled caption frames are absent.",
+    "faultsFound": [],
+    "finalEditorialCredit": true
+  },
+  "independentMaths": {
+    "film": [
+      "35 + 35 = 70: 5 + 5 writes 0 and carries 1; 3 + 3 + 1 = 7.",
+      "AB + AB = BCD with four distinct digits has minimum AB = 51, because B = 1 and A = 5 is the first tens digit that reaches 100; 51 + 51 = 102.",
+      "68 + 68 = 136: 16 units leave 6 and carry 1; 13 tens leave 3 and carry 1 hundred."
+    ],
+    "routedQuestions": {
+      "RWL1-009-A": "5",
+      "RWL1-009-B": "7",
+      "RWL1-009-C": "6",
+      "RWL1-009-D": "41"
+    }
+  },
+  "liveDelivery": {
+    "publicPlayer": "readyState 4, 1920x1080, 132.433333 seconds, exact stable-caption URL",
+    "chapterSeek": "final chapter began playing successfully from the live player",
+    "profiles": [
+      "iphone-portrait",
+      "iphone-landscape",
+      "ipad-portrait",
+      "ipad-landscape",
+      "pc"
+    ],
+    "learnerAndReplayEvidence": "review/S009-live-routes-20261130.json",
+    "iPhonePortraitNormalSpeedUnmutedToEnded": true,
+    "immutableReplay": true,
+    "techniqueConsumerSlots": [9, 228]
+  },
+  "supportingEvidence": [
+    "review/S009-carry-counter-candidate-qa.json",
+    "review/stable-caption-public-release-20261125/S009/independent-public-check.json",
+    "review/S009-live-routes-20261130.json"
+  ]
+}

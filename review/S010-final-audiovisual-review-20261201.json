@@ -1,0 +1,59 @@
+{
+  "lesson": "S010",
+  "title": "The reversal line",
+  "reviewedAtUTC": "2026-12-01T12:36:00Z",
+  "status": "final editorial review complete",
+  "publicMovie": "https://simonrj.github.io/-summit-one-narrator/media/lesson-films/s010-8032988b7979/S010.mp4",
+  "sha256": "8032988b797959624a96a8d28ce36935b4a8aea11b784dbca778820fc4927fe6",
+  "encoding": {
+    "durationSeconds": 140.433333,
+    "video": "H.264, 1920x1080, 30 fps",
+    "audio": "AAC mono, 48 kHz",
+    "fullDecode": "passed",
+    "chapters": 7,
+    "timedCaptionPhrases": 62,
+    "spokenWords": 357,
+    "sourceAudioMinimumSceneCorrelation": 0.999767,
+    "sourceWordAlignmentPercent": 97.39,
+    "originalAACPacketsUnchanged": 6584
+  },
+  "audiovisualReview": {
+    "motion": "Actual decoded frames were inspected across every chapter. The digit cards swap places, the letter-sum inspection rejects 51 + 59 = 110, 61 + 69 = 130 is accepted, and the corrected closing sequence shows 47, turns to 74 for the subtraction, then returns to the labelled starting ticket 47.",
+    "spokenContent": "The actual corrected release preserves the original 6,584 AAC packets. Independent speech recovery from the published AAC and the complete transcript agree on every consequential value, including 62 - 26 = 36, the rejected 110, accepted 130 and 74 - 47 = 27.",
+    "captionLayer": "Single stable caption layer, synchronized with the original speech.",
+    "faultsFound": [],
+    "finalEditorialCredit": true
+  },
+  "independentMaths": {
+    "film": [
+      "Digit sum 8 and reversal gain 36 give digit difference 4, hence starting ticket 26 and reversed ticket 62.",
+      "For AB + AC = BD0 with distinct A, B, C and D, B = 1 and C = 9. A = 5 gives illegal 110 because B = D; A = 6 gives 61 + 69 = 130, the minimum legal sum.",
+      "Digit sum 11 and reversal gain 27 give difference 3, hence starting ticket 47 and reversed ticket 74."
+    ],
+    "routedQuestions": {
+      "RWL1-010-A": "74",
+      "RWL1-010-B": "3",
+      "RWL1-010-C": "4",
+      "RWL1-010-D": "68"
+    }
+  },
+  "liveDelivery": {
+    "publicPlayer": "readyState 4, 1920x1080, 140.433333 seconds, exact corrected Pages URL",
+    "chapterSeek": "final chapter began playing successfully from the live player",
+    "profiles": [
+      "iphone-portrait",
+      "iphone-landscape",
+      "ipad-portrait",
+      "ipad-landscape",
+      "pc"
+    ],
+    "learnerAndReplayEvidence": "review/S010-reversal-ticket-correction-20261130.json",
+    "iPhonePortraitNormalSpeedUnmutedToEnded": true,
+    "immutableReplay": true,
+    "techniqueConsumerSlots": [10, 319]
+  },
+  "supportingEvidence": [
+    "review/S010-reversal-line-candidate-qa.json",
+    "review/S010-reversal-ticket-correction-20261130.json"
+  ]
+}
