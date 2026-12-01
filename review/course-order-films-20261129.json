@@ -74,6 +74,19 @@
       ],
       "maths": "A two-tile strip has three pairs of vertical boundary lines and therefore 3 rectangles. On the 4-by-3 film grid, A has 2 left, 3 right, 2 top and 2 bottom boundary choices, giving 24 rectangles. Both A and B have 2 left, 2 right, 1 top and 2 bottom choices, giving 8; therefore 24 − 8 = 16 contain A and exclude B. Routed answers are 21, 56, 24 and 64."
     },
+    "S019": {
+      "title": "The domino colour test",
+      "release": "s019-stable-captions-20261125-ac244dec7136",
+      "renderRun": 45524933207,
+      "routeCommit": "900035e645847900726a85eb59e3a3104a6bca66",
+      "pagesWorkflow": 45530708173,
+      "sha256": "5455c0c0119bedd897ddda6feb41002cf215575c8f8839565661674c42ad712c",
+      "lessonSlots": [
+        19,
+        333
+      ],
+      "maths": "A 3-by-3 alternating board has 5 blue and 4 gold squares, so it cannot be fully paired. Removing top-row columns 1 and 2 from a 4-by-4 board removes one of each colour; one horizontal domino covers the remaining top pair and two cover each lower row, giving 7 legal dominoes. Removing the top-left and bottom-right corners removes two blue squares and leaves 6 blue and 8 gold, so 7 dominoes cannot cover it. Routed answers are 18, no, yes and 8."
+    },
     "S022": {
       "title": "The ribbon cutting table",
       "release": "s022-ribbon-table-20261125-069f069e2eb7",

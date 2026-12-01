@@ -1,0 +1,62 @@
+{
+  "lesson": "S019",
+  "title": "The domino colour test",
+  "reviewedAtUTC": "2026-12-01T15:46:46Z",
+  "status": "final editorial review complete",
+  "publicMovie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s019-stable-captions-20261125-ac244dec7136/S019.mp4",
+  "sha256": "5455c0c0119bedd897ddda6feb41002cf215575c8f8839565661674c42ad712c",
+  "encoding": {
+    "durationSeconds": 142.33,
+    "video": "H.264, 1920x1080, 30 fps, 4269 frames",
+    "audio": "AAC mono, 48 kHz",
+    "fullDecode": "passed",
+    "chapters": 11,
+    "timedCaptionPhrases": 55,
+    "spokenWords": 351,
+    "correctedSceneRecognitionPercent": 96.2,
+    "minimumSceneAudioCorrelation": 0.99997,
+    "originalAACPacketsUnchanged": 6673
+  },
+  "audiovisualReview": {
+    "motion": "Actual decoded frames were inspected across every chapter. The alternating boards build correctly; the leftmost top-row pair is crossed out; seven horizontal dominoes visibly fill the remaining fourteen squares; opposite same-colour corners are then removed; and the six-blue/eight-gold inventory builds before the impossibility conclusion.",
+    "spokenContent": "The actual stable-caption release, retained original source performance and complete published transcript were reviewed together. Scene 5 explicitly says 'the two squares farthest to the left', matching top-row columns 1 and 2 and the construction that follows. Every board count and tiling claim agrees with the visible motion. All original AAC packets and timestamps are preserved.",
+    "captionLayer": "One stable bold caption layer; the exact public frames at 49.3667 and 50.0333 seconds are clean.",
+    "originality": "Eleven dedicated chessboard-and-domino chapters provide a constructive example, an impossibility proof and a separate warning that colour balance alone is not sufficient.",
+    "faultsFound": [],
+    "finalEditorialCredit": true
+  },
+  "independentMaths": {
+    "film": [
+      "A 3-by-3 alternating board has 5 blue and 4 gold squares, so one square is left after any pairing.",
+      "After removing top-row columns 1 and 2 from the 4-by-4 board, one horizontal domino covers columns 3 and 4 and two horizontal dominoes cover each lower row: 1 + 2 + 2 + 2 = 7.",
+      "The top-left and bottom-right corners have the same colour. Removing them from an 8-and-8 board leaves 6 blue and 8 gold, whereas seven dominoes require 7 of each."
+    ],
+    "routedQuestions": {
+      "RWL1-019-A": "18",
+      "RWL1-019-B": "no",
+      "RWL1-019-C": "yes",
+      "RWL1-019-D": "8"
+    }
+  },
+  "liveDelivery": {
+    "publicPlayer": "readyState 4, 1920x1080, 142.33 seconds, exact stable-caption URL",
+    "chapterSeek": "The final chapter began playing successfully from the live public player at 128.875 seconds.",
+    "profiles": [
+      "iphone-portrait",
+      "iphone-landscape",
+      "ipad-portrait",
+      "ipad-landscape",
+      "pc"
+    ],
+    "productionProfileSuite": "GitHub Actions run 45524933207 passed recaption, all five playback profiles and the immutable release job.",
+    "iPhonePortraitNormalSpeedUnmutedToEnded": true,
+    "immutableReplay": true,
+    "techniqueConsumerSlots": [19, 333]
+  },
+  "supportingEvidence": [
+    "review/S019-public-caption-release-20261125/summary.json",
+    "review/S019-public-caption-release-20261125/preservation-and-caption-check.json",
+    "review/S019-public-caption-release-20261125/returned-byte-check.json",
+    "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/45524933207"
+  ]
+}
