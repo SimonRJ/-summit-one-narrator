@@ -1,0 +1,50 @@
+{
+  "review_version": 1,
+  "lesson": "S193",
+  "title": "The parcel scale",
+  "status": "accepted_exact_published_candidate",
+  "reviewed_on": "2026-12-01",
+  "source": {
+    "branch": "production/survey-seeds-parcels-roster",
+    "commit": "5052d20dd47959a0864ed013211274cfda93fb3d",
+    "workflow": ".github/workflows/survey-seeds-parcels-roster.yml",
+    "render_run": 45496977250
+  },
+  "release": {
+    "tag": "s193-parcel-scale-20261125-5052d20dd479",
+    "url": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s193-parcel-scale-20261125-5052d20dd479/S193.mp4",
+    "sha256": "ae2376762101eaecb975756a93fd861acba74c06b5a7da381529bc6ac3d4afb9",
+    "bytes": 7993260,
+    "duration_seconds": 146.8,
+    "video": "H.264 1920x1080",
+    "audio": "AAC mono 48000 Hz"
+  },
+  "release_assets": {
+    "guide_sha256": "653ebc12719c964c9b70aad3fe70d3a394a6bf431c4e36fd2517d1430456f416",
+    "qa_sha256": "f28f6fd491845f6472971261dfed26e6df79bbd954a7a57de681a2c35408f669",
+    "vtt_sha256": "8580d3dcd6b4263af9c50e5038a0cc04bc8325428337667f9ff1cc90e1c6ad46",
+    "recording_zip_sha256": "d9c96154ccfae35072f76a7c1849da0cc922f623bc3326c0a84d2561282217c4",
+    "poster_sha256": "762959fa77891586f9bf0221d5af5f590c790f3275e1245a600c7023e15b1b4e"
+  },
+  "render_qa": {
+    "decoded_reference_comparisons": 147,
+    "scene_count": 8,
+    "timed_caption_phrases": 55,
+    "spoken_words": 371,
+    "minimum_source_audio_correlation_per_scene": 0.999758,
+    "source_word_alignment_percent": 100,
+    "independent_vtt_script_match": "word-for-word after normalization"
+  },
+  "independent_visual_review": "Eight dedicated parcel-scale scenes animate exact-object cancellation, cross out matching carriers, pads, tins and discs, retain the correct one-object swap, replace two tins by five discs plus two 60 g excesses, and run both original loads forward.",
+  "independent_maths_review": {
+    "film": "Subtracting 520−410 gives one pad at 110 g, so the carrier is 300 g. The tin-disc comparison gives tin−disc=60. Substituting into 2 tins+3 discs=470 gives five discs=350, hence disc=70 g and tin=130 g; 2×130+3×70=470 and 3×130+2×70=530.",
+    "routed_practice": {
+      "A": "$5",
+      "B": "4 kg",
+      "C": "$3",
+      "D": "$108"
+    }
+  },
+  "release_route_evidence": "review/S193-live-routes-20261201.json",
+  "final_decision": "No fault requiring a rerender was found. Accept the existing immutable release in course order."
+}

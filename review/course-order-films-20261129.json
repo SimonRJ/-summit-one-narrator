@@ -456,6 +456,54 @@
         178
       ],
       "maths": "The divisors of 30 form four unequal pairs; 36 has four unequal pairs plus the self-paired 6, hence 9 divisors. Exactly three positive divisors means p² with p prime; the two-digit root with digit sum four is 13, so the rod is 169. The 196 counterexample has additional factors. Routed answers: 4, 4, 9 and 25."
+    },
+    "S190": {
+      "title": "The surveyor’s turning wheel",
+      "release": "s190-survey-wheel-20261125-5052d20dd479",
+      "renderRun": 45496977250,
+      "routeCommit": "d8677ca5fc2051e4caebf279c64d28cef0af7aeb",
+      "pagesWorkflow": 46453735231,
+      "sha256": "ceb5e6828c66553fb08b9a494b1875911e2e5b4560d81bf50b3bb52a58417531",
+      "lessonSlots": [
+        190
+      ],
+      "maths": "A 65° right turn leaves a 115° interior angle. A regular polygon with interior angle 135° turns 45° at each corner, so it has 8 corners. The L-shaped yard has five right quarter-turns and one left quarter-turn for net 360°; five 90° interiors plus one 270° reflex angle total 720°. Routed answers: 140, 126, 900 and 9."
+    },
+    "S191": {
+      "title": "The seed tray ledger",
+      "release": "s191-seed-ledger-20261125-5052d20dd479",
+      "renderRun": 45496977250,
+      "routeCommit": "d8677ca5fc2051e4caebf279c64d28cef0af7aeb",
+      "pagesWorkflow": 46453735231,
+      "sha256": "36de419085b1b9ef2cb8fe86abb0dc87527011a158f439c8616148a9b129965d",
+      "lessonSlots": [
+        191
+      ],
+      "maths": "One zero-seed pod, three two-seed pods and two five-seed pods give 16 seeds across 6 pods, mean 8/3. In the target-mean tray, the zero and five two-seed pods are 5 seeds below 2.5 per pod; each five-seed pod contributes 2.5 above it, so 2 are needed and 20/8 = 2.5. Routed answers: 2, 2, 4 and 8."
+    },
+    "S193": {
+      "title": "The parcel scale",
+      "release": "s193-parcel-scale-20261125-5052d20dd479",
+      "renderRun": 45496977250,
+      "routeCommit": "d8677ca5fc2051e4caebf279c64d28cef0af7aeb",
+      "pagesWorkflow": 46453735231,
+      "sha256": "ae2376762101eaecb975756a93fd861acba74c06b5a7da381529bc6ac3d4afb9",
+      "lessonSlots": [
+        193
+      ],
+      "maths": "Subtracting the carrier loads gives one pad at 110 g and the carrier at 300 g. Subtracting the two five-object loads gives tin = disc + 60. Substitution into 2 tins + 3 discs = 470 gives 5 discs = 350, so disc 70 g and tin 130 g; both original loads check. Routed answers: 5, 4, 3 and 108."
+    },
+    "S194": {
+      "title": "The soundcheck roster",
+      "release": "s194-soundcheck-roster-20261125-5052d20dd479",
+      "renderRun": 45496977250,
+      "routeCommit": "d8677ca5fc2051e4caebf279c64d28cef0af7aeb",
+      "pagesWorkflow": 46453735231,
+      "sha256": "8b8f9dd9189fcb056f47f2fab004f6afc30adf50f0ac0ba13f80e622fb499855",
+      "lessonSlots": [
+        194
+      ],
+      "maths": "One trio contains 3 pairs. Six singers form C(6,2)=15 distinct pairs; requiring each pair twice gives 30 pair appearances. Each trio contributes 3 appearances, so 10 soundchecks are required. The supplied ten-card roster gives every pair exactly twice. Routed answers: 10, 2, 27 and 7."
     }
   }
 }

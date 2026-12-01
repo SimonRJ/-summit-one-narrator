@@ -1,0 +1,50 @@
+{
+  "review_version": 1,
+  "lesson": "S194",
+  "title": "The soundcheck roster",
+  "status": "accepted_exact_published_candidate",
+  "reviewed_on": "2026-12-01",
+  "source": {
+    "branch": "production/survey-seeds-parcels-roster",
+    "commit": "5052d20dd47959a0864ed013211274cfda93fb3d",
+    "workflow": ".github/workflows/survey-seeds-parcels-roster.yml",
+    "render_run": 45496977250
+  },
+  "release": {
+    "tag": "s194-soundcheck-roster-20261125-5052d20dd479",
+    "url": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s194-soundcheck-roster-20261125-5052d20dd479/S194.mp4",
+    "sha256": "8b8f9dd9189fcb056f47f2fab004f6afc30adf50f0ac0ba13f80e622fb499855",
+    "bytes": 7814830,
+    "duration_seconds": 136.266667,
+    "video": "H.264 1920x1080",
+    "audio": "AAC mono 48000 Hz"
+  },
+  "release_assets": {
+    "guide_sha256": "42a56dd746b4406f5a22ff7a97212f307a67f154b9bbe415f4194f8e7ea14cb0",
+    "qa_sha256": "a39cb8fd54f8a46649d1bb0626731ed158b9f035e21a1e8bddeb763860c9d708",
+    "vtt_sha256": "f3bde89416a1ec6b619ceaa6dc8a450ec1fc5d75172a397eb2b01eb2c05a1f70",
+    "recording_zip_sha256": "3ca5b53f4f6bce24e87c1f316bd83bbce143848f11524a3972143229abf8d879",
+    "poster_sha256": "664305aeac15d4846965b61799f950766ec433b775edeeba4e8d3007d43c9816"
+  },
+  "render_qa": {
+    "decoded_reference_comparisons": 137,
+    "scene_count": 8,
+    "timed_caption_phrases": 51,
+    "spoken_words": 314,
+    "minimum_source_audio_correlation_per_scene": 0.999694,
+    "source_word_alignment_percent": 98.2,
+    "independent_vtt_script_match": "word-for-word after normalization"
+  },
+  "independent_visual_review": "Eight dedicated soundcheck scenes animate the three edges inside one trio, fix Ada and Ben while the third singer changes, distinguish distinct pairs from pair appearances, construct the six-singer double count and highlight the two roster cards containing AB.",
+  "independent_maths_review": {
+    "film": "One trio contains C(3,2)=3 pairs. Six singers form C(6,2)=15 pairs. Two appearances of each pair give 30 pair appearances; dividing by 3 per trio gives 10 soundchecks. The ten displayed trios give every one of the 15 pairs exactly twice.",
+    "routed_practice": {
+      "A": "10 pupils",
+      "B": "2 triangles",
+      "C": "27 distinct pairs",
+      "D": "7 beds"
+    }
+  },
+  "release_route_evidence": "review/S194-live-routes-20261201.json",
+  "final_decision": "No fault requiring a rerender was found. Accept the existing immutable release in course order."
+}

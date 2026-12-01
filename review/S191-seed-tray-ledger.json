@@ -1,0 +1,50 @@
+{
+  "review_version": 1,
+  "lesson": "S191",
+  "title": "The seed tray ledger",
+  "status": "accepted_exact_published_candidate",
+  "reviewed_on": "2026-12-01",
+  "source": {
+    "branch": "production/survey-seeds-parcels-roster",
+    "commit": "5052d20dd47959a0864ed013211274cfda93fb3d",
+    "workflow": ".github/workflows/survey-seeds-parcels-roster.yml",
+    "render_run": 45496977250
+  },
+  "release": {
+    "tag": "s191-seed-ledger-20261125-5052d20dd479",
+    "url": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s191-seed-ledger-20261125-5052d20dd479/S191.mp4",
+    "sha256": "36de419085b1b9ef2cb8fe86abb0dc87527011a158f439c8616148a9b129965d",
+    "bytes": 8193010,
+    "duration_seconds": 140.266667,
+    "video": "H.264 1920x1080",
+    "audio": "AAC mono 48000 Hz"
+  },
+  "release_assets": {
+    "guide_sha256": "1fc38d7ac66adcc2957eb9136f6e7c4a8668431c9ff507be168eacb94caec188",
+    "qa_sha256": "c0bc44a356405e67454860170dd53408ed7324130122a2d98045bf76b1fdd8e8",
+    "vtt_sha256": "dce6fd33d26e1e292efbd401d2e374269f745406f9ce062fea3f99637f6b1f14",
+    "recording_zip_sha256": "f0ca61d39edb7265c16ac3b7ab2a05bba6fdff7edf52a387fea1b669b9465b00",
+    "poster_sha256": "712fcb09b7479425f3504c8a04a6be1b8a29ef68b57074debda8baa3ce56b265"
+  },
+  "render_qa": {
+    "decoded_reference_comparisons": 141,
+    "scene_count": 8,
+    "timed_caption_phrases": 46,
+    "spoken_words": 353,
+    "minimum_source_audio_correlation_per_scene": 0.999624,
+    "source_word_alignment_percent": 97.89,
+    "independent_vtt_script_match": "word-for-word after normalization"
+  },
+  "independent_visual_review": "Eight dedicated seed-ledger scenes progressively populate a value-frequency table, keep the genuine zero reading in the denominator, contrast label averaging with frequency weighting, and replace the missing frequency by balancing shortfall and surplus around the target mean.",
+  "independent_maths_review": {
+    "film": "The first tray has 0+3×2+2×5=16 seeds in 1+3+2=6 pods, mean 8/3. In the second tray, the zero pod is 2.5 below the mean and five two-seed pods are 2.5 below altogether. Two five-seed pods each supply 2.5 above, giving 20 seeds in 8 pods and mean 2.5.",
+    "routed_practice": {
+      "A": "2 pets",
+      "B": "2 visitors",
+      "C": "4",
+      "D": "8 players"
+    }
+  },
+  "release_route_evidence": "review/S191-live-routes-20261201.json",
+  "final_decision": "No fault requiring a rerender was found. Accept the existing immutable release in course order."
+}
