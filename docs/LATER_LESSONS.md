@@ -206,7 +206,7 @@ The continuation contains 912 new questions with hints and protected worked solu
 | S311 | Reverse a meeting story | [S037](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S037-Intro-Illustrated.mp4) · Technique film | Two measured meetings | 6 |
 | S312 | Distinguish the team from the assignment | [S069](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S069-Intro-Illustrated.mp4) · Technique film | Three relay heats | 6 |
 | S313 | Recover what a fold preserves | [S081](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S081-Intro-Illustrated.mp4) · Technique film | Two mirror lines at one point | 6 |
-| S314 | Use bounds to test an average | [S026](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S026-Intro-Illustrated.mp4) · Technique film | Can the average be right? | 4 |
+| S314 | Use bounds to test an average | [S026](https://github.com/SimonRJ/-summit-one-narrator/releases/download/s026-ballast-testing-gantry-8d881509579b/S026.mp4) · Technique film | Can the average be right? | 4 |
 | S317 | Combine facts before making cases | [S071](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S071-Intro-Illustrated.mp4) · Technique film | The five speakers | 6 |
 | S318 | Block a point or a single edge? | [S093](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S093-Intro-Illustrated.mp4) · Technique film | Visit exactly one checkpoint | 6 |
 | S319 | Filter digit assignments column by column | [S010](../watch-lesson-intro.html?slot=10) · Technique film | The mirror receipt | 6 |

@@ -1068,8 +1068,8 @@
     },
     {
       "slot": 26,
-      "headline": "Rebuild the total behind a mean",
-      "intro": "Imagine sliding counters between piles until all the piles are equal. The new height is the mean. Multiplying that height by the number of piles reconstructs exactly how many counters you started with.",
+      "headline": "Control a mean with total and count",
+      "intro": "A mean is an equal share. Keep the total and the number of values on separate gauges: rebuild the total before combining groups, finding a missing value or changing one reading.",
       "example": {
         "prompt": "Four jars hold an average of 6 marbles. Three jars hold 3, 7 and 8. How many marbles are in the fourth jar?",
         "steps": [
@@ -1078,12 +1078,12 @@
         ],
         "prediction": "If you poured all four jars into one bowl, how many marbles would be there?"
       },
-      "bridge": "The film uses two overlapping lists: the first four readings and the last three of a list of six. Mark their positions from 1 to 6. Which reading contributes to both totals?",
-      "recap": "Attach a count to each mean before combining it with another. Restore the totals and check whether any reading appeared twice.",
+      "bridge": "The gantry keeps total and count on separate gauges. Which quantity changes, and can symmetry replace a long calculation?",
+      "recap": "Recover totals before combining unequal groups. Use symmetry for equally spaced values, and divide a total change by the unchanged count to find the change in mean.",
       "skill": "DATA-02",
       "videoId": "S026",
-      "videoTitle": "Averages, weighted means and simple distributions",
-      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S026-Intro-Illustrated.mp4",
+      "videoTitle": "The ballast-testing gantry",
+      "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s026-ballast-testing-gantry-8d881509579b/S026.mp4",
       "retained": [
         "O026T",
         "O026X"
@@ -1113,7 +1113,8 @@
           "prompt": "Seven daily temperatures have a mean of 16°C. Days 1–5 average 15°C, and days 4–7 average 18°C. What is the mean temperature, in °C, of days 4 and 5 together?",
           "hint": "Draw seven boxes for the days. Bracket days 1–5 above them and days 4–7 below them. What does the extra amount represent when you add the two group totals?"
         }
-      ]
+      ],
+      "filmUse": "dedicated"
     },
     {
       "slot": 27,

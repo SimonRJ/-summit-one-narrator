@@ -52,6 +52,33 @@
       "bridge": "When the printing press shows 2,772, pause before the strip splits. How much of the number comes from the two outside 2s together? How much comes from the two inside 7s?",
       "sha256": "9caf72d51d6c44b9e6e4296113418236b734387e8d1861db313b68092d909365"
     },
+    "S026": {
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s026-ballast-testing-gantry-8d881509579b/",
+      "title": "The ballast-testing gantry",
+      "seconds": 175.633333,
+      "chapters": [
+        {"title": "Balance the full load", "start": 0.0},
+        {"title": "Recover the hidden crate", "start": 22.51},
+        {"title": "Two decks have different counts", "start": 45.71},
+        {"title": "Do not average the two means", "start": 66.83},
+        {"title": "Use symmetry in an odd run", "start": 86.66},
+        {"title": "Build the seven readings", "start": 105.22},
+        {"title": "Track one changed reading", "start": 128.57},
+        {"title": "Choose the shortest reliable route", "start": 150.8}
+      ],
+      "transcript": [
+        "At a ballast-testing gantry, three hanging loads weigh six, ten and fourteen kilograms. Their total is thirty kilograms. Sharing thirty equally across three hooks gives ten kilograms per hook. The mean is the equal-share level: total divided by count. Keep both quantities visible before changing any reading.",
+        "Five crates have mean mass eighteen kilograms, so together they weigh ninety kilograms. Four labels show eleven, sixteen, nineteen and twenty-three kilograms. Those visible masses total sixty-nine. The hidden crate must weigh ninety minus sixty-nine, which is twenty-one kilograms. Restore the required total before searching for the missing value.",
+        "The upper deck carries three crates with mean mass twelve kilograms. Its total is thirty-six. The lower deck carries seven crates with mean mass eighteen kilograms. Its total is one hundred and twenty-six. Together the ten crates weigh one hundred and sixty-two kilograms. Their combined mean is sixteen point two kilograms.",
+        "Simply averaging twelve and eighteen gives fifteen, but that gives both decks equal weight. The lower deck contains seven of the ten crates, so the combined mean must sit closer to eighteen. The total calculation gives sixteen point two. Group means can be averaged directly only when their group counts are equal.",
+        "Seven consecutive odd sensor readings have mean thirty-one. Because the readings are equally spaced and there are an odd number of them, the mean is the middle reading. Place thirty-one in the centre, then step by two in both directions. This reveals the whole run without first calculating its total.",
+        "Three odd readings below thirty-one are twenty-nine, twenty-seven and twenty-five. Three above are thirty-three, thirty-five and thirty-seven. Opposite pairs each total sixty-two, twice the mean, while the centre is thirty-one. The seven readings total two hundred and seventeen, and two hundred and seventeen divided by seven checks the mean.",
+        "Suppose one sensor reading increases by fourteen while the other six stay fixed. The total rises from two hundred and seventeen to two hundred and thirty-one, but the count remains seven. The mean therefore rises by fourteen divided by seven, which is two. The new mean is thirty-three. Track the total change and the count separately.",
+        "For a missing value, rebuild the required total. For unequal groups, recover each group total and combine the counts. For equally spaced values, look for symmetry around the mean. When one reading changes, divide the total change by the number of readings. Always check that the answer lies where the distribution says it should."
+      ],
+      "bridge": "The gantry keeps total and count on separate gauges. Which quantity changes, and can symmetry replace a long calculation?",
+      "sha256": "899ec42bbfaa5f7df5ecd16a86a74294588d4dbb8fca07b61821403c194d8a92"
+    },
     "S137": {
       "title": "Digit detectives",
       "seconds": 124.733333,

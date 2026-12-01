@@ -70,7 +70,7 @@ The problem count includes both new and retained practice. Film links point to t
 | [S023](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S023-Intro-Illustrated.mp4) | Which objects move together? | A festival programme | 6 |
 | [S024](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S024-Intro-Illustrated.mp4) | Give each part the same size | Sharing the seedlings | 6 |
 | [S025](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S025-Intro-Illustrated.mp4) | How large is the whole? | Club membership | 6 |
-| [S026](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S026-Intro-Illustrated.mp4) | Rebuild the total behind a mean | The missing middle pair | 6 |
+| [S026](https://github.com/SimonRJ/-summit-one-narrator/releases/download/s026-ballast-testing-gantry-8d881509579b/S026.mp4) | Control a mean with total and count | The missing middle pair | 6 |
 | [S027](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S027-Intro-Illustrated.mp4) | Give each fraction its own group | A box for the fair | 6 |
 | [S029](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S029-Intro-Illustrated.mp4) | Can you undo a percentage change? | Gallery labels | 6 |
 | [S030](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S030-Intro-Illustrated.mp4) | Count the times on the clock | Two drum patterns | 6 |

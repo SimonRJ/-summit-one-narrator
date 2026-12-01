@@ -1,6 +1,6 @@
 {
   "reviewedOn": "2026-12-02",
-  "basis": "Only immutable releases whose narration, captions, encoded motion, mathematics and learner routes passed are assigned here. S026 is deliberately excluded because its released recording omits a required sentence.",
+  "basis": "Only immutable releases whose narration, captions, encoded motion, mathematics and learner routes passed are assigned here.",
   "profiles": [
     "iphone-portrait",
     "iphone-landscape",
@@ -131,6 +131,18 @@
         347
       ],
       "maths": "Three of 20 is 15%, four of 25 is 16%, and a rise from $80 to $100 is reversed by removing $20, which is 20% of the new base."
+    },
+    "S026": {
+      "title": "The ballast-testing gantry",
+      "release": "s026-ballast-testing-gantry-8d881509579b",
+      "recordingRun": 46750647553,
+      "renderRun": 46762511849,
+      "sha256": "899ec42bbfaa5f7df5ecd16a86a74294588d4dbb8fca07b61821403c194d8a92",
+      "lessonSlots": [
+        26,
+        314
+      ],
+      "maths": "The three loads 6, 10 and 14 total 30 and have mean 10. Five crates with mean 18 total 90, so removing visible masses 11, 16, 19 and 23 leaves 21. Unequal groups total 3 × 12 + 7 × 18 = 162, giving 16.2 across 10 crates. The odd run 25 to 37 totals 217 and has mean 31; increasing one reading by 14 raises the mean by 14 ÷ 7 = 2 to 33. Routed answers are 4, 4, 24 and 17.5; consumer answers are 18, 3, 11 and 4."
     },
     "S027": {
       "title": "Two shelves in the pottery kiln",

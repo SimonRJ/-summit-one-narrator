@@ -1,0 +1,69 @@
+{
+  "lesson": "S026",
+  "title": "The ballast-testing gantry",
+  "reviewedAtUTC": "2026-12-01T23:20:00Z",
+  "status": "final editorial review complete",
+  "publicMovie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s026-ballast-testing-gantry-8d881509579b/S026.mp4",
+  "releaseTag": "s026-ballast-testing-gantry-8d881509579b",
+  "releaseCommit": "8d881509579bc4856808123ba77f0ab19485d0a7",
+  "sha256": "899ec42bbfaa5f7df5ecd16a86a74294588d4dbb8fca07b61821403c194d8a92",
+  "encoding": {
+    "durationSeconds": 175.633333,
+    "video": "H.264 High, 1920x1080, 30 fps, 5,269 frames",
+    "audio": "AAC mono, 48 kHz, 8,234 packets",
+    "fullDecode": "passed with ffmpeg -xerror",
+    "chapters": 8,
+    "captionPhrases": 68,
+    "spokenWords": 408
+  },
+  "audiovisualReview": {
+    "motion": "Actual decoded early and late frames were compared in every chapter. All eight measured nonzero changes: 6.119, 5.260, 4.947, 6.533, 4.001, 2.928, 4.518 and 8.160 mean pixel difference. Exact frames from all eight chapters were also inspected in a contact sheet.",
+    "spokenContent": "The exact released master, guide, aligned Voice C audio and recognized scene speech were reviewed together. Every intended sentence is present and the visible quantities match the narration. Chapter four's aligned take contained an unintended trailing 'Cool.' after the completed intended sentence; only 85.57–86.66 seconds was silenced. The source tail is exactly silent and the encoded AAC tail measures -69.63 dB peak.",
+    "captionLayer": "One progressive timed caption layer with 68 phrases; the corrected chapter-six reveal says 'thirty-one' and aligns to the spoken number.",
+    "originality": "A dedicated ballast-testing gantry links equal-share loads, a hidden crate, unequal decks, a false unweighted shortcut, an odd symmetric sensor run and one changed reading through eight distinct progressive constructions. It replaces the repeated S026/S092/S103/S132 scenario sequence.",
+    "referenceComparison": "176 decoded reference comparisons passed; maximum whole-picture mean error was 2.334, maximum caption-region error was 1.923 and minimum source-audio correlation was 0.999776.",
+    "faultsFoundAndFixed": [
+      "Malformed renderer newline in the first workflow run was corrected without re-recording.",
+      "The chapter-six numeric reveal was changed to the spoken words 'thirty-one'.",
+      "The unintended trailing word after chapter four was silenced after the last intended word."
+    ],
+    "finalEditorialCredit": true
+  },
+  "independentMaths": {
+    "film": [
+      "The loads 6, 10 and 14 total 30, so their mean is 10.",
+      "Five crates with mean 18 total 90; 90 - (11 + 16 + 19 + 23) = 21.",
+      "Three crates at mean 12 and seven at mean 18 total 3 × 12 + 7 × 18 = 162, so the combined mean is 16.2.",
+      "The seven odd readings 25, 27, 29, 31, 33, 35 and 37 total 217 and have mean 31.",
+      "Adding 14 to one of seven readings raises the mean by 14 ÷ 7 = 2, from 31 to 33."
+    ],
+    "routedQuestions": {
+      "RWL1-026-A": "4",
+      "RWL1-026-B": "4",
+      "RWL1-026-C": "24",
+      "RWL1-026-D": "17.5",
+      "RWL2-314-A": "18",
+      "RWL2-314-B": "3",
+      "RWL2-314-C": "11",
+      "RWL2-314-D": "4"
+    }
+  },
+  "liveDelivery": {
+    "immutableRelease": "Six published assets target the final repair commit and the public MP4 size and digest exactly match the reviewed candidate.",
+    "profiles": [
+      "iphone-portrait",
+      "iphone-landscape",
+      "ipad-portrait",
+      "ipad-landscape",
+      "pc"
+    ],
+    "productionProfileSuite": "GitHub Actions run 46762511849 passed render, PC, both iPad and both iPhone playback jobs and the immutable release job. Initial Apple WebKit installation timeouts were retried only for the affected jobs; both playback checks then passed.",
+    "techniqueConsumerSlots": [26, 314],
+    "immutableReplay": true
+  },
+  "supportingEvidence": [
+    "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/46750647553",
+    "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/46762511849",
+    "https://github.com/SimonRJ/-summit-one-narrator/releases/tag/s026-ballast-testing-gantry-8d881509579b"
+  ]
+}
