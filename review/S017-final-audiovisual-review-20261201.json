@@ -1,0 +1,62 @@
+{
+  "lesson": "S017",
+  "title": "A frame around two tiles",
+  "reviewedAtUTC": "2026-12-01T15:40:29Z",
+  "status": "final editorial review complete",
+  "publicMovie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/stable-captions-20261125-2cde68c0f046/S017.mp4",
+  "sha256": "7a2493a89821faca46c686fed5d4d003b27e6a4fe5779670202b6ae3ff5edfe4",
+  "encoding": {
+    "durationSeconds": 147.9,
+    "video": "H.264, 1920x1080, 30 fps",
+    "audio": "AAC mono, 48 kHz",
+    "fullDecode": "passed",
+    "chapters": 8,
+    "timedCaptionPhrases": 51,
+    "spokenWords": 370,
+    "sourceAudioMinimumSceneCorrelation": 0.999696,
+    "sourceWordAlignmentPercent": 99.58,
+    "originalAACPacketsUnchanged": 6934
+  },
+  "audiovisualReview": {
+    "motion": "Actual decoded frames were inspected across every chapter. Four highlighted boundary sliders form rectangles, all three choices on the two-tile strip appear, the amber A and blue B cells retain their exact positions, the minimal A-to-B box is clamped, independent edge counts build on screen, and qualifying and rejected frames are compared at the end.",
+    "spokenContent": "The actual stable-caption release, retained original source performance and complete published transcript were reviewed together. Every boundary-choice count and subtraction agrees with the visible grid. The release preserves every original AAC packet and timestamp.",
+    "captionLayer": "One stable bold caption layer; all three formerly doubled numeral and phrase frames are clean.",
+    "originality": "Eight dedicated tile-framer chapters replace the older generic grid film and no longer repeat the teaching sections recorded against S082, S094 or S118.",
+    "faultsFound": [],
+    "finalEditorialCredit": true
+  },
+  "independentMaths": {
+    "film": [
+      "A two-cell strip has three vertical boundary lines, so choosing two gives 3 rectangles.",
+      "For A on the 4-by-3 grid, the independent boundary counts are 2 left × 3 right × 2 top × 2 bottom = 24.",
+      "A rectangle containing both A and B has 2 left × 2 right × 1 top × 2 bottom = 8 choices, so 24 − 8 = 16 contain A and exclude B."
+    ],
+    "routedQuestions": {
+      "RWL1-017-A": "21",
+      "RWL1-017-B": "56",
+      "RWL1-017-C": "24",
+      "RWL1-017-D": "64"
+    }
+  },
+  "liveDelivery": {
+    "publicPlayer": "readyState 4, 1920x1080, 147.9 seconds, exact stable-caption URL",
+    "chapterSeek": "The final chapter began playing successfully from the live public player at 125.576 seconds.",
+    "profiles": [
+      "iphone-portrait",
+      "iphone-landscape",
+      "ipad-portrait",
+      "ipad-landscape",
+      "pc"
+    ],
+    "productionProfileSuite": "GitHub Actions run 45527881044 step 8 passed five profiles and the canonical and technique-consumer routes.",
+    "iPhonePortraitNormalSpeedUnmutedToEnded": true,
+    "immutableReplay": true,
+    "techniqueConsumerSlots": [17, 300]
+  },
+  "supportingEvidence": [
+    "review/stable-caption-public-release-20261125/S017/independent-public-check.json",
+    "review/S017-tile-framer-source-qa.json",
+    "review/S017-numeral-timing-20261125.json",
+    "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/45527881044"
+  ]
+}
