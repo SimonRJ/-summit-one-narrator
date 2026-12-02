@@ -43,7 +43,7 @@ def text(a, s, x, y, size=32, col=PAPER, alpha=1, align='left'):
 
 def person(a, x, y, name, state='?', colour=AQUA, alpha=1):
     a.box(x, y, 150, 178, fill='#17363d', edge=colour, radius=18, opacity=alpha)
-    a.circle((x+75, y+52), 30, colour, opacity=alpha)
+    a.dot(x+75, y+52, 30, colour, opacity=alpha)
     a.line([(x+42, y+116), (x+75, y+88), (x+108, y+116)], colour, 7)
     text(a, name, x+75, y+139, 23, PAPER, alpha, align='center')
     badge = {'T': MINT, 'L': CORAL}.get(state, SLATE)
@@ -59,7 +59,7 @@ def claim(a, x, y, words, colour=AQUA, alpha=1, width=310):
 def chest(a, x, y, label, colour=AQUA, alpha=1):
     a.box(x, y, 190, 132, fill='#1a3b43', edge=colour, radius=14, opacity=alpha)
     a.line([(x+18, y+39), (x+172, y+39)], colour, 5)
-    a.circle((x+95, y+70), 8, GOLD, opacity=alpha)
+    a.dot(x+95, y+70, 8, GOLD, opacity=alpha)
     text(a, label, x+95, y+108, 25, colour, alpha, align='center')
 
 
@@ -93,7 +93,7 @@ def draw(a, n, c):
         chest(a, 300, 385, 'COPPER', GOLD, c.reveal('copper or silver'))
         chest(a, 600, 385, 'SILVER', AQUA, c.reveal('copper or silver'))
         cross(a, 310, 390, 170, 120, c.reveal('Cross out copper'))
-        a.circle((695, 447), 22, GOLD, opacity=c.reveal('silver case'))
+        a.dot(695, 447, 22, GOLD, opacity=c.reveal('silver case'))
         a.line([(695, 447), (695, 536)], GOLD, 5)
         text(a, 'SEAL', 695, 565, 28, GOLD, c.reveal('silver case'), align='center')
         text(a, 'liar → claim false', 1010, 300, 34, CORAL, c.reveal('speaker lies'), align='center')
@@ -185,7 +185,7 @@ def draw(a, n, c):
         for i, (num, key, rule, colour, cue) in enumerate(rows):
             y = 148 + i*92
             show = c.reveal(cue)
-            a.circle((112, y+34), 27, colour, opacity=show)
+            a.dot(112, y+34, 27, colour, opacity=show)
             text(a, num, 112, y+34, 20, INK, show, align='center')
             text(a, key, 172, y+34, 24, colour, show)
             text(a, rule, 390, y+34, 27, PAPER, show)
