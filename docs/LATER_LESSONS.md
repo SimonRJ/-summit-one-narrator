@@ -175,7 +175,7 @@ The continuation contains 912 new questions with hints and protected worked solu
 | S270 | Compare travel plans against a deadline | [S034](https://github.com/SimonRJ/-summit-one-narrator/releases/download/s034-ferry-road-20261125-907c567380fb/S034.mp4) · Technique film | The amended schedule | 6 |
 | S271 | Make a list that reveals collisions | [S057](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S057-Intro-Illustrated.mp4) · Technique film | Mixing paints | 5 |
 | S274 | Lengths and areas scale differently | [S024](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S024-Intro-Illustrated.mp4) · Technique film | Reverse the enlargement | 6 |
-| S275 | Give every change its own sign | [S046](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S046-Intro-Illustrated.mp4) · Technique film | Token audit | 5 |
+| S275 | Give every change its own sign | [S046](https://github.com/SimonRJ/-summit-one-narrator/releases/download/s046-lantern-score-wall-2e4b8d60642f/S046.mp4) · Technique film | Token audit | 5 |
 | S276 | Follow a chain of descriptions | [S068](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S068-Intro-Illustrated.mp4) · Technique film | The five notices | 6 |
 | S277 | Follow the faces made by a cut | [S090](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S090-Intro-Illustrated.mp4) · Technique film | Opening the hollow block | 6 |
 | S278 | A mirror doubles some digit contributions | [S008](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S008-Intro-Illustrated.mp4) · Technique film | Two possible centres | 6 |

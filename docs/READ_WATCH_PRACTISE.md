@@ -86,7 +86,7 @@ The problem count includes both new and retained practice. Film links point to t
 | [S043](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S043-Intro-Illustrated.mp4) | Which edges meet the air? | The missing contact count | 6 |
 | [S044](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S044-Intro-Illustrated.mp4) | Read the arrows in reverse | Numbers on the tickets | 6 |
 | [S045](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S045-Intro-Illustrated.mp4) | Does a graph show a total or a change? | Between two readings | 4 |
-| [S046](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S046-Intro-Illustrated.mp4) | Where do the extra points go? | Three depots | 5 |
+| [S046](https://github.com/SimonRJ/-summit-one-narrator/releases/download/s046-lantern-score-wall-2e4b8d60642f/S046.mp4) | Where do the extra points go? | Three depots | 5 |
 | [S047](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S047-Intro-Illustrated.mp4) | Count the gaps, then pair the ends | The missing end | 6 |
 | [S050](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S050-Intro-Illustrated.mp4) | What does the price difference measure? | Two bands of seats | 6 |
 | [S051](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S051-Intro-Illustrated.mp4) | One day’s amount or the running total? | Folded paper | 6 |
