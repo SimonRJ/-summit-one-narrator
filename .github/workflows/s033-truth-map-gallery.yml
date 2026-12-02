@@ -34,8 +34,10 @@ jobs:
       - name: Confirm every saved scene is present
         run: |
           set -euo pipefail
-          test -d build/t01-studio/S033-1
-          test -d build/t01-studio/S033-8
+          test -f build/t01-studio/S033-01.wav
+          test -f build/t01-studio/S033-01.json
+          test -f build/t01-studio/S033-08.wav
+          test -f build/t01-studio/S033-08.json
       - name: Align the saved recordings with proper-name homophones
         run: |
           sudo apt-get update -qq
