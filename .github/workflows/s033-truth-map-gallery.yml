@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/s033-truth-map-gallery.yml
       - production/t01-studio/prepare_audio.py
+      - production/lesson-films/truth_map_gallery.py
   workflow_dispatch:
 permissions:
   contents: read
