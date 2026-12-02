@@ -33,7 +33,7 @@ def column(a, x, base, value, colour, name, alpha=1, scale=6):
     height = value * scale
     a.box(x, base - height, 126, height, fill=colour, radius=18, opacity=alpha)
     a.box(x + 13, base - height + 12, 100, max(8, height - 24), fill="#ffffff", radius=12, opacity=0.08 * alpha)
-    label(a, str(value), x + 63, base - height - 32, 31, colour, alpha, "center")
+    label(a, str(round(value)), x + 63, base - height - 32, 31, colour, alpha, "center")
     label(a, name, x + 63, base + 31, 25, PAPER, alpha, "center")
 
 
