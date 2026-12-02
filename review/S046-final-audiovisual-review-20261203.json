@@ -1,0 +1,71 @@
+{
+  "lesson": "S046",
+  "title": "The lantern-league score wall",
+  "reviewedAtUTC": "2026-12-02T22:46:48.413Z",
+  "status": "final editorial review complete",
+  "publicMovie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s046-lantern-score-wall-2e4b8d60642f/S046.mp4",
+  "releaseTag": "s046-lantern-score-wall-2e4b8d60642f",
+  "releaseCommit": "2e4b8d60642f710a76dfe6057e4f7ee1cfa5b020",
+  "sha256": "85df1f36fa9f5ba519b144e64e791f6a6b2e1bf2df4ca1f63c545b889d40b633",
+  "encoding": {
+    "durationSeconds": 142.2,
+    "video": "H.264, 1920x1080",
+    "audio": "AAC mono, 48 kHz",
+    "fullDecode": "passed with ffmpeg -xerror",
+    "chapters": 8,
+    "captionPhrases": 51,
+    "spokenWords": 328,
+    "sourceAlignmentPercent": 99.57
+  },
+  "audiovisualReview": {
+    "motion": "Actual early and late decoded master frames were inspected for every chapter. Their normalized RMSE differences were 0.0832858, 0.108393, 0.100309, 0.0872187, 0.0797589, 0.0884236, 0.0823911 and 0.109532, confirming progressive change in all eight chapters.",
+    "spokenContent": "The final released Voice C recording, timed captions and encoded diagrams were checked together. Every total, lead, cap, penalty, transfer and signed-gap value matches the spoken mathematics.",
+    "captionLayer": "One progressive timed caption layer with 51 non-overlapping phrases and 328 authored spoken words.",
+    "originality": "A dedicated lantern-league score wall uses illuminated columns, removable caps, a moving four-point tile, a penalty ledger and a signed-gap target. It replaces the repeated teaching sequence shared with S125.",
+    "referenceComparison": "143 decoded reference comparisons passed; maximum whole-picture mean channel error was 2.14/255, maximum caption-region error was 2.198/255 and minimum source-audio correlation was 0.999739.",
+    "loudness": "Integrated loudness is -18.2 LUFS, loudness range 2.5 LU and true peak -1.5 dBFS.",
+    "faultsFoundAndFixed": [
+      "The first encoded candidate put the 71-point North column into the chapter-title band. The final two scenes were rescaled, rerendered and rechecked; the earlier release is not assigned to a learner route.",
+      "The superseded generic three-team narration shared four teaching sections with S125. The replacement uses a different lantern-wall progression and adds explicit total-versus-gap and penalty-versus-transfer reasoning.",
+      "The later S275 bridge now names the film's exact Gold-to-Silver transfer and keeps one signed subtraction direction."
+    ],
+    "finalEditorialCredit": true
+  },
+  "independentMaths": {
+    "film": [
+      "Removing the 10-point lead from total 58 leaves 48, so the scores are 24 and 34.",
+      "If Copper is c, Silver is c + 7 and Gold is c + 16. The total gives 3c + 23 = 92, hence 23, 30 and 39.",
+      "After North 71 loses five points, the scores are 66 and 53. Passing x from North to South gives 53 + x - (66 - x) = 7, so x = 10 and the final scores are 56 and 63."
+    ],
+    "routedQuestions": {
+      "RWL1-046-A": "37",
+      "RWL1-046-B": "32",
+      "RWL1-046-C": "36",
+      "RWL1-046-D": "3",
+      "RWL2-275-A": "3",
+      "RWL2-275-B": "2",
+      "RWL2-275-C": "4",
+      "RWL2-275-D": "7"
+    }
+  },
+  "liveDelivery": {
+    "immutableRelease": "Six published assets target the corrected reviewed source commit. The public MP4 is 7,849,136 bytes and its published SHA-256 digest exactly matches the reviewed candidate.",
+    "profiles": [
+      "iphone-portrait",
+      "iphone-landscape",
+      "ipad-portrait",
+      "ipad-landscape",
+      "pc"
+    ],
+    "productionProfileSuite": "GitHub Actions run 46982872353 created the aligned Voice C recording, rendered the corrected candidate, passed the normal learner, public catalogue and completed-replay routes on all five device profiles, compared every returned release asset and published the final tag.",
+    "techniqueConsumerSlots": [
+      46,
+      275
+    ],
+    "immutableReplay": true
+  },
+  "supportingEvidence": [
+    "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/46982872353",
+    "https://github.com/SimonRJ/-summit-one-narrator/releases/tag/s046-lantern-score-wall-2e4b8d60642f"
+  ]
+}
