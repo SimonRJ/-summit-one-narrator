@@ -1,0 +1,22 @@
+name: The lantern-league score wall
+on:
+  push:
+    branches: [production/s046-lantern-score-wall-20261203]
+    paths:
+      - .github/workflows/s046-lantern-score-wall.yml
+      - .github/workflows/produce-original-study.yml
+      - production/lesson-films/lantern_score_wall.py
+      - production/lesson-films/render_recorded.py
+      - production/scripts/S046.json
+  workflow_dispatch:
+jobs:
+  study:
+    permissions:
+      actions: read
+      contents: write
+    uses: ./.github/workflows/produce-original-study.yml
+    with:
+      lesson: S046
+      release_slug: s046-lantern-score-wall
+      release_title: 'The lantern-league score wall'
+      release_notes: 'Separate a shared total from score leads, then track how penalties and transfers change the total and signed gap.'
