@@ -1,0 +1,62 @@
+{
+  "lesson": "S034",
+  "title": "The ferry-road ride",
+  "reviewedAtUTC": "2026-12-02T03:45:00Z",
+  "status": "final editorial review complete",
+  "publicMovie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s034-ferry-road-20261125-907c567380fb/S034.mp4",
+  "releaseTag": "s034-ferry-road-20261125-907c567380fb",
+  "releaseCommit": "907c567380fb99506f53ee011c81d91a1928a0eb",
+  "sha256": "1ae765c226eafd1b30e07bcd303b5a5a125987281ffe833ce5dd0cf26cf0feed",
+  "encoding": {
+    "durationSeconds": 136.3,
+    "video": "H.264, 1920x1080",
+    "audio": "AAC mono, 48 kHz",
+    "fullDecode": "passed with ffmpeg -xerror",
+    "chapters": 8,
+    "captionPhrases": 55,
+    "spokenWords": 337,
+    "sourceAlignmentPercent": 94.89
+  },
+  "audiovisualReview": {
+    "motion": "Actual early and late decoded master frames were inspected for every chapter. Their normalized mean absolute differences were 0.0080583, 0.0147386, 0.00835558, 0.0110755, 0.0155305, 0.0183148, 0.0150794 and 0.0091427, confirming progressive change in all eight chapters.",
+    "spokenContent": "The exact released master, source script, Voice C alignment and recognized scene speech were reviewed together. Every intended mathematical sentence is present. The displayed odometer, elapsed clock, journey totals, fractions and deadline calculations match the narration.",
+    "captionLayer": "One progressive timed caption layer with 55 phrases and 337 authored spoken words.",
+    "originality": "A dedicated ferry-road animation separates distance travelled from elapsed time using a moving bicycle, gate wait, three-part time ledger, steady-speed comparison and deadline timeline. It replaces the repeated S034/S039 edition.",
+    "referenceComparison": "137 decoded reference comparisons passed; maximum whole-picture mean channel error was 1.956/255, maximum caption-region error was 2.224/255 and minimum source-audio correlation was 0.999676.",
+    "faultsFoundAndFixed": [
+      "The original candidate run began before the approved recording workflow finished and therefore timed out while waiting; the completed aligned recording was reused without generating new narration.",
+      "Stalled iPhone landscape WebKit dependency installation was isolated from the film. The final iPhone landscape viewport check reused the hash-checked candidate in the runner's installed Chrome before release; iPhone portrait and both iPad profiles had already passed WebKit."
+    ],
+    "finalEditorialCredit": true
+  },
+  "independentMaths": {
+    "film": [
+      "The 24 km outward leg at 12 km/h takes 2 hours or 120 minutes.",
+      "The 12-minute wait and 60-minute return make the whole elapsed time 192 minutes, or 16/5 hours; 48 ÷ (16/5) = 15 km/h.",
+      "A 180-minute deadline leaves 180 − 132 = 48 minutes, or 4/5 hour, for 24 km; 24 ÷ (4/5) = 30 km/h."
+    ],
+    "routedQuestions": {
+      "RWL1-034-A": "12",
+      "RWL1-034-B": "3.6",
+      "RWL1-034-C": "70",
+      "RWL1-034-D": "30",
+      "RWL2-270-A": "40",
+      "RWL2-270-B": "12",
+      "RWL2-270-C": "15",
+      "RWL2-270-D": "48"
+    }
+  },
+  "liveDelivery": {
+    "immutableRelease": "Six published assets target the reviewed source commit. The public MP4 is 7,951,358 bytes and its published SHA-256 digest exactly matches the reviewed candidate.",
+    "profiles": ["iphone-portrait", "iphone-landscape", "ipad-portrait", "ipad-landscape", "pc"],
+    "productionProfileSuite": "GitHub Actions run 45489806973 reused the completed aligned narration, rendered the candidate and passed PC, both iPad WebKit profiles and iPhone portrait WebKit playback. Run 46805706415 reused the same SHA-256-pinned candidate, passed the iPhone landscape viewport in installed Chrome, compared every returned release asset and published the final tag.",
+    "techniqueConsumerSlots": [34, 270],
+    "immutableReplay": true
+  },
+  "supportingEvidence": [
+    "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/45489476455",
+    "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/45489806973",
+    "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/46805706415",
+    "https://github.com/SimonRJ/-summit-one-narrator/releases/tag/s034-ferry-road-20261125-907c567380fb"
+  ]
+}

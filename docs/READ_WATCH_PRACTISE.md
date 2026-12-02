@@ -76,7 +76,7 @@ The problem count includes both new and retained practice. Film links point to t
 | [S030](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S030-Intro-Illustrated.mp4) | Count the times on the clock | Two drum patterns | 6 |
 | [S031](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S031-Intro-Illustrated.mp4) | Measure a minute’s work | The shared mural | 6 |
 | [S033](https://github.com/SimonRJ/-summit-one-narrator/releases/download/s033-truth-map-gallery-ba18117d8cdd/S033.mp4) | Test a claim against its speaker | The race report | 5 |
-| [S034](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S034-Intro-Illustrated.mp4) | Put the whole trip on one clock | Time for a lookout | 6 |
+| [S034](https://github.com/SimonRJ/-summit-one-narrator/releases/download/s034-ferry-road-20261125-907c567380fb/S034.mp4) | Put the whole trip on one clock | Time for a lookout | 6 |
 | [S036](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S036-Intro-Illustrated.mp4) | Let the first empty cell decide | The slot in the frame | 4 |
 | [S037](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S037-Intro-Illustrated.mp4) | Follow the gap between two movers | A moving finish line | 6 |
 | [S038](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S038-Intro-Illustrated.mp4) | Choose what your letter stands for | The quiz scoreboard | 5 |

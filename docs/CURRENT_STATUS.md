@@ -1,5 +1,7 @@
 # Summit One current status
 
+- [S034](../watch-lesson-intro.html?slot=34) now has final audiovisual approval for *The ferry-road ride*. The dedicated eight-chapter edition replaces the repeated S034/S039 sequence with a moving bicycle, separate distance and elapsed-time counters, a twelve-minute stop, a whole-trip average and a three-hour deadline. Exact Voice C speech, captions, all four routed answers and all five learner-device profiles passed. See the [S034 review](../review/S034-final-audiovisual-review-20261202.json).
+
 The [live progress bar](../review/course-progress.html) reads the current [review scope](../review/course-review-scope.json), [lesson film register](lesson-introduction-review-register-20261116.csv) and [companion film register](teaching-video-review-register-20261116.csv). Signed-in learners can see every released practice set in [the exam centre](../tests.html).
 
 ## Lesson update — 30 November 2026
