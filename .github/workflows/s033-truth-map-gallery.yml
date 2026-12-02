@@ -24,15 +24,16 @@ jobs:
         with:
           python-version: '3.11'
       - name: Reuse all four completed Voice C recording batches
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
+        uses: actions/download-artifact@v4
+        with:
+          pattern: S033-voice-*
+          path: build/t01-studio
+          merge-multiple: true
+          run-id: 46779864889
+          github-token: ${{ github.token }}
+      - name: Confirm every saved scene is present
         run: |
           set -euo pipefail
-          mkdir -p build/t01-studio
-          for first in 1 3 5 7; do
-            gh run download 46779864889 -n "S033-voice-$first" -D build/t01-studio
-          done
           test -d build/t01-studio/S033-1
           test -d build/t01-studio/S033-8
       - name: Align the saved recordings with proper-name homophones
