@@ -103,7 +103,7 @@ The continuation contains 912 new questions with hints and protected worked solu
 | S174 | Build the whole from what survived | [S174](https://github.com/SimonRJ/-summit-one-narrator/releases/download/s174-ribbon-books-20261125-012dd82ec740/S174.mp4) · Its own introduction | Open the middle crate | 5 |
 | S177 | Separate positions from dimensions | [S177](https://github.com/SimonRJ/-summit-one-narrator/releases/download/s177-wildlife-contact-sheet-20261125-6a1059d44c70/S177.mp4) · Its own introduction | Clear the repair square | 5 |
 | S178 | Pair factors from opposite ends | [S178](https://github.com/SimonRJ/-summit-one-narrator/releases/download/s178-antenna-gauges-20261125-6a1059d44c70/S178.mp4) · Its own introduction | Exactly three dividers | 6 |
-| S179 | Put an entire journey on one clock | [S039](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S039-Intro-Illustrated.mp4) · Technique film | Out and back | 6 |
+| S179 | Put an entire journey on one clock | [S039](https://github.com/SimonRJ/-summit-one-narrator/releases/download/s039-sorter-tape-31d8c0d6971f/S039.mp4) · Technique film | Out and back | 6 |
 | S180 | Build the list from a fixed end | [S057](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S057-Intro-Illustrated.mp4) · Technique film | A box of weights | 6 |
 | S181 | Remove or add back? | [S061](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S061-Intro-Illustrated.mp4) · Technique film | Untouched seats | 6 |
 | S183 | Match the middle quantity | [S124](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S124-Intro.mp4) · Technique film | Scaling a model twice | 5 |
@@ -243,7 +243,7 @@ The continuation contains 912 new questions with hints and protected worked solu
 | S365 | Use a fraction of a known area | [S061](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S061-Intro-Illustrated.mp4) · Technique film | The field beyond the triangle | 6 |
 | S366 | State exactly what a route may remember | [S093](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S093-Intro-Illustrated.mp4) · Technique film | Dispatch with priority gates | 6 |
 | S367 | Choose a region whose parity you can track | [S018](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S018-Intro-Illustrated.mp4) · Technique film | The smallest beacon | 5 |
-| S368 | Rebuild a journey from its finish | [S039](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S039-Intro-Illustrated.mp4) · Technique film | Recover the first speed | 5 |
+| S368 | Rebuild a journey from its finish | [S039](https://github.com/SimonRJ/-summit-one-narrator/releases/download/s039-sorter-tape-31d8c0d6971f/S039.mp4) · Technique film | Recover the first speed | 5 |
 | S370 | Show that no better shape exists | [S085](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S085-Intro-Illustrated.mp4) · Technique film | A shelter beside the rock wall | 6 |
 
 ## Maintenance

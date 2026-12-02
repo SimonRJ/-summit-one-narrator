@@ -1,5 +1,5 @@
 {
-  "reviewedOn": "2026-12-02T09:38:31Z",
+  "reviewedOn": "2026-12-02T12:32:29.079Z",
   "basis": "Only immutable releases whose narration, captions, encoded motion, mathematics and learner routes passed are assigned here.",
   "profiles": [
     "iphone-portrait",
@@ -658,6 +658,20 @@
         293
       ],
       "maths": "Starting with 24 child tickets gives $120. The $30 difference to $150 is ten $3 upgrades, so there are 10 adult and 14 child tickets. Two adult refunds and three child sales give 8 adults, 17 children, 25 tickets and $149. S038 answers are 150, 9, 15 and 13; S202 answers are 25, 11, 7 and 10; S261 answers are 32, 6, 5 and 1; S293 answers are 8, 20, 30 and 42."
+    },
+    "S039": {
+      "title": "The sorter’s speed tape",
+      "release": "s039-sorter-tape-31d8c0d6971f",
+      "recordingRun": 45490634455,
+      "renderRun": 45490634455,
+      "releaseRun": 45490634455,
+      "sha256": "acc713461fe5684a29ff3e9a80ab5b438ac39f35601ec635f07d7a3f79263ff2",
+      "lessonSlots": [
+        39,
+        179,
+        368
+      ],
+      "maths": "Equal ten-second intervals at 30 and 10 cm/s cover 400 cm in 20 s, giving 20 cm/s. For a 50-second tape averaging 18 cm/s, the 900 cm target is 400 cm above the 500 cm all-slow baseline; each fast second adds 20 cm, so 20 seconds are fast and 30 are slow. A ten-second scan gives 900/60 = 15 cm/s. S039 answers are 24, 27, 54 and 24; S179 answers are 24, 4, 14 and 48/5; S368 answers are 4, 6, 40 and 20/3."
     }
   }
 }

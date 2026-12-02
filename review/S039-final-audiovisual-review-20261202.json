@@ -1,0 +1,74 @@
+{
+  "lesson": "S039",
+  "title": "The sorter’s speed tape",
+  "reviewedAtUTC": "2026-12-02T12:32:29.079Z",
+  "status": "final editorial review complete",
+  "publicMovie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s039-sorter-tape-31d8c0d6971f/S039.mp4",
+  "releaseTag": "s039-sorter-tape-31d8c0d6971f",
+  "releaseCommit": "31d8c0d6971f73e017b523d54767030b1f29219d",
+  "sha256": "acc713461fe5684a29ff3e9a80ab5b438ac39f35601ec635f07d7a3f79263ff2",
+  "encoding": {
+    "durationSeconds": 150.366667,
+    "video": "H.264, 1920x1080",
+    "audio": "AAC mono, 48 kHz",
+    "fullDecode": "passed with ffmpeg -xerror",
+    "chapters": 8,
+    "captionPhrases": 58,
+    "spokenWords": 374,
+    "sourceAlignmentPercent": 99.88
+  },
+  "audiovisualReview": {
+    "motion": "Actual early and late decoded master frames were inspected for every chapter. Their normalized RMSE differences were 0.160986, 0.0927956, 0.0863375, 0.0842036, 0.0912329, 0.116643, 0.0961632 and 0.0275593, confirming progressive change in all eight chapters.",
+    "spokenContent": "The exact released master, source script and Voice C alignment were reviewed together. Rectangle width, height and area consistently represent seconds, centimetres per second and centimetres. The 400 cm equal-time example, 900 cm damaged tape, 20/30-second split and 15 cm/s whole-trip average match the animation and narration.",
+    "captionLayer": "One progressive timed caption layer with 58 non-overlapping phrases and 374 authored spoken words.",
+    "originality": "A dedicated parcel-sorter speed tape animates speed–time rectangles, area-preserving rearrangement, a missing changeover, an all-slow baseline and a zero-height scanner interval. It replaces the repeated journey treatment shared with S034.",
+    "referenceComparison": "151 decoded reference comparisons passed; maximum whole-picture mean channel error was 2.153/255, maximum caption-region error was 2.225/255 and minimum source-audio correlation was 0.999668.",
+    "faultsFoundAndFixed": [
+      "The repeated S039/S034 journey edition was superseded by the already completed dedicated sorter-tape release; its final render, narration and five-profile device evidence were reused without duplication.",
+      "The normal lesson still introduced the superseded rider film. Its bridge was corrected to ask what width, height and area mean on the exact released speed tape, while later technique routes retain their own transfer prompts."
+    ],
+    "finalEditorialCredit": true
+  },
+  "independentMaths": {
+    "film": [
+      "Ten seconds at 30 cm/s and ten seconds at 10 cm/s cover 300 + 100 = 400 cm in 20 seconds, so the equal-time average is 20 cm/s.",
+      "At 18 cm/s for 50 seconds the parcel covers 900 cm. The all-slow baseline is 500 cm; each second changed from 10 to 30 cm/s adds 20 cm, so 400/20 = 20 seconds are fast and 30 are slow.",
+      "The scanner adds ten seconds and no distance, so the customer’s whole-trip average is 900/60 = 15 cm/s."
+    ],
+    "routedQuestions": {
+      "RWL1-039-A": "24",
+      "RWL1-039-B": "27",
+      "RWL1-039-C": "54",
+      "RWL1-039-D": "24",
+      "RWL2-179-A": "24",
+      "RWL2-179-B": "4",
+      "RWL2-179-C": "14",
+      "RWL2-179-D": "48/5",
+      "RWL2-368-A": "4",
+      "RWL2-368-B": "6",
+      "RWL2-368-C": "40",
+      "RWL2-368-D": "20/3"
+    }
+  },
+  "liveDelivery": {
+    "immutableRelease": "Six published assets target the reviewed source commit. The public MP4 is 8,483,663 bytes and its published SHA-256 digest exactly matches the reviewed candidate.",
+    "profiles": [
+      "iphone-portrait",
+      "iphone-landscape",
+      "ipad-portrait",
+      "ipad-landscape",
+      "pc"
+    ],
+    "productionProfileSuite": "GitHub Actions run 45490634455 created the aligned Voice C recording, rendered the exact candidate, passed the normal learner, public catalogue and completed-replay routes on all five device profiles, compared every returned release asset and published the final tag.",
+    "techniqueConsumerSlots": [
+      39,
+      179,
+      368
+    ],
+    "immutableReplay": true
+  },
+  "supportingEvidence": [
+    "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/45490634455",
+    "https://github.com/SimonRJ/-summit-one-narrator/releases/tag/s039-sorter-tape-31d8c0d6971f"
+  ]
+}
