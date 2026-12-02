@@ -1,0 +1,65 @@
+{
+  "lesson": "S033",
+  "title": "The truth-map gallery",
+  "reviewedAtUTC": "2026-12-02T01:45:00Z",
+  "status": "final editorial review complete",
+  "publicMovie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s033-truth-map-gallery-ba18117d8cdd/S033.mp4",
+  "releaseTag": "s033-truth-map-gallery-ba18117d8cdd",
+  "releaseCommit": "ba18117d8cddab6fbb07c31243de8f25a61f5ab1",
+  "sha256": "253a02da4102650a49d3053b77ecedabf5ce11565a91244e469045cddcd12875",
+  "encoding": {
+    "durationSeconds": 174.2,
+    "video": "H.264, 1920x1080",
+    "audio": "AAC mono, 48 kHz",
+    "fullDecode": "passed with ffmpeg -xerror",
+    "chapters": 8,
+    "captionPhrases": 64,
+    "spokenWords": 436,
+    "sourceAlignmentPercent": 98.4
+  },
+  "audiovisualReview": {
+    "motion": "Actual decoded master frames were sampled every second. The eight chapters contained 15/19, 16/20, 18/20, 17/22, 19/23, 18/22, 17/22 and 16/25 moving intervals, for 136/173 non-static intervals overall. Early and late frames from every chapter were also inspected in a 16-frame contact sheet.",
+    "spokenContent": "The exact released master, eight source scenes, guide, Voice C audio and recognized scene speech were reviewed together. Every intended sentence is present, all truth assignments and compound-statement rules are spoken correctly, and the visible badges, branches, links and eliminations match the narration.",
+    "captionLayer": "One progressive timed caption layer with 64 phrases. Proper-name recognition variants were handled only as alignment aliases; the released spoken names and on-screen spellings remain Pru, Rafi, Sela and Toma.",
+    "originality": "A dedicated truth-map gallery moves from a known speaker to two-case contradiction, a four-guide same/opposite chain and a false compound claim through eight distinct progressive constructions. It replaces the repeated S033/S068/S099 edition.",
+    "referenceComparison": "175 decoded reference comparisons passed; maximum whole-picture mean error was 2.395/255, maximum caption-region error was 1.759/255 and minimum source-audio correlation was 0.999658.",
+    "faultsFoundAndFixed": [
+      "Proper-name ASR spellings initially reduced alignment; explicit aliases fixed alignment without changing the narration.",
+      "The first renderer used an unsupported circle primitive; all four calls were replaced with the supported dot primitive before the candidate was rendered.",
+      "The initial iPad portrait job stalled while installing WebKit; a fresh runner reused the reviewed candidate, passed iPad portrait playback and published the byte-identical release without re-recording or rerendering."
+    ],
+    "finalEditorialCredit": true
+  },
+  "independentMaths": {
+    "film": [
+      "For Nia and Omar, the truthful-Nia branch contradicts Omar's statement; the unique consistent assignment is Nia liar and Omar truthful.",
+      "Pru opposite Rafi and Rafi opposite Sela imply Pru and Sela have the same type, so Toma is truthful. Checking the chain gives Pru truthful, Rafi liar, Sela truthful and Toma truthful.",
+      "A known liar's east-or-west statement is false, so both east and west are excluded and the key is north."
+    ],
+    "routedQuestions": {
+      "RWL1-033-A": "south",
+      "RWL1-033-B": "lying",
+      "RWL1-033-C": "2",
+      "RWL1-033-D": "Bo"
+    }
+  },
+  "liveDelivery": {
+    "immutableRelease": "Six published assets target the final source commit. The public MP4 is 9,499,433 bytes and its published SHA-256 digest exactly matches the reviewed candidate.",
+    "profiles": [
+      "iphone-portrait",
+      "iphone-landscape",
+      "ipad-portrait",
+      "ipad-landscape",
+      "pc"
+    ],
+    "productionProfileSuite": "GitHub Actions run 46787304880 passed alignment, render, QA, PC, iPad landscape and both iPhone playback jobs; iPhone portrait completed full unmuted normal-speed playback. Run 46789425893 reused the same reviewed candidate on a fresh runner, passed iPad portrait playback, byte-compared every release asset and published the immutable tag.",
+    "techniqueConsumerSlots": [33],
+    "immutableReplay": true
+  },
+  "supportingEvidence": [
+    "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/46779864889",
+    "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/46787304880",
+    "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/46789425893",
+    "https://github.com/SimonRJ/-summit-one-narrator/releases/tag/s033-truth-map-gallery-ba18117d8cdd"
+  ]
+}
