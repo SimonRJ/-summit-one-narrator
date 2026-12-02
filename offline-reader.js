@@ -6,8 +6,8 @@ const status = document.querySelector('#readerStatus');
 const picker = document.querySelector('#readerLesson');
 const reading = document.querySelector('#reading');
 const editions = [
-  './data/read-watch-practise.json?v=lesson-films-20261202d',
-  './data/read-watch-practise-later.json?v=lesson-films-20261202d',
+  './data/read-watch-practise.json?v=lesson-films-20261202e',
+  './data/read-watch-practise-later.json?v=lesson-films-20261202e',
 ];
 
 async function prepareOffline() {

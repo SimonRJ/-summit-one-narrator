@@ -1,0 +1,71 @@
+{
+  "lesson": "S037",
+  "title": "The two starting whistles",
+  "reviewedAtUTC": "2026-12-02T06:43:11Z",
+  "status": "final editorial review complete",
+  "publicMovie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s037-two-whistles-20261125-907c567380fb/S037.mp4",
+  "releaseTag": "s037-two-whistles-20261125-907c567380fb",
+  "releaseCommit": "907c567380fb99506f53ee011c81d91a1928a0eb",
+  "sha256": "33195952b22735a09d0d1bd489d22240912634ab300ed259f14b854df9c33c1c",
+  "encoding": {
+    "durationSeconds": 135.833333,
+    "video": "H.264, 1920x1080",
+    "audio": "AAC mono, 48 kHz",
+    "fullDecode": "passed with ffmpeg -xerror",
+    "chapters": 8,
+    "captionPhrases": 50,
+    "spokenWords": 348,
+    "sourceAlignmentPercent": 100
+  },
+  "audiovisualReview": {
+    "motion": "Actual early and late decoded master frames were inspected for every chapter. Their normalized RMSE differences were 0.0747233, 0.0893991, 0.106109, 0.0900262, 0.0870779, 0.0804028, 0.0915938 and 0.0875148, confirming progressive change in all eight chapters.",
+    "spokenContent": "The exact released master, source script and Voice C alignment were reviewed together. Every authored word aligned. The two stopwatch readings, head-start distance, closing speed, meeting times and final distance totals match the narration.",
+    "captionLayer": "One progressive timed caption layer with 50 non-overlapping phrases and 348 authored spoken words.",
+    "originality": "A dedicated straight-lane and oval-track animation separates the first and second whistles, displays two clocks, animates the shrinking gap and tracks successive opposite-direction meetings. It replaces the repeated S037/S129 edition.",
+    "referenceComparison": "136 decoded reference comparisons passed; maximum whole-picture mean channel error was 1.765/255, maximum caption-region error was 1.919/255 and minimum source-audio correlation was 0.999733.",
+    "faultsFoundAndFixed": [
+      "The original candidate run began before the approved recording workflow finished. Its completed aligned recording was reused without generating new narration.",
+      "The original iPad portrait WebKit dependency installation stalled independently of the film. The final iPad portrait viewport check reused the exact SHA-256-pinned candidate in the runner’s installed Chrome before release; the other four profiles had already passed."
+    ],
+    "finalEditorialCredit": true
+  },
+  "independentMaths": {
+    "film": [
+      "Asha’s five-second head start is 4 × 5 = 20 m. Ben gains 7 − 4 = 3 m/s, so his running time is 20/3 = 6⅔ s and Asha’s clock reads 35/3 = 11⅔ s.",
+      "On the loop Asha covers 10 m before Ben begins, leaving 290 m. Their opposite-direction closing speed is 2 + 3 = 5 m/s, so the first meeting is 58 s after Ben begins and 63 s after Asha begins.",
+      "A further relative lap takes 300/5 = 60 s. At 123 s on Asha’s clock their distances are 246 m and 354 m, totalling 600 m or two laps."
+    ],
+    "routedQuestions": {
+      "RWL1-037-A": "8",
+      "RWL1-037-B": "20",
+      "RWL1-037-C": "80",
+      "RWL1-037-D": "70",
+      "RWL2-311-A": "4",
+      "RWL2-311-B": "36",
+      "RWL2-311-C": "8",
+      "RWL2-311-D": "13"
+    }
+  },
+  "liveDelivery": {
+    "immutableRelease": "Six published assets target the reviewed source commit. The public MP4 is 7,935,559 bytes and its published SHA-256 digest exactly matches the reviewed candidate.",
+    "profiles": [
+      "iphone-portrait",
+      "iphone-landscape",
+      "ipad-portrait",
+      "ipad-landscape",
+      "pc"
+    ],
+    "productionProfileSuite": "GitHub Actions run 45489806997 reused the completed aligned narration, rendered the candidate and passed PC, iPhone portrait/landscape and iPad landscape playback. Run 46826712095 reused the same SHA-256-pinned candidate, passed the iPad portrait viewport in installed Chrome, compared every returned release asset and published the final tag.",
+    "techniqueConsumerSlots": [
+      37,
+      311
+    ],
+    "immutableReplay": true
+  },
+  "supportingEvidence": [
+    "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/45489476455",
+    "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/45489806997",
+    "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/46826712095",
+    "https://github.com/SimonRJ/-summit-one-narrator/releases/tag/s037-two-whistles-20261125-907c567380fb"
+  ]
+}
