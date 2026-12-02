@@ -1,0 +1,70 @@
+{
+  "lesson": "S041",
+  "title": "The track-piece workshop",
+  "reviewedAtUTC": "2026-12-02T18:39:49.980Z",
+  "status": "final editorial review complete",
+  "publicMovie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s041-track-workshop-61d6658043c8/S041.mp4",
+  "releaseTag": "s041-track-workshop-61d6658043c8",
+  "releaseCommit": "61d6658043c801f36792aaa27ebcbf3a5686c2e7",
+  "sha256": "473fe781cc65b0d0cf6018bcf1131bbee25de325ac09106545ff8b919eec50c5",
+  "encoding": {
+    "durationSeconds": 150.866667,
+    "video": "H.264, 1920x1080",
+    "audio": "AAC mono, 48 kHz",
+    "fullDecode": "passed with ffmpeg -xerror",
+    "chapters": 8,
+    "captionPhrases": 57,
+    "spokenWords": 360,
+    "sourceAlignmentPercent": 97.89
+  },
+  "audiovisualReview": {
+    "motion": "Actual early and late decoded master frames were inspected for every chapter. Their normalized RMSE differences were 0.0951451, 0.0841032, 0.0801077, 0.0733068, 0.0729441, 0.0711885, 0.0906384 and 0.0757338, confirming progressive change in all eight chapters.",
+    "spokenContent": "The exact released master, source script and Voice C alignment were reviewed together. Every straight, bend, copied train, removal, length difference and bridge calculation matches the spoken quantities.",
+    "captionLayer": "One progressive timed caption layer with 57 non-overlapping phrases and 360 authored spoken words.",
+    "originality": "A dedicated model-track workshop animates straight and curved track pieces, complete-sample scaling, physical cancellation, unknown component lengths and a shared mystery bridge. It replaces the repeated shopping-order progression shared with S050.",
+    "referenceComparison": "151 decoded reference comparisons passed; maximum whole-picture mean channel error was 1.9/255, maximum caption-region error was 2.009/255 and minimum source-audio correlation was 0.999789.",
+    "loudness": "Integrated loudness is -18.3 LUFS, loudness range 2.2 LU and true peak -1.7 dBFS.",
+    "faultsFoundAndFixed": [
+      "The repeated S041/S050 shopping-order sequence was superseded by the already completed dedicated track-workshop release; its final render, narration and five-profile device evidence were reused without duplication.",
+      "Both learner bridges still named obsolete pen-and-marker purchases. The normal route now cues the exact copied track sample, and the later transfer route explicitly checks that piece counts and total path length scale together."
+    ],
+    "finalEditorialCredit": true
+  },
+  "independentMaths": {
+    "film": [
+      "For straight length s and bend length b, 2s + b = 22 and s + 2b = 20. The second gives the doubled sample 2s + 4b = 40; subtracting the first leaves 3b = 18, so b = 6 cm and s = 8 cm.",
+      "The first long path has three straights and two bends: 3×8 + 2×6 = 36 cm, so the shared bridge is 49 - 36 = 13 cm.",
+      "The second path checks as 2×8 + 4×6 + 13 = 53 cm; compared with the first it removes one 8 cm straight and adds two 6 cm bends, a net increase of 4 cm."
+    ],
+    "routedQuestions": {
+      "RWL1-041-A": "28",
+      "RWL1-041-B": "180",
+      "RWL1-041-C": "9",
+      "RWL1-041-D": "8",
+      "RWL2-284-A": "3",
+      "RWL2-284-B": "2",
+      "RWL2-284-C": "4",
+      "RWL2-284-D": "8"
+    }
+  },
+  "liveDelivery": {
+    "immutableRelease": "Six published assets target the reviewed source commit. The public MP4 is 8,571,063 bytes and its published SHA-256 digest exactly matches the reviewed candidate.",
+    "profiles": [
+      "iphone-portrait",
+      "iphone-landscape",
+      "ipad-portrait",
+      "ipad-landscape",
+      "pc"
+    ],
+    "productionProfileSuite": "GitHub Actions run 45492571200 created the aligned Voice C recording, rendered the exact candidate, passed the normal learner, public catalogue and completed-replay routes on all five device profiles, compared every returned release asset and published the final tag.",
+    "techniqueConsumerSlots": [
+      41,
+      284
+    ],
+    "immutableReplay": true
+  },
+  "supportingEvidence": [
+    "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/45492571200",
+    "https://github.com/SimonRJ/-summit-one-narrator/releases/tag/s041-track-workshop-61d6658043c8"
+  ]
+}

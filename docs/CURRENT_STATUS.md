@@ -1,5 +1,7 @@
 # Summit One current status
 
+- [S041](../watch-lesson-intro.html?slot=41) now has final audiovisual approval for *The track-piece workshop*. Its dedicated eight chapters replace the repeated S041/S050 shopping-order sequence with animated straight and curved track pieces, complete-sample scaling, cancellation and a shared mystery bridge. Exact Voice C speech, captions, all eight routed answers and all five learner-device profiles passed. See the [S041 review](../review/S041-final-audiovisual-review-20261203.json).
+
 - [S040](../watch-lesson-intro.html?slot=40) now has final audiovisual approval for *The signal-lamp meter*. Its dedicated eight chapters replace the repeated S040/S095/S120 total-sum edition with animated signal racks, regrouping into amber-blue pairs, a ten-socket baseline and a parity fault check. Exact Voice C speech, captions, all eight routed answers and all five learner-device profiles passed. See the [S040 review](../review/S040-final-audiovisual-review-20261202.json).
 
 - [S039](../watch-lesson-intro.html?slot=39) now has final audiovisual approval for *The sorter’s speed tape*. Its dedicated eight chapters replace the repeated S039/S034 journey edition with speed–time rectangles, a missing changeover, an all-slow baseline and a ten-second zero-speed scan. Exact Voice C speech, captions, all twelve routed answers and all five learner-device profiles passed. See the [S039 review](../review/S039-final-audiovisual-review-20261202.json).
