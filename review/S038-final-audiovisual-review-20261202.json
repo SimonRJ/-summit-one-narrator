@@ -1,0 +1,79 @@
+{
+  "lesson": "S038",
+  "title": "The ticket drawer",
+  "reviewedAtUTC": "2026-12-02T09:38:31Z",
+  "status": "final editorial review complete",
+  "publicMovie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s038-ticket-drawer-31d8c0d6971f/S038.mp4",
+  "releaseTag": "s038-ticket-drawer-31d8c0d6971f",
+  "releaseCommit": "31d8c0d6971f73e017b523d54767030b1f29219d",
+  "sha256": "5c1a8277eb3cf2b0159e0207aec5a8d869c7e95ad6cb7cea42b063c79a5a08bb",
+  "encoding": {
+    "durationSeconds": 141.733333,
+    "video": "H.264, 1920x1080",
+    "audio": "AAC mono, 48 kHz",
+    "fullDecode": "passed with ffmpeg -xerror",
+    "chapters": 8,
+    "captionPhrases": 51,
+    "spokenWords": 346,
+    "sourceAlignmentPercent": 98.38
+  },
+  "audiovisualReview": {
+    "motion": "Actual early and late decoded master frames were inspected for every chapter. Their normalized RMSE differences were 0.0743839, 0.113826, 0.0861388, 0.0824225, 0.071875, 0.0933457, 0.0956623 and 0.0661218, confirming progressive change in all eight chapters.",
+    "spokenContent": "The exact released master, source script and Voice C alignment were reviewed together. The 24-ticket constraint, $120 child baseline, ten $3 upgrades, $150 till total, two refunds, three new sales and $149 final till all match the animation and narration.",
+    "captionLayer": "One progressive timed caption layer with 51 non-overlapping phrases and 346 authored spoken words.",
+    "originality": "A dedicated theatre ticket drawer animates 24 physical counterfoils, adult/child classification, one-variable price modelling, incremental upgrades and a refund-versus-sale exchange. It replaces the repeated generic S038 edition.",
+    "referenceComparison": "142 decoded reference comparisons passed; maximum whole-picture mean channel error was 2.275/255, maximum caption-region error was 1.965/255 and minimum source-audio correlation was 0.999668.",
+    "faultsFoundAndFixed": [
+      "The previous repeated S038 teaching edition was replaced by the already completed dedicated ticket-drawer candidate; its original narration and render were reused without duplication.",
+      "Three original route checks stopped on an exact-text assertion because the mathematical accessibility layer rendered multiple equivalent forms of 24 minus x. The learner prompt was rephrased without changing the mathematics, and the exact film hash then passed the missing PC and iPhone checks."
+    ],
+    "finalEditorialCredit": true
+  },
+  "independentMaths": {
+    "film": [
+      "All 24 tickets sold as child tickets would raise 24 × $5 = $120. The actual $150 is $30 higher, and each adult upgrade adds $8 − $5 = $3, so there are 10 adult and 14 child tickets.",
+      "Two adult refunds and three child sales change the counts to 8 adults and 17 children, or 25 tickets. The money changes by −$16 + $15, so the till falls from $150 to $149."
+    ],
+    "routedQuestions": {
+      "RWL1-038-A": "150",
+      "RWL1-038-B": "9",
+      "RWL1-038-C": "15",
+      "RWL1-038-D": "13",
+      "RWL2-202-A": "25",
+      "RWL2-202-B": "11",
+      "RWL2-202-C": "7",
+      "RWL2-202-D": "10",
+      "RWL2-261-A": "32",
+      "RWL2-261-B": "6",
+      "RWL2-261-C": "5",
+      "RWL2-261-D": "1",
+      "RWL2-293-A": "8",
+      "RWL2-293-B": "20",
+      "RWL2-293-C": "30",
+      "RWL2-293-D": "42"
+    }
+  },
+  "liveDelivery": {
+    "immutableRelease": "Six published assets target the reviewed source commit. The public MP4 is 8,168,378 bytes and its published SHA-256 digest exactly matches the reviewed candidate.",
+    "profiles": [
+      "iphone-portrait",
+      "iphone-landscape",
+      "ipad-portrait",
+      "ipad-landscape",
+      "pc"
+    ],
+    "productionProfileSuite": "GitHub Actions run 45490634394 created the aligned Voice C recording, rendered the exact candidate and passed iPad portrait/landscape playback. Run 46852380711 reused the SHA-256-pinned candidate without rerendering, passed the full-sound iPhone portrait playback plus iPhone landscape and PC, compared every returned release asset and published the final tag.",
+    "techniqueConsumerSlots": [
+      38,
+      202,
+      261,
+      293
+    ],
+    "immutableReplay": true
+  },
+  "supportingEvidence": [
+    "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/45490634394",
+    "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/46852380711",
+    "https://github.com/SimonRJ/-summit-one-narrator/releases/tag/s038-ticket-drawer-31d8c0d6971f"
+  ]
+}

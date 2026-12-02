@@ -79,7 +79,7 @@ The problem count includes both new and retained practice. Film links point to t
 | [S034](https://github.com/SimonRJ/-summit-one-narrator/releases/download/s034-ferry-road-20261125-907c567380fb/S034.mp4) | Put the whole trip on one clock | Time for a lookout | 6 |
 | [S036](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S036-Intro-Illustrated.mp4) | Let the first empty cell decide | The slot in the frame | 4 |
 | [S037](https://github.com/SimonRJ/-summit-one-narrator/releases/download/s037-two-whistles-20261125-907c567380fb/S037.mp4) | Follow the gap between two movers | A moving finish line | 6 |
-| [S038](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S038-Intro-Illustrated.mp4) | Choose what your letter stands for | The quiz scoreboard | 5 |
+| [S038](https://github.com/SimonRJ/-summit-one-narrator/releases/download/s038-ticket-drawer-31d8c0d6971f/S038.mp4) | Choose what your letter stands for | The quiz scoreboard | 5 |
 | [S039](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S039-Intro-Illustrated.mp4) | What does an average speed promise? | Back on pace | 6 |
 | [S040](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S040-Intro-Illustrated.mp4) | Read two clues together | Four mystery bags | 6 |
 | [S041](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S041-Intro-Illustrated.mp4) | Make the matching pieces cancel | Parcel collection | 6 |

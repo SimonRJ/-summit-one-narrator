@@ -1,5 +1,5 @@
 {
-  "reviewedOn": "2026-12-02",
+  "reviewedOn": "2026-12-02T09:38:31Z",
   "basis": "Only immutable releases whose narration, captions, encoded motion, mathematics and learner routes passed are assigned here.",
   "profiles": [
     "iphone-portrait",
@@ -643,6 +643,21 @@
         194
       ],
       "maths": "One trio contains 3 pairs. Six singers form C(6,2)=15 distinct pairs; requiring each pair twice gives 30 pair appearances. Each trio contributes 3 appearances, so 10 soundchecks are required. The supplied ten-card roster gives every pair exactly twice. Routed answers: 10, 2, 27 and 7."
+    },
+    "S038": {
+      "title": "The ticket drawer",
+      "release": "s038-ticket-drawer-31d8c0d6971f",
+      "recordingRun": 45490634394,
+      "renderRun": 45490634394,
+      "releaseRun": 46852380711,
+      "sha256": "5c1a8277eb3cf2b0159e0207aec5a8d869c7e95ad6cb7cea42b063c79a5a08bb",
+      "lessonSlots": [
+        38,
+        202,
+        261,
+        293
+      ],
+      "maths": "Starting with 24 child tickets gives $120. The $30 difference to $150 is ten $3 upgrades, so there are 10 adult and 14 child tickets. Two adult refunds and three child sales give 8 adults, 17 children, 25 tickets and $149. S038 answers are 150, 9, 15 and 13; S202 answers are 25, 11, 7 and 10; S261 answers are 32, 6, 5 and 1; S293 answers are 8, 20, 30 and 42."
     }
   }
 }

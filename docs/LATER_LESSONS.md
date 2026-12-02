@@ -121,7 +121,7 @@ The continuation contains 912 new questions with hints and protected worked solu
 | S199 | Reconstruct a shared boundary | [S108](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S108-Intro-Illustrated.mp4) · Technique film | Read a footprint backwards | 6 |
 | S200 | Use the pattern of colours | [S109](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S109-Intro.mp4) · Technique film | The guided tour | 6 |
 | S201 | Make several groups finish together | [S066](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S066-Intro-Illustrated-v2.mp4) · Technique film | The count of attendance records | 5 |
-| S202 | Separate the fixed and changing costs | [S038](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S038-Intro-Illustrated.mp4) · Technique film | A waived charge | 6 |
+| S202 | Separate the fixed and changing costs | [S038](https://github.com/SimonRJ/-summit-one-narrator/releases/download/s038-ticket-drawer-31d8c0d6971f/S038.mp4) · Technique film | A waived charge | 6 |
 | S204 | Peel the clean core away | [S145](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S145-Intro.mp4) · Technique film | Divide before painting | 6 |
 | S205 | Keep occurrences separate from labels | [S146](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S146-Intro.mp4) · Technique film | Lost ink total | 6 |
 | S206 | Weight a fraction by the number behind it | [S115](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S115-Intro.mp4) · Technique film | How many voted? | 6 |
@@ -165,7 +165,7 @@ The continuation contains 912 new questions with hints and protected worked solu
 | S257 | Pair terms equally far from the ends | [S047](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S047-Intro-Illustrated.mp4) · Technique film | One row missing | 6 |
 | S258 | Mark a bound on each position | [S135](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S135-Intro.mp4) · Technique film | Three linked bookings | 5 |
 | S260 | Intersect two quick divisibility tests | [S015](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S015-Intro-Illustrated.mp4) · Technique film | A delivery window | 5 |
-| S261 | Compare two rules on the same input | [S038](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S038-Intro-Illustrated.mp4) · Technique film | Same cost, different counts | 5 |
+| S261 | Compare two rules on the same input | [S038](https://github.com/SimonRJ/-summit-one-narrator/releases/download/s038-ticket-drawer-31d8c0d6971f/S038.mp4) · Technique film | Same cost, different counts | 5 |
 | S262 | Separate identical pieces using gaps | [S060](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S060-Intro-Illustrated.mp4) · Technique film | Festival queue | 6 |
 | S263 | Apply transformations in order | [S083](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S083-Intro-Illustrated.mp4) · Technique film | Recover the starting pin | 6 |
 | S265 | Compare shares of different wholes | [S142](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S142-Intro-Illustrated.mp4) · Technique film | Ribbons after cutting | 5 |
@@ -189,7 +189,7 @@ The continuation contains 912 new questions with hints and protected worked solu
 | S289 | Use a pair when one entry cannot predict the next | [S054](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S054-Intro-Illustrated-v2.mp4) · Technique film | A three-remainder clock | 6 |
 | S290 | Read the boundary as evidence | [S076](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S076-Intro-Illustrated.mp4) · Technique film | Rebuild the hidden seams | 6 |
 | S291 | Count the effect of one closed link | [S100](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S100-Intro.mp4) · Technique film | Round trips lost to a closure | 6 |
-| S293 | Model a change with one unknown | [S038](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S038-Intro-Illustrated.mp4) · Technique film | A partly used voucher | 5 |
+| S293 | Model a change with one unknown | [S038](https://github.com/SimonRJ/-summit-one-narrator/releases/download/s038-ticket-drawer-31d8c0d6971f/S038.mp4) · Technique film | A partly used voucher | 5 |
 | S295 | Read the paint count backwards | [S113](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S113-Intro.mp4) · Technique film | What shape could the painted block have been? | 6 |
 | S296 | Use a second rule before counting | [S102](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S102-Intro.mp4) · Technique film | An unseen printing roll | 5 |
 | S297 | Use a target fraction to balance groups | [S027](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S027-Intro-Illustrated.mp4) · Technique film | Two seed trays | 6 |
