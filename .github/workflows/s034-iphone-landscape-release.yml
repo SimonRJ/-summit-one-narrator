@@ -1,0 +1,88 @@
+name: Finish The ferry-road ride on iPhone landscape
+on:
+  push:
+    branches: [production/ferry-road-two-whistles]
+    paths: [.github/workflows/s034-iphone-landscape-release.yml]
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: s034-iphone-landscape-release
+  cancel-in-progress: true
+
+jobs:
+  verify-and-release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            data
+            tools
+            figures
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 45489806973
+          name: S034-reviewed-candidate
+          path: build/candidate
+      - run: python -m pip install 'playwright==1.58.0' aiohttp
+      - run: python -m playwright install --with-deps webkit
+      - name: Exercise the exact candidate through every S034 route
+        env:
+          PROFILE: iphone-landscape
+        run: |
+          set -euo pipefail
+          test "$(sha256sum build/candidate/S034.mp4 | cut -d' ' -f1)" = '1ae765c226eafd1b30e07bcd303b5a5a125987281ffe833ce5dd0cf26cf0feed'
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          guide = json.loads(Path('build/candidate/S034-guide.json').read_text())
+          guide['release'] = 'http://127.0.0.1:8765/build/candidate/'
+          catalogue = Path('data/recorded-studies.json')
+          data = json.loads(catalogue.read_text())
+          data['lessons']['S034'] = guide
+          catalogue.write_text(json.dumps(data))
+          source = Path('data/read-watch-practise.json')
+          data = json.loads(source.read_text())
+          lesson = next(row for row in data['lessons'] if row['slot'] == 34)
+          lesson.update(bridge=guide['bridge'], videoTitle=guide['title'], movie=guide['release'] + 'S034.mp4', filmUse='dedicated')
+          source.write_text(json.dumps(data))
+          PY
+          python - <<'PY' > "$RUNNER_TEMP/study-server.log" 2>&1 &
+          from aiohttp import web
+          from pathlib import Path
+          root = Path.cwd()
+          app = web.Application()
+          async def index(request):
+              return web.FileResponse(root / 'index.html')
+          app.router.add_get('/', index)
+          app.router.add_static('/', root)
+          web.run_app(app, host='127.0.0.1', port=8765)
+          PY
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --fail --silent --retry 15 --retry-connrefused http://127.0.0.1:8765/ -o /dev/null
+          python tools/check_lesson_film_routes.py --lesson S034 --site http://127.0.0.1:8765/ --profile "$PROFILE" --output build/device
+      - name: Publish the checked edition and compare every returned asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag='s034-ferry-road-20261125-907c567380fb'
+          if ! gh release view "$tag" > /dev/null 2>&1; then
+            gh release create "$tag" --draft --target 907c567380fb99506f53ee011c81d91a1928a0eb --title 'The ferry-road ride' --notes 'A 24-kilometre ferry ride, a twelve-minute stop, and a homeward deadline.'
+          fi
+          draft=$(gh release view "$tag" --json isDraft --jq .isDraft)
+          if [[ "$draft" == true ]]; then gh release upload "$tag" build/candidate/* --clobber; fi
+          mkdir -p returned
+          gh release download "$tag" --dir returned
+          for asset in build/candidate/*; do cmp "$asset" "returned/${asset##*/}"; done
+          if [[ "$draft" == true ]]; then gh release edit "$tag" --draft=false --latest=false; fi
+          test "$(gh release view "$tag" --json isDraft --jq .isDraft)" = false
