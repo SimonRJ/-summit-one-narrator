@@ -81,7 +81,7 @@ The problem count includes both new and retained practice. Film links point to t
 | [S037](https://github.com/SimonRJ/-summit-one-narrator/releases/download/s037-two-whistles-20261125-907c567380fb/S037.mp4) | Follow the gap between two movers | A moving finish line | 6 |
 | [S038](https://github.com/SimonRJ/-summit-one-narrator/releases/download/s038-ticket-drawer-31d8c0d6971f/S038.mp4) | Choose what your letter stands for | The quiz scoreboard | 5 |
 | [S039](https://github.com/SimonRJ/-summit-one-narrator/releases/download/s039-sorter-tape-31d8c0d6971f/S039.mp4) | What does an average speed promise? | Back on pace | 6 |
-| [S040](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S040-Intro-Illustrated.mp4) | Read two clues together | Four mystery bags | 6 |
+| [S040](https://github.com/SimonRJ/-summit-one-narrator/releases/download/s040-signal-meter-61d6658043c8/S040.mp4) | Read two clues together | Four mystery bags | 6 |
 | [S041](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S041-Intro-Illustrated.mp4) | Make the matching pieces cancel | Parcel collection | 6 |
 | [S043](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S043-Intro-Illustrated.mp4) | Which edges meet the air? | The missing contact count | 6 |
 | [S044](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S044-Intro-Illustrated.mp4) | Read the arrows in reverse | Numbers on the tickets | 6 |

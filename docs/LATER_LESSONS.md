@@ -151,7 +151,7 @@ The continuation contains 912 new questions with hints and protected worked solu
 | S239 | Use a boundary to shorten the list | [S057](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S057-Intro-Illustrated.mp4) · Technique film | Weather readings | 6 |
 | S241 | Use what the clue tells you | [S101](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S101-Intro.mp4) · Technique film | The inspected pair | 5 |
 | S242 | Find a quantity that keeps its parity | [S018](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S018-Intro-Illustrated.mp4) · Technique film | Turning two coins | 6 |
-| S243 | Two totals can describe changing ages | [S040](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S040-Intro-Illustrated.mp4) · Technique film | Recover a past pair | 5 |
+| S243 | Two totals can describe changing ages | [S040](https://github.com/SimonRJ/-summit-one-narrator/releases/download/s040-signal-meter-61d6658043c8/S040.mp4) · Technique film | Recover a past pair | 5 |
 | S244 | Put the boundaries into the count | [S062](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S062-Intro-Illustrated.mp4) · Technique film | Numbered badges | 5 |
 | S246 | Locate a palindrome by its prefix | [S055](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S055-Intro-Illustrated.mp4) · Technique film | A different distance at the turn | 6 |
 | S247 | Read an operating cycle | [S030](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S030-Intro-Illustrated.mp4) · Technique film | Which signal first? | 6 |

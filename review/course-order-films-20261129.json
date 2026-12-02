@@ -1,5 +1,5 @@
 {
-  "reviewedOn": "2026-12-02T12:32:29.079Z",
+  "reviewedOn": "2026-12-02T15:40:34.491Z",
   "basis": "Only immutable releases whose narration, captions, encoded motion, mathematics and learner routes passed are assigned here.",
   "profiles": [
     "iphone-portrait",
@@ -672,6 +672,19 @@
         368
       ],
       "maths": "Equal ten-second intervals at 30 and 10 cm/s cover 400 cm in 20 s, giving 20 cm/s. For a 50-second tape averaging 18 cm/s, the 900 cm target is 400 cm above the 500 cm all-slow baseline; each fast second adds 20 cm, so 20 seconds are fast and 30 are slow. A ten-second scan gives 900/60 = 15 cm/s. S039 answers are 24, 27, 54 and 24; S179 answers are 24, 4, 14 and 48/5; S368 answers are 4, 6, 40 and 20/3."
+    },
+    "S040": {
+      "title": "The signal-lamp meter",
+      "release": "s040-signal-meter-61d6658043c8",
+      "recordingRun": 45492571146,
+      "renderRun": 45492571146,
+      "releaseRun": 45492571146,
+      "sha256": "15ec892ae66894d871638e93bbbac5b4c7939733742084a1243c3b837a54f9d2",
+      "lessonSlots": [
+        40,
+        243
+      ],
+      "maths": "The two rack totals satisfy 2a + b = 17 and a + 2b = 19. Adding gives a + b = 12, then amber is 5 mA and blue is 7 mA. A ten-lamp rack draws 50 + 2x mA with x blue lamps, so 62 mA requires six blue and four amber; every possible total is even, making 63 mA impossible. S040 answers are 15, 9, 14 and 10; S243 answers are 5, 13, 7 and 34."
     }
   }
 }

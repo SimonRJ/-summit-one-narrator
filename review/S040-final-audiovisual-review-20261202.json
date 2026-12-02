@@ -1,0 +1,70 @@
+{
+  "lesson": "S040",
+  "title": "The signal-lamp meter",
+  "reviewedAtUTC": "2026-12-02T15:40:34.491Z",
+  "status": "final editorial review complete",
+  "publicMovie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s040-signal-meter-61d6658043c8/S040.mp4",
+  "releaseTag": "s040-signal-meter-61d6658043c8",
+  "releaseCommit": "61d6658043c801f36792aaa27ebcbf3a5686c2e7",
+  "sha256": "15ec892ae66894d871638e93bbbac5b4c7939733742084a1243c3b837a54f9d2",
+  "encoding": {
+    "durationSeconds": 135.966667,
+    "video": "H.264, 1920x1080",
+    "audio": "AAC mono, 48 kHz",
+    "fullDecode": "passed with ffmpeg -xerror",
+    "chapters": 8,
+    "captionPhrases": 48,
+    "spokenWords": 332,
+    "sourceAlignmentPercent": 99.86
+  },
+  "audiovisualReview": {
+    "motion": "Actual early and late decoded master frames were inspected for every chapter. Their normalized RMSE differences were 0.0819484, 0.0771962, 0.11862, 0.0693284, 0.085669, 0.0964031, 0.0968326 and 0.0903526, confirming progressive change in all eight chapters.",
+    "spokenContent": "The exact released master, source script and Voice C alignment were reviewed together. The two rack readings, three identical amber-blue pairs, 5 mA amber current, 7 mA blue current, six blue lamps in the ten-socket rack and the impossible 63 mA reading match the animation and narration.",
+    "captionLayer": "One progressive timed caption layer with 48 non-overlapping phrases and 332 authored spoken words.",
+    "originality": "A dedicated model-railway signal meter animates coloured lamp racks, physical regrouping into identical pairs, a ten-socket colour restoration and a parity fault diagnosis. It replaces the repeated three-box total-sum treatment shared with S095 and S120.",
+    "referenceComparison": "136 decoded reference comparisons passed; maximum whole-picture mean channel error was 2.144/255, maximum caption-region error was 2.365/255 and minimum source-audio correlation was 0.999601.",
+    "loudness": "Integrated loudness is -18.2 LUFS, loudness range 2.7 LU and true peak -1.2 dBFS.",
+    "faultsFoundAndFixed": [
+      "The repeated S040/S095/S120 total-sum edition was superseded by the already completed dedicated signal-meter release; its final render, narration and five-profile device evidence were reused without duplication.",
+      "The normal lesson still introduced obsolete notebook, ruler and box scenes. Its bridge was corrected to cue the exact released lamp-pair regrouping, while the later age-problem route retains its transfer prompt."
+    ],
+    "finalEditorialCredit": true
+  },
+  "independentMaths": {
+    "film": [
+      "From 2a + b = 17 and a + 2b = 19, adding gives 3(a + b) = 36, so a + b = 12. Then a = 17 - 12 = 5 mA and b = 7 mA.",
+      "With x blue lamps among ten sockets, the total is 5(10 - x) + 7x = 50 + 2x. Setting this to 62 gives x = 6, so there are six blue and four amber lamps.",
+      "Every possible ten-lamp total is 50 + 2x and therefore even; 63 mA is impossible under the stated assumptions."
+    ],
+    "routedQuestions": {
+      "RWL1-040-A": "15",
+      "RWL1-040-B": "9",
+      "RWL1-040-C": "14",
+      "RWL1-040-D": "10",
+      "RWL2-243-A": "5",
+      "RWL2-243-B": "13",
+      "RWL2-243-C": "7",
+      "RWL2-243-D": "34"
+    }
+  },
+  "liveDelivery": {
+    "immutableRelease": "Six published assets target the reviewed source commit. The public MP4 is 7,439,488 bytes and its published SHA-256 digest exactly matches the reviewed candidate.",
+    "profiles": [
+      "iphone-portrait",
+      "iphone-landscape",
+      "ipad-portrait",
+      "ipad-landscape",
+      "pc"
+    ],
+    "productionProfileSuite": "GitHub Actions run 45492571146 created the aligned Voice C recording, rendered the exact candidate, passed the normal learner, public catalogue and completed-replay routes on all five device profiles, compared every returned release asset and published the final tag.",
+    "techniqueConsumerSlots": [
+      40,
+      243
+    ],
+    "immutableReplay": true
+  },
+  "supportingEvidence": [
+    "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/45492571146",
+    "https://github.com/SimonRJ/-summit-one-narrator/releases/tag/s040-signal-meter-61d6658043c8"
+  ]
+}

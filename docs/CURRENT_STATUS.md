@@ -1,5 +1,7 @@
 # Summit One current status
 
+- [S040](../watch-lesson-intro.html?slot=40) now has final audiovisual approval for *The signal-lamp meter*. Its dedicated eight chapters replace the repeated S040/S095/S120 total-sum edition with animated signal racks, regrouping into amber-blue pairs, a ten-socket baseline and a parity fault check. Exact Voice C speech, captions, all eight routed answers and all five learner-device profiles passed. See the [S040 review](../review/S040-final-audiovisual-review-20261202.json).
+
 - [S039](../watch-lesson-intro.html?slot=39) now has final audiovisual approval for *The sorter’s speed tape*. Its dedicated eight chapters replace the repeated S039/S034 journey edition with speed–time rectangles, a missing changeover, an all-slow baseline and a ten-second zero-speed scan. Exact Voice C speech, captions, all twelve routed answers and all five learner-device profiles passed. See the [S039 review](../review/S039-final-audiovisual-review-20261202.json).
 
 - [S038](../watch-lesson-intro.html?slot=38) now has final audiovisual approval for *The ticket drawer*. Its dedicated eight chapters replace the repeated generic edition with a moving 24-counterfoil drawer, one-variable ticket model, price upgrade and refund-versus-sale comparison. Exact Voice C speech, captions, all sixteen routed answers and all five learner-device profiles passed. See the [S038 review](../review/S038-final-audiovisual-review-20261202.json).
