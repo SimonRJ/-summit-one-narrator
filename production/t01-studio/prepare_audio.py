@@ -67,6 +67,17 @@ SPOKEN_FORMS = {
     "routes": "roots",
     "along": "a long",
     "nonzero": "non zero",
+    # S033 proper-name homophones. These map recognition spellings back to the
+    # written gallery names without changing the saved Voice C performance.
+    "prue": "pru",
+    "prues": "pru's",
+    "raffi": "rafi",
+    "raffi's": "rafi's",
+    "cellar": "sela",
+    "seller": "sela",
+    "seller's": "sela's",
+    "tomar": "toma",
+    "rue": "row",
 }
 
 
