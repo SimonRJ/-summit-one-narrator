@@ -1,0 +1,108 @@
+name: Finish the truth-map gallery on iPad portrait
+on:
+  push:
+    branches: [production/s033-truth-map-gallery-20261202]
+    paths:
+      - .github/workflows/s033-ipad-portrait-release.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  ipad-portrait:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            data
+            tools
+            figures
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reuse the already reviewed S033 candidate
+        uses: actions/download-artifact@v4
+        with:
+          name: S033-reviewed-candidate
+          path: build/candidate
+          run-id: 46787304880
+          github-token: ${{ github.token }}
+      - run: python -m pip install 'playwright==1.58.0' aiohttp
+      - run: python -m playwright install --with-deps webkit
+      - name: Exercise the candidate through the iPad portrait routes
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          guide = json.loads(Path('build/candidate/S033-guide.json').read_text())
+          guide['release'] = 'http://127.0.0.1:8765/build/candidate/'
+          catalogue = Path('data/recorded-studies.json')
+          data = json.loads(catalogue.read_text())
+          data['lessons']['S033'] = guide
+          catalogue.write_text(json.dumps(data))
+          source = Path('data/read-watch-practise.json')
+          data = json.loads(source.read_text())
+          lesson = next(row for row in data['lessons'] if row['slot'] == 33)
+          lesson.update(bridge=guide['bridge'], videoTitle=guide['title'],
+                        movie=guide['release'] + 'S033.mp4', filmUse='dedicated')
+          source.write_text(json.dumps(data))
+          PY
+          python - <<'PY' > "$RUNNER_TEMP/study-server.log" 2>&1 &
+          from aiohttp import web
+          from pathlib import Path
+          root = Path.cwd()
+          app = web.Application()
+          async def index(request): return web.FileResponse(root / 'index.html')
+          app.router.add_get('/', index)
+          app.router.add_static('/', root)
+          web.run_app(app, host='127.0.0.1', port=8765)
+          PY
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --fail --silent --retry 15 --retry-connrefused http://127.0.0.1:8765/ -o /dev/null
+          python tools/check_lesson_film_routes.py --lesson S033 --site http://127.0.0.1:8765/ \
+            --profile ipad-portrait --output build/ipad-portrait
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: S033-candidate-ipad-portrait-retry
+          path: build/ipad-portrait/
+          if-no-files-found: warn
+          retention-days: 30
+
+  release:
+    needs: ipad-portrait
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Reuse the exact reviewed candidate
+        uses: actions/download-artifact@v4
+        with:
+          name: S033-reviewed-candidate
+          path: verified
+          run-id: 46787304880
+          github-token: ${{ github.token }}
+      - name: Publish the checked edition and compare every returned asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag='s033-truth-map-gallery-ba18117d8cdd'
+          target='ba18117d8cddab6fbb07c31243de8f25a61f5ab1'
+          if ! gh release view "$tag" > /dev/null 2>&1; then
+            gh release create "$tag" --draft --target "$target" --title 'The truth-map gallery' \
+              --notes 'A new eight-chapter study of known types, contradiction branches, same/opposite chains and compound truth claims.'
+          fi
+          draft=$(gh release view "$tag" --json isDraft --jq .isDraft)
+          if [[ "$draft" == true ]]; then gh release upload "$tag" verified/* --clobber; fi
+          gh release download "$tag" --dir returned
+          for asset in verified/*; do cmp "$asset" "returned/${asset##*/}"; done
+          if [[ "$draft" == true ]]; then gh release edit "$tag" --draft=false --latest=false; fi
+          test "$(gh release view "$tag" --json isDraft --jq .isDraft)" = false
