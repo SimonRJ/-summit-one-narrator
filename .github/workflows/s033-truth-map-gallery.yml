@@ -1,0 +1,22 @@
+name: The truth-map gallery
+on:
+  push:
+    branches: [production/s033-truth-map-gallery-20261202]
+    paths:
+      - .github/workflows/s033-truth-map-gallery.yml
+      - .github/workflows/produce-original-study.yml
+      - production/lesson-films/truth_map_gallery.py
+      - production/lesson-films/render_recorded.py
+      - production/scripts/S033.json
+  workflow_dispatch:
+jobs:
+  study:
+    permissions:
+      actions: read
+      contents: write
+    uses: ./.github/workflows/produce-original-study.yml
+    with:
+      lesson: S033
+      release_slug: s033-truth-map-gallery
+      release_title: 'The truth-map gallery'
+      release_notes: 'A new eight-chapter study of known types, contradiction branches, same/opposite chains and compound truth claims.'

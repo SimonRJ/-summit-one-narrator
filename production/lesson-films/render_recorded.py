@@ -23,13 +23,14 @@ sys.path.insert(0, str(ROOT / "production/t01-studio"))
 from stage import Stage, Moment, WHITE, between, blend, clamp, ease, lettering, mix, rgb
 
 LESSONS = {
-    "S092": "mean_repair_lab",
     "S008": "folding_number_press",
     "S009": "carry_counter",
     "S010": "reversal_line",
     "S012": "missing_rung",
     "S015": "mail_train",
-    "S017": "tile_framer",\n    "S026": "ballast_gantry",
+    "S017": "tile_framer",
+    "S026": "ballast_gantry",
+    "S033": "truth_map_gallery",
     "S137": "digit_detectives",
     "S138": "flow_bench",
     "S141": "creek_readings",
@@ -38,6 +39,8 @@ LESSONS = {
     "S151": "bridge_plates",
     "S152": "counter_exchange",
     "S155": "palindrome_odometer",
+    "S159": "mosaic_studio",
+    "S162": "rooftop_bridges",
 }
 VOICE = "0f3304a393ee504e9fa22537267ac03f150569a5fab0859616f261d009513362"
 
@@ -279,4 +282,3 @@ if __name__ == "__main__":
     cli.add_argument("--previews", type=Path)
     args = cli.parse_args()
     render(args.id, args.source, args.previews)
-
