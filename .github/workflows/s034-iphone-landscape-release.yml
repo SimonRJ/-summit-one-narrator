@@ -32,7 +32,7 @@ jobs:
           name: S034-reviewed-candidate
           path: build/candidate
       - run: python -m pip install 'playwright==1.58.0' aiohttp
-      - run: python -m playwright install --with-deps webkit
+      - run: python -m playwright install webkit
       - name: Exercise the exact candidate through every S034 route
         env:
           PROFILE: iphone-landscape
