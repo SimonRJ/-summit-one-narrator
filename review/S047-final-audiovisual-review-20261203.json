@@ -1,0 +1,120 @@
+{
+  "lesson": "S047",
+  "title": "The moving mural press",
+  "reviewedOn": "2026-12-03T01:06:00.496Z",
+  "decision": "approved for learner release",
+  "supersedes": {
+    "release": "lesson-introductions/S047-Intro-Illustrated.mp4",
+    "reason": "The prior S047 guide repeats complete teaching sections with S134. The new edition uses an original mural-press representation and lesson-specific transfer."
+  },
+  "source": {
+    "branch": "production/s047-moving-mural-press-20261203",
+    "commit": "663a7ce08372bdca9d343008cd4ba44cd7ec9207",
+    "workflowRun": 47005244233
+  },
+  "finalRelease": {
+    "tag": "s047-moving-mural-press-663a7ce08372",
+    "url": "https://github.com/SimonRJ/-summit-one-narrator/releases/tag/s047-moving-mural-press-663a7ce08372",
+    "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s047-moving-mural-press-663a7ce08372/S047.mp4",
+    "sha256": "2f78d24f7cca78612c5eb35e694cb66bb1f9069b7ee2e82e0426199ffd86491d",
+    "bytes": 8134573,
+    "durationSeconds": 135.666667,
+    "video": "H.264 1920×1080 at 30 fps",
+    "audio": "AAC mono at 48 kHz; -18.4 LUFS, LRA 3.0 LU, true peak -1.9 dBFS",
+    "chapters": [
+      {
+        "title": "Terms sit on marks; increases sit between",
+        "start": 0
+      },
+      {
+        "title": "Count seven gaps to the eighth mark",
+        "start": 18.65
+      },
+      {
+        "title": "Start once, then add the gaps",
+        "start": 32.09
+      },
+      {
+        "title": "Fold twelve strips into outside pairs",
+        "start": 46.49
+      },
+      {
+        "title": "Every pair carries the same tile total",
+        "start": 62.01
+      },
+      {
+        "title": "An odd list leaves one middle strip",
+        "start": 79.61
+      },
+      {
+        "title": "Recover a missing strip from the full run",
+        "start": 98.65
+      },
+      {
+        "title": "Use its value to locate its row",
+        "start": 114.65
+      }
+    ],
+    "spokenWords": 308,
+    "timedCaptionPhrases": 46,
+    "decodedReferenceComparisons": 136,
+    "maximumPictureMeanChannelError": 2.171,
+    "maximumCaptionRegionMeanChannelError": 2.426,
+    "minimumSourceAudioCorrelation": 0.999727,
+    "sourceWordAlignmentPercent": 99.12,
+    "fullDecode": "passed with ffmpeg -xerror"
+  },
+  "actualReview": {
+    "motion": "Early/late frame comparisons show progressive change in every chapter.",
+    "earlyLateRmse": [
+      0.0896436,
+      0.160458,
+      0.117432,
+      0.0828515,
+      0.0975755,
+      0.101232,
+      0.0957846,
+      0.108877
+    ],
+    "visual": "All titles, strip labels, totals, row markers and captions remain inside the encoded 1920×1080 frame; no overlap or clipping was found.",
+    "spoken": "The exact eight-scene transcript was aligned against the final Voice C master; all scenes exceed 0.999727 source-audio correlation and the word alignment score is 99.12%."
+  },
+  "maths": {
+    "film": [
+      "4 + 7×3 = 25 at mark 8.",
+      "14 through 47 in steps of 3 gives twelve terms; six pairs of 61 total 366.",
+      "Nine rows from 17 to 33 total 225 and have middle/mean 25.",
+      "Ten rows from 6 to 42 total 240; 240 − 206 = 34, and (34 − 6) ÷ 4 = 7 gaps, so row 8 is missing."
+    ],
+    "routedAnswers": {
+      "RWL1-047-A": "52",
+      "RWL1-047-B": "10",
+      "RWL1-047-C": "29",
+      "RWL1-047-D": "35",
+      "RWL2-257-A": "78",
+      "RWL2-257-B": "200",
+      "RWL2-257-C": "255",
+      "RWL2-257-D": "6"
+    }
+  },
+  "liveDelivery": {
+    "immutableRelease": "Six published assets target the reviewed source commit. The public MP4 is 8,134,573 bytes and its published SHA-256 digest exactly matches the reviewed candidate.",
+    "profiles": [
+      "iphone-portrait",
+      "iphone-landscape",
+      "ipad-portrait",
+      "ipad-landscape",
+      "pc"
+    ],
+    "productionProfileSuite": "GitHub Actions run 47005244233 created the Voice C recording, rendered the candidate, passed the normal learner, public catalogue and completed-replay routes on all five device profiles, compared every returned release asset and published the final tag.",
+    "techniqueConsumerSlots": [
+      47,
+      257
+    ],
+    "immutableReplay": true
+  },
+  "supportingEvidence": [
+    "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/47005244233",
+    "https://github.com/SimonRJ/-summit-one-narrator/releases/tag/s047-moving-mural-press-663a7ce08372"
+  ]
+}
