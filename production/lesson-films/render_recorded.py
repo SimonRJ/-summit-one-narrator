@@ -34,6 +34,7 @@ LESSONS = {
     "S040": "signal_meter",
     "S041": "track_workshop",
     "S046": "lantern_score_wall",
+    "S047": "mural_press",
     "S137": "digit_detectives",
     "S138": "flow_bench",
     "S141": "creek_readings",

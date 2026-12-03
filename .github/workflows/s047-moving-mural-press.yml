@@ -1,0 +1,22 @@
+name: The moving mural press
+on:
+  push:
+    branches: [production/s047-moving-mural-press-20261203]
+    paths:
+      - .github/workflows/s047-moving-mural-press.yml
+      - .github/workflows/produce-original-study.yml
+      - production/lesson-films/mural_press.py
+      - production/lesson-films/render_recorded.py
+      - production/scripts/S047.json
+  workflow_dispatch:
+jobs:
+  study:
+    permissions:
+      actions: read
+      contents: write
+    uses: ./.github/workflows/produce-original-study.yml
+    with:
+      lesson: S047
+      release_slug: s047-moving-mural-press
+      release_title: 'The moving mural press'
+      release_notes: 'Separate term counts from gap counts, fold arithmetic runs into equal outside pairs, and recover a missing row.'
