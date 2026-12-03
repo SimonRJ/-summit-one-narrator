@@ -3632,6 +3632,60 @@
       "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s047-moving-mural-press-663a7ce08372/",
       "recordingRun": 47005244233,
       "releaseRun": 47005244233
+    },
+    "S050": {
+      "id": "S050",
+      "title": "The robot battery test bench",
+      "seconds": 146.066667,
+      "chapters": [
+        {
+          "title": "Match identical parts before subtracting",
+          "start": 0
+        },
+        {
+          "title": "The same dock appears in both tests",
+          "start": 18.97
+        },
+        {
+          "title": "Cancel the dock; measure only the extra cells",
+          "start": 34.33
+        },
+        {
+          "title": "Duplicate a whole test to match solar modules",
+          "start": 51.45
+        },
+        {
+          "title": "The unmatched storage cells reveal one value",
+          "start": 69.21
+        },
+        {
+          "title": "A harder pair needs two scale factors",
+          "start": 87.77
+        },
+        {
+          "title": "Recover both modules and build equal loads",
+          "start": 105.21
+        },
+        {
+          "title": "Scale whole tests, cancel, then check",
+          "start": 123.93
+        }
+      ],
+      "transcript": [
+        "At the robot battery bench, two tests contain the same kinds of modules. We can subtract only after matched parts line up. Scale an entire test when needed, keep the subtraction in the same direction, and let the unmatched modules reveal one value.",
+        "A charging dock with two identical cells weighs forty-six kilograms. The same dock with five cells weighs seventy-three kilograms. Because the same dock appears in both tests, what does the twenty-seven-kilogram difference measure?",
+        "Cancel the matching dock and the two cells shared by both tests. Three extra cells account for twenty-seven kilograms, so each cell weighs nine kilograms. Substituting into the first test makes the dock forty-six minus eighteen, or twenty-eight kilograms.",
+        "Now two solar modules and three storage cells produce thirty-six units. Four solar modules and two storage cells produce forty. Duplicate the entire first test so both rows contain four solar modules. Every count and the total must double together.",
+        "The doubled test has four solar modules, six storage cells and total seventy-two. Subtract the second test. The four solar modules cancel, four storage cells remain, and the difference is thirty-two. Storage is eight units; substitution makes solar six units.",
+        "For a harder calibration, three copper modules and two silver modules total fifty-four. Two copper and five silver total sixty-nine. Multiply the first test by five and the second by two. Both scaled rows now contain ten silver modules.",
+        "Subtracting leaves eleven copper modules equal to one hundred thirty-two, so copper is twelve. Substitution gives silver as nine. For equal type totals, three copper modules and four silver modules each carry thirty-six units. The values pass both original tests.",
+        "Scale whole tests, not isolated pieces. Cancel one matched component, recover the other, then substitute to find what remains. Finally, check both original tests. A correct elimination must satisfy every total, not just the subtraction line."
+      ],
+      "bridge": "At the battery bench, duplicate the first module test until one component count matches the second test. Which matched modules disappear, and what does the remaining difference measure?",
+      "sha256": "b9b3be2b393000f8fc126bc18729cccd56bf134a6a1ba7f3dd2b30cf5bce6bc1",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s050-robot-battery-bench-a8363fa176f2/",
+      "recordingRun": 47028994679,
+      "releaseRun": 47028994679
     }
   }
 }
