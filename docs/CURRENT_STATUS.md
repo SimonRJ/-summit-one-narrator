@@ -1,5 +1,7 @@
 # Summit One current status
 
+- [S050](../watch-lesson-intro.html?slot=50) now has final audiovisual approval for *The robot battery test bench*. Its dedicated eight chapters replace the repeated stationery-order edition with a charging dock, whole-test scaling, matched module cancellation and an equal-load transfer. Exact Voice C speech, captions, all eight routed answers and all five learner-device profiles passed. See the [S050 review](../review/S050-final-audiovisual-review-20261203.json).
+
 - [S047](../watch-lesson-intro.html?slot=47) now has final audiovisual approval for *The moving mural press*. Its dedicated eight chapters replace the repeated S047/S134 narration with moving marks, paired mural strips, an odd-run middle and a missing-row recovery. Exact Voice C speech, captions, all eight routed answers and all five learner-device profiles passed. See the [S047 review](../review/S047-final-audiovisual-review-20261203.json).
 
 - [S046](../watch-lesson-intro.html?slot=46) now has final audiovisual approval for *The lantern-league score wall*. Its dedicated eight chapters replace the repeated S046/S125 narration with illuminated score columns that separate shared totals, leads, penalties and transfers. Frame review caught and corrected a final-column title-band overlap before integration. Exact Voice C speech, captions, all eight routed answers and all five learner-device profiles passed. See the [S046 review](../review/S046-final-audiovisual-review-20261203.json).

@@ -1,0 +1,120 @@
+{
+  "lesson": "S050",
+  "title": "The robot battery test bench",
+  "reviewedOn": "2026-12-03T04:55:00.000Z",
+  "decision": "approved for learner release",
+  "supersedes": {
+    "release": "lesson-introductions/S050-Intro-Illustrated.mp4",
+    "reason": "The prior S050 edition reused the generic stationery-order presentation and repeated teaching language found in other films. This edition uses an original robot battery-bench representation and lesson-specific transfer."
+  },
+  "source": {
+    "branch": "production/s050-robot-battery-bench-20261203",
+    "commit": "a8363fa176f2666a3dc8e6a754c83d93f6c401d5",
+    "workflowRun": 47028994679
+  },
+  "finalRelease": {
+    "tag": "s050-robot-battery-bench-a8363fa176f2",
+    "url": "https://github.com/SimonRJ/-summit-one-narrator/releases/tag/s050-robot-battery-bench-a8363fa176f2",
+    "movie": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s050-robot-battery-bench-a8363fa176f2/S050.mp4",
+    "sha256": "b9b3be2b393000f8fc126bc18729cccd56bf134a6a1ba7f3dd2b30cf5bce6bc1",
+    "bytes": 9116058,
+    "durationSeconds": 146.066667,
+    "video": "H.264 1920×1080 at 30 fps",
+    "audio": "AAC mono at 48 kHz; -18.4 LUFS, LRA 2.7 LU, true peak -1.8 dBFS",
+    "chapters": [
+      {
+        "title": "Match identical parts before subtracting",
+        "start": 0
+      },
+      {
+        "title": "The same dock appears in both tests",
+        "start": 18.97
+      },
+      {
+        "title": "Cancel the dock; measure only the extra cells",
+        "start": 34.33
+      },
+      {
+        "title": "Duplicate a whole test to match solar modules",
+        "start": 51.45
+      },
+      {
+        "title": "The unmatched storage cells reveal one value",
+        "start": 69.21
+      },
+      {
+        "title": "A harder pair needs two scale factors",
+        "start": 87.77
+      },
+      {
+        "title": "Recover both modules and build equal loads",
+        "start": 105.21
+      },
+      {
+        "title": "Scale whole tests, cancel, then check",
+        "start": 123.93
+      }
+    ],
+    "spokenWords": 310,
+    "timedCaptionPhrases": 48,
+    "decodedReferenceComparisons": 147,
+    "maximumPictureMeanChannelError": 2.349,
+    "maximumCaptionRegionMeanChannelError": 2.186,
+    "minimumSourceAudioCorrelation": 0.999702,
+    "sourceWordAlignmentPercent": 99.23,
+    "fullDecode": "passed with ffmpeg -xerror"
+  },
+  "actualReview": {
+    "motion": "Early/late frame comparisons show progressive change in every chapter.",
+    "earlyLateRmse": [
+      0.130164,
+      0.0888018,
+      0.104391,
+      0.0809147,
+      0.115857,
+      0.0973854,
+      0.100507,
+      0.12504
+    ],
+    "visual": "All titles, module labels, equations, readouts and captions remain inside the encoded 1920×1080 frame; no overlap, clipping or incorrect component count was found.",
+    "spoken": "The exact eight-scene transcript was aligned against the final Voice C master; all scenes exceed 0.999702 source-audio correlation and the word alignment score is 99.23%."
+  },
+  "maths": {
+    "film": [
+      "The common dock cancels: three cells weigh 27 kg, so a cell is 9 kg and the dock is 28 kg.",
+      "Doubling 2S + 3B = 36 gives 4S + 6B = 72; subtracting 4S + 2B = 40 gives B = 8 and S = 6.",
+      "Scaling 3C + 2Z = 54 by 5 and 2C + 5Z = 69 by 2 cancels ten silver modules, giving 11C = 132, C = 12 and Z = 9.",
+      "Three copper modules and four silver modules each total 36."
+    ],
+    "routedAnswers": {
+      "RWL1-050-A": "95",
+      "RWL1-050-B": "7",
+      "RWL1-050-C": "8",
+      "RWL1-050-D": "177",
+      "RWL2-362-A": "5",
+      "RWL2-362-B": "3",
+      "RWL2-362-C": "6",
+      "RWL2-362-D": "70"
+    }
+  },
+  "liveDelivery": {
+    "immutableRelease": "Six published assets target the reviewed source commit. The public MP4 is 9,116,058 bytes and its published SHA-256 digest exactly matches the reviewed candidate.",
+    "profiles": [
+      "iphone-portrait",
+      "iphone-landscape",
+      "ipad-portrait",
+      "ipad-landscape",
+      "pc"
+    ],
+    "productionProfileSuite": "GitHub Actions run 47028994679 created the Voice C recording, rendered the candidate, passed the normal learner, public catalogue and completed-replay routes on all five device profiles, compared every returned release asset and published the final tag. The initial iPhone-portrait gate was cancelled by GitHub; only that job was resumed and passed, so completed narration and rendering were not duplicated.",
+    "techniqueConsumerSlots": [
+      50,
+      362
+    ],
+    "immutableReplay": true
+  },
+  "supportingEvidence": [
+    "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/47028994679",
+    "https://github.com/SimonRJ/-summit-one-narrator/releases/tag/s050-robot-battery-bench-a8363fa176f2"
+  ]
+}

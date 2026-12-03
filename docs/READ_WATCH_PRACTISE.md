@@ -88,7 +88,7 @@ The problem count includes both new and retained practice. Film links point to t
 | [S045](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S045-Intro-Illustrated.mp4) | Does a graph show a total or a change? | Between two readings | 4 |
 | [S046](https://github.com/SimonRJ/-summit-one-narrator/releases/download/s046-lantern-score-wall-2e4b8d60642f/S046.mp4) | Where do the extra points go? | Three depots | 5 |
 | [S047](https://github.com/SimonRJ/-summit-one-narrator/releases/download/s047-moving-mural-press-663a7ce08372/S047.mp4) | Count the gaps, then pair the ends | The missing end | 6 |
-| [S050](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S050-Intro-Illustrated.mp4) | What does the price difference measure? | Two bands of seats | 6 |
+| [S050](https://github.com/SimonRJ/-summit-one-narrator/releases/download/s050-robot-battery-bench-a8363fa176f2/S050.mp4) | What does the price difference measure? | Two bands of seats | 6 |
 | [S051](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S051-Intro-Illustrated.mp4) | One day’s amount or the running total? | Folded paper | 6 |
 | [S052](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S052-Intro-Illustrated.mp4) | Count the ways into each position | Signal words | 6 |
 | [S053](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S053-Intro-Illustrated.mp4) | Which rectangle wins? | Two pens | 6 |

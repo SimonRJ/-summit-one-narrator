@@ -52,553 +52,6 @@
       "bridge": "When the printing press shows 2,772, pause before the strip splits. How much of the number comes from the two outside 2s together? How much comes from the two inside 7s?",
       "sha256": "9caf72d51d6c44b9e6e4296113418236b734387e8d1861db313b68092d909365"
     },
-    "S026": {
-      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s026-ballast-testing-gantry-8d881509579b/",
-      "recordingRun": 46750647553,
-      "releaseRun": 46762511849,
-      "title": "The ballast-testing gantry",
-      "seconds": 175.633333,
-      "chapters": [
-        {
-          "title": "Balance the full load",
-          "start": 0
-        },
-        {
-          "title": "Recover the hidden crate",
-          "start": 22.51
-        },
-        {
-          "title": "Two decks have different counts",
-          "start": 45.71
-        },
-        {
-          "title": "Do not average the two means",
-          "start": 66.83
-        },
-        {
-          "title": "Use symmetry in an odd run",
-          "start": 86.66
-        },
-        {
-          "title": "Build the seven readings",
-          "start": 105.22
-        },
-        {
-          "title": "Track one changed reading",
-          "start": 128.57
-        },
-        {
-          "title": "Choose the shortest reliable route",
-          "start": 150.8
-        }
-      ],
-      "transcript": [
-        "At a ballast-testing gantry, three hanging loads weigh six, ten and fourteen kilograms. Their total is thirty kilograms. Sharing thirty equally across three hooks gives ten kilograms per hook. The mean is the equal-share level: total divided by count. Keep both quantities visible before changing any reading.",
-        "Five crates have mean mass eighteen kilograms, so together they weigh ninety kilograms. Four labels show eleven, sixteen, nineteen and twenty-three kilograms. Those visible masses total sixty-nine. The hidden crate must weigh ninety minus sixty-nine, which is twenty-one kilograms. Restore the required total before searching for the missing value.",
-        "The upper deck carries three crates with mean mass twelve kilograms. Its total is thirty-six. The lower deck carries seven crates with mean mass eighteen kilograms. Its total is one hundred and twenty-six. Together the ten crates weigh one hundred and sixty-two kilograms. Their combined mean is sixteen point two kilograms.",
-        "Simply averaging twelve and eighteen gives fifteen, but that gives both decks equal weight. The lower deck contains seven of the ten crates, so the combined mean must sit closer to eighteen. The total calculation gives sixteen point two. Group means can be averaged directly only when their group counts are equal.",
-        "Seven consecutive odd sensor readings have mean thirty-one. Because the readings are equally spaced and there are an odd number of them, the mean is the middle reading. Place thirty-one in the centre, then step by two in both directions. This reveals the whole run without first calculating its total.",
-        "Three odd readings below thirty-one are twenty-nine, twenty-seven and twenty-five. Three above are thirty-three, thirty-five and thirty-seven. Opposite pairs each total sixty-two, twice the mean, while the centre is thirty-one. The seven readings total two hundred and seventeen, and two hundred and seventeen divided by seven checks the mean.",
-        "Suppose one sensor reading increases by fourteen while the other six stay fixed. The total rises from two hundred and seventeen to two hundred and thirty-one, but the count remains seven. The mean therefore rises by fourteen divided by seven, which is two. The new mean is thirty-three. Track the total change and the count separately.",
-        "For a missing value, rebuild the required total. For unequal groups, recover each group total and combine the counts. For equally spaced values, look for symmetry around the mean. When one reading changes, divide the total change by the number of readings. Always check that the answer lies where the distribution says it should."
-      ],
-      "bridge": "The gantry keeps total and count on separate gauges. Which quantity changes, and can symmetry replace a long calculation?",
-      "sha256": "899ec42bbfaa5f7df5ecd16a86a74294588d4dbb8fca07b61821403c194d8a92"
-    },
-    "S033": {
-      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s033-truth-map-gallery-ba18117d8cdd/",
-      "recordingRun": 46779864889,
-      "releaseRun": 46789425893,
-      "title": "The truth-map gallery",
-      "seconds": 174.2,
-      "chapters": [
-        {
-          "title": "Pin truth to the speaker",
-          "start": 0
-        },
-        {
-          "title": "Reverse a known liar",
-          "start": 19.16
-        },
-        {
-          "title": "Test both identity cases",
-          "start": 39.31
-        },
-        {
-          "title": "Keep the consistent branch",
-          "start": 59.31
-        },
-        {
-          "title": "Follow a four-guide chain",
-          "start": 81.54
-        },
-        {
-          "title": "Check every statement",
-          "start": 104.42
-        },
-        {
-          "title": "Negate the whole claim",
-          "start": 126.5
-        },
-        {
-          "title": "Build a reliable truth map",
-          "start": 148.41
-        }
-      ],
-      "transcript": [
-        "In the truth-map gallery, every guide wears one permanent badge. A truthful guide always makes a true statement. A liar always makes a false statement. The badge and the whole sentence must agree. Do not decide whether a sentence sounds likely; test whether it fits the person who said it.",
-        "A known liar points to two display cases and says, the seal is in the copper case. The seal is in exactly one case: copper or silver. Because the speaker lies, the copper claim is false. Cross out copper. The seal must be in the silver case. A known type can turn words directly into information.",
-        "Now neither badge is visible. Nia says, Omar and I are the same type. Omar says, Nia is a liar. Start by supposing Nia is truthful. Her statement then makes Omar truthful too. But truthful Omar would be making the false claim that truthful Nia lies. That branch contradicts itself.",
-        "Try the other branch. If Nia is a liar, her same-type statement must be false, so Omar has the opposite type and is truthful. Omar's claim that Nia lies is now true. Every badge agrees with its sentence. Nia is the liar and Omar is truthful. One contradiction rejected the first branch; a full check keeps the second.",
-        "Four guides make a chain. Pru says Rafi lies. Rafi says Sela lies. Sela says Toma tells the truth. Toma says Pru and Sela are the same type. Pru and Rafi must be opposite. Rafi and Sela must also be opposite. Therefore Pru and Sela have the same type, so Toma's statement is true.",
-        "Truthful Toma makes Sela's statement true, so Sela is truthful. Rafi's claim that Sela lies is false, making Rafi a liar. Pru's claim that Rafi lies is true, making Pru truthful. The only consistent row is truthful, liar, truthful, truthful. Read every original sentence again before accepting a chain.",
-        "A known liar now says, the key is in the east chest or the west chest. The key is in exactly one of east, west and north. For an or statement to be false, both named alternatives must be false. Cross out east and west, leaving north. Be careful: a false and statement needs only one failed part, not necessarily two.",
-        "First write what makes each whole sentence true. Link claims about types as same or opposite. If no badge is known, test a case and stop as soon as it contradicts a statement. Keep a case only after every speaker and every clue agree. For compound claims, negate the whole sentence using the correct and or or rule."
-      ],
-      "bridge": "A badge and its whole sentence must agree. Which relationship can you pin down before testing the remaining cases?",
-      "sha256": "253a02da4102650a49d3053b77ecedabf5ce11565a91244e469045cddcd12875"
-    },
-    "S034": {
-      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s034-ferry-road-20261125-907c567380fb/",
-      "recordingRun": 45489476455,
-      "releaseRun": 46805706415,
-      "title": "The ferry-road ride",
-      "seconds": 136.3,
-      "chapters": [
-        {
-          "title": "Two counters on a bike",
-          "start": 0
-        },
-        {
-          "title": "Out to the ferry",
-          "start": 16.73
-        },
-        {
-          "title": "Wait by the gate",
-          "start": 33.05
-        },
-        {
-          "title": "Follow the return wheel",
-          "start": 47.61
-        },
-        {
-          "title": "Read both final totals",
-          "start": 62.97
-        },
-        {
-          "title": "Find one steady speed",
-          "start": 77.85
-        },
-        {
-          "title": "Home by the deadline",
-          "start": 96.73
-        },
-        {
-          "title": "Use the time still available",
-          "start": 113.53
-        }
-      ],
-      "transcript": [
-        "A rider clips two counters to her handlebar. One counts kilometres travelled. The other counts minutes since departure. When she waits at a red signal, which counter keeps moving? Watch each one for a moment.",
-        "The ferry landing is twenty-four kilometres from home. The rider travels at twelve kilometres per hour on the outward road. After one hour she has covered twelve kilometres. After two hours she reaches the landing. Her clock shows one hundred and twenty minutes.",
-        "The ferry gate is closed. The rider waits there for twelve minutes. The distance counter stays at twenty-four. The clock advances from one hundred and twenty to one hundred and thirty-two minutes. A stationary rider can still use up time.",
-        "The same road takes her home. On the return she rides at twenty-four kilometres per hour. One more hour adds twenty-four kilometres to the distance counter. Its final reading is forty-eight kilometres. What does the clock read when she arrives?",
-        "The three time entries are one hundred and twenty minutes, twelve minutes, and sixty minutes. They add to one hundred and ninety-two minutes. Divide by sixty to turn that time into three and one fifth hours. Her distance is still forty-eight kilometres.",
-        "Imagine a second rider travelling steadily for the entire elapsed time. What speed would cover forty-eight kilometres in three and one fifth hours? Divide forty-eight by sixteen fifths. That gives fifteen kilometres per hour. Check by multiplying fifteen by sixteen fifths to get forty-eight.",
-        "Change the question. She now needs to be home three hours after leaving. She reaches the ferry in two hours and still waits twelve minutes. Three hours is one hundred and eighty minutes. What speed does she need over the same twenty-four kilometres home?",
-        "Subtract the first one hundred and thirty-two minutes from the deadline. The rider has forty-eight minutes, or four fifths of an hour. Twenty-four divided by four fifths gives thirty kilometres per hour. The average used the whole journey. The deadline question uses the time and distance still to come."
-      ],
-      "bridge": "On the film’s out-and-back ride, the distance counter stops for twelve minutes. Does the elapsed-time counter stop too? Decide which total belongs under the total distance.",
-      "sha256": "1ae765c226eafd1b30e07bcd303b5a5a125987281ffe833ce5dd0cf26cf0feed"
-    },
-    "S137": {
-      "title": "Digit detectives",
-      "seconds": 124.733333,
-      "chapters": [
-        {
-          "title": "The moving digits",
-          "start": 0
-        },
-        {
-          "title": "The exchange",
-          "start": 11.96
-        },
-        {
-          "title": "Two clues for one ticket",
-          "start": 24.6
-        },
-        {
-          "title": "Finding the pair",
-          "start": 38.33
-        },
-        {
-          "title": "A three-digit lock",
-          "start": 54.97
-        },
-        {
-          "title": "The unmoving column",
-          "start": 70.62
-        },
-        {
-          "title": "Four equal parts",
-          "start": 87.74
-        },
-        {
-          "title": "Check the lock",
-          "start": 103.58
-        }
-      ],
-      "transcript": [
-        "A train ticket reads seventy three. Turn its two digit cards around and it reads thirty seven. The same two digits are still here. Why did the value change by thirty six?",
-        "The seven loses nine groups of itself when it moves from tens to ones. The three gains nine groups of itself on the return trip. The net loss is nine times four, which is thirty six.",
-        "Here is another ticket. Its digits add to eleven. Its number exceeds its reverse by twenty seven. Before trying numbers, what do those clues tell you about the two digits?",
-        "Twenty seven is nine times three, so the tens digit is three larger. Set those three aside from the total of eleven. The remaining eight splits equally. The digits are seven and four. Seventy four minus forty seven really is twenty seven.",
-        "A three digit code exceeds its reverse by three hundred and ninety six. The middle digit is twice the last digit. All three digits add to sixteen. Which code opens the lock?",
-        "The middle digit stays in the tens column. Subtracting cancels it. Each unit of difference between the outside digits changes the number by ninety nine. Three hundred and ninety six is four groups of ninety nine. The first digit is four larger than the last.",
-        "Call the last digit one part. The middle takes two parts. The first takes one part and four extra. Remove four from sixteen. Four equal parts share twelve, so the last digit is three. The code is seven, six, three.",
-        "Seven hundred and sixty three minus three hundred and sixty seven is three hundred and ninety six. The middle digit cancels in the subtraction, but still counts in the digit sum. In a new digit puzzle, track which positions change and which clues still use every digit."
-      ],
-      "bridge": "Watch what each digit gains or loses when it moves one place. In the lock, look for the digit that stays put."
-    },
-    "S138": {
-      "title": "Read the flow bench",
-      "seconds": 135.466667,
-      "chapters": [
-        {
-          "title": "Two meters and a pen",
-          "start": 0
-        },
-        {
-          "title": "Seven in, two out",
-          "start": 15.16
-        },
-        {
-          "title": "Cover the leak meter",
-          "start": 31.64
-        },
-        {
-          "title": "Read the rise and the run",
-          "start": 48.25
-        },
-        {
-          "title": "When did the valve close?",
-          "start": 65.05
-        },
-        {
-          "title": "Draw the trace without a leak",
-          "start": 84.22
-        },
-        {
-          "title": "Test the bend",
-          "start": 99.74
-        },
-        {
-          "title": "Read each interval separately",
-          "start": 116.7
-        }
-      ],
-      "transcript": [
-        "On this flow bench, one meter counts water arriving. A second meter counts water escaping. A pen records how much water remains. The difference between the two rates tells us how quickly the pen rises or falls.",
-        "Seven litres enter each minute and two litres leave. Pair two outgoing marks with two incoming marks. Five litres stay each minute. Starting empty, how much collects in three minutes? Three groups of five give fifteen litres.",
-        "Now nine litres enter each minute, but the leak meter is covered. The pen reads ten litres at minute one and thirty four litres at minute five. Both flow rates are steady. How fast is water escaping?",
-        "From ten to thirty four is a rise of twenty four litres. From minute one to minute five is four minutes. Six litres stay each minute. Nine enter, so three litres per minute escape. Six litres per minute for four minutes accounts for the whole rise.",
-        "Start a ten minute test with eight litres. The inlet delivers seven litres per minute throughout. The leak starts open, losing two litres each minute, then closes. The final reading is sixty six litres. At which minute did the leak close?",
-        "Imagine the leak were closed from the start. Eight litres plus seventy would give seventy eight litres. The actual finish is twelve litres lower. Each open minute accounts for two missing litres. Twelve divided by two gives six open minutes.",
-        "Check the bend at minute six. While the leak is open, six minutes at five litres per minute add thirty litres. The reading is now thirty eight. In the last four minutes, seven litres per minute add twenty eight more. Thirty eight plus twenty eight gives sixty six.",
-        "One trap is to keep subtracting the leak after the valve shuts. Mark each valve change and find the net rate for each interval. If the inlet and outlet rates are equal, the trace is flat, even while both meters turn."
-      ],
-      "bridge": "Follow the pen until the valve closes. What changes at the bend, and which flow keeps its old rate?"
-    },
-    "S141": {
-      "title": "Where the bars begin",
-      "seconds": 123,
-      "chapters": [
-        {
-          "title": "Two heights in a creek",
-          "start": 0
-        },
-        {
-          "title": "Restore the waterline",
-          "start": 11.64
-        },
-        {
-          "title": "A different scale",
-          "start": 29.24
-        },
-        {
-          "title": "Build the readings",
-          "start": 46.49
-        },
-        {
-          "title": "The erased label",
-          "start": 63.61
-        },
-        {
-          "title": "Use the difference",
-          "start": 78.78
-        },
-        {
-          "title": "Put the label back",
-          "start": 92.22
-        },
-        {
-          "title": "What survives cropping?",
-          "start": 105.18
-        }
-      ],
-      "transcript": [
-        "These creek readings look dramatic. One blue bar seems twice as tall as the other. Before deciding that the water is twice as deep, read the number at the bottom of the scale.",
-        "The axis starts at thirty centimetres. The water was thirty six centimetres deep on Monday and forty two on Tuesday. The rise is six centimetres. Restoring the missing thirty shows why twice the visible height is only seven sixths of the original depth.",
-        "Two tanks are shown on a second chart. The bottom line means twelve litres. Every interval adds two litres. One bar rises three intervals and the other rises seven. What is the ratio of the fuller tank to the other?",
-        "Three intervals add six litres, so the smaller tank contains eighteen. Seven intervals add fourteen litres, so the larger one contains twenty six. Twenty six to eighteen simplifies to thirteen to nine. Seven to three compares the visible pieces alone.",
-        "The bottom label has rubbed off a chart. The values at the tops are thirty six and forty eight. The longer bar looks exactly three times as tall as the shorter bar. What number was on the bottom line?",
-        "Imagine sliding the short bar beside the long one. Their tops are twelve units apart. That gap is two short bars, because the long bar contains three of them. Each short bar therefore represents six units.",
-        "The shorter bar ends at thirty six. Step down six and the erased label must be thirty. Check the long bar. Forty eight minus thirty gives eighteen, which is exactly three times six.",
-        "Cropping the same amount from two bars preserves the difference between their tops. A ratio uses the whole readings. On an unfamiliar chart, write the baseline and tick interval before trusting what your eye sees."
-      ],
-      "bridge": "Read the first number on the vertical axis. Then watch what changes when the chart reveals the rest of each bar."
-    },
-    "S149": {
-      "title": "How far can the apex travel?",
-      "seconds": 129.866667,
-      "chapters": [
-        {
-          "title": "A sliding tent peg",
-          "start": 0
-        },
-        {
-          "title": "A perpendicular ruler",
-          "start": 13.56
-        },
-        {
-          "title": "Two plots, one fence",
-          "start": 30.2
-        },
-        {
-          "title": "Share by base length",
-          "start": 50.17
-        },
-        {
-          "title": "A point inside the rectangle",
-          "start": 65.85
-        },
-        {
-          "title": "Pair the opposite sides",
-          "start": 82.94
-        },
-        {
-          "title": "Check with a second route",
-          "start": 97.34
-        },
-        {
-          "title": "What to mark first",
-          "start": 111.74
-        }
-      ],
-      "transcript": [
-        "Imagine sliding the top corner of a triangular sail sideways along a horizontal rail. The sail can look taller or more slanted. Can its area change while the base and the rail stay fixed?",
-        "The base is six centimetres long. The rail is four centimetres above it, measured at a right angle. Half of six times four is twelve. The sloping side grows as the peg travels, but the perpendicular height stays four, even beyond the end of the base.",
-        "A triangular field has a fence nine metres long along its base. A gate splits the fence into lengths four and five. Paths from the opposite corner divide the field into two triangles. The whole field is thirty six square metres. Find the area beside the longer fence.",
-        "Both triangles reach the same perpendicular height. Their areas are in the ratio four to five. Nine equal parts share thirty six square metres, so each part is four. The longer fence belongs to five parts, or twenty square metres.",
-        "A rectangle is twelve metres wide and eight metres high. Pick any point inside it and draw a line to each corner. The triangle along the bottom has an area of eighteen square metres. What is the area of the triangle along the top?",
-        "The top and bottom triangles each use a base of twelve. Their two perpendicular heights add to eight, however far sideways the point moves. Together their areas are half of twelve times eight, or forty eight square metres.",
-        "Subtract the bottom area of eighteen. The top area is thirty. To check, the bottom height must be three metres, since half of twelve times three is eighteen. The height left for the top is five, giving thirty again.",
-        "Mark the base and draw the height at a right angle, extending the base line when necessary. Triangles with a shared height divide area in the ratio of their bases. Equal parallel bases can be paired by adding their heights."
-      ],
-      "bridge": "Follow the perpendicular line from the moving corner to the base. Use that distance to compare the areas."
-    },
-    "S150": {
-      "title": "What did the sun lamp reveal?",
-      "seconds": 124.1,
-      "chapters": [
-        {
-          "title": "Five stamped discs",
-          "start": 0
-        },
-        {
-          "title": "Two suns",
-          "start": 15
-        },
-        {
-          "title": "Different stamps",
-          "start": 28.76
-        },
-        {
-          "title": "Two routes to a mixed pair",
-          "start": 44.25
-        },
-        {
-          "title": "A lamp with a secret",
-          "start": 65.53
-        },
-        {
-          "title": "Remove the dark outcomes",
-          "start": 82.94
-        },
-        {
-          "title": "Read the surviving pairs",
-          "start": 103.1
-        }
-      ],
-      "transcript": [
-        "Five discs feel identical. Two show a sun and three show a moon. Mix them and draw without looking. Each disc is equally likely. Leave the first disc out when you draw the next one. How does that change your chances?",
-        "The first disc is a sun with probability two fifths. After that sun comes out, only one sun remains among four discs. The chance of two suns is two fifths times one quarter. That is one tenth.",
-        "Now try for one sun and one moon in either order. If a sun comes first, three of the four discs left are moons. If a moon comes first, how many of the four discs left are suns?",
-        "Two suns remain after a moon. Sun then moon has probability two fifths times three quarters. Moon then sun has probability three fifths times two quarters. Each order contributes six twentieths. They cannot happen together on one draw of two discs, so add them. Twelve twentieths simplifies to three fifths.",
-        "The machine now draws two discs in secret. A lamp lights exactly when at least one sun appears. You see the lamp light. What is the chance that both discs show suns? The lamp never tells you which disc came first.",
-        "Label the five discs so we can tell every ordered pair apart. Five choices for the first disc, then four for the second, make twenty equally likely pairs. The lamp stays dark only for two moons. Three choices followed by two give six dark pairs. Fourteen pairs are left when the lamp lights.",
-        "Only two of those fourteen pairs use both suns. Either sun can come first. Two out of fourteen is one seventh. Keep the remaining discs up to date on each draw. When a competition question gives you a clue, keep only the outcomes that could have produced it."
-      ],
-      "bridge": "When the lamp lights, find the pairs you can cross out before choosing the denominator."
-    },
-    "S151": {
-      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/bridge-deck-S151-20261122/",
-      "title": "One socket, two plates",
-      "seconds": 138.5,
-      "chapters": [
-        {
-          "title": "Can the plates meet?",
-          "start": 0
-        },
-        {
-          "title": "A mark on each end",
-          "start": 15
-        },
-        {
-          "title": "Two inspection openings",
-          "start": 31
-        },
-        {
-          "title": "An account that will not balance",
-          "start": 48.09
-        },
-        {
-          "title": "Move one opening",
-          "start": 62.97
-        },
-        {
-          "title": "An eight-square footbridge",
-          "start": 79.61
-        },
-        {
-          "title": "One socket, two requests",
-          "start": 98.94
-        },
-        {
-          "title": "What would count as proof?",
-          "start": 117.01
-        }
-      ],
-      "transcript": [
-        "Imagine rebuilding a bridge deck out of rectangular plates. Each plate spans exactly two squares that share an edge. No gaps and no overlaps are allowed. Turning a plate changes its direction. What does it always keep?",
-        "Paint neighbouring squares in different colours. Put a dot on gold and a ring on blue. A horizontal plate covers one of each. Turn it upright. Still one of each. On this two by three deck, three upright plates give a complete covering.",
-        "The next deck is four squares by four. Leave the top left and bottom right corners open for inspection. Fourteen squares remain. Seven plates have the right area. Can seven plates actually cover this deck?",
-        "Before the openings, the deck had eight dots and eight rings. Both missing corners carried dots. Six dots and eight rings remain. Seven plates would need seven of each. One colour runs out early, whichever way you turn the plates.",
-        "Slide the lower opening up to the top right corner. This time one dot and one ring are missing. The counts balance. Can you prove that the plates fit? Cover the middle two squares of the top row. Put two horizontal plates in each row below. All seven fit.",
-        "Here is a different footbridge. Its rows hold three squares, one square, one square, then three squares. The narrow part runs down the middle. There are four dots and four rings. Is there room for four plates? Try to decide before any plate drops.",
-        "Look at the upper left tip. Its only neighbour is the top middle square. Covering that tip uses up the middle square. Now look at the upper right tip. It needs exactly the same neighbour. Two different plates cannot both use that square. The bridge cannot be covered, even though its colours balance.",
-        "Count the squares, then check the colours a single plate must cover. Unequal totals prove a covering impossible. When the counts balance, look for squares with just one neighbour. To prove that a covering exists, show a placement that fills every square exactly once."
-      ],
-      "bridge": "Follow the two ends of one plate. Watch what happens when both tips of the narrow deck need the same neighbour."
-    },
-    "S152": {
-      "title": "The counter exchange",
-      "seconds": 125.533333,
-      "chapters": [
-        {
-          "title": "One move, two changes",
-          "start": 0
-        },
-        {
-          "title": "A gap changes twice",
-          "start": 14.36
-        },
-        {
-          "title": "Restore the delivery",
-          "start": 26.36
-        },
-        {
-          "title": "Undo a single move",
-          "start": 41.05
-        },
-        {
-          "title": "Three trays finish level",
-          "start": 56.25
-        },
-        {
-          "title": "Undo the second exchange",
-          "start": 74.78
-        },
-        {
-          "title": "Undo the first exchange",
-          "start": 91.74
-        },
-        {
-          "title": "Follow the recipient",
-          "start": 108.38
-        }
-      ],
-      "transcript": [
-        "Two trays hold twenty counters altogether. Move three counters from the left tray to the right. The total stays twenty. Watch the gap: one side loses three at the same moment the other side gains three.",
-        "Start with twelve on the left and eight on the right. Move one across. The counts become eleven and nine. The difference shrinks from four to two. A single transfer changed the gap by two.",
-        "Two storage cases hold forty eight badges. After six badges move from the fuller case to the other, the cases contain equal numbers. How many badges were in each case before the move?",
-        "Equal shares of forty eight are twenty four each. Put the six badges back into the fuller case and remove them from the other. Thirty and eighteen are the original counts. Their difference is twelve, exactly twice the transfer.",
-        "Three trays contain thirty six counters. The first tray gives half its counters to the second. Then the second gives one third of its new pile to the third. All three finish equal. How many counters started in the first, second and third trays?",
-        "Finish with twelve in every tray. The second tray kept two thirds of its pile. Those two thirds are twelve, so each third is six. Just before that transfer the second tray held eighteen, and the third held only six. The first still held twelve.",
-        "The first tray kept half and ended with twelve. It must have started with twenty four and passed twelve to the second. Remove those twelve from eighteen. The starting counts were twenty four, six and six. Run both transfers forwards to check.",
-        "The words its new pile matter. A fraction acts on the contents at that moment. Mark the total, record who gives and receives, and run transfers backwards one at a time when the final amounts are known."
-      ],
-      "bridge": "When you undo a move, follow the same counters back to their original tray. Which pile was the fraction taken from?"
-    },
-    "S155": {
-      "title": "The palindrome odometer",
-      "seconds": 122.033333,
-      "chapters": [
-        {
-          "title": "The two moving wheels",
-          "start": 0
-        },
-        {
-          "title": "Turn the prefix",
-          "start": 12.92
-        },
-        {
-          "title": "Cross the carry",
-          "start": 27.8
-        },
-        {
-          "title": "Read the new reflection",
-          "start": 39.46
-        },
-        {
-          "title": "Halfway addresses",
-          "start": 53.86
-        },
-        {
-          "title": "Find the two kinds of gap",
-          "start": 70.31
-        },
-        {
-          "title": "Count and check",
-          "start": 85.83
-        },
-        {
-          "title": "Before the next carry",
-          "start": 103.91
-        }
-      ],
-      "transcript": [
-        "A four digit odometer reads three, four, four, three. It is a palindrome. Imagine putting a mirror between the middle wheels. Which wheels can you choose freely, and which are already determined?",
-        "The first two wheels show thirty four. Reflect them in reverse order to make thirty four, forty three. Advancing the first pair to thirty five produces three, five, five, three. The palindromes are a hundred and ten apart.",
-        "Now the odometer shows three, nine, nine, three. Predict the next palindrome. Be careful when the nine rolls back to zero.",
-        "The next possible first pair is forty. Its reflection is zero four, so the new reading is four thousand and four. Subtract three thousand nine hundred and ninety three. This time the gap is just eleven.",
-        "From one thousand and one through nine thousand nine hundred and ninety nine, how many whole numbers lie exactly halfway between two consecutive four digit palindromes? Count the gaps, without listing every address.",
-        "Hold the thousands wheel fixed. The hundreds wheel runs from zero to nine. Ten palindromes make nine gaps of one hundred and ten. Each even gap has one whole number exactly in its middle. There are nine possible nonzero thousands digits.",
-        "Nine groups of nine give eighty one halfway addresses. The eight carries between the groups each make a gap of eleven. Half of eleven is not a whole number, so those carries contribute none. Eighty one large gaps and eight small ones give eighty nine gaps among ninety palindromes.",
-        "A mirror makes the last two digits follow the first two. To find the next palindrome, increase the first pair and reflect it again. When counting a pattern, test the change at a carry before assuming every step is equal."
-      ],
-      "bridge": "Predict the display after 3993. Watch the gap on the number line when the hundreds wheel carries."
-    },
     "S009": {
       "id": "S009",
       "title": "The carry counter",
@@ -745,138 +198,6 @@
       "sha256": "d36d6c733066f0e27d195e0268548cc0c8c3ce68bfd0cfac7348ac8529be2dd6",
       "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/stable-captions-20261125-2cde68c0f046/"
     },
-    "S020": {
-      "title": "Clock turns and last digits",
-      "seconds": 191.233333,
-      "chapters": [
-        {
-          "title": "Returning to the start",
-          "start": 0
-        },
-        {
-          "title": "Write one cycle",
-          "start": 14.68
-        },
-        {
-          "title": "Seventeen hours later",
-          "start": 31
-        },
-        {
-          "title": "Five hours beyond a full turn",
-          "start": 44.89
-        },
-        {
-          "title": "The 37th power",
-          "start": 58.01
-        },
-        {
-          "title": "The four last digits",
-          "start": 73.82
-        },
-        {
-          "title": "Sum the first 51 powers",
-          "start": 98.93
-        },
-        {
-          "title": "Add complete blocks",
-          "start": 116.02
-        },
-        {
-          "title": "Exponent 49, position one",
-          "start": 138.433
-        },
-        {
-          "title": "When the remainder is zero",
-          "start": 155.633
-        },
-        {
-          "title": "Count blocks and tail",
-          "start": 170.513
-        }
-      ],
-      "transcript": [
-        "A cycle brings the same states back in the same order. Track where a full cycle ends and how many extra steps you take. When all you need is a last digit, you can multiply last digits and leave the rest of the number behind.",
-        "AMC Upper Primary practice can use a repeating picture, a clock or the last digit of a large power. Write a small first cycle. A Mawa style investigation can change the base or the number of steps. Check whether the cycle length stays the same.",
-        "It is nine o'clock on a twelve-hour clock. What number will the hour hand point to after seventeen hours? Start by removing any whole turns that bring you back to the same place.",
-        "Every twelve hours returns to the starting number. The seventeen hours leave five extra hours after full turns. Step five hours ahead. Wrap past twelve if needed, so the hour hand points to two.",
-        "What is the units digit of three to the power thirty-seven? Work with just the units digits of its first few powers. Watch for the first repeat. A remainder of zero will need a careful interpretation.",
-        "The first four units digits are three, nine, seven and one. The next digit repeats the first, and the same multiplication rule gives the same later digits. The exponent thirty-seven leaves a remainder of one on division by four. Use position one in the cycle. The digit at that position is three. If the remainder is zero, the fourth position sits at the end of the last full cycle.",
-        "Add the first fifty-one positive powers of three, starting with exponent one. What is the units digit of the sum? You already know the cycle of the last digits. Work out what one whole block contributes to the sum.",
-        "One full cycle has units digits three, nine, seven and one. Their sum is twenty, with units digit zero. There are twelve full cycles and three terms left. Every completed block contributes zero to the units digit. Add the first three digits of the cycle. Their sum is nineteen, so the final units digit is nine.",
-        "The first forty-eight powers make twelve full blocks. The next exponent is forty-nine. Its last digit is back at position one in the cycle. The last three digits to add are three, nine, and seven. Their sum is nineteen, so the units digit is nine.",
-        "If the step count is a multiple of the cycle length, land on the last listed item when the cycle was numbered from one. For a sum, add the contributions of the earlier terms as well as the final term. Check the total contributed by each full cycle.",
-        "Record states in order. Find the first state you can recognise again, and count the length from one occurrence to the next. Divide by the cycle length and use the remainder. When the task asks for a sum, work out what the full cycles contribute."
-      ],
-      "bridge": "For the sum in the film, 12 complete blocks use exponents 1 to 48. The next exponent is 49: which position is that in the repeating pattern of last digits?",
-      "sha256": "5308674d7d66dee6545d05699311a192b13e2fce2d48b6d2f560ec35ce1e57f3",
-      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s020-stable-captions-20261125-0dfec081086f/"
-    },
-    "S102": {
-      "title": "Digit sums and counting digits in ranges",
-      "seconds": 215.633333,
-      "sha256": "f08e10363f675d7cb9e46fd31e5f766fdbbacd248af3ddded95b2a06eb40f6e1",
-      "bridge": "Keep the hundreds digit fixed and swap tens and units: 153 becomes 135. Count the printed threes in each column separately.",
-      "chapters": [
-        {
-          "title": "Digit sums and counting digits in ranges",
-          "start": 0
-        },
-        {
-          "title": "Where this idea helps",
-          "start": 15
-        },
-        {
-          "title": "Use a digit sum to find a remainder",
-          "start": 32.28
-        },
-        {
-          "title": "Use a digit sum to find a remainder",
-          "start": 48.25
-        },
-        {
-          "title": "Count occurrences in a list of consecutive numbers",
-          "start": 62.49
-        },
-        {
-          "title": "Count occurrences in a list of consecutive numbers",
-          "start": 77.98
-        },
-        {
-          "title": "Count a digit while writing only multiples of nine",
-          "start": 106.93
-        },
-        {
-          "title": "Count a digit while writing only multiples of nine",
-          "start": 125
-        },
-        {
-          "title": "Check the challenge solution",
-          "start": 158.333
-        },
-        {
-          "title": "Common mistakes",
-          "start": 178.623
-        },
-        {
-          "title": "Your exam checklist",
-          "start": 195.103
-        }
-      ],
-      "transcript": [
-        "A digit has a value and a position. The digit sum forgets the positions, but a count of written digits must consider every position. Break a range count into the ones, tens and hundreds places, then add those separate counts.",
-        "The AMC can ask how often a digit is written. Work in complete blocks, then inspect the last incomplete block. In Mawa primary application practice, digit sum restrictions can be combined with range restrictions. Use place value to prove which cases count.",
-        "What remainder does three hundred and eighty-six leave after division by nine? Use its digits to find the remainder without long division. Ten and one hundred both leave remainder one when divided by nine.",
-        "One hundred, ten and one each contribute the same remainder as one. The digit sum is three plus eight plus six, which is seventeen. The remainder of that sum is eight, which is also the remainder of three hundred and eighty-six.",
-        "Write every whole number from one through two hundred and forty-seven. How many times do you write the digit three? Each occurrence counts separately. Track the ones, tens and hundreds separately.",
-        "In the ones place every complete block of ten contributes one occurrence, with a possible extra at the end. The ones total is twenty-five. In the tens place, each complete hundred contains one run of ten occurrences. Include any matching part of the last hundred. That gives thirty. In the hundreds place, only the block starting at three hundred could match. It contributes zero. Adding the three totals gives fifty-five written occurrences.",
-        "Write the multiples of nine from one hundred through five hundred and ninety-nine, including any endpoint that is a multiple. Count every written three. Split the appearances among the three places. A number can contribute in more than one place.",
-        "Fix the ones digit at three. For hundreds digits one through five, the tens digits are five, four, three, two and one. Now keep the hundreds digit fixed and swap the tens and units digits. One hundred and fifty-three becomes one hundred and thirty-five. The digit sum and hundreds range are unchanged. Swapping back recovers the original, so this pairs the two lists exactly. The ones and tens columns contribute five each. Three hundred and thirty-three contributes once to each column.",
-        "For the hundreds place, fix the hundreds digit instead. The hundred block starting at three hundred contributes eleven occurrences, one for every multiple of nine in that block. Add the three position counts. An occurrence in one position is different from an occurrence in another, even in the same number. The total is twenty-one.",
-        "If a number contains the requested digit twice, it contributes two occurrences. Compare counting numbers with counting written digits. Digits zero and nine both have remainder zero on division by nine. Include both when zero is permitted in the position.",
-        "Write whether you need a sum, a number of valid integers or a count of written occurrences. Record the exact range. Use place-value blocks or digit-sum restrictions to organise the work. Check an endpoint and a number with a repeated digit before totalling."
-      ],
-      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s102-tens-units-20261125-a84046b06450/"
-    },
     "S015": {
       "id": "S015",
       "title": "Two stamps for the mail train",
@@ -928,6 +249,58 @@
       "bridge": "When the film adds 1 to make a number divisible by both 4 and 6, pause. Where must the two ends of the search interval move? After finding a common multiple, how will you get back to the original number?",
       "sha256": "19765de3ce9c28259d244c41d370cb3073513bc928124167e58cc21497098c89",
       "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s015-numeral-timing-20261125-41b7922d37ed/"
+    },
+    "S017": {
+      "id": "S017",
+      "title": "A frame around two tiles",
+      "seconds": 147.9,
+      "chapters": [
+        {
+          "title": "Slide four edges",
+          "start": 0
+        },
+        {
+          "title": "A two by one strip",
+          "start": 15.8
+        },
+        {
+          "title": "Keep the amber tile",
+          "start": 34.65
+        },
+        {
+          "title": "Count the four sliders",
+          "start": 54.14
+        },
+        {
+          "title": "Keep a blue tile out",
+          "start": 69.5
+        },
+        {
+          "title": "Clamp around both tiles",
+          "start": 90.26
+        },
+        {
+          "title": "Subtract the frames that fail",
+          "start": 107.06
+        },
+        {
+          "title": "An outside-corner test",
+          "start": 124.66
+        }
+      ],
+      "transcript": [
+        "A framer slides two upright edges and two level edges along the grout of a tiled wall. Once those four edges are fixed, the rectangle is fixed. A corner is a meeting of grout lines. A tile is the square between the lines.",
+        "Start with two square tiles side by side. How many rectangles can the framer outline? The top and bottom edges have no choice. There are three upright lines. Choose any two of them. The three outlines are the left tile, the right tile, and the whole strip.",
+        "The wall now has four columns and three rows. Call the amber tile A. It lies in the second row and the second column. Count rectangles that contain A. Choose a left edge on its left or farther out. How many right edges can still hold it inside?",
+        "The left slider has two positions. The right has three. The top and bottom sliders each have two. Each left choice works with every right choice, and every height pair. Multiply the four counts. Twenty four rectangles contain A.",
+        "Now mark tile B in the top row and third column. We want rectangles containing A but leaving B outside. A frame can miss B in more than one direction. Counting all the ways to miss it separately might count one frame twice. Which frames could we subtract instead?",
+        "Keep both marked tiles. Slide a small box around them. Its left boundary is set by A, and its right boundary by B. The top is set by B, and the bottom by A. Every rectangle containing both tiles must contain this whole box.",
+        "For both tiles, the left edge has two positions and the right edge has two. There is one top edge and there are two bottom edges. That gives eight frames containing both tiles. Of the twenty four that contained A, remove those eight. Sixteen rectangles keep A and leave B out.",
+        "Check the frame around A alone. It qualifies. Check the frame around the whole wall. It contains B, so it must disappear in the subtraction. On a new grid, locate the extreme marked tiles first. Count boundary lines on each side, and multiply choices that can be made independently."
+      ],
+      "bridge": "In the film’s marked grid, first count rectangles containing cell A. To remove the unwanted ones, which four boundary choices guarantee a rectangle contains both A and B?",
+      "sha256": "7a2493a89821faca46c686fed5d4d003b27e6a4fe5779670202b6ae3ff5edfe4",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/stable-captions-20261125-2cde68c0f046/"
     },
     "S019": {
       "title": "The domino colour test",
@@ -995,57 +368,71 @@
       "sha256": "5455c0c0119bedd897ddda6feb41002cf215575c8f8839565661674c42ad712c",
       "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s019-stable-captions-20261125-ac244dec7136/"
     },
-    "S017": {
-      "id": "S017",
-      "title": "A frame around two tiles",
-      "seconds": 147.9,
+    "S020": {
+      "title": "Clock turns and last digits",
+      "seconds": 191.233333,
       "chapters": [
         {
-          "title": "Slide four edges",
+          "title": "Returning to the start",
           "start": 0
         },
         {
-          "title": "A two by one strip",
-          "start": 15.8
+          "title": "Write one cycle",
+          "start": 14.68
         },
         {
-          "title": "Keep the amber tile",
-          "start": 34.65
+          "title": "Seventeen hours later",
+          "start": 31
         },
         {
-          "title": "Count the four sliders",
-          "start": 54.14
+          "title": "Five hours beyond a full turn",
+          "start": 44.89
         },
         {
-          "title": "Keep a blue tile out",
-          "start": 69.5
+          "title": "The 37th power",
+          "start": 58.01
         },
         {
-          "title": "Clamp around both tiles",
-          "start": 90.26
+          "title": "The four last digits",
+          "start": 73.82
         },
         {
-          "title": "Subtract the frames that fail",
-          "start": 107.06
+          "title": "Sum the first 51 powers",
+          "start": 98.93
         },
         {
-          "title": "An outside-corner test",
-          "start": 124.66
+          "title": "Add complete blocks",
+          "start": 116.02
+        },
+        {
+          "title": "Exponent 49, position one",
+          "start": 138.433
+        },
+        {
+          "title": "When the remainder is zero",
+          "start": 155.633
+        },
+        {
+          "title": "Count blocks and tail",
+          "start": 170.513
         }
       ],
       "transcript": [
-        "A framer slides two upright edges and two level edges along the grout of a tiled wall. Once those four edges are fixed, the rectangle is fixed. A corner is a meeting of grout lines. A tile is the square between the lines.",
-        "Start with two square tiles side by side. How many rectangles can the framer outline? The top and bottom edges have no choice. There are three upright lines. Choose any two of them. The three outlines are the left tile, the right tile, and the whole strip.",
-        "The wall now has four columns and three rows. Call the amber tile A. It lies in the second row and the second column. Count rectangles that contain A. Choose a left edge on its left or farther out. How many right edges can still hold it inside?",
-        "The left slider has two positions. The right has three. The top and bottom sliders each have two. Each left choice works with every right choice, and every height pair. Multiply the four counts. Twenty four rectangles contain A.",
-        "Now mark tile B in the top row and third column. We want rectangles containing A but leaving B outside. A frame can miss B in more than one direction. Counting all the ways to miss it separately might count one frame twice. Which frames could we subtract instead?",
-        "Keep both marked tiles. Slide a small box around them. Its left boundary is set by A, and its right boundary by B. The top is set by B, and the bottom by A. Every rectangle containing both tiles must contain this whole box.",
-        "For both tiles, the left edge has two positions and the right edge has two. There is one top edge and there are two bottom edges. That gives eight frames containing both tiles. Of the twenty four that contained A, remove those eight. Sixteen rectangles keep A and leave B out.",
-        "Check the frame around A alone. It qualifies. Check the frame around the whole wall. It contains B, so it must disappear in the subtraction. On a new grid, locate the extreme marked tiles first. Count boundary lines on each side, and multiply choices that can be made independently."
+        "A cycle brings the same states back in the same order. Track where a full cycle ends and how many extra steps you take. When all you need is a last digit, you can multiply last digits and leave the rest of the number behind.",
+        "AMC Upper Primary practice can use a repeating picture, a clock or the last digit of a large power. Write a small first cycle. A Mawa style investigation can change the base or the number of steps. Check whether the cycle length stays the same.",
+        "It is nine o'clock on a twelve-hour clock. What number will the hour hand point to after seventeen hours? Start by removing any whole turns that bring you back to the same place.",
+        "Every twelve hours returns to the starting number. The seventeen hours leave five extra hours after full turns. Step five hours ahead. Wrap past twelve if needed, so the hour hand points to two.",
+        "What is the units digit of three to the power thirty-seven? Work with just the units digits of its first few powers. Watch for the first repeat. A remainder of zero will need a careful interpretation.",
+        "The first four units digits are three, nine, seven and one. The next digit repeats the first, and the same multiplication rule gives the same later digits. The exponent thirty-seven leaves a remainder of one on division by four. Use position one in the cycle. The digit at that position is three. If the remainder is zero, the fourth position sits at the end of the last full cycle.",
+        "Add the first fifty-one positive powers of three, starting with exponent one. What is the units digit of the sum? You already know the cycle of the last digits. Work out what one whole block contributes to the sum.",
+        "One full cycle has units digits three, nine, seven and one. Their sum is twenty, with units digit zero. There are twelve full cycles and three terms left. Every completed block contributes zero to the units digit. Add the first three digits of the cycle. Their sum is nineteen, so the final units digit is nine.",
+        "The first forty-eight powers make twelve full blocks. The next exponent is forty-nine. Its last digit is back at position one in the cycle. The last three digits to add are three, nine, and seven. Their sum is nineteen, so the units digit is nine.",
+        "If the step count is a multiple of the cycle length, land on the last listed item when the cycle was numbered from one. For a sum, add the contributions of the earlier terms as well as the final term. Check the total contributed by each full cycle.",
+        "Record states in order. Find the first state you can recognise again, and count the length from one occurrence to the next. Divide by the cycle length and use the remainder. When the task asks for a sum, work out what the full cycles contribute."
       ],
-      "bridge": "In the film’s marked grid, first count rectangles containing cell A. To remove the unwanted ones, which four boundary choices guarantee a rectangle contains both A and B?",
-      "sha256": "7a2493a89821faca46c686fed5d4d003b27e6a4fe5779670202b6ae3ff5edfe4",
-      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/stable-captions-20261125-2cde68c0f046/"
+      "bridge": "For the sum in the film, 12 complete blocks use exponents 1 to 48. The next exponent is 49: which position is that in the repeating pattern of last digits?",
+      "sha256": "5308674d7d66dee6545d05699311a192b13e2fce2d48b6d2f560ec35ce1e57f3",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s020-stable-captions-20261125-0dfec081086f/"
     },
     "S022": {
       "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s022-ribbon-table-20261125-069f069e2eb7/",
@@ -1200,6 +587,59 @@
       "bridge": "Pause when the price tag turns from $80 to $100. To undo the $20 rise, which price belongs under the fraction bar on the sale sticker?",
       "sha256": "d8ba8c1d67e23b832dc978645bf6d7779615789c74ab3eac1ddedfbe4e9c7117"
     },
+    "S026": {
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s026-ballast-testing-gantry-8d881509579b/",
+      "recordingRun": 46750647553,
+      "releaseRun": 46762511849,
+      "title": "The ballast-testing gantry",
+      "seconds": 175.633333,
+      "chapters": [
+        {
+          "title": "Balance the full load",
+          "start": 0
+        },
+        {
+          "title": "Recover the hidden crate",
+          "start": 22.51
+        },
+        {
+          "title": "Two decks have different counts",
+          "start": 45.71
+        },
+        {
+          "title": "Do not average the two means",
+          "start": 66.83
+        },
+        {
+          "title": "Use symmetry in an odd run",
+          "start": 86.66
+        },
+        {
+          "title": "Build the seven readings",
+          "start": 105.22
+        },
+        {
+          "title": "Track one changed reading",
+          "start": 128.57
+        },
+        {
+          "title": "Choose the shortest reliable route",
+          "start": 150.8
+        }
+      ],
+      "transcript": [
+        "At a ballast-testing gantry, three hanging loads weigh six, ten and fourteen kilograms. Their total is thirty kilograms. Sharing thirty equally across three hooks gives ten kilograms per hook. The mean is the equal-share level: total divided by count. Keep both quantities visible before changing any reading.",
+        "Five crates have mean mass eighteen kilograms, so together they weigh ninety kilograms. Four labels show eleven, sixteen, nineteen and twenty-three kilograms. Those visible masses total sixty-nine. The hidden crate must weigh ninety minus sixty-nine, which is twenty-one kilograms. Restore the required total before searching for the missing value.",
+        "The upper deck carries three crates with mean mass twelve kilograms. Its total is thirty-six. The lower deck carries seven crates with mean mass eighteen kilograms. Its total is one hundred and twenty-six. Together the ten crates weigh one hundred and sixty-two kilograms. Their combined mean is sixteen point two kilograms.",
+        "Simply averaging twelve and eighteen gives fifteen, but that gives both decks equal weight. The lower deck contains seven of the ten crates, so the combined mean must sit closer to eighteen. The total calculation gives sixteen point two. Group means can be averaged directly only when their group counts are equal.",
+        "Seven consecutive odd sensor readings have mean thirty-one. Because the readings are equally spaced and there are an odd number of them, the mean is the middle reading. Place thirty-one in the centre, then step by two in both directions. This reveals the whole run without first calculating its total.",
+        "Three odd readings below thirty-one are twenty-nine, twenty-seven and twenty-five. Three above are thirty-three, thirty-five and thirty-seven. Opposite pairs each total sixty-two, twice the mean, while the centre is thirty-one. The seven readings total two hundred and seventeen, and two hundred and seventeen divided by seven checks the mean.",
+        "Suppose one sensor reading increases by fourteen while the other six stay fixed. The total rises from two hundred and seventeen to two hundred and thirty-one, but the count remains seven. The mean therefore rises by fourteen divided by seven, which is two. The new mean is thirty-three. Track the total change and the count separately.",
+        "For a missing value, rebuild the required total. For unequal groups, recover each group total and combine the counts. For equally spaced values, look for symmetry around the mean. When one reading changes, divide the total change by the number of readings. Always check that the answer lies where the distribution says it should."
+      ],
+      "bridge": "The gantry keeps total and count on separate gauges. Which quantity changes, and can symmetry replace a long calculation?",
+      "sha256": "899ec42bbfaa5f7df5ecd16a86a74294588d4dbb8fca07b61821403c194d8a92"
+    },
     "S027": {
       "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s027-pottery-kiln-20261125-144685774720/",
       "title": "Two shelves in the pottery kiln",
@@ -1353,6 +793,379 @@
       "bridge": "The leak starts two minutes after the hoses. Read the gauge at that moment. Which rate belongs to the remaining part of the fill?",
       "sha256": "180d6ff7055f83e29eb133a25b8b9b96c3638c72b1ce91fb5ee2441786a0ccf9"
     },
+    "S033": {
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s033-truth-map-gallery-ba18117d8cdd/",
+      "recordingRun": 46779864889,
+      "releaseRun": 46789425893,
+      "title": "The truth-map gallery",
+      "seconds": 174.2,
+      "chapters": [
+        {
+          "title": "Pin truth to the speaker",
+          "start": 0
+        },
+        {
+          "title": "Reverse a known liar",
+          "start": 19.16
+        },
+        {
+          "title": "Test both identity cases",
+          "start": 39.31
+        },
+        {
+          "title": "Keep the consistent branch",
+          "start": 59.31
+        },
+        {
+          "title": "Follow a four-guide chain",
+          "start": 81.54
+        },
+        {
+          "title": "Check every statement",
+          "start": 104.42
+        },
+        {
+          "title": "Negate the whole claim",
+          "start": 126.5
+        },
+        {
+          "title": "Build a reliable truth map",
+          "start": 148.41
+        }
+      ],
+      "transcript": [
+        "In the truth-map gallery, every guide wears one permanent badge. A truthful guide always makes a true statement. A liar always makes a false statement. The badge and the whole sentence must agree. Do not decide whether a sentence sounds likely; test whether it fits the person who said it.",
+        "A known liar points to two display cases and says, the seal is in the copper case. The seal is in exactly one case: copper or silver. Because the speaker lies, the copper claim is false. Cross out copper. The seal must be in the silver case. A known type can turn words directly into information.",
+        "Now neither badge is visible. Nia says, Omar and I are the same type. Omar says, Nia is a liar. Start by supposing Nia is truthful. Her statement then makes Omar truthful too. But truthful Omar would be making the false claim that truthful Nia lies. That branch contradicts itself.",
+        "Try the other branch. If Nia is a liar, her same-type statement must be false, so Omar has the opposite type and is truthful. Omar's claim that Nia lies is now true. Every badge agrees with its sentence. Nia is the liar and Omar is truthful. One contradiction rejected the first branch; a full check keeps the second.",
+        "Four guides make a chain. Pru says Rafi lies. Rafi says Sela lies. Sela says Toma tells the truth. Toma says Pru and Sela are the same type. Pru and Rafi must be opposite. Rafi and Sela must also be opposite. Therefore Pru and Sela have the same type, so Toma's statement is true.",
+        "Truthful Toma makes Sela's statement true, so Sela is truthful. Rafi's claim that Sela lies is false, making Rafi a liar. Pru's claim that Rafi lies is true, making Pru truthful. The only consistent row is truthful, liar, truthful, truthful. Read every original sentence again before accepting a chain.",
+        "A known liar now says, the key is in the east chest or the west chest. The key is in exactly one of east, west and north. For an or statement to be false, both named alternatives must be false. Cross out east and west, leaving north. Be careful: a false and statement needs only one failed part, not necessarily two.",
+        "First write what makes each whole sentence true. Link claims about types as same or opposite. If no badge is known, test a case and stop as soon as it contradicts a statement. Keep a case only after every speaker and every clue agree. For compound claims, negate the whole sentence using the correct and or or rule."
+      ],
+      "bridge": "A badge and its whole sentence must agree. Which relationship can you pin down before testing the remaining cases?",
+      "sha256": "253a02da4102650a49d3053b77ecedabf5ce11565a91244e469045cddcd12875"
+    },
+    "S034": {
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s034-ferry-road-20261125-907c567380fb/",
+      "recordingRun": 45489476455,
+      "releaseRun": 46805706415,
+      "title": "The ferry-road ride",
+      "seconds": 136.3,
+      "chapters": [
+        {
+          "title": "Two counters on a bike",
+          "start": 0
+        },
+        {
+          "title": "Out to the ferry",
+          "start": 16.73
+        },
+        {
+          "title": "Wait by the gate",
+          "start": 33.05
+        },
+        {
+          "title": "Follow the return wheel",
+          "start": 47.61
+        },
+        {
+          "title": "Read both final totals",
+          "start": 62.97
+        },
+        {
+          "title": "Find one steady speed",
+          "start": 77.85
+        },
+        {
+          "title": "Home by the deadline",
+          "start": 96.73
+        },
+        {
+          "title": "Use the time still available",
+          "start": 113.53
+        }
+      ],
+      "transcript": [
+        "A rider clips two counters to her handlebar. One counts kilometres travelled. The other counts minutes since departure. When she waits at a red signal, which counter keeps moving? Watch each one for a moment.",
+        "The ferry landing is twenty-four kilometres from home. The rider travels at twelve kilometres per hour on the outward road. After one hour she has covered twelve kilometres. After two hours she reaches the landing. Her clock shows one hundred and twenty minutes.",
+        "The ferry gate is closed. The rider waits there for twelve minutes. The distance counter stays at twenty-four. The clock advances from one hundred and twenty to one hundred and thirty-two minutes. A stationary rider can still use up time.",
+        "The same road takes her home. On the return she rides at twenty-four kilometres per hour. One more hour adds twenty-four kilometres to the distance counter. Its final reading is forty-eight kilometres. What does the clock read when she arrives?",
+        "The three time entries are one hundred and twenty minutes, twelve minutes, and sixty minutes. They add to one hundred and ninety-two minutes. Divide by sixty to turn that time into three and one fifth hours. Her distance is still forty-eight kilometres.",
+        "Imagine a second rider travelling steadily for the entire elapsed time. What speed would cover forty-eight kilometres in three and one fifth hours? Divide forty-eight by sixteen fifths. That gives fifteen kilometres per hour. Check by multiplying fifteen by sixteen fifths to get forty-eight.",
+        "Change the question. She now needs to be home three hours after leaving. She reaches the ferry in two hours and still waits twelve minutes. Three hours is one hundred and eighty minutes. What speed does she need over the same twenty-four kilometres home?",
+        "Subtract the first one hundred and thirty-two minutes from the deadline. The rider has forty-eight minutes, or four fifths of an hour. Twenty-four divided by four fifths gives thirty kilometres per hour. The average used the whole journey. The deadline question uses the time and distance still to come."
+      ],
+      "bridge": "On the film’s out-and-back ride, the distance counter stops for twelve minutes. Does the elapsed-time counter stop too? Decide which total belongs under the total distance.",
+      "sha256": "1ae765c226eafd1b30e07bcd303b5a5a125987281ffe833ce5dd0cf26cf0feed"
+    },
+    "S037": {
+      "title": "The two starting whistles",
+      "seconds": 135.833333,
+      "chapters": [
+        {
+          "title": "The first whistle",
+          "start": 0
+        },
+        {
+          "title": "Run both stopwatches",
+          "start": 19.93
+        },
+        {
+          "title": "Meet on the lane",
+          "start": 35.45
+        },
+        {
+          "title": "Read the earlier clock",
+          "start": 50.33
+        },
+        {
+          "title": "Two directions around a track",
+          "start": 66.33
+        },
+        {
+          "title": "Find the first meeting",
+          "start": 81.69
+        },
+        {
+          "title": "One more meeting",
+          "start": 97.85
+        },
+        {
+          "title": "Check the two readings",
+          "start": 113.05
+        }
+      ],
+      "transcript": [
+        "On a straight training lane, Asha starts at four metres per second. Ben waits five seconds for a second whistle. Where is Asha when Ben starts? Mark every metre she has already run. Four metres in each of five seconds gives a twenty metre lead.",
+        "After his whistle, Ben runs at seven metres per second. Keep one stopwatch running from the first whistle and start another from the second. Over one more second Asha gains four metres and Ben gains seven. The gap shrinks by three metres.",
+        "How long does Ben run before drawing level? He must close twenty metres at three metres per second. After six seconds the gap is still two metres. Two thirds of another second closes that gap. Ben runs for six and two thirds seconds.",
+        "The first stopwatch started five seconds earlier. It reads eleven and two thirds seconds when they meet. Asha has run four times that reading. Ben has run seven times his own reading. Both are forty-six and two thirds metres from the starting line.",
+        "On a new course, one lap is three hundred metres. Asha now runs at two metres per second. Ben waits five seconds and then runs the other way at three metres per second. When Ben sets off, Asha has already used ten metres of the lap.",
+        "Once both are moving, they cover five metres of the track between them each second. Two hundred and ninety metres remain before their first meeting. Divide by five to get fifty-eight seconds after Ben starts. The first stopwatch now reads sixty-three seconds.",
+        "They continue without changing direction. After a meeting they must cover one whole lap between them to meet again. Three hundred divided by five gives sixty more seconds. Which stopwatch gives the time from the first whistle to their second meeting?",
+        "Add sixty to sixty-three. Asha has been running for one hundred and twenty-three seconds. Ben has run for one hundred and eighteen seconds. Their distances are two hundred and forty-six metres and three hundred and fifty-four metres. Together they make six hundred metres, exactly two laps."
+      ],
+      "bridge": "Start a second clock when the chasing runner sets off. What gap has already opened? In the round-track puzzle, which clock does the question use for the second meeting?",
+      "sha256": "33195952b22735a09d0d1bd489d22240912634ab300ed259f14b854df9c33c1c",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s037-two-whistles-20261125-907c567380fb/",
+      "recordingRun": 45489476455,
+      "releaseRun": 46826712095
+    },
+    "S038": {
+      "title": "The ticket drawer",
+      "seconds": 141.733333,
+      "chapters": [
+        {
+          "title": "Twenty-four counterfoils",
+          "start": 0
+        },
+        {
+          "title": "Name one unknown",
+          "start": 21.37
+        },
+        {
+          "title": "Read the till",
+          "start": 39.45
+        },
+        {
+          "title": "Fill the drawer with child tickets",
+          "start": 54.49
+        },
+        {
+          "title": "Upgrade one counterfoil",
+          "start": 69.21
+        },
+        {
+          "title": "Restore the actual sale",
+          "start": 84.89
+        },
+        {
+          "title": "The exchange window",
+          "start": 102.01
+        },
+        {
+          "title": "Check tickets and dollars separately",
+          "start": 118.33
+        }
+      ],
+      "transcript": [
+        "At the theatre, every ticket sold leaves one counterfoil in the drawer. The clerk counts twenty-four counterfoils. Some are adult tickets and the rest are child tickets. If she finds one more adult counterfoil in that pile, what must happen to the number counted as child tickets?",
+        "Write the letter x for the number of adult tickets. The pile has twenty-four counterfoils, so the child count is twenty-four minus x. Try x equal to six. Six adults and eighteen children account for the whole pile. The letter counts tickets, not dollars.",
+        "An adult ticket costs eight dollars and a child ticket costs five dollars. The till contains one hundred and fifty dollars from these tickets. Multiply each price by the number sold at that price. Which two amounts add to the till total?",
+        "Imagine all twenty-four tickets were child tickets. Their sales would bring in one hundred and twenty dollars. Put this beside the actual till total. The missing thirty dollars tells us how much the adult tickets added above the child price.",
+        "Swap one imaginary child ticket for an adult ticket. The drawer still contains twenty-four counterfoils. The till gains three dollars, because eight minus five is three. How many of these three-dollar changes account for the missing thirty dollars?",
+        "Ten changes add thirty dollars. There were ten adult tickets and fourteen child tickets. Ten times eight is eighty dollars. Fourteen times five is seventy dollars. The two amounts add to one hundred and fifty, and the two counts add to twenty-four.",
+        "After the count, two adults return their tickets and receive full refunds. Three children then buy new tickets. The clerk says the till must have increased because the drawer now represents one extra sale. Is that right? Track the tickets and the money separately.",
+        "The adult count drops from ten to eight. The child count rises from fourteen to seventeen. That makes twenty-five tickets. Refund sixteen dollars and collect fifteen dollars. The till falls by one dollar, to one hundred and forty-nine. A higher ticket count can go with a lower money total."
+      ],
+      "bridge": "In the film’s ticket office, there are 24 tickets in all. If x are adult tickets, explain how the child-ticket count is found from 24 and x. Write a money total and check the units of each term.",
+      "sha256": "5c1a8277eb3cf2b0159e0207aec5a8d869c7e95ad6cb7cea42b063c79a5a08bb",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s038-ticket-drawer-31d8c0d6971f/",
+      "recordingRun": 45490634394,
+      "releaseRun": 46852380711
+    },
+    "S039": {
+      "title": "The sorter’s speed tape",
+      "seconds": 150.366667,
+      "chapters": [
+        {
+          "title": "Read a speed tape",
+          "start": 0
+        },
+        {
+          "title": "Two speeds for equal times",
+          "start": 18.81
+        },
+        {
+          "title": "Flatten the two strips",
+          "start": 36.73
+        },
+        {
+          "title": "The damaged printout",
+          "start": 56.24
+        },
+        {
+          "title": "Start with the slow strip",
+          "start": 71.92
+        },
+        {
+          "title": "Restore the missing width",
+          "start": 88.72
+        },
+        {
+          "title": "A scanner pauses the belt",
+          "start": 107.44
+        },
+        {
+          "title": "Choose the clock in the question",
+          "start": 126.16
+        }
+      ],
+      "transcript": [
+        "A parcel rides on a sorting belt. Every second a printer marks the speed on a tape. A strip ten seconds wide at a speed of thirty centimetres per second represents three hundred centimetres of travel. Its width is time and its height is speed.",
+        "The belt runs for ten seconds at thirty centimetres per second. It runs for ten more seconds at ten centimetres per second. The parcel travels three hundred centimetres and then one hundred centimetres. How far would a steady belt have to carry it over the same twenty seconds?",
+        "The two rectangles cover four hundred centimetres altogether. Slide part of the taller rectangle into the shorter one. The equal-height rectangle still covers four hundred, and its width is still twenty seconds. Its height is twenty centimetres per second. Equal times made this average land halfway between the speeds.",
+        "A second parcel stays on the moving belt for fifty seconds. The machine records an average speed of eighteen centimetres per second. The belt ran at thirty or ten throughout, but the printer lost the changeover mark. How much time was spent at the faster speed?",
+        "The recorded average means the parcel travelled eighteen times fifty, or nine hundred centimetres. If all fifty seconds had been slow, it would have travelled only five hundred centimetres. The actual tape must add four hundred centimetres above that slow rectangle.",
+        "Every second switched from slow to fast adds twenty centimetres. To add four hundred, the belt must run fast for twenty seconds. The remaining thirty seconds are slow. Check the tape: six hundred centimetres from the fast run and three hundred from the slow run give nine hundred.",
+        "One final detail changes what the average measures. Once those two runs are complete, the parcel stands under a scanner for ten extra seconds. The belt printer reports only moving time. A customer times the whole parcel trip. Will the customer also calculate eighteen centimetres per second?",
+        "The scan adds ten seconds and zero distance. The customer records sixty seconds and the same nine hundred centimetres. Nine hundred divided by sixty gives fifteen centimetres per second. On the speed tape, the scan is a strip with width ten and height zero. It adds time without adding area."
+      ],
+      "bridge": "On the sorter’s speed tape, the fast and slow strips have different widths. What do the width, height and area of each rectangle measure?",
+      "sha256": "acc713461fe5684a29ff3e9a80ab5b438ac39f35601ec635f07d7a3f79263ff2",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s039-sorter-tape-31d8c0d6971f/",
+      "recordingRun": 45490634455,
+      "releaseRun": 45490634455
+    },
+    "S040": {
+      "id": "S040",
+      "title": "The signal-lamp meter",
+      "seconds": 135.966667,
+      "chapters": [
+        {
+          "title": "Same colour, same current",
+          "start": 0
+        },
+        {
+          "title": "Two signal racks",
+          "start": 18.17
+        },
+        {
+          "title": "Plug the racks together",
+          "start": 33.53
+        },
+        {
+          "title": "What one pair draws",
+          "start": 48.89
+        },
+        {
+          "title": "Check both meter readings",
+          "start": 65.21
+        },
+        {
+          "title": "An unlabelled row",
+          "start": 81.05
+        },
+        {
+          "title": "Restore the colours",
+          "start": 96.09
+        },
+        {
+          "title": "Spot the faulty meter",
+          "start": 113.37
+        }
+      ],
+      "transcript": [
+        "A model railway has amber lamps and blue lamps. Each lamp of a colour draws the same electric current. The meter displays the sum for all the lamps that are on. Can several meter readings tell us what a single lamp draws?",
+        "The first rack has two amber lamps and one blue lamp. It draws seventeen milliamps. The second has one amber lamp and two blue lamps. It draws nineteen milliamps. Look at both racks before working out what one lamp draws.",
+        "Keep every lamp switched on. Together the racks draw thirty-six milliamps. Slide one blue lamp alongside each amber lamp. How many identical pairs can you build? Each pair has one amber lamp and one blue lamp.",
+        "Three identical pairs draw thirty-six milliamps, so one pair draws twelve. Return to the first rack. Take away one amber and one blue lamp together. Subtract their twelve milliamps from seventeen. The remaining amber lamp draws five milliamps.",
+        "One amber and one blue together draw twelve. With five from amber, blue must draw seven. Two amber lamps and one blue draw five plus five plus seven, or seventeen. One amber and two blue draw five plus seven plus seven, or nineteen.",
+        "A third rack has ten lamps. Their covers hide the colours, but the meter reads sixty-two milliamps. If all ten lamps were amber, what would the meter read? What change in current would one blue lamp make in place of one amber lamp?",
+        "Ten amber lamps draw fifty milliamps. Each swap from amber to blue adds two milliamps. The meter is twelve above fifty, so six swaps are needed. That makes six blue lamps and four amber lamps. Six sevens plus four fives equals sixty-two.",
+        "The same ten sockets are all lit, but another meter reports sixty-three milliamps. Could that be a different arrangement of these lamps? Start at fifty, then add two for every blue lamp. Every possible reading is even. Sixty-three means the meter or one of our assumptions needs checking."
+      ],
+      "bridge": "When the two racks are switched on together, group the six lamps into identical pairs. Which two meter readings can you subtract to learn what one amber lamp draws?",
+      "sha256": "15ec892ae66894d871638e93bbbac5b4c7939733742084a1243c3b837a54f9d2",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s040-signal-meter-61d6658043c8/",
+      "recordingRun": 45492571146,
+      "releaseRun": 45492571146
+    },
+    "S041": {
+      "id": "S041",
+      "title": "The track-piece workshop",
+      "seconds": 150.866667,
+      "chapters": [
+        {
+          "title": "Measure the path",
+          "start": 0
+        },
+        {
+          "title": "Clip two sample trains",
+          "start": 18.01
+        },
+        {
+          "title": "Copy every piece and its length",
+          "start": 35.13
+        },
+        {
+          "title": "Lift out matching pieces",
+          "start": 51.45
+        },
+        {
+          "title": "Restore the straight",
+          "start": 68.41
+        },
+        {
+          "title": "The mystery bridge",
+          "start": 88.09
+        },
+        {
+          "title": "Compare before finding the bridge",
+          "start": 107.13
+        },
+        {
+          "title": "Find the bridge and check",
+          "start": 126.33
+        }
+      ],
+      "transcript": [
+        "A model train follows the middle of its track. Green straight pieces all have the same path length. Blue bends also match each other. Measure along each curve. A bend’s path is longer than the direct line between its ends.",
+        "One sample has two green straights and one blue bend. The path measures twenty-two centimetres. The other sample has one green straight and two blue bends. Its path measures twenty centimetres. Which colour could we make match by copying one whole sample?",
+        "Make two copies of the second sample and put them end to end. There are now two straights and four bends. The path measures forty centimetres. Doubling a train doubles all its pieces and its length. Count the four blue bends as well as the two green straights.",
+        "Align the two straights on each side. Remove them from both. Also remove one blue bend from each side. The longer side has three extra bends. Its length is forty minus twenty-two, or eighteen centimetres more. What is the length of one bend?",
+        "Three equal bends make eighteen centimetres, so one bend is six. The original second sample measures twenty centimetres. Take off its two bends, twelve centimetres in all. The straight measures eight. Two straights and one bend now measure twenty-two, just as the first ruler showed.",
+        "A gold bridge piece appears once in each of two longer paths. The first uses three straights, two bends and the bridge. Its full length is forty-nine centimetres. The second uses two straights, four bends and the same bridge. Could both rulers be correct if the second reads fifty-three?",
+        "Both paths include the same bridge, so leave it aside. Changing the first path into the second takes away one straight and adds two bends. One straight is eight centimetres. Two bends are twelve. The second path should be four centimetres longer, agreeing with fifty-three minus forty-nine.",
+        "The first path’s three straights and two bends measure twenty-four plus twelve, or thirty-six centimetres. Its bridge must supply the other thirteen. The second path then measures sixteen plus twenty-four plus thirteen, which is fifty-three. Matching pieces can cancel while their individual lengths are still unknown."
+      ],
+      "bridge": "The workshop doubles the complete second sample. Before removing any matching pieces, list all its straights, bends and centimetres. Where did each doubled quantity come from?",
+      "sha256": "473fe781cc65b0d0cf6018bcf1131bbee25de325ac09106545ff8b919eec50c5",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s041-track-workshop-61d6658043c8/",
+      "recordingRun": 45492571200,
+      "releaseRun": 45492571200
+    },
     "S043": {
       "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s043-edging-tape-20261125-2115dd7d2904/",
       "title": "The edging tape order",
@@ -1505,6 +1318,168 @@
       ],
       "bridge": "Compare the arrivals using each interval’s own minutes. On the cost chart, can the crossing itself be a legal number of visits?",
       "sha256": "bc0e275cf7bc4243d72b1ac0e6e2dcd077810c743ff0c375966b472cdced43e0"
+    },
+    "S046": {
+      "id": "S046",
+      "title": "The lantern-league score wall",
+      "seconds": 142.2,
+      "chapters": [
+        {
+          "title": "Read totals and leads",
+          "start": 0
+        },
+        {
+          "title": "Lift off the extra points",
+          "start": 18.8
+        },
+        {
+          "title": "Share, then restore",
+          "start": 33.52
+        },
+        {
+          "title": "Build every lead from one base",
+          "start": 49.04
+        },
+        {
+          "title": "Remove all caps together",
+          "start": 66.64
+        },
+        {
+          "title": "A transfer changes two columns",
+          "start": 83.6
+        },
+        {
+          "title": "Penalty first, transfer second",
+          "start": 102.48
+        },
+        {
+          "title": "Track the total and the gap",
+          "start": 119.76
+        }
+      ],
+      "transcript": [
+        "At the lantern league, each lit tile is one point. The wall shows two facts at once: all the points form a shared total, while the difference between two columns is the lead. We will separate those facts instead of guessing scores.",
+        "Amber and Blue share fifty-eight points. Amber leads by ten. Lift the ten-point cap from Amber's column. The two remaining columns are equal and contain forty-eight points altogether. What must each equal column contain?",
+        "Half of forty-eight is twenty-four, so Blue has twenty-four. Restore the ten-point cap to Amber, giving thirty-four. The check uses both clues: twenty-four plus thirty-four is fifty-eight, and thirty-four minus twenty-four is ten.",
+        "Now Copper, Silver and Gold share ninety-two points. Silver has seven more than Copper. Gold has nine more than Silver, so Gold is sixteen above Copper. Draw every column from Copper's starting height. Which extra caps must be removed before the base can be shared?",
+        "The Silver cap is seven and the Gold cap is sixteen. Remove all twenty-three extra points from the total. Sixty-nine remain in three equal columns, so Copper has twenty-three. Silver has thirty and Gold has thirty-nine. Their total is ninety-two.",
+        "Suppose Gold passes four points to Silver. The shared total stays ninety-two, but Gold falls from thirty-nine to thirty-five while Silver rises from thirty to thirty-four. Their lead shrinks from nine to one. A four-point transfer changes the gap by eight because both columns move.",
+        "North and South share one hundred twenty-four points, and North leads by eighteen. Their scores are seventy-one and fifty-three. North loses five points to a penalty, leaving a lead of thirteen. How many points must North pass to South so South leads by seven?",
+        "The lead must move from plus thirteen to minus seven, a change of twenty. Each transferred point changes the lead by two, so ten points move. North finishes on fifty-six and South on sixty-three. Remove extras before sharing, and track totals separately from signed gaps."
+      ],
+      "bridge": "On the lantern wall, build every score from the lowest column. Which extra cap belongs to Silver, and why does Gold's cap include both leads?",
+      "sha256": "85df1f36fa9f5ba519b144e64e791f6a6b2e1bf2df4ca1f63c545b889d40b633",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s046-lantern-score-wall-2e4b8d60642f/",
+      "recordingRun": 46982872353,
+      "releaseRun": 46982872353
+    },
+    "S047": {
+      "id": "S047",
+      "title": "The moving mural press",
+      "seconds": 135.666667,
+      "chapters": [
+        {
+          "title": "Terms sit on marks; increases sit between",
+          "start": 0
+        },
+        {
+          "title": "Count seven gaps to the eighth mark",
+          "start": 18.65
+        },
+        {
+          "title": "Start once, then add the gaps",
+          "start": 32.09
+        },
+        {
+          "title": "Fold twelve strips into outside pairs",
+          "start": 46.49
+        },
+        {
+          "title": "Every pair carries the same tile total",
+          "start": 62.01
+        },
+        {
+          "title": "An odd list leaves one middle strip",
+          "start": 79.61
+        },
+        {
+          "title": "Recover a missing strip from the full run",
+          "start": 98.65
+        },
+        {
+          "title": "Use its value to locate its row",
+          "start": 114.65
+        }
+      ],
+      "transcript": [
+        "At the mural press, numbered strips travel past fixed marks. Eight terms occupy eight marks, but only seven gaps lie between them. A constant increase belongs between neighbouring terms, so term numbers and increases are different counts.",
+        "The first mural mark is four metres from the entrance. Every later mark is three metres apart. To reach mark eight from mark one, cross seven equal gaps. What position should the eighth mark show?",
+        "Seven gaps of three metres add twenty-one metres after the four-metre start. The eighth mark is therefore at twenty-five metres. The reliable rule is first term plus eight minus one increases, not eight increases.",
+        "Now the press makes twelve printed strips. The first uses fourteen tiles and each new strip uses three more, so the twelfth uses forty-seven. Fold the run so the first meets the last, the second meets the second-last, and so on.",
+        "Each outside pair contains sixty-one tiles: fourteen plus forty-seven, then seventeen plus forty-four. The pattern continues inward. Twelve rows make six pairs, so the complete mural uses six times sixty-one, or three hundred sixty-six tiles.",
+        "An odd run leaves one middle strip. Nine rows rising by two use two hundred twenty-five tiles altogether. Their average and middle are twenty-five. Moving four steps down gives seventeen; moving four steps up gives thirty-three. The outside pair still balances around the middle.",
+        "A ten-row run begins with six tiles and adds four each time, ending at forty-two. Pairing its ends gives a complete total of two hundred forty. The visible strips total two hundred six. How many tiles were on the missing strip?",
+        "The missing strip has thirty-four tiles. From six to thirty-four is twenty-eight, which is seven increases of four. Seven gaps after row one means row eight is missing. Count terms, count one fewer gaps, and pair equal distances from the ends."
+      ],
+      "bridge": "At the mural press, match the shortest strip with the longest. Why does every outside pair keep the same total as the next pair moving inward?",
+      "sha256": "2f78d24f7cca78612c5eb35e694cb66bb1f9069b7ee2e82e0426199ffd86491d",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s047-moving-mural-press-663a7ce08372/",
+      "recordingRun": 47005244233,
+      "releaseRun": 47005244233
+    },
+    "S050": {
+      "id": "S050",
+      "title": "The robot battery test bench",
+      "seconds": 146.066667,
+      "chapters": [
+        {
+          "title": "Match identical parts before subtracting",
+          "start": 0
+        },
+        {
+          "title": "The same dock appears in both tests",
+          "start": 18.97
+        },
+        {
+          "title": "Cancel the dock; measure only the extra cells",
+          "start": 34.33
+        },
+        {
+          "title": "Duplicate a whole test to match solar modules",
+          "start": 51.45
+        },
+        {
+          "title": "The unmatched storage cells reveal one value",
+          "start": 69.21
+        },
+        {
+          "title": "A harder pair needs two scale factors",
+          "start": 87.77
+        },
+        {
+          "title": "Recover both modules and build equal loads",
+          "start": 105.21
+        },
+        {
+          "title": "Scale whole tests, cancel, then check",
+          "start": 123.93
+        }
+      ],
+      "transcript": [
+        "At the robot battery bench, two tests contain the same kinds of modules. We can subtract only after matched parts line up. Scale an entire test when needed, keep the subtraction in the same direction, and let the unmatched modules reveal one value.",
+        "A charging dock with two identical cells weighs forty-six kilograms. The same dock with five cells weighs seventy-three kilograms. Because the same dock appears in both tests, what does the twenty-seven-kilogram difference measure?",
+        "Cancel the matching dock and the two cells shared by both tests. Three extra cells account for twenty-seven kilograms, so each cell weighs nine kilograms. Substituting into the first test makes the dock forty-six minus eighteen, or twenty-eight kilograms.",
+        "Now two solar modules and three storage cells produce thirty-six units. Four solar modules and two storage cells produce forty. Duplicate the entire first test so both rows contain four solar modules. Every count and the total must double together.",
+        "The doubled test has four solar modules, six storage cells and total seventy-two. Subtract the second test. The four solar modules cancel, four storage cells remain, and the difference is thirty-two. Storage is eight units; substitution makes solar six units.",
+        "For a harder calibration, three copper modules and two silver modules total fifty-four. Two copper and five silver total sixty-nine. Multiply the first test by five and the second by two. Both scaled rows now contain ten silver modules.",
+        "Subtracting leaves eleven copper modules equal to one hundred thirty-two, so copper is twelve. Substitution gives silver as nine. For equal type totals, three copper modules and four silver modules each carry thirty-six units. The values pass both original tests.",
+        "Scale whole tests, not isolated pieces. Cancel one matched component, recover the other, then substitute to find what remains. Finally, check both original tests. A correct elimination must satisfy every total, not just the subtraction line."
+      ],
+      "bridge": "At the battery bench, duplicate the first module test until one component count matches the second test. Which matched modules disappear, and what does the remaining difference measure?",
+      "sha256": "b9b3be2b393000f8fc126bc18729cccd56bf134a6a1ba7f3dd2b30cf5bce6bc1",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s050-robot-battery-bench-a8363fa176f2/",
+      "recordingRun": 47028994679,
+      "releaseRun": 47028994679
     },
     "S055": {
       "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/",
@@ -2150,6 +2125,72 @@
       "sha256": "d17da3f241bd787e8b59b2a4101f5f528998c638ac0ffc1a1b9bb69dd3710cf2",
       "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s101-spinner-bag-65e56acdc6f8/"
     },
+    "S102": {
+      "title": "Digit sums and counting digits in ranges",
+      "seconds": 215.633333,
+      "sha256": "f08e10363f675d7cb9e46fd31e5f766fdbbacd248af3ddded95b2a06eb40f6e1",
+      "bridge": "Keep the hundreds digit fixed and swap tens and units: 153 becomes 135. Count the printed threes in each column separately.",
+      "chapters": [
+        {
+          "title": "Digit sums and counting digits in ranges",
+          "start": 0
+        },
+        {
+          "title": "Where this idea helps",
+          "start": 15
+        },
+        {
+          "title": "Use a digit sum to find a remainder",
+          "start": 32.28
+        },
+        {
+          "title": "Use a digit sum to find a remainder",
+          "start": 48.25
+        },
+        {
+          "title": "Count occurrences in a list of consecutive numbers",
+          "start": 62.49
+        },
+        {
+          "title": "Count occurrences in a list of consecutive numbers",
+          "start": 77.98
+        },
+        {
+          "title": "Count a digit while writing only multiples of nine",
+          "start": 106.93
+        },
+        {
+          "title": "Count a digit while writing only multiples of nine",
+          "start": 125
+        },
+        {
+          "title": "Check the challenge solution",
+          "start": 158.333
+        },
+        {
+          "title": "Common mistakes",
+          "start": 178.623
+        },
+        {
+          "title": "Your exam checklist",
+          "start": 195.103
+        }
+      ],
+      "transcript": [
+        "A digit has a value and a position. The digit sum forgets the positions, but a count of written digits must consider every position. Break a range count into the ones, tens and hundreds places, then add those separate counts.",
+        "The AMC can ask how often a digit is written. Work in complete blocks, then inspect the last incomplete block. In Mawa primary application practice, digit sum restrictions can be combined with range restrictions. Use place value to prove which cases count.",
+        "What remainder does three hundred and eighty-six leave after division by nine? Use its digits to find the remainder without long division. Ten and one hundred both leave remainder one when divided by nine.",
+        "One hundred, ten and one each contribute the same remainder as one. The digit sum is three plus eight plus six, which is seventeen. The remainder of that sum is eight, which is also the remainder of three hundred and eighty-six.",
+        "Write every whole number from one through two hundred and forty-seven. How many times do you write the digit three? Each occurrence counts separately. Track the ones, tens and hundreds separately.",
+        "In the ones place every complete block of ten contributes one occurrence, with a possible extra at the end. The ones total is twenty-five. In the tens place, each complete hundred contains one run of ten occurrences. Include any matching part of the last hundred. That gives thirty. In the hundreds place, only the block starting at three hundred could match. It contributes zero. Adding the three totals gives fifty-five written occurrences.",
+        "Write the multiples of nine from one hundred through five hundred and ninety-nine, including any endpoint that is a multiple. Count every written three. Split the appearances among the three places. A number can contribute in more than one place.",
+        "Fix the ones digit at three. For hundreds digits one through five, the tens digits are five, four, three, two and one. Now keep the hundreds digit fixed and swap the tens and units digits. One hundred and fifty-three becomes one hundred and thirty-five. The digit sum and hundreds range are unchanged. Swapping back recovers the original, so this pairs the two lists exactly. The ones and tens columns contribute five each. Three hundred and thirty-three contributes once to each column.",
+        "For the hundreds place, fix the hundreds digit instead. The hundred block starting at three hundred contributes eleven occurrences, one for every multiple of nine in that block. Add the three position counts. An occurrence in one position is different from an occurrence in another, even in the same number. The total is twenty-one.",
+        "If a number contains the requested digit twice, it contributes two occurrences. Compare counting numbers with counting written digits. Digits zero and nine both have remainder zero on division by nine. Include both when zero is permitted in the position.",
+        "Write whether you need a sum, a number of valid integers or a count of written occurrences. Record the exact range. Use place-value blocks or digit-sum restrictions to organise the work. Check an endpoint and a number with a repeated digit before totalling."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s102-tens-units-20261125-a84046b06450/"
+    },
     "S123": {
       "id": "S123",
       "title": "The missing corner of a product",
@@ -2216,6 +2257,394 @@
       "bridge": "Look at 108 × 92 in the film. Which pieces from breaking around 100 cancel, and which small piece still has to be removed?",
       "sha256": "83732d662bef0bb7b5415253e55ee16103067c3128bcacc204cd7798d0d67b8b",
       "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s123-correction-squares-65e56acdc6f8/"
+    },
+    "S137": {
+      "title": "Digit detectives",
+      "seconds": 124.733333,
+      "chapters": [
+        {
+          "title": "The moving digits",
+          "start": 0
+        },
+        {
+          "title": "The exchange",
+          "start": 11.96
+        },
+        {
+          "title": "Two clues for one ticket",
+          "start": 24.6
+        },
+        {
+          "title": "Finding the pair",
+          "start": 38.33
+        },
+        {
+          "title": "A three-digit lock",
+          "start": 54.97
+        },
+        {
+          "title": "The unmoving column",
+          "start": 70.62
+        },
+        {
+          "title": "Four equal parts",
+          "start": 87.74
+        },
+        {
+          "title": "Check the lock",
+          "start": 103.58
+        }
+      ],
+      "transcript": [
+        "A train ticket reads seventy three. Turn its two digit cards around and it reads thirty seven. The same two digits are still here. Why did the value change by thirty six?",
+        "The seven loses nine groups of itself when it moves from tens to ones. The three gains nine groups of itself on the return trip. The net loss is nine times four, which is thirty six.",
+        "Here is another ticket. Its digits add to eleven. Its number exceeds its reverse by twenty seven. Before trying numbers, what do those clues tell you about the two digits?",
+        "Twenty seven is nine times three, so the tens digit is three larger. Set those three aside from the total of eleven. The remaining eight splits equally. The digits are seven and four. Seventy four minus forty seven really is twenty seven.",
+        "A three digit code exceeds its reverse by three hundred and ninety six. The middle digit is twice the last digit. All three digits add to sixteen. Which code opens the lock?",
+        "The middle digit stays in the tens column. Subtracting cancels it. Each unit of difference between the outside digits changes the number by ninety nine. Three hundred and ninety six is four groups of ninety nine. The first digit is four larger than the last.",
+        "Call the last digit one part. The middle takes two parts. The first takes one part and four extra. Remove four from sixteen. Four equal parts share twelve, so the last digit is three. The code is seven, six, three.",
+        "Seven hundred and sixty three minus three hundred and sixty seven is three hundred and ninety six. The middle digit cancels in the subtraction, but still counts in the digit sum. In a new digit puzzle, track which positions change and which clues still use every digit."
+      ],
+      "bridge": "Watch what each digit gains or loses when it moves one place. In the lock, look for the digit that stays put."
+    },
+    "S138": {
+      "title": "Read the flow bench",
+      "seconds": 135.466667,
+      "chapters": [
+        {
+          "title": "Two meters and a pen",
+          "start": 0
+        },
+        {
+          "title": "Seven in, two out",
+          "start": 15.16
+        },
+        {
+          "title": "Cover the leak meter",
+          "start": 31.64
+        },
+        {
+          "title": "Read the rise and the run",
+          "start": 48.25
+        },
+        {
+          "title": "When did the valve close?",
+          "start": 65.05
+        },
+        {
+          "title": "Draw the trace without a leak",
+          "start": 84.22
+        },
+        {
+          "title": "Test the bend",
+          "start": 99.74
+        },
+        {
+          "title": "Read each interval separately",
+          "start": 116.7
+        }
+      ],
+      "transcript": [
+        "On this flow bench, one meter counts water arriving. A second meter counts water escaping. A pen records how much water remains. The difference between the two rates tells us how quickly the pen rises or falls.",
+        "Seven litres enter each minute and two litres leave. Pair two outgoing marks with two incoming marks. Five litres stay each minute. Starting empty, how much collects in three minutes? Three groups of five give fifteen litres.",
+        "Now nine litres enter each minute, but the leak meter is covered. The pen reads ten litres at minute one and thirty four litres at minute five. Both flow rates are steady. How fast is water escaping?",
+        "From ten to thirty four is a rise of twenty four litres. From minute one to minute five is four minutes. Six litres stay each minute. Nine enter, so three litres per minute escape. Six litres per minute for four minutes accounts for the whole rise.",
+        "Start a ten minute test with eight litres. The inlet delivers seven litres per minute throughout. The leak starts open, losing two litres each minute, then closes. The final reading is sixty six litres. At which minute did the leak close?",
+        "Imagine the leak were closed from the start. Eight litres plus seventy would give seventy eight litres. The actual finish is twelve litres lower. Each open minute accounts for two missing litres. Twelve divided by two gives six open minutes.",
+        "Check the bend at minute six. While the leak is open, six minutes at five litres per minute add thirty litres. The reading is now thirty eight. In the last four minutes, seven litres per minute add twenty eight more. Thirty eight plus twenty eight gives sixty six.",
+        "One trap is to keep subtracting the leak after the valve shuts. Mark each valve change and find the net rate for each interval. If the inlet and outlet rates are equal, the trace is flat, even while both meters turn."
+      ],
+      "bridge": "Follow the pen until the valve closes. What changes at the bend, and which flow keeps its old rate?"
+    },
+    "S141": {
+      "title": "Where the bars begin",
+      "seconds": 123,
+      "chapters": [
+        {
+          "title": "Two heights in a creek",
+          "start": 0
+        },
+        {
+          "title": "Restore the waterline",
+          "start": 11.64
+        },
+        {
+          "title": "A different scale",
+          "start": 29.24
+        },
+        {
+          "title": "Build the readings",
+          "start": 46.49
+        },
+        {
+          "title": "The erased label",
+          "start": 63.61
+        },
+        {
+          "title": "Use the difference",
+          "start": 78.78
+        },
+        {
+          "title": "Put the label back",
+          "start": 92.22
+        },
+        {
+          "title": "What survives cropping?",
+          "start": 105.18
+        }
+      ],
+      "transcript": [
+        "These creek readings look dramatic. One blue bar seems twice as tall as the other. Before deciding that the water is twice as deep, read the number at the bottom of the scale.",
+        "The axis starts at thirty centimetres. The water was thirty six centimetres deep on Monday and forty two on Tuesday. The rise is six centimetres. Restoring the missing thirty shows why twice the visible height is only seven sixths of the original depth.",
+        "Two tanks are shown on a second chart. The bottom line means twelve litres. Every interval adds two litres. One bar rises three intervals and the other rises seven. What is the ratio of the fuller tank to the other?",
+        "Three intervals add six litres, so the smaller tank contains eighteen. Seven intervals add fourteen litres, so the larger one contains twenty six. Twenty six to eighteen simplifies to thirteen to nine. Seven to three compares the visible pieces alone.",
+        "The bottom label has rubbed off a chart. The values at the tops are thirty six and forty eight. The longer bar looks exactly three times as tall as the shorter bar. What number was on the bottom line?",
+        "Imagine sliding the short bar beside the long one. Their tops are twelve units apart. That gap is two short bars, because the long bar contains three of them. Each short bar therefore represents six units.",
+        "The shorter bar ends at thirty six. Step down six and the erased label must be thirty. Check the long bar. Forty eight minus thirty gives eighteen, which is exactly three times six.",
+        "Cropping the same amount from two bars preserves the difference between their tops. A ratio uses the whole readings. On an unfamiliar chart, write the baseline and tick interval before trusting what your eye sees."
+      ],
+      "bridge": "Read the first number on the vertical axis. Then watch what changes when the chart reveals the rest of each bar."
+    },
+    "S149": {
+      "title": "How far can the apex travel?",
+      "seconds": 129.866667,
+      "chapters": [
+        {
+          "title": "A sliding tent peg",
+          "start": 0
+        },
+        {
+          "title": "A perpendicular ruler",
+          "start": 13.56
+        },
+        {
+          "title": "Two plots, one fence",
+          "start": 30.2
+        },
+        {
+          "title": "Share by base length",
+          "start": 50.17
+        },
+        {
+          "title": "A point inside the rectangle",
+          "start": 65.85
+        },
+        {
+          "title": "Pair the opposite sides",
+          "start": 82.94
+        },
+        {
+          "title": "Check with a second route",
+          "start": 97.34
+        },
+        {
+          "title": "What to mark first",
+          "start": 111.74
+        }
+      ],
+      "transcript": [
+        "Imagine sliding the top corner of a triangular sail sideways along a horizontal rail. The sail can look taller or more slanted. Can its area change while the base and the rail stay fixed?",
+        "The base is six centimetres long. The rail is four centimetres above it, measured at a right angle. Half of six times four is twelve. The sloping side grows as the peg travels, but the perpendicular height stays four, even beyond the end of the base.",
+        "A triangular field has a fence nine metres long along its base. A gate splits the fence into lengths four and five. Paths from the opposite corner divide the field into two triangles. The whole field is thirty six square metres. Find the area beside the longer fence.",
+        "Both triangles reach the same perpendicular height. Their areas are in the ratio four to five. Nine equal parts share thirty six square metres, so each part is four. The longer fence belongs to five parts, or twenty square metres.",
+        "A rectangle is twelve metres wide and eight metres high. Pick any point inside it and draw a line to each corner. The triangle along the bottom has an area of eighteen square metres. What is the area of the triangle along the top?",
+        "The top and bottom triangles each use a base of twelve. Their two perpendicular heights add to eight, however far sideways the point moves. Together their areas are half of twelve times eight, or forty eight square metres.",
+        "Subtract the bottom area of eighteen. The top area is thirty. To check, the bottom height must be three metres, since half of twelve times three is eighteen. The height left for the top is five, giving thirty again.",
+        "Mark the base and draw the height at a right angle, extending the base line when necessary. Triangles with a shared height divide area in the ratio of their bases. Equal parallel bases can be paired by adding their heights."
+      ],
+      "bridge": "Follow the perpendicular line from the moving corner to the base. Use that distance to compare the areas."
+    },
+    "S150": {
+      "title": "What did the sun lamp reveal?",
+      "seconds": 124.1,
+      "chapters": [
+        {
+          "title": "Five stamped discs",
+          "start": 0
+        },
+        {
+          "title": "Two suns",
+          "start": 15
+        },
+        {
+          "title": "Different stamps",
+          "start": 28.76
+        },
+        {
+          "title": "Two routes to a mixed pair",
+          "start": 44.25
+        },
+        {
+          "title": "A lamp with a secret",
+          "start": 65.53
+        },
+        {
+          "title": "Remove the dark outcomes",
+          "start": 82.94
+        },
+        {
+          "title": "Read the surviving pairs",
+          "start": 103.1
+        }
+      ],
+      "transcript": [
+        "Five discs feel identical. Two show a sun and three show a moon. Mix them and draw without looking. Each disc is equally likely. Leave the first disc out when you draw the next one. How does that change your chances?",
+        "The first disc is a sun with probability two fifths. After that sun comes out, only one sun remains among four discs. The chance of two suns is two fifths times one quarter. That is one tenth.",
+        "Now try for one sun and one moon in either order. If a sun comes first, three of the four discs left are moons. If a moon comes first, how many of the four discs left are suns?",
+        "Two suns remain after a moon. Sun then moon has probability two fifths times three quarters. Moon then sun has probability three fifths times two quarters. Each order contributes six twentieths. They cannot happen together on one draw of two discs, so add them. Twelve twentieths simplifies to three fifths.",
+        "The machine now draws two discs in secret. A lamp lights exactly when at least one sun appears. You see the lamp light. What is the chance that both discs show suns? The lamp never tells you which disc came first.",
+        "Label the five discs so we can tell every ordered pair apart. Five choices for the first disc, then four for the second, make twenty equally likely pairs. The lamp stays dark only for two moons. Three choices followed by two give six dark pairs. Fourteen pairs are left when the lamp lights.",
+        "Only two of those fourteen pairs use both suns. Either sun can come first. Two out of fourteen is one seventh. Keep the remaining discs up to date on each draw. When a competition question gives you a clue, keep only the outcomes that could have produced it."
+      ],
+      "bridge": "When the lamp lights, find the pairs you can cross out before choosing the denominator."
+    },
+    "S151": {
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/bridge-deck-S151-20261122/",
+      "title": "One socket, two plates",
+      "seconds": 138.5,
+      "chapters": [
+        {
+          "title": "Can the plates meet?",
+          "start": 0
+        },
+        {
+          "title": "A mark on each end",
+          "start": 15
+        },
+        {
+          "title": "Two inspection openings",
+          "start": 31
+        },
+        {
+          "title": "An account that will not balance",
+          "start": 48.09
+        },
+        {
+          "title": "Move one opening",
+          "start": 62.97
+        },
+        {
+          "title": "An eight-square footbridge",
+          "start": 79.61
+        },
+        {
+          "title": "One socket, two requests",
+          "start": 98.94
+        },
+        {
+          "title": "What would count as proof?",
+          "start": 117.01
+        }
+      ],
+      "transcript": [
+        "Imagine rebuilding a bridge deck out of rectangular plates. Each plate spans exactly two squares that share an edge. No gaps and no overlaps are allowed. Turning a plate changes its direction. What does it always keep?",
+        "Paint neighbouring squares in different colours. Put a dot on gold and a ring on blue. A horizontal plate covers one of each. Turn it upright. Still one of each. On this two by three deck, three upright plates give a complete covering.",
+        "The next deck is four squares by four. Leave the top left and bottom right corners open for inspection. Fourteen squares remain. Seven plates have the right area. Can seven plates actually cover this deck?",
+        "Before the openings, the deck had eight dots and eight rings. Both missing corners carried dots. Six dots and eight rings remain. Seven plates would need seven of each. One colour runs out early, whichever way you turn the plates.",
+        "Slide the lower opening up to the top right corner. This time one dot and one ring are missing. The counts balance. Can you prove that the plates fit? Cover the middle two squares of the top row. Put two horizontal plates in each row below. All seven fit.",
+        "Here is a different footbridge. Its rows hold three squares, one square, one square, then three squares. The narrow part runs down the middle. There are four dots and four rings. Is there room for four plates? Try to decide before any plate drops.",
+        "Look at the upper left tip. Its only neighbour is the top middle square. Covering that tip uses up the middle square. Now look at the upper right tip. It needs exactly the same neighbour. Two different plates cannot both use that square. The bridge cannot be covered, even though its colours balance.",
+        "Count the squares, then check the colours a single plate must cover. Unequal totals prove a covering impossible. When the counts balance, look for squares with just one neighbour. To prove that a covering exists, show a placement that fills every square exactly once."
+      ],
+      "bridge": "Follow the two ends of one plate. Watch what happens when both tips of the narrow deck need the same neighbour."
+    },
+    "S152": {
+      "title": "The counter exchange",
+      "seconds": 125.533333,
+      "chapters": [
+        {
+          "title": "One move, two changes",
+          "start": 0
+        },
+        {
+          "title": "A gap changes twice",
+          "start": 14.36
+        },
+        {
+          "title": "Restore the delivery",
+          "start": 26.36
+        },
+        {
+          "title": "Undo a single move",
+          "start": 41.05
+        },
+        {
+          "title": "Three trays finish level",
+          "start": 56.25
+        },
+        {
+          "title": "Undo the second exchange",
+          "start": 74.78
+        },
+        {
+          "title": "Undo the first exchange",
+          "start": 91.74
+        },
+        {
+          "title": "Follow the recipient",
+          "start": 108.38
+        }
+      ],
+      "transcript": [
+        "Two trays hold twenty counters altogether. Move three counters from the left tray to the right. The total stays twenty. Watch the gap: one side loses three at the same moment the other side gains three.",
+        "Start with twelve on the left and eight on the right. Move one across. The counts become eleven and nine. The difference shrinks from four to two. A single transfer changed the gap by two.",
+        "Two storage cases hold forty eight badges. After six badges move from the fuller case to the other, the cases contain equal numbers. How many badges were in each case before the move?",
+        "Equal shares of forty eight are twenty four each. Put the six badges back into the fuller case and remove them from the other. Thirty and eighteen are the original counts. Their difference is twelve, exactly twice the transfer.",
+        "Three trays contain thirty six counters. The first tray gives half its counters to the second. Then the second gives one third of its new pile to the third. All three finish equal. How many counters started in the first, second and third trays?",
+        "Finish with twelve in every tray. The second tray kept two thirds of its pile. Those two thirds are twelve, so each third is six. Just before that transfer the second tray held eighteen, and the third held only six. The first still held twelve.",
+        "The first tray kept half and ended with twelve. It must have started with twenty four and passed twelve to the second. Remove those twelve from eighteen. The starting counts were twenty four, six and six. Run both transfers forwards to check.",
+        "The words its new pile matter. A fraction acts on the contents at that moment. Mark the total, record who gives and receives, and run transfers backwards one at a time when the final amounts are known."
+      ],
+      "bridge": "When you undo a move, follow the same counters back to their original tray. Which pile was the fraction taken from?"
+    },
+    "S155": {
+      "title": "The palindrome odometer",
+      "seconds": 122.033333,
+      "chapters": [
+        {
+          "title": "The two moving wheels",
+          "start": 0
+        },
+        {
+          "title": "Turn the prefix",
+          "start": 12.92
+        },
+        {
+          "title": "Cross the carry",
+          "start": 27.8
+        },
+        {
+          "title": "Read the new reflection",
+          "start": 39.46
+        },
+        {
+          "title": "Halfway addresses",
+          "start": 53.86
+        },
+        {
+          "title": "Find the two kinds of gap",
+          "start": 70.31
+        },
+        {
+          "title": "Count and check",
+          "start": 85.83
+        },
+        {
+          "title": "Before the next carry",
+          "start": 103.91
+        }
+      ],
+      "transcript": [
+        "A four digit odometer reads three, four, four, three. It is a palindrome. Imagine putting a mirror between the middle wheels. Which wheels can you choose freely, and which are already determined?",
+        "The first two wheels show thirty four. Reflect them in reverse order to make thirty four, forty three. Advancing the first pair to thirty five produces three, five, five, three. The palindromes are a hundred and ten apart.",
+        "Now the odometer shows three, nine, nine, three. Predict the next palindrome. Be careful when the nine rolls back to zero.",
+        "The next possible first pair is forty. Its reflection is zero four, so the new reading is four thousand and four. Subtract three thousand nine hundred and ninety three. This time the gap is just eleven.",
+        "From one thousand and one through nine thousand nine hundred and ninety nine, how many whole numbers lie exactly halfway between two consecutive four digit palindromes? Count the gaps, without listing every address.",
+        "Hold the thousands wheel fixed. The hundreds wheel runs from zero to nine. Ten palindromes make nine gaps of one hundred and ten. Each even gap has one whole number exactly in its middle. There are nine possible nonzero thousands digits.",
+        "Nine groups of nine give eighty one halfway addresses. The eight carries between the groups each make a gap of eleven. Half of eleven is not a whole number, so those carries contribute none. Eighty one large gaps and eight small ones give eighty nine gaps among ninety palindromes.",
+        "A mirror makes the last two digits follow the first two. To find the next palindrome, increase the first pair and reflect it again. When counting a pattern, test the change at a carry before assuming every step is equal."
+      ],
+      "bridge": "Predict the display after 3993. Watch the gap on the number line when the hundreds wheel carries."
     },
     "S156": {
       "id": "S156",
@@ -2633,6 +3062,58 @@
       "bridge": "Try the shell in drawer 2 and move the moon as far away as the clues require. Which two drawers are left, and why do those two spaces settle the case?",
       "sha256": "17e4a001d6d2bc2fd1a446f4fdf20bd9854b94223886f1e16169e597801520f8",
       "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s167-keepsake-cabinet-0ea76fe77423/"
+    },
+    "S169": {
+      "id": "S169",
+      "title": "The herbarium’s torn labels",
+      "seconds": 169.766667,
+      "chapters": [
+        {
+          "title": "How the herbarium files a specimen",
+          "start": 0
+        },
+        {
+          "title": "Start on the correct shelf",
+          "start": 20.6
+        },
+        {
+          "title": "Step through one tray",
+          "start": 39.79
+        },
+        {
+          "title": "Read the torn collection slip",
+          "start": 59.78
+        },
+        {
+          "title": "Strike labels that miss the note",
+          "start": 81.34
+        },
+        {
+          "title": "The assistant reverses two digits",
+          "start": 101.17
+        },
+        {
+          "title": "Make a short list from the error",
+          "start": 124.65
+        },
+        {
+          "title": "Restore the missing label",
+          "start": 147.84
+        }
+      ],
+      "transcript": [
+        "A herbarium keeps pressed leaves from different plants. The curator gives each specimen a whole number and uses the remainder after division by eight to choose its tray. Tray three holds labels with remainder three. A blurred mark on a leaf label is enough to start a search, even when the specimen number is unreadable.",
+        "Look at specimen numbers from one hundred through one hundred and forty. The first multiple of eight at or above one hundred is one hundred and four. Move three places further to one hundred and seven. The earlier number in this same tray is ninety nine, outside the shelf. Which labels come after one hundred and seven?",
+        "Move eight labels at a time. The tray contains one hundred and seven, one hundred and fifteen, one hundred and twenty three, one hundred and thirty one, and one hundred and thirty nine from this shelf. Adding eight leaves the remainder unchanged. Consecutive entries in a single tray differ by exactly eight.",
+        "A torn slip says the specimen number lies from three hundred and twenty through three hundred and seventy, in tray three. A small pencilled note says its tens digit is twice its units digit. Do not try every label. Begin with three hundred and twenty, a multiple of eight, then add three.",
+        "Check the tray labels in order: three two three, three three one, three three nine, three four seven, three five five, three six three. Only the last one fits the note. Its tens digit is six and its units digit is three. The next tray label is three seven one, already past the shelf.",
+        "Another leaf comes from the four hundreds and belongs in tray three. The assistant copied the last two digits in reverse order. The copy is eighteen smaller than the correct number. Trading a tens digit for a units digit changes its contribution by nine times that digit. What must be true of the last two digits?",
+        "Write the last two digits as tens and units. Correct minus copied equals nine times tens minus nine times units. Eighteen divided by nine is two, so the tens digit exceeds the units digit by two. The possible endings are twenty, thirty one, forty two, fifty three, sixty four, seventy five, eighty six and ninety seven.",
+        "Apply the tray test to those eight candidates. Their remainders on division by eight, in order, are four, seven, two, five, zero, three, six and one. Only four hundred and seventy five belongs in tray three. Its altered copy is four hundred and fifty seven, eighteen smaller. Both clues point to the same pressed leaf."
+      ],
+      "bridge": "Lay out just the tray-3 labels on the shelf from 320 to 370. Which one fits the digit note? For the second leaf, explain how an error of 18 helps you decide which labels to test.",
+      "sha256": "288d4c14c011983b2876e0192d761c71ce34a74531e9db5a649737e11c7675eb",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s169-herbarium-labels-1f2e83998f38/"
     },
     "S170": {
       "id": "S170",
@@ -3205,433 +3686,6 @@
       "bridge": "On the ten-card roster, how many times does the pair Ada and Ben appear? Decide when your unit is a pair, an appearance of a pair, or a whole soundcheck.",
       "sha256": "8b8f9dd9189fcb056f47f2fab004f6afc30adf50f0ac0ba13f80e622fb499855",
       "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s194-soundcheck-roster-20261125-5052d20dd479/"
-    },
-    "S169": {
-      "id": "S169",
-      "title": "The herbarium’s torn labels",
-      "seconds": 169.766667,
-      "chapters": [
-        {
-          "title": "How the herbarium files a specimen",
-          "start": 0
-        },
-        {
-          "title": "Start on the correct shelf",
-          "start": 20.6
-        },
-        {
-          "title": "Step through one tray",
-          "start": 39.79
-        },
-        {
-          "title": "Read the torn collection slip",
-          "start": 59.78
-        },
-        {
-          "title": "Strike labels that miss the note",
-          "start": 81.34
-        },
-        {
-          "title": "The assistant reverses two digits",
-          "start": 101.17
-        },
-        {
-          "title": "Make a short list from the error",
-          "start": 124.65
-        },
-        {
-          "title": "Restore the missing label",
-          "start": 147.84
-        }
-      ],
-      "transcript": [
-        "A herbarium keeps pressed leaves from different plants. The curator gives each specimen a whole number and uses the remainder after division by eight to choose its tray. Tray three holds labels with remainder three. A blurred mark on a leaf label is enough to start a search, even when the specimen number is unreadable.",
-        "Look at specimen numbers from one hundred through one hundred and forty. The first multiple of eight at or above one hundred is one hundred and four. Move three places further to one hundred and seven. The earlier number in this same tray is ninety nine, outside the shelf. Which labels come after one hundred and seven?",
-        "Move eight labels at a time. The tray contains one hundred and seven, one hundred and fifteen, one hundred and twenty three, one hundred and thirty one, and one hundred and thirty nine from this shelf. Adding eight leaves the remainder unchanged. Consecutive entries in a single tray differ by exactly eight.",
-        "A torn slip says the specimen number lies from three hundred and twenty through three hundred and seventy, in tray three. A small pencilled note says its tens digit is twice its units digit. Do not try every label. Begin with three hundred and twenty, a multiple of eight, then add three.",
-        "Check the tray labels in order: three two three, three three one, three three nine, three four seven, three five five, three six three. Only the last one fits the note. Its tens digit is six and its units digit is three. The next tray label is three seven one, already past the shelf.",
-        "Another leaf comes from the four hundreds and belongs in tray three. The assistant copied the last two digits in reverse order. The copy is eighteen smaller than the correct number. Trading a tens digit for a units digit changes its contribution by nine times that digit. What must be true of the last two digits?",
-        "Write the last two digits as tens and units. Correct minus copied equals nine times tens minus nine times units. Eighteen divided by nine is two, so the tens digit exceeds the units digit by two. The possible endings are twenty, thirty one, forty two, fifty three, sixty four, seventy five, eighty six and ninety seven.",
-        "Apply the tray test to those eight candidates. Their remainders on division by eight, in order, are four, seven, two, five, zero, three, six and one. Only four hundred and seventy five belongs in tray three. Its altered copy is four hundred and fifty seven, eighteen smaller. Both clues point to the same pressed leaf."
-      ],
-      "bridge": "Lay out just the tray-3 labels on the shelf from 320 to 370. Which one fits the digit note? For the second leaf, explain how an error of 18 helps you decide which labels to test.",
-      "sha256": "288d4c14c011983b2876e0192d761c71ce34a74531e9db5a649737e11c7675eb",
-      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s169-herbarium-labels-1f2e83998f38/"
-    },
-    "S037": {
-      "title": "The two starting whistles",
-      "seconds": 135.833333,
-      "chapters": [
-        {
-          "title": "The first whistle",
-          "start": 0
-        },
-        {
-          "title": "Run both stopwatches",
-          "start": 19.93
-        },
-        {
-          "title": "Meet on the lane",
-          "start": 35.45
-        },
-        {
-          "title": "Read the earlier clock",
-          "start": 50.33
-        },
-        {
-          "title": "Two directions around a track",
-          "start": 66.33
-        },
-        {
-          "title": "Find the first meeting",
-          "start": 81.69
-        },
-        {
-          "title": "One more meeting",
-          "start": 97.85
-        },
-        {
-          "title": "Check the two readings",
-          "start": 113.05
-        }
-      ],
-      "transcript": [
-        "On a straight training lane, Asha starts at four metres per second. Ben waits five seconds for a second whistle. Where is Asha when Ben starts? Mark every metre she has already run. Four metres in each of five seconds gives a twenty metre lead.",
-        "After his whistle, Ben runs at seven metres per second. Keep one stopwatch running from the first whistle and start another from the second. Over one more second Asha gains four metres and Ben gains seven. The gap shrinks by three metres.",
-        "How long does Ben run before drawing level? He must close twenty metres at three metres per second. After six seconds the gap is still two metres. Two thirds of another second closes that gap. Ben runs for six and two thirds seconds.",
-        "The first stopwatch started five seconds earlier. It reads eleven and two thirds seconds when they meet. Asha has run four times that reading. Ben has run seven times his own reading. Both are forty-six and two thirds metres from the starting line.",
-        "On a new course, one lap is three hundred metres. Asha now runs at two metres per second. Ben waits five seconds and then runs the other way at three metres per second. When Ben sets off, Asha has already used ten metres of the lap.",
-        "Once both are moving, they cover five metres of the track between them each second. Two hundred and ninety metres remain before their first meeting. Divide by five to get fifty-eight seconds after Ben starts. The first stopwatch now reads sixty-three seconds.",
-        "They continue without changing direction. After a meeting they must cover one whole lap between them to meet again. Three hundred divided by five gives sixty more seconds. Which stopwatch gives the time from the first whistle to their second meeting?",
-        "Add sixty to sixty-three. Asha has been running for one hundred and twenty-three seconds. Ben has run for one hundred and eighteen seconds. Their distances are two hundred and forty-six metres and three hundred and fifty-four metres. Together they make six hundred metres, exactly two laps."
-      ],
-      "bridge": "Start a second clock when the chasing runner sets off. What gap has already opened? In the round-track puzzle, which clock does the question use for the second meeting?",
-      "sha256": "33195952b22735a09d0d1bd489d22240912634ab300ed259f14b854df9c33c1c",
-      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s037-two-whistles-20261125-907c567380fb/",
-      "recordingRun": 45489476455,
-      "releaseRun": 46826712095
-    },
-    "S038": {
-      "title": "The ticket drawer",
-      "seconds": 141.733333,
-      "chapters": [
-        {
-          "title": "Twenty-four counterfoils",
-          "start": 0
-        },
-        {
-          "title": "Name one unknown",
-          "start": 21.37
-        },
-        {
-          "title": "Read the till",
-          "start": 39.45
-        },
-        {
-          "title": "Fill the drawer with child tickets",
-          "start": 54.49
-        },
-        {
-          "title": "Upgrade one counterfoil",
-          "start": 69.21
-        },
-        {
-          "title": "Restore the actual sale",
-          "start": 84.89
-        },
-        {
-          "title": "The exchange window",
-          "start": 102.01
-        },
-        {
-          "title": "Check tickets and dollars separately",
-          "start": 118.33
-        }
-      ],
-      "transcript": [
-        "At the theatre, every ticket sold leaves one counterfoil in the drawer. The clerk counts twenty-four counterfoils. Some are adult tickets and the rest are child tickets. If she finds one more adult counterfoil in that pile, what must happen to the number counted as child tickets?",
-        "Write the letter x for the number of adult tickets. The pile has twenty-four counterfoils, so the child count is twenty-four minus x. Try x equal to six. Six adults and eighteen children account for the whole pile. The letter counts tickets, not dollars.",
-        "An adult ticket costs eight dollars and a child ticket costs five dollars. The till contains one hundred and fifty dollars from these tickets. Multiply each price by the number sold at that price. Which two amounts add to the till total?",
-        "Imagine all twenty-four tickets were child tickets. Their sales would bring in one hundred and twenty dollars. Put this beside the actual till total. The missing thirty dollars tells us how much the adult tickets added above the child price.",
-        "Swap one imaginary child ticket for an adult ticket. The drawer still contains twenty-four counterfoils. The till gains three dollars, because eight minus five is three. How many of these three-dollar changes account for the missing thirty dollars?",
-        "Ten changes add thirty dollars. There were ten adult tickets and fourteen child tickets. Ten times eight is eighty dollars. Fourteen times five is seventy dollars. The two amounts add to one hundred and fifty, and the two counts add to twenty-four.",
-        "After the count, two adults return their tickets and receive full refunds. Three children then buy new tickets. The clerk says the till must have increased because the drawer now represents one extra sale. Is that right? Track the tickets and the money separately.",
-        "The adult count drops from ten to eight. The child count rises from fourteen to seventeen. That makes twenty-five tickets. Refund sixteen dollars and collect fifteen dollars. The till falls by one dollar, to one hundred and forty-nine. A higher ticket count can go with a lower money total."
-      ],
-      "bridge": "In the film’s ticket office, there are 24 tickets in all. If x are adult tickets, explain how the child-ticket count is found from 24 and x. Write a money total and check the units of each term.",
-      "sha256": "5c1a8277eb3cf2b0159e0207aec5a8d869c7e95ad6cb7cea42b063c79a5a08bb",
-      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s038-ticket-drawer-31d8c0d6971f/",
-      "recordingRun": 45490634394,
-      "releaseRun": 46852380711
-    },
-    "S039": {
-      "title": "The sorter’s speed tape",
-      "seconds": 150.366667,
-      "chapters": [
-        {
-          "title": "Read a speed tape",
-          "start": 0
-        },
-        {
-          "title": "Two speeds for equal times",
-          "start": 18.81
-        },
-        {
-          "title": "Flatten the two strips",
-          "start": 36.73
-        },
-        {
-          "title": "The damaged printout",
-          "start": 56.24
-        },
-        {
-          "title": "Start with the slow strip",
-          "start": 71.92
-        },
-        {
-          "title": "Restore the missing width",
-          "start": 88.72
-        },
-        {
-          "title": "A scanner pauses the belt",
-          "start": 107.44
-        },
-        {
-          "title": "Choose the clock in the question",
-          "start": 126.16
-        }
-      ],
-      "transcript": [
-        "A parcel rides on a sorting belt. Every second a printer marks the speed on a tape. A strip ten seconds wide at a speed of thirty centimetres per second represents three hundred centimetres of travel. Its width is time and its height is speed.",
-        "The belt runs for ten seconds at thirty centimetres per second. It runs for ten more seconds at ten centimetres per second. The parcel travels three hundred centimetres and then one hundred centimetres. How far would a steady belt have to carry it over the same twenty seconds?",
-        "The two rectangles cover four hundred centimetres altogether. Slide part of the taller rectangle into the shorter one. The equal-height rectangle still covers four hundred, and its width is still twenty seconds. Its height is twenty centimetres per second. Equal times made this average land halfway between the speeds.",
-        "A second parcel stays on the moving belt for fifty seconds. The machine records an average speed of eighteen centimetres per second. The belt ran at thirty or ten throughout, but the printer lost the changeover mark. How much time was spent at the faster speed?",
-        "The recorded average means the parcel travelled eighteen times fifty, or nine hundred centimetres. If all fifty seconds had been slow, it would have travelled only five hundred centimetres. The actual tape must add four hundred centimetres above that slow rectangle.",
-        "Every second switched from slow to fast adds twenty centimetres. To add four hundred, the belt must run fast for twenty seconds. The remaining thirty seconds are slow. Check the tape: six hundred centimetres from the fast run and three hundred from the slow run give nine hundred.",
-        "One final detail changes what the average measures. Once those two runs are complete, the parcel stands under a scanner for ten extra seconds. The belt printer reports only moving time. A customer times the whole parcel trip. Will the customer also calculate eighteen centimetres per second?",
-        "The scan adds ten seconds and zero distance. The customer records sixty seconds and the same nine hundred centimetres. Nine hundred divided by sixty gives fifteen centimetres per second. On the speed tape, the scan is a strip with width ten and height zero. It adds time without adding area."
-      ],
-      "bridge": "On the sorter’s speed tape, the fast and slow strips have different widths. What do the width, height and area of each rectangle measure?",
-      "sha256": "acc713461fe5684a29ff3e9a80ab5b438ac39f35601ec635f07d7a3f79263ff2",
-      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s039-sorter-tape-31d8c0d6971f/",
-      "recordingRun": 45490634455,
-      "releaseRun": 45490634455
-    },
-    "S040": {
-      "id": "S040",
-      "title": "The signal-lamp meter",
-      "seconds": 135.966667,
-      "chapters": [
-        {
-          "title": "Same colour, same current",
-          "start": 0
-        },
-        {
-          "title": "Two signal racks",
-          "start": 18.17
-        },
-        {
-          "title": "Plug the racks together",
-          "start": 33.53
-        },
-        {
-          "title": "What one pair draws",
-          "start": 48.89
-        },
-        {
-          "title": "Check both meter readings",
-          "start": 65.21
-        },
-        {
-          "title": "An unlabelled row",
-          "start": 81.05
-        },
-        {
-          "title": "Restore the colours",
-          "start": 96.09
-        },
-        {
-          "title": "Spot the faulty meter",
-          "start": 113.37
-        }
-      ],
-      "transcript": [
-        "A model railway has amber lamps and blue lamps. Each lamp of a colour draws the same electric current. The meter displays the sum for all the lamps that are on. Can several meter readings tell us what a single lamp draws?",
-        "The first rack has two amber lamps and one blue lamp. It draws seventeen milliamps. The second has one amber lamp and two blue lamps. It draws nineteen milliamps. Look at both racks before working out what one lamp draws.",
-        "Keep every lamp switched on. Together the racks draw thirty-six milliamps. Slide one blue lamp alongside each amber lamp. How many identical pairs can you build? Each pair has one amber lamp and one blue lamp.",
-        "Three identical pairs draw thirty-six milliamps, so one pair draws twelve. Return to the first rack. Take away one amber and one blue lamp together. Subtract their twelve milliamps from seventeen. The remaining amber lamp draws five milliamps.",
-        "One amber and one blue together draw twelve. With five from amber, blue must draw seven. Two amber lamps and one blue draw five plus five plus seven, or seventeen. One amber and two blue draw five plus seven plus seven, or nineteen.",
-        "A third rack has ten lamps. Their covers hide the colours, but the meter reads sixty-two milliamps. If all ten lamps were amber, what would the meter read? What change in current would one blue lamp make in place of one amber lamp?",
-        "Ten amber lamps draw fifty milliamps. Each swap from amber to blue adds two milliamps. The meter is twelve above fifty, so six swaps are needed. That makes six blue lamps and four amber lamps. Six sevens plus four fives equals sixty-two.",
-        "The same ten sockets are all lit, but another meter reports sixty-three milliamps. Could that be a different arrangement of these lamps? Start at fifty, then add two for every blue lamp. Every possible reading is even. Sixty-three means the meter or one of our assumptions needs checking."
-      ],
-      "bridge": "When the two racks are switched on together, group the six lamps into identical pairs. Which two meter readings can you subtract to learn what one amber lamp draws?",
-      "sha256": "15ec892ae66894d871638e93bbbac5b4c7939733742084a1243c3b837a54f9d2",
-      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s040-signal-meter-61d6658043c8/",
-      "recordingRun": 45492571146,
-      "releaseRun": 45492571146
-    },
-    "S041": {
-      "id": "S041",
-      "title": "The track-piece workshop",
-      "seconds": 150.866667,
-      "chapters": [
-        {
-          "title": "Measure the path",
-          "start": 0
-        },
-        {
-          "title": "Clip two sample trains",
-          "start": 18.01
-        },
-        {
-          "title": "Copy every piece and its length",
-          "start": 35.13
-        },
-        {
-          "title": "Lift out matching pieces",
-          "start": 51.45
-        },
-        {
-          "title": "Restore the straight",
-          "start": 68.41
-        },
-        {
-          "title": "The mystery bridge",
-          "start": 88.09
-        },
-        {
-          "title": "Compare before finding the bridge",
-          "start": 107.13
-        },
-        {
-          "title": "Find the bridge and check",
-          "start": 126.33
-        }
-      ],
-      "transcript": [
-        "A model train follows the middle of its track. Green straight pieces all have the same path length. Blue bends also match each other. Measure along each curve. A bend’s path is longer than the direct line between its ends.",
-        "One sample has two green straights and one blue bend. The path measures twenty-two centimetres. The other sample has one green straight and two blue bends. Its path measures twenty centimetres. Which colour could we make match by copying one whole sample?",
-        "Make two copies of the second sample and put them end to end. There are now two straights and four bends. The path measures forty centimetres. Doubling a train doubles all its pieces and its length. Count the four blue bends as well as the two green straights.",
-        "Align the two straights on each side. Remove them from both. Also remove one blue bend from each side. The longer side has three extra bends. Its length is forty minus twenty-two, or eighteen centimetres more. What is the length of one bend?",
-        "Three equal bends make eighteen centimetres, so one bend is six. The original second sample measures twenty centimetres. Take off its two bends, twelve centimetres in all. The straight measures eight. Two straights and one bend now measure twenty-two, just as the first ruler showed.",
-        "A gold bridge piece appears once in each of two longer paths. The first uses three straights, two bends and the bridge. Its full length is forty-nine centimetres. The second uses two straights, four bends and the same bridge. Could both rulers be correct if the second reads fifty-three?",
-        "Both paths include the same bridge, so leave it aside. Changing the first path into the second takes away one straight and adds two bends. One straight is eight centimetres. Two bends are twelve. The second path should be four centimetres longer, agreeing with fifty-three minus forty-nine.",
-        "The first path’s three straights and two bends measure twenty-four plus twelve, or thirty-six centimetres. Its bridge must supply the other thirteen. The second path then measures sixteen plus twenty-four plus thirteen, which is fifty-three. Matching pieces can cancel while their individual lengths are still unknown."
-      ],
-      "bridge": "The workshop doubles the complete second sample. Before removing any matching pieces, list all its straights, bends and centimetres. Where did each doubled quantity come from?",
-      "sha256": "473fe781cc65b0d0cf6018bcf1131bbee25de325ac09106545ff8b919eec50c5",
-      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s041-track-workshop-61d6658043c8/",
-      "recordingRun": 45492571200,
-      "releaseRun": 45492571200
-    },
-    "S046": {
-      "id": "S046",
-      "title": "The lantern-league score wall",
-      "seconds": 142.2,
-      "chapters": [
-        {
-          "title": "Read totals and leads",
-          "start": 0
-        },
-        {
-          "title": "Lift off the extra points",
-          "start": 18.8
-        },
-        {
-          "title": "Share, then restore",
-          "start": 33.52
-        },
-        {
-          "title": "Build every lead from one base",
-          "start": 49.04
-        },
-        {
-          "title": "Remove all caps together",
-          "start": 66.64
-        },
-        {
-          "title": "A transfer changes two columns",
-          "start": 83.6
-        },
-        {
-          "title": "Penalty first, transfer second",
-          "start": 102.48
-        },
-        {
-          "title": "Track the total and the gap",
-          "start": 119.76
-        }
-      ],
-      "transcript": [
-        "At the lantern league, each lit tile is one point. The wall shows two facts at once: all the points form a shared total, while the difference between two columns is the lead. We will separate those facts instead of guessing scores.",
-        "Amber and Blue share fifty-eight points. Amber leads by ten. Lift the ten-point cap from Amber's column. The two remaining columns are equal and contain forty-eight points altogether. What must each equal column contain?",
-        "Half of forty-eight is twenty-four, so Blue has twenty-four. Restore the ten-point cap to Amber, giving thirty-four. The check uses both clues: twenty-four plus thirty-four is fifty-eight, and thirty-four minus twenty-four is ten.",
-        "Now Copper, Silver and Gold share ninety-two points. Silver has seven more than Copper. Gold has nine more than Silver, so Gold is sixteen above Copper. Draw every column from Copper's starting height. Which extra caps must be removed before the base can be shared?",
-        "The Silver cap is seven and the Gold cap is sixteen. Remove all twenty-three extra points from the total. Sixty-nine remain in three equal columns, so Copper has twenty-three. Silver has thirty and Gold has thirty-nine. Their total is ninety-two.",
-        "Suppose Gold passes four points to Silver. The shared total stays ninety-two, but Gold falls from thirty-nine to thirty-five while Silver rises from thirty to thirty-four. Their lead shrinks from nine to one. A four-point transfer changes the gap by eight because both columns move.",
-        "North and South share one hundred twenty-four points, and North leads by eighteen. Their scores are seventy-one and fifty-three. North loses five points to a penalty, leaving a lead of thirteen. How many points must North pass to South so South leads by seven?",
-        "The lead must move from plus thirteen to minus seven, a change of twenty. Each transferred point changes the lead by two, so ten points move. North finishes on fifty-six and South on sixty-three. Remove extras before sharing, and track totals separately from signed gaps."
-      ],
-      "bridge": "On the lantern wall, build every score from the lowest column. Which extra cap belongs to Silver, and why does Gold's cap include both leads?",
-      "sha256": "85df1f36fa9f5ba519b144e64e791f6a6b2e1bf2df4ca1f63c545b889d40b633",
-      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s046-lantern-score-wall-2e4b8d60642f/",
-      "recordingRun": 46982872353,
-      "releaseRun": 46982872353
-    },
-    "S047": {
-      "id": "S047",
-      "title": "The moving mural press",
-      "seconds": 135.666667,
-      "chapters": [
-        {
-          "title": "Terms sit on marks; increases sit between",
-          "start": 0
-        },
-        {
-          "title": "Count seven gaps to the eighth mark",
-          "start": 18.65
-        },
-        {
-          "title": "Start once, then add the gaps",
-          "start": 32.09
-        },
-        {
-          "title": "Fold twelve strips into outside pairs",
-          "start": 46.49
-        },
-        {
-          "title": "Every pair carries the same tile total",
-          "start": 62.01
-        },
-        {
-          "title": "An odd list leaves one middle strip",
-          "start": 79.61
-        },
-        {
-          "title": "Recover a missing strip from the full run",
-          "start": 98.65
-        },
-        {
-          "title": "Use its value to locate its row",
-          "start": 114.65
-        }
-      ],
-      "transcript": [
-        "At the mural press, numbered strips travel past fixed marks. Eight terms occupy eight marks, but only seven gaps lie between them. A constant increase belongs between neighbouring terms, so term numbers and increases are different counts.",
-        "The first mural mark is four metres from the entrance. Every later mark is three metres apart. To reach mark eight from mark one, cross seven equal gaps. What position should the eighth mark show?",
-        "Seven gaps of three metres add twenty-one metres after the four-metre start. The eighth mark is therefore at twenty-five metres. The reliable rule is first term plus eight minus one increases, not eight increases.",
-        "Now the press makes twelve printed strips. The first uses fourteen tiles and each new strip uses three more, so the twelfth uses forty-seven. Fold the run so the first meets the last, the second meets the second-last, and so on.",
-        "Each outside pair contains sixty-one tiles: fourteen plus forty-seven, then seventeen plus forty-four. The pattern continues inward. Twelve rows make six pairs, so the complete mural uses six times sixty-one, or three hundred sixty-six tiles.",
-        "An odd run leaves one middle strip. Nine rows rising by two use two hundred twenty-five tiles altogether. Their average and middle are twenty-five. Moving four steps down gives seventeen; moving four steps up gives thirty-three. The outside pair still balances around the middle.",
-        "A ten-row run begins with six tiles and adds four each time, ending at forty-two. Pairing its ends gives a complete total of two hundred forty. The visible strips total two hundred six. How many tiles were on the missing strip?",
-        "The missing strip has thirty-four tiles. From six to thirty-four is twenty-eight, which is seven increases of four. Seven gaps after row one means row eight is missing. Count terms, count one fewer gaps, and pair equal distances from the ends."
-      ],
-      "bridge": "At the mural press, match the shortest strip with the longest. Why does every outside pair keep the same total as the next pair moving inward?",
-      "sha256": "2f78d24f7cca78612c5eb35e694cb66bb1f9069b7ee2e82e0426199ffd86491d",
-      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s047-moving-mural-press-663a7ce08372/",
-      "recordingRun": 47005244233,
-      "releaseRun": 47005244233
     }
   }
 }

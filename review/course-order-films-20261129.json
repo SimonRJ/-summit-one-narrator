@@ -1,5 +1,5 @@
 {
-  "reviewedOn": "2026-12-03T01:06:00.496Z",
+  "reviewedOn": "2026-12-03T04:55:00.000Z",
   "basis": "Only immutable releases whose narration, captions, encoded motion, mathematics and learner routes passed are assigned here.",
   "profiles": [
     "iphone-portrait",
@@ -215,6 +215,61 @@
       ],
       "maths": "Asha builds a 20 m lead in five seconds; Ben closes it at 7 − 4 = 3 m/s, so he runs for 20/3 s and the first clock reads 35/3 s. On the 300 m opposite-direction track, 290 m remains when Ben starts; at 5 m/s the first meeting is at 63 s from Asha’s start and the second at 123 s. S037 routed answers are 8, 20, 80 and 70; S311 technique-route answers are 4, 36, 8 and 13."
     },
+    "S038": {
+      "title": "The ticket drawer",
+      "release": "s038-ticket-drawer-31d8c0d6971f",
+      "recordingRun": 45490634394,
+      "renderRun": 45490634394,
+      "releaseRun": 46852380711,
+      "sha256": "5c1a8277eb3cf2b0159e0207aec5a8d869c7e95ad6cb7cea42b063c79a5a08bb",
+      "lessonSlots": [
+        38,
+        202,
+        261,
+        293
+      ],
+      "maths": "Starting with 24 child tickets gives $120. The $30 difference to $150 is ten $3 upgrades, so there are 10 adult and 14 child tickets. Two adult refunds and three child sales give 8 adults, 17 children, 25 tickets and $149. S038 answers are 150, 9, 15 and 13; S202 answers are 25, 11, 7 and 10; S261 answers are 32, 6, 5 and 1; S293 answers are 8, 20, 30 and 42."
+    },
+    "S039": {
+      "title": "The sorter’s speed tape",
+      "release": "s039-sorter-tape-31d8c0d6971f",
+      "recordingRun": 45490634455,
+      "renderRun": 45490634455,
+      "releaseRun": 45490634455,
+      "sha256": "acc713461fe5684a29ff3e9a80ab5b438ac39f35601ec635f07d7a3f79263ff2",
+      "lessonSlots": [
+        39,
+        179,
+        368
+      ],
+      "maths": "Equal ten-second intervals at 30 and 10 cm/s cover 400 cm in 20 s, giving 20 cm/s. For a 50-second tape averaging 18 cm/s, the 900 cm target is 400 cm above the 500 cm all-slow baseline; each fast second adds 20 cm, so 20 seconds are fast and 30 are slow. A ten-second scan gives 900/60 = 15 cm/s. S039 answers are 24, 27, 54 and 24; S179 answers are 24, 4, 14 and 48/5; S368 answers are 4, 6, 40 and 20/3."
+    },
+    "S040": {
+      "title": "The signal-lamp meter",
+      "release": "s040-signal-meter-61d6658043c8",
+      "recordingRun": 45492571146,
+      "renderRun": 45492571146,
+      "releaseRun": 45492571146,
+      "sha256": "15ec892ae66894d871638e93bbbac5b4c7939733742084a1243c3b837a54f9d2",
+      "lessonSlots": [
+        40,
+        243
+      ],
+      "maths": "The two rack totals satisfy 2a + b = 17 and a + 2b = 19. Adding gives a + b = 12, then amber is 5 mA and blue is 7 mA. A ten-lamp rack draws 50 + 2x mA with x blue lamps, so 62 mA requires six blue and four amber; every possible total is even, making 63 mA impossible. S040 answers are 15, 9, 14 and 10; S243 answers are 5, 13, 7 and 34."
+    },
+    "S041": {
+      "title": "The track-piece workshop",
+      "release": "s041-track-workshop-61d6658043c8",
+      "recordingRun": 45492571200,
+      "renderRun": 45492571200,
+      "releaseRun": 45492571200,
+      "sha256": "473fe781cc65b0d0cf6018bcf1131bbee25de325ac09106545ff8b919eec50c5",
+      "lessonSlots": [
+        41,
+        284
+      ],
+      "maths": "The sample equations are 2s + b = 22 and s + 2b = 20. Doubling the second and subtracting the first gives 3b = 18, so the bend is 6 cm and the straight is 8 cm. The shared bridge is 49 - (3×8 + 2×6) = 13 cm, and 2×8 + 4×6 + 13 = 53 cm checks the second path. S041 answers are 28, 180, 9 and 8; S284 answers are 3, 2, 4 and 8."
+    },
     "S043": {
       "title": "The edging tape order",
       "release": "s043-edging-tape-20261125-2115dd7d2904",
@@ -247,6 +302,45 @@
         323
       ],
       "maths": "The three interval rates are 12/2 = 6, 24/6 = 4 and 15/3 = 5 visitors per minute. The price rules 7v and 14 + 3v cross at 3.5 visits and $24.50, so no whole visit count is an exact tie."
+    },
+    "S046": {
+      "title": "The lantern-league score wall",
+      "release": "s046-lantern-score-wall-2e4b8d60642f",
+      "recordingRun": 46982872353,
+      "renderRun": 46982872353,
+      "releaseRun": 46982872353,
+      "sha256": "85df1f36fa9f5ba519b144e64e791f6a6b2e1bf2df4ca1f63c545b889d40b633",
+      "lessonSlots": [
+        46,
+        275
+      ],
+      "maths": "With total 58 and lead 10, the scores are 24 and 34. For Copper c, Silver c + 7 and Gold c + 16, 3c + 23 = 92 gives 23, 30 and 39. After a five-point penalty, the North-South gap is 13; a transfer of x changes it by 2x, so moving from +13 to −7 requires x = 10. S046 answers are 37, 32, 36 and 3; S275 answers are 3, 2, 4 and 7."
+    },
+    "S047": {
+      "title": "The moving mural press",
+      "release": "s047-moving-mural-press-663a7ce08372",
+      "recordingRun": 47005244233,
+      "renderRun": 47005244233,
+      "releaseRun": 47005244233,
+      "sha256": "2f78d24f7cca78612c5eb35e694cb66bb1f9069b7ee2e82e0426199ffd86491d",
+      "lessonSlots": [
+        47,
+        257
+      ],
+      "maths": "The eighth mark is 4 + 7×3 = 25. Twelve strips from 14 to 47 have six outside pairs of 61, for 366. Nine rows from 17 to 33 total 225 with middle 25. Ten rows from 6 to 42 total 240; removing the visible 206 recovers 34, which lies seven gaps after 6 at row 8. S047 answers are 52, 10, 29 and 35; S257 answers are 78, 200, 255 and 6."
+    },
+    "S050": {
+      "title": "The robot battery test bench",
+      "release": "s050-robot-battery-bench-a8363fa176f2",
+      "recordingRun": 47028994679,
+      "renderRun": 47028994679,
+      "releaseRun": 47028994679,
+      "sha256": "b9b3be2b393000f8fc126bc18729cccd56bf134a6a1ba7f3dd2b30cf5bce6bc1",
+      "lessonSlots": [
+        50,
+        362
+      ],
+      "maths": "The common dock cancels to give one cell as 9 kg and the dock as 28 kg. Scaling the first module test by 2 gives storage 8 and solar 6. Scaling the copper/silver tests by 5 and 2 gives copper 12 and silver 9; three copper and four silver each total 36. S050 answers are 95, 7, 8 and 177; S362 answers are 5, 3, 6 and 70."
     },
     "S055": {
       "title": "Two choices for the middle digit",
@@ -643,87 +737,6 @@
         194
       ],
       "maths": "One trio contains 3 pairs. Six singers form C(6,2)=15 distinct pairs; requiring each pair twice gives 30 pair appearances. Each trio contributes 3 appearances, so 10 soundchecks are required. The supplied ten-card roster gives every pair exactly twice. Routed answers: 10, 2, 27 and 7."
-    },
-    "S038": {
-      "title": "The ticket drawer",
-      "release": "s038-ticket-drawer-31d8c0d6971f",
-      "recordingRun": 45490634394,
-      "renderRun": 45490634394,
-      "releaseRun": 46852380711,
-      "sha256": "5c1a8277eb3cf2b0159e0207aec5a8d869c7e95ad6cb7cea42b063c79a5a08bb",
-      "lessonSlots": [
-        38,
-        202,
-        261,
-        293
-      ],
-      "maths": "Starting with 24 child tickets gives $120. The $30 difference to $150 is ten $3 upgrades, so there are 10 adult and 14 child tickets. Two adult refunds and three child sales give 8 adults, 17 children, 25 tickets and $149. S038 answers are 150, 9, 15 and 13; S202 answers are 25, 11, 7 and 10; S261 answers are 32, 6, 5 and 1; S293 answers are 8, 20, 30 and 42."
-    },
-    "S039": {
-      "title": "The sorter’s speed tape",
-      "release": "s039-sorter-tape-31d8c0d6971f",
-      "recordingRun": 45490634455,
-      "renderRun": 45490634455,
-      "releaseRun": 45490634455,
-      "sha256": "acc713461fe5684a29ff3e9a80ab5b438ac39f35601ec635f07d7a3f79263ff2",
-      "lessonSlots": [
-        39,
-        179,
-        368
-      ],
-      "maths": "Equal ten-second intervals at 30 and 10 cm/s cover 400 cm in 20 s, giving 20 cm/s. For a 50-second tape averaging 18 cm/s, the 900 cm target is 400 cm above the 500 cm all-slow baseline; each fast second adds 20 cm, so 20 seconds are fast and 30 are slow. A ten-second scan gives 900/60 = 15 cm/s. S039 answers are 24, 27, 54 and 24; S179 answers are 24, 4, 14 and 48/5; S368 answers are 4, 6, 40 and 20/3."
-    },
-    "S040": {
-      "title": "The signal-lamp meter",
-      "release": "s040-signal-meter-61d6658043c8",
-      "recordingRun": 45492571146,
-      "renderRun": 45492571146,
-      "releaseRun": 45492571146,
-      "sha256": "15ec892ae66894d871638e93bbbac5b4c7939733742084a1243c3b837a54f9d2",
-      "lessonSlots": [
-        40,
-        243
-      ],
-      "maths": "The two rack totals satisfy 2a + b = 17 and a + 2b = 19. Adding gives a + b = 12, then amber is 5 mA and blue is 7 mA. A ten-lamp rack draws 50 + 2x mA with x blue lamps, so 62 mA requires six blue and four amber; every possible total is even, making 63 mA impossible. S040 answers are 15, 9, 14 and 10; S243 answers are 5, 13, 7 and 34."
-    },
-    "S041": {
-      "title": "The track-piece workshop",
-      "release": "s041-track-workshop-61d6658043c8",
-      "recordingRun": 45492571200,
-      "renderRun": 45492571200,
-      "releaseRun": 45492571200,
-      "sha256": "473fe781cc65b0d0cf6018bcf1131bbee25de325ac09106545ff8b919eec50c5",
-      "lessonSlots": [
-        41,
-        284
-      ],
-      "maths": "The sample equations are 2s + b = 22 and s + 2b = 20. Doubling the second and subtracting the first gives 3b = 18, so the bend is 6 cm and the straight is 8 cm. The shared bridge is 49 - (3×8 + 2×6) = 13 cm, and 2×8 + 4×6 + 13 = 53 cm checks the second path. S041 answers are 28, 180, 9 and 8; S284 answers are 3, 2, 4 and 8."
-    },
-    "S046": {
-      "title": "The lantern-league score wall",
-      "release": "s046-lantern-score-wall-2e4b8d60642f",
-      "recordingRun": 46982872353,
-      "renderRun": 46982872353,
-      "releaseRun": 46982872353,
-      "sha256": "85df1f36fa9f5ba519b144e64e791f6a6b2e1bf2df4ca1f63c545b889d40b633",
-      "lessonSlots": [
-        46,
-        275
-      ],
-      "maths": "With total 58 and lead 10, the scores are 24 and 34. For Copper c, Silver c + 7 and Gold c + 16, 3c + 23 = 92 gives 23, 30 and 39. After a five-point penalty, the North-South gap is 13; a transfer of x changes it by 2x, so moving from +13 to −7 requires x = 10. S046 answers are 37, 32, 36 and 3; S275 answers are 3, 2, 4 and 7."
-    },
-    "S047": {
-      "title": "The moving mural press",
-      "release": "s047-moving-mural-press-663a7ce08372",
-      "recordingRun": 47005244233,
-      "renderRun": 47005244233,
-      "releaseRun": 47005244233,
-      "sha256": "2f78d24f7cca78612c5eb35e694cb66bb1f9069b7ee2e82e0426199ffd86491d",
-      "lessonSlots": [
-        47,
-        257
-      ],
-      "maths": "The eighth mark is 4 + 7×3 = 25. Twelve strips from 14 to 47 have six outside pairs of 61, for 366. Nine rows from 17 to 33 total 225 with middle 25. Ten rows from 6 to 42 total 240; removing the visible 206 recovers 34, which lies seven gaps after 6 at row 8. S047 answers are 52, 10, 29 and 35; S257 answers are 78, 200, 255 and 6."
     }
   }
 }
