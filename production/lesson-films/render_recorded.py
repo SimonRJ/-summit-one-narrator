@@ -35,6 +35,7 @@ LESSONS = {
     "S041": "track_workshop",
     "S046": "lantern_score_wall",
     "S047": "mural_press",
+    "S050": "battery_bench",
     "S137": "digit_detectives",
     "S138": "flow_bench",
     "S141": "creek_readings",
