@@ -3578,6 +3578,60 @@
       "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s046-lantern-score-wall-2e4b8d60642f/",
       "recordingRun": 46982872353,
       "releaseRun": 46982872353
+    },
+    "S047": {
+      "id": "S047",
+      "title": "The moving mural press",
+      "seconds": 135.666667,
+      "chapters": [
+        {
+          "title": "Terms sit on marks; increases sit between",
+          "start": 0
+        },
+        {
+          "title": "Count seven gaps to the eighth mark",
+          "start": 18.65
+        },
+        {
+          "title": "Start once, then add the gaps",
+          "start": 32.09
+        },
+        {
+          "title": "Fold twelve strips into outside pairs",
+          "start": 46.49
+        },
+        {
+          "title": "Every pair carries the same tile total",
+          "start": 62.01
+        },
+        {
+          "title": "An odd list leaves one middle strip",
+          "start": 79.61
+        },
+        {
+          "title": "Recover a missing strip from the full run",
+          "start": 98.65
+        },
+        {
+          "title": "Use its value to locate its row",
+          "start": 114.65
+        }
+      ],
+      "transcript": [
+        "At the mural press, numbered strips travel past fixed marks. Eight terms occupy eight marks, but only seven gaps lie between them. A constant increase belongs between neighbouring terms, so term numbers and increases are different counts.",
+        "The first mural mark is four metres from the entrance. Every later mark is three metres apart. To reach mark eight from mark one, cross seven equal gaps. What position should the eighth mark show?",
+        "Seven gaps of three metres add twenty-one metres after the four-metre start. The eighth mark is therefore at twenty-five metres. The reliable rule is first term plus eight minus one increases, not eight increases.",
+        "Now the press makes twelve printed strips. The first uses fourteen tiles and each new strip uses three more, so the twelfth uses forty-seven. Fold the run so the first meets the last, the second meets the second-last, and so on.",
+        "Each outside pair contains sixty-one tiles: fourteen plus forty-seven, then seventeen plus forty-four. The pattern continues inward. Twelve rows make six pairs, so the complete mural uses six times sixty-one, or three hundred sixty-six tiles.",
+        "An odd run leaves one middle strip. Nine rows rising by two use two hundred twenty-five tiles altogether. Their average and middle are twenty-five. Moving four steps down gives seventeen; moving four steps up gives thirty-three. The outside pair still balances around the middle.",
+        "A ten-row run begins with six tiles and adds four each time, ending at forty-two. Pairing its ends gives a complete total of two hundred forty. The visible strips total two hundred six. How many tiles were on the missing strip?",
+        "The missing strip has thirty-four tiles. From six to thirty-four is twenty-eight, which is seven increases of four. Seven gaps after row one means row eight is missing. Count terms, count one fewer gaps, and pair equal distances from the ends."
+      ],
+      "bridge": "At the mural press, match the shortest strip with the longest. Why does every outside pair keep the same total as the next pair moving inward?",
+      "sha256": "2f78d24f7cca78612c5eb35e694cb66bb1f9069b7ee2e82e0426199ffd86491d",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s047-moving-mural-press-663a7ce08372/",
+      "recordingRun": 47005244233,
+      "releaseRun": 47005244233
     }
   }
 }

@@ -162,7 +162,7 @@ The continuation contains 912 new questions with hints and protected worked solu
 | S253 | Count a shared boundary | [S065](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S065-Intro-Illustrated.mp4) · Technique film | Tiled ring | 4 |
 | S254 | Recover an unseen stack | [S006](https://simonrj.github.io/-summit-one-narrator/media/S006-Intro.mp4) · Technique film | The missing delivery column | 6 |
 | S255 | Choose the tightest position first | [S004](https://simonrj.github.io/-summit-one-narrator/media/S004-Intro.mp4) · Technique film | Divisible suffixes | 6 |
-| S257 | Pair terms equally far from the ends | [S047](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S047-Intro-Illustrated.mp4) · Technique film | One row missing | 6 |
+| S257 | Pair terms equally far from the ends | [S047](https://github.com/SimonRJ/-summit-one-narrator/releases/download/s047-moving-mural-press-663a7ce08372/S047.mp4) · Technique film | One row missing | 6 |
 | S258 | Mark a bound on each position | [S135](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S135-Intro.mp4) · Technique film | Three linked bookings | 5 |
 | S260 | Intersect two quick divisibility tests | [S015](https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-introductions/S015-Intro-Illustrated.mp4) · Technique film | A delivery window | 5 |
 | S261 | Compare two rules on the same input | [S038](https://github.com/SimonRJ/-summit-one-narrator/releases/download/s038-ticket-drawer-31d8c0d6971f/S038.mp4) · Technique film | Same cost, different counts | 5 |
