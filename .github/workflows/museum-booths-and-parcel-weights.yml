@@ -1,0 +1,34 @@
+name: Record and review museum booths and parcel weights
+on:
+  push:
+    branches: [codex/original-lesson-films-dec08]
+    paths:
+      - .github/workflows/museum-booths-and-parcel-weights.yml
+      - production/scripts/S153.json
+      - production/scripts/S158.json
+      - production/lesson-films/museum_booths.py
+      - production/lesson-films/parcel_weights.py
+  workflow_dispatch:
+jobs:
+  study:
+    permissions:
+      contents: write
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lesson: S153
+            slug: s153-museum-booths
+            title: Which museum booths stay open?
+            notes: Use two crew maps and intersecting camera tracks to reason about overlap.
+          - lesson: S158
+            slug: s158-parcel-weights
+            title: The parcel counterweight puzzle
+            notes: Use exchanges and bounded remainders to prove uniqueness or exhibit a second packing.
+    uses: ./.github/workflows/produce-original-study.yml
+    with:
+      lesson: ${{ matrix.lesson }}
+      release_slug: ${{ matrix.slug }}
+      release_title: ${{ matrix.title }}
+      release_notes: ${{ matrix.notes }}
