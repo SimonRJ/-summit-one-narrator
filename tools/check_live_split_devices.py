@@ -49,7 +49,7 @@ def browser_test():
             profiles = [("PC Chrome",pw.chromium,{"viewport":{"width":1440,"height":900}})]
         else:
             profiles = [(model + " " + direction,pw.webkit,dict(pw.devices[model],viewport=viewport))
-                        for model,w,h in [("iPhone 13",390,664),("iPad (gen 9)",810,1080)]
+                        for model,w,h in [("iPhone 13",390,664),(next(name for name in pw.devices if name.startswith("iPad") and "landscape" not in name.lower()),810,1080)]
                         for direction,viewport in [("portrait",{"width":w,"height":h}),("landscape",{"width":h,"height":w})]]
         for profile,engine,options in profiles:
             browser = engine.launch(channel="chrome") if sys.platform=="win32" else engine.launch()
@@ -74,6 +74,32 @@ def browser_test():
                     page.locator("#cancelStart").click()
                 page.reload()
                 expect(page.locator(".test-card")).to_have_count(30)
+                if profile == profiles[-1][0]:
+                    page.locator('.startExam[data-id="summit-amc-depth-original-30"]').click()
+                    page.locator("#confirmStart").click()
+                    def open_question(index):
+                        target = page.locator('[data-q="'+str(index)+'"]')
+                        target.wait_for(state="attached")
+                        if not target.is_visible():
+                            page.locator("#menuToggle").click()
+                        target.click()
+                    open_question(0)
+                    page.locator('[data-choice="B"]').click()
+                    expect(page.locator('[data-choice="B"]')).to_have_attribute("aria-pressed","true")
+                    open_question(5)
+                    page.locator("#integerInput").fill("123")
+                    page.locator("#saveInteger").click()
+                    expect(page.locator("#saveState")).to_have_text("Saved")
+                    page.reload()
+                    if not page.locator('[data-q="0"]').count():
+                        resume = page.get_by_role("button",name="Resume timed attempt")
+                        if resume.count():
+                            resume.click()
+                    open_question(0)
+                    expect(page.locator('[data-choice="B"]')).to_have_attribute("aria-pressed","true")
+                    open_question(5)
+                    expect(page.locator("#integerInput")).to_have_value("123")
+                    print(profile + " restored both saved answer types after reload",flush=True)
                 print(profile + " passed live password login, both complete catalogues, Set 30 preview, layout and session reload",flush=True)
             finally:
                 browser.close()
