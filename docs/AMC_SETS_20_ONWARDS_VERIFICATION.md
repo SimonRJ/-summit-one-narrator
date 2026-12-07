@@ -2,6 +2,7 @@
 
 | Set | Part A | Part B | Original prompts screened against | Production grading |
 |---|---|---|---:|---|
+| 22 | 20 questions, 70 marks, 20 minutes | 10 questions, 65 marks, 40 minutes | Installed exam questions and lesson prompts | Four synthetic sittings passed |
 | 21 | 20 questions, 70 marks, 20 minutes | 10 questions, 65 marks, 40 minutes | Installed exam questions and lesson prompts | Four synthetic sittings passed |
 | 20 | 20 questions, 70 marks, 20 minutes | 10 questions, 65 marks, 40 minutes | 4,875 exam and lesson records | Four test sittings passed |
 
@@ -11,3 +12,5 @@ Publication verified the stored questions, options, answer keys, marks, explanat
 
 
 Set 21 entered the live catalogue on 7 December 2026. The production grading check covered 52 practice papers, 860 questions and 104 synthetic sittings. Each paper passed a full-score run and a run omitting the last answer. The authentic catalogue, questions, linked problems and learner attempt fingerprints matched before and after installation.
+
+Set 22 also passed production grading. All 54 practice papers and 890 questions passed 108 synthetic sittings, including result locking and missed-answer feedback. The authentic archive and learner attempt fingerprints matched the pre-installation baseline.
