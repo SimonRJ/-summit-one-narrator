@@ -1,0 +1,63 @@
+{
+  "id": "S157",
+  "course_slot": 157,
+  "title": "The broken sleeper",
+  "scenes": [
+    {
+      "n": 1,
+      "heading": "A robot inspects the sleepers",
+      "title": "A robot inspects the sleepers",
+      "stage": "INTRO",
+      "narration": "A small inspection robot starts at mark zero on a straight railway model. Each command moves it forward either one mark or three marks. A route is the ordered list of commands. Jumping over a mark and landing on it are different events."
+    },
+    {
+      "n": 2,
+      "heading": "How can a route finish?",
+      "title": "How can a route finish?",
+      "stage": "BASIC",
+      "narration": "Look at mark three. A final short move must start from two. A final long move must start from zero. There is one route of each kind. Three short moves and one long move are different routes, although they finish together."
+    },
+    {
+      "n": 3,
+      "heading": "Put a count at zero",
+      "title": "Put a count at zero",
+      "stage": "EXAMPLE",
+      "narration": "Write one at the start. It counts the single empty list of commands that leaves the robot at zero. Marks one and two each get one route. For later marks, add the counts one mark back and three marks back. Those two groups have different last commands."
+    },
+    {
+      "n": 4,
+      "heading": "A sleeper is broken",
+      "title": "A sleeper is broken",
+      "stage": "MEDIUM",
+      "narration": "Mark four is damaged. The robot may jump over four, but may never land there. Replace its count with zero. Do not remove the mark or slide the labels together. The physical lengths of the two moves must stay one and three."
+    },
+    {
+      "n": 5,
+      "heading": "Follow the detour",
+      "title": "Follow the detour",
+      "stage": "CHALLENGE",
+      "narration": "To reach five, the robot can only jump from two. To reach six, add the one route from five and the two from three. That makes three. Seven gets three from six and none from four. Eight gets three from seven and one from five, giving four routes."
+    },
+    {
+      "n": 6,
+      "heading": "Count without the damage",
+      "title": "Count without the damage",
+      "stage": "HARD",
+      "narration": "Imagine repairing mark four. The two possible final commands now bring three routes to four. Continuing the additions gives four at five, six at six, nine at seven and thirteen at eight. Which of those thirteen routes did the broken sleeper rule out?"
+    },
+    {
+      "n": 7,
+      "heading": "Split at the forbidden landing",
+      "title": "Split at the forbidden landing",
+      "stage": "PROOF",
+      "narration": "A route that lands on four separates there into a beginning and an ending. There are three ways to travel four marks from zero. There are the same three ways to travel four more marks to eight. Pairing the choices gives nine forbidden routes. Thirteen minus nine leaves four."
+    },
+    {
+      "n": 8,
+      "heading": "Why the split works",
+      "title": "Why the split works",
+      "stage": "RECAP",
+      "narration": "Every move goes forward. A route can land on four only once, so cutting there gives exactly one pair of smaller routes. If a jump passes over four, there is no cut at four. Those jumping routes are precisely the ones the subtraction keeps."
+    }
+  ]
+}
