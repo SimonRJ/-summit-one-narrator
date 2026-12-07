@@ -1,0 +1,63 @@
+{
+  "id": "S180",
+  "course_slot": 180,
+  "title": "The ferry loading book",
+  "scenes": [
+    {
+      "n": 1,
+      "heading": "The ferry has six marked spaces",
+      "title": "The ferry has six marked spaces",
+      "stage": "INTRO",
+      "narration": "A tiny freight ferry has one straight lane. A crate takes one space, and a cart takes two consecutive spaces. Loads begin at the bow and leave no gaps. Identical crates are interchangeable, as are identical carts. How can the harbour clerk list the loads without recording one twice?"
+    },
+    {
+      "n": 2,
+      "heading": "Begin with four spaces",
+      "title": "Begin with four spaces",
+      "stage": "BASIC",
+      "narration": "Use a four-space practice lane. If every item is a crate, there is only one load. With one cart, it may occupy spaces one and two, two and three, or three and four. With two carts the entire lane is filled end to end. Five loads altogether."
+    },
+    {
+      "n": 3,
+      "heading": "Use a different page for each cart count",
+      "title": "Use a different page for each cart count",
+      "stage": "EXAMPLE",
+      "narration": "Return to six spaces. On the page for one cart, slide that cart from the bow towards the stern. There are five possible starts. A sixth start would leave half the cart in the water. Once the cart is parked, every empty space must contain a crate."
+    },
+    {
+      "n": 4,
+      "heading": "Two carts need a better list",
+      "title": "Two carts need a better list",
+      "stage": "MEDIUM",
+      "narration": "If two carts are aboard, they use four spaces. Two crates fill the last two spaces. Think of the load as four items in order, whatever their widths. Which two of the four item positions hold carts? Item positions are different from painted spaces."
+    },
+    {
+      "n": 5,
+      "heading": "Open the captain’s ledger",
+      "title": "Open the captain’s ledger",
+      "stage": "CHALLENGE",
+      "narration": "If the first cart is item one, the second cart may be item two, three or four. If the first cart is item two, the second may be three or four. If the first cart is item three, the second must be four. The counts are three, two and one."
+    },
+    {
+      "n": 6,
+      "heading": "Give each line a real load",
+      "title": "Give each line a real load",
+      "stage": "HARD",
+      "narration": "Expand each pair of item positions into a drawing. Draw a wide rectangle at a cart position and a narrow square at a crate position. All six drawings fill the lane exactly. Reading any drawing back from the bow recovers just one line of the ledger."
+    },
+    {
+      "n": 7,
+      "heading": "Close all four pages",
+      "title": "Close all four pages",
+      "stage": "PROOF",
+      "narration": "The six-space lane holds at most three carts. Zero carts gives one load, one cart gives five, two carts gives six, and three carts gives one. The four pages total thirteen. A load cannot belong to two pages because the cart count is visible."
+    },
+    {
+      "n": 8,
+      "heading": "Check with a new restriction",
+      "title": "Check with a new restriction",
+      "stage": "RECAP",
+      "narration": "A rough-water rule forbids two carts from touching. Reopen only the page for two carts. Of the six lines, keep item positions one and three, one and four, or two and four. Each pair has at least one crate between its carts. Exactly three loads pass."
+    }
+  ]
+}

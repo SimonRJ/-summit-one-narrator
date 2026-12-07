@@ -1,0 +1,34 @@
+name: Record and review ferry ledger and skylight
+on:
+  push:
+    branches: [codex/original-lesson-films-dec08]
+    paths:
+      - .github/workflows/ferry-ledger-and-skylight.yml
+      - production/scripts/S180.json
+      - production/scripts/S181.json
+      - production/lesson-films/ferry_loading.py
+      - production/lesson-films/triangular_skylight.py
+  workflow_dispatch:
+jobs:
+  study:
+    permissions:
+      contents: write
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lesson: S180
+            slug: s180-ferry-ledger
+            title: The ferry loading book
+            notes: Enumerate six-space ferry loads and audit the list by item position.
+          - lesson: S181
+            slug: s181-triangular-skylight
+            title: The triangular skylight
+            notes: Use complementary corner triangles to measure the effect of moving a skylight vertex.
+    uses: ./.github/workflows/produce-original-study.yml
+    with:
+      lesson: ${{ matrix.lesson }}
+      release_slug: ${{ matrix.slug }}
+      release_title: ${{ matrix.title }}
+      release_notes: ${{ matrix.notes }}
