@@ -1,0 +1,71 @@
+name: Illustrate six worked problems with the original soundtracks
+on:
+  push:
+    branches: [codex/six-lesson-models-dec08]
+    paths: [.github/workflows/six-worked-models.yml, production/lesson-films/motion_and_seats.py, production/lesson-films/six_challenge_models.py]
+  workflow_dispatch:
+jobs:
+  art:
+    strategy:
+      fail-fast: false
+      matrix:
+        lesson: [S104, S110, S115, S120, S125, S143]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: production/lesson-films
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          python -m pip install pillow==11.3.0
+      - env:
+          LESSON: ${{ matrix.lesson }}
+        run: python production/lesson-films/motion_and_seats.py "$LESSON" build/candidate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.lesson }}-reviewed-candidate
+          path: build/candidate/${{ matrix.lesson }}*
+          if-no-files-found: error
+          retention-days: 30
+  playback:
+    needs: art
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lesson: S104
+            slug: s104-crossing-prices
+            title: Two prices at one crossing
+          - lesson: S110
+            slug: s110-remainder-dials
+            title: Two remainder dials
+          - lesson: S115
+            slug: s115-marked-packets
+            title: The marked card packets
+          - lesson: S120
+            slug: s120-counter-boxes
+            title: Three overlapping counter boxes
+          - lesson: S125
+            slug: s125-score-trays
+            title: The three score trays
+          - lesson: S143
+            slug: s143-backwards-filter
+            title: The backwards reading filter
+    permissions:
+      contents: write
+      actions: read
+    uses: ./.github/workflows/produce-original-study.yml
+    with:
+      lesson: ${{ matrix.lesson }}
+      release_slug: ${{ matrix.slug }}
+      release_title: ${{ matrix.title }}
+      release_notes: Redrawn mathematical demonstrations with the exact previously released audio track.
+      candidate_run: ${{ format('{0}', github.run_id) }}

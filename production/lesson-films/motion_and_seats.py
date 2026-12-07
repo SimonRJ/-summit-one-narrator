@@ -12,9 +12,16 @@ import sys
 from urllib.request import urlopen
 
 from PIL import Image, ImageDraw, ImageFont
+import six_challenge_models
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCES = {
+    "S104": ("a50f53058499b90fa6807b50a2a6f66965ea200ac30a498bc703ad82fd9edf03", 6, 9),
+    "S110": ("7b8ed0b7c56470437a5566881ef4c7c985f01f73516662783f5db0873d7d7ef3", 6, 9),
+    "S115": ("50c70f1ab93e1b57b6e8aa9fdad92136065b1ba8111130f422e503c432f1f040", 6, 9),
+    "S120": ("3ba73963ae640a329df74b54156b89af2bf94874dd2e4587f1ffd0252aa921f5", 6, 9),
+    "S125": ("f7974e1536506edde1bef053110556315993e1b4d62f582432293da1ae7db265", 6, 9),
+    "S143": ("4f118663eea36df0b803157b040143e1e758f12132ab95e234e8940402e7e7f2", 6, 9),
     "S129": ("f980f76a2fb978507081300137a4d9349417ef280a9f3bd6f487dcbd81b50f4e", 2, 9),
     "S134": ("88e71263974c4080ba24afe27be0ee132bbbba7ce84bb95655820b840e4ee97e", 6, 9),
 }
@@ -133,6 +140,13 @@ def verify_math():
 
 def build(id,dest):
     verify_math()
+    six_challenge_models.verify_math()
+    models = {
+        **six_challenge_models.MODELS,
+        "S129": (walkers,"Two runners on one track","Draw both runners at the second start. When do their distances first add to one full lap?"),
+        "S134": (seats,"Pair the theatre rows","Pair the first and last seating rows. Why does moving both ends inward leave each pair total unchanged?"),
+    }
+    model,title,bridge=models[id]
     dest.mkdir(parents=True,exist_ok=True)
     expected,first,stop=SOURCES[id]
     release=BASE+id+"-Intro"
@@ -153,7 +167,7 @@ def build(id,dest):
             scene=bisect_right(starts,t)-1
             progress=(t-starts[scene])/(starts[scene+1]-starts[scene])
             image=Image.new("RGB",(1280,592),BG)
-            (walkers if id=="S129" else seats)(ImageDraw.Draw(image),scene,progress)
+            model(ImageDraw.Draw(image),scene,progress)
             writer.stdin.write(image.tobytes())
         writer.stdin.close()
         if writer.wait():
@@ -173,8 +187,8 @@ def build(id,dest):
     caption_ssim=float(re.search(r"All:([0-9.]+)",result.stderr)[1])
     assert caption_ssim>.99,caption_ssim
     guide["sha256"]=sha256(movie.read_bytes()).hexdigest()
-    guide["bridge"]=("Draw both runners at the second start. When do their distances first add to one full lap?" if id=="S129" else "Pair the first and last seating rows. Why does moving both ends inward leave each pair total unchanged?")
-    guide["title"]=("Two runners on one track" if id=="S129" else "Pair the theatre rows")
+    guide["bridge"]=bridge
+    guide["title"]=title
     (dest/(id+"-guide.json")).write_text(json.dumps(guide,ensure_ascii=False))
     (dest/(id+"-qa.json")).write_text(json.dumps(dict(original=expected,master=guide["sha256"],audio_packet_hash=audio_hash(movie),frames=video_frames(movie),redrawn_seconds=[start,end],caption_strip_ssim=caption_ssim)))
     subprocess.run(["ffmpeg","-y","-v","error","-ss",str(end-2),"-i",str(movie),"-frames:v","1",str(dest/(id+"-poster.jpg"))],check=True)
