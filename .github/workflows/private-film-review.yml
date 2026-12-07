@@ -2,10 +2,10 @@ name: Deliver private challenge films for review
 on:
   push:
     branches: [main]
-    paths: ['production/private-film-review.json', 'postproduction/read_private_film.mjs', 'postproduction/upload_protected_media.mjs', 'tools/check_private_film_transfer.mjs', '.github/workflows/private-film-review.yml']
+    paths: ['production/private-film-review.json', 'postproduction/read_private_film.mjs', 'postproduction/upload_protected_media.mjs', 'postproduction/inspect_private_review.mjs', 'tools/check_private_film_transfer.mjs', 'tools/check_private_media.mjs', '.github/workflows/private-film-review.yml']
   pull_request:
     branches: [main]
-    paths: ['production/private-film-review.json', 'postproduction/read_private_film.mjs', 'postproduction/upload_protected_media.mjs', 'tools/check_private_film_transfer.mjs', '.github/workflows/private-film-review.yml']
+    paths: ['production/private-film-review.json', 'postproduction/read_private_film.mjs', 'postproduction/upload_protected_media.mjs', 'postproduction/inspect_private_review.mjs', 'tools/check_private_film_transfer.mjs', 'tools/check_private_media.mjs', '.github/workflows/private-film-review.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tools/check_private_film_transfer.mjs
+      - run: node --test tools/check_private_film_transfer.mjs tools/check_private_media.mjs
   deliver:
     needs: check
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -50,4 +50,9 @@ jobs:
             execFileSync(process.execPath, ['postproduction/upload_protected_media.mjs','--staged',id,sha256], {stdio:'inherit'});
           }
           JS
+      - name: Decode the complete private films and check audible audio
+        env:
+          SUPABASE_URL: https://dyidjdagwdvsczudkryt.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: node postproduction/inspect_private_review.mjs
 

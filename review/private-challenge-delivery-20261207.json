@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-07",
+  "scope": "Private challenge film delivery; not final editorial acceptance",
+  "release": "961c0776d959d12a08c67ff95303eca145281d8c",
+  "workflow": "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/47779083703",
+  "defect": "The earlier review destination was public, so the uploader correctly refused the transfer.",
+  "resolution": "Separate private review bucket; exact SHA-256 filename per edition; no overwrite; readback verified before staged-source cleanup.",
+  "bucket": "summit-one-challenge-review",
+  "public": false,
+  "films": [
+    {
+      "id": "K008",
+      "sha256": "223f5a35b3715865f065efe6b51e6c73be0d05a997497d666b3465dd22afab60",
+      "bytes": 963770,
+      "status": "transferred and hash verified; final audiovisual review pending",
+      "learner_publication": false
+    },
+    {
+      "id": "K017",
+      "sha256": "a455729e7d26249d9e0f09f6e9925a5b71e843b8a811d474ed123a34b3e6fab7",
+      "bytes": 930518,
+      "status": "transferred and hash verified; final audiovisual review pending",
+      "learner_publication": false
+    }
+  ],
+  "tests": {
+    "transfer_regressions": 10,
+    "transfer_regressions_passed": 10
+  },
+  "next": "Run full-file decoder and audible-track checks, recover the private renderer/caption sources, review both exported films against their problems, then test the attempt-gated learner route before publication.",
+  "completion_credit": 0
+}

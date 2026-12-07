@@ -1,5 +1,11 @@
 # Summit One current status
 
+## Private challenge films — 7 December 2026
+
+K008 and K017 have reached the dedicated private review bucket, and both stored files match their exact SHA-256 manifests. The previous attempt was blocked because its destination was public. The corrected pipeline refuses public destinations, preserves different editions, and verifies readback before cleaning staged copies. Ten transfer regression cases and the production transfer passed. See [the delivery evidence](../review/private-challenge-delivery-20261207.json).
+
+These are review candidates, not learner-published or editorially approved films. Full-file decoding and audible-track checks are the next technical gate; exact problem, narration, animation, captions and attempt-gated playback still need final acceptance. This repair earns no completed-film credit.
+
 - In timed Part A and Part B practice, the top clock counts up while the final submission prompt shows how much time remains to return to missing answers.
 
 - [S050](../watch-lesson-intro.html?slot=50) now has final audiovisual approval for *The robot battery test bench*. Its dedicated eight chapters replace the repeated stationery-order edition with a charging dock, whole-test scaling, matched module cancellation and an equal-load transfer. Exact Voice C speech, captions, all eight routed answers and all five learner-device profiles passed. See the [S050 review](../review/S050-final-audiovisual-review-20261203.json).
