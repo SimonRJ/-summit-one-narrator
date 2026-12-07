@@ -1,9 +1,16 @@
-// Only completed, published reviews count. The release registers can change independently.
+// Only released films with a completed editorial review count.
 function completedFilms(csv, type) {
-  const title = '(?:"(?:[^"]|"")*"|[^,\\r\\n]*)';
+  const field = '(?:"(?:[^"]|"")*"|[^",\\r\\n]*)';
+  const records = new RegExp('(?:^|\\r?\\n)(' + field + '(?:,' + field + ')*)(?=\\r?\\n|$)', 'g');
   const id = type === 'lesson' ? 'S\\d{3}' : 'T\\d{2}\\.[123E]';
-  const pattern = new RegExp('^(' + id + '),' + title + ',' + title + ',final editorial review complete,', 'gm');
-  return new Set(Array.from(csv.matchAll(pattern), match => match[1]));
+  const release = type === 'lesson' ? '(?:published|verified)' : field;
+  const completed = new RegExp('^(' + id + '),' + field + ',' + release + ',final editorial review complete,');
+  const ids = new Set();
+  for (const [, record] of csv.matchAll(records)) {
+    const match = record.match(completed);
+    if (match) ids.add(match[1]);
+  }
+  return ids;
 }
 
 async function get(path, json = false) {
