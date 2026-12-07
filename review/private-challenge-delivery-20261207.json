@@ -12,21 +12,98 @@
       "id": "K008",
       "sha256": "223f5a35b3715865f065efe6b51e6c73be0d05a997497d666b3465dd22afab60",
       "bytes": 963770,
-      "status": "transferred and hash verified; final audiovisual review pending",
+      "status": "transferred, hash verified, complete video/audio decode and audible-track checks passed; final audiovisual review pending",
       "learner_publication": false
     },
     {
       "id": "K017",
       "sha256": "a455729e7d26249d9e0f09f6e9925a5b71e843b8a811d474ed123a34b3e6fab7",
       "bytes": 930518,
-      "status": "transferred and hash verified; final audiovisual review pending",
+      "status": "transferred, hash verified, complete video/audio decode and audible-track checks passed; final audiovisual review pending",
       "learner_publication": false
     }
   ],
   "tests": {
     "transfer_regressions": 10,
-    "transfer_regressions_passed": 10
+    "media_regressions": 5,
+    "all_passed": 15,
+    "skipped": 0,
+    "real_audible_and_silent_mp4_fixtures": true,
+    "workflow": "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/47780478755"
   },
-  "next": "Run full-file decoder and audible-track checks, recover the private renderer/caption sources, review both exported films against their problems, then test the attempt-gated learner route before publication.",
-  "completion_credit": 0
+  "next": "Recover the exact private renderer/caption package, review the complete exported picture and spoken performance against the checked scripts, test phone/tablet/PC playback and the attempt-gated learner route, then publish the accepted bytes. Review K017 audio peak during listening; technical checks are not editorial approval.",
+  "completion_credit": 0,
+  "mathematics": {
+    "checked": "2026-12-07",
+    "K008": "Exact enumeration of every legal assignment agrees with the protected key and script.",
+    "K017": "Independent exposed-face enumeration agrees with the protected key in all 24 corner/edge orientations."
+  },
+  "voice_source": {
+    "scenes": 9,
+    "narration_hashes_verified": true,
+    "audio_hashes_verified": true,
+    "approved_reference_and_model_verified": true,
+    "natural_speed": true,
+    "final_listening_review": "pending"
+  },
+  "private_source_archive": {
+    "name": "SummitOne-Original-Challenge-Film-Scripts-20261122.zip",
+    "version": 2,
+    "note": "Located in saved private production files; this run checked the live database scripts, not the archive contents."
+  },
+  "archive_freeze": {
+    "verified": "2026-12-07",
+    "catalog": {
+      "rows": 19,
+      "fingerprint": "a9652815abf28c4a2c1327f2001dd2f6"
+    },
+    "questions": {
+      "rows": 570,
+      "fingerprint": "3273298d1e754278fd8c40c195fd9506"
+    },
+    "linked_problems": {
+      "rows": 152,
+      "fingerprint": "741c136ddd8bde41193f7ba8077393c1"
+    },
+    "changed": false
+  },
+  "media_checks": {
+    "revision": "d29dd0e8e18a4c24cb8617f50b3a8c93cc6850da",
+    "workflow": "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/47780478755",
+    "passed": true,
+    "items": [
+      {
+        "id": "K008",
+        "sha256": "223f5a35b3715865f065efe6b51e6c73be0d05a997497d666b3465dd22afab60",
+        "bytes": 963770,
+        "duration_seconds": 43.145996,
+        "width": 1280,
+        "height": 720,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "audio_video_duration_delta_seconds": 0.010333000000002812,
+        "mean_volume_db": -19.2,
+        "peak_volume_db": -0.4,
+        "complete_decode": true,
+        "editorial_status": "pending",
+        "learner_publication": false
+      },
+      {
+        "id": "K017",
+        "sha256": "a455729e7d26249d9e0f09f6e9925a5b71e843b8a811d474ed123a34b3e6fab7",
+        "bytes": 930518,
+        "duration_seconds": 41.729329,
+        "width": 1280,
+        "height": 720,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "audio_video_duration_delta_seconds": 0.0036660000000026116,
+        "mean_volume_db": -19.4,
+        "peak_volume_db": 0,
+        "complete_decode": true,
+        "editorial_status": "pending",
+        "learner_publication": false
+      }
+    ]
+  }
 }

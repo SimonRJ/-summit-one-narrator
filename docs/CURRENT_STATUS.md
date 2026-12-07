@@ -2,9 +2,9 @@
 
 ## Private challenge films — 7 December 2026
 
-K008 and K017 have reached the dedicated private review bucket, and both stored files match their exact SHA-256 manifests. The previous attempt was blocked because its destination was public. The corrected pipeline refuses public destinations, preserves different editions, and verifies readback before cleaning staged copies. Ten transfer regression cases and the production transfer passed. See [the delivery evidence](../review/private-challenge-delivery-20261207.json).
+K008 and K017 have reached the dedicated private review bucket, and both stored files match their exact SHA-256 manifests. The previous attempt was blocked because its destination was public. The corrected pipeline refuses public destinations, preserves different editions, and verifies readback before cleaning staged copies. All 15 transfer and media regression cases passed, including real audible and silent MP4 fixtures. Both production transfers and full-file decode checks passed at `d29dd0e8e18a4c24cb8617f50b3a8c93cc6850da`. See [the delivery evidence](../review/private-challenge-delivery-20261207.json).
 
-These are review candidates, not learner-published or editorially approved films. Full-file decoding and audible-track checks are the next technical gate; exact problem, narration, animation, captions and attempt-gated playback still need final acceptance. This repair earns no completed-film credit.
+These are review candidates, not learner-published or editorially approved films. Both are 1280 × 720 H.264/AAC files with audible audio. The protected problems and scripts passed independent enumeration, and all nine recording sources match the pinned voice model/reference at natural speed. Full audiovisual listening, animation/caption checks and attempt-gated learner playback still need final acceptance. This repair earns no completed-film credit.
 
 - In timed Part A and Part B practice, the top clock counts up while the final submission prompt shows how much time remains to return to missing answers.
 
