@@ -148,6 +148,11 @@ const staticFiles = [
   "./data/milestones.json"
 ].map(path => new URL(path, scope).href);
 const allowed = new Set(staticFiles);
+const filmCatalogues = new Set([
+  'data/recorded-studies.json',
+  'data/read-watch-practise.json',
+  'data/read-watch-practise-later.json'
+].map(path => new URL(path, scope).pathname));
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -198,6 +203,20 @@ self.addEventListener('fetch', event => {
   if (!allowed.has(url.href)) return;
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);
+    if (filmCatalogues.has(url.pathname)) {
+      try {
+        const fresh = await fetch(request, {cache: 'no-cache'});
+        if (fresh.ok) {
+          try { await cache.put(request, fresh.clone()); } catch {}
+          return fresh;
+        }
+        return await cache.match(request) || fresh;
+      } catch (error) {
+        const saved = await cache.match(request);
+        if (saved) return saved;
+        throw error;
+      }
+    }
     // Unversioned releases and catalogue data should reflect a successful online update.
     if (!url.search) {
       try { const fresh = await fetch(request); if (fresh.ok) return fresh; } catch {}
