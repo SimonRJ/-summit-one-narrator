@@ -1,0 +1,38 @@
+name: Live AMC split learner devices
+on:
+  push:
+    branches: ['codex/sets-23-30-live-device-check']
+    paths: ['tools/check_live_split_devices.py', '.github/workflows/live-split-devices.yml']
+permissions:
+  contents: read
+jobs:
+  signed-in:
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/check_live_split_devices.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.58.0
+      - if: runner.os == 'Linux'
+        run: python -m playwright install --with-deps webkit
+      - name: Create isolated learner
+        run: python tools/check_live_split_devices.py create
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      - name: Sign in to the deployed exam centre
+        run: python tools/check_live_split_devices.py test
+      - name: Remove this run's test learner
+        if: always()
+        run: python tools/check_live_split_devices.py cleanup
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
