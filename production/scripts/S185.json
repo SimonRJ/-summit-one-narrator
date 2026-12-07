@@ -1,0 +1,63 @@
+{
+  "id": "S185",
+  "course_slot": 185,
+  "title": "The lighthouse signal cabinet",
+  "scenes": [
+    {
+      "n": 1,
+      "heading": "One lamp and three doors",
+      "title": "One lamp and three doors",
+      "stage": "INTRO",
+      "narration": "A harbour mechanic locks one signal lamp behind one of three doors, left, middle or right. Exactly one of the three notices on the doors is true. A notice can talk about another door. Test a proposed hiding place by evaluating every notice in that same world."
+    },
+    {
+      "n": 2,
+      "heading": "Read the first set of notices",
+      "title": "Read the first set of notices",
+      "stage": "BASIC",
+      "narration": "The left notice says the lamp is in the middle. The middle notice says the lamp is not in the middle. Those two statements disagree about the same fact. Whichever door contains the lamp, exactly one of those two notices already tells the truth."
+    },
+    {
+      "n": 3,
+      "heading": "Use up the truth allowance",
+      "title": "Use up the truth allowance",
+      "stage": "EXAMPLE",
+      "narration": "The right notice says the lamp is either behind the middle door or behind the right door. Since exactly one notice in all may be true, this third notice must be false. The lamp is in neither of those two places. Only the left door remains."
+    },
+    {
+      "n": 4,
+      "heading": "Test the actual assignment",
+      "title": "Test the actual assignment",
+      "stage": "MEDIUM",
+      "narration": "Place the lamp behind the left door. The left notice is false. The middle notice is true because the middle door is empty. The right notice is false because the lamp is on the left. The row contains exactly one truth, as required."
+    },
+    {
+      "n": 5,
+      "heading": "The notices change",
+      "title": "The notices change",
+      "stage": "CHALLENGE",
+      "narration": "On a second visit the left notice says the lamp is not behind the right door. The middle notice says the lamp is behind the left door. The right notice says the lamp is not behind the middle door. This time exactly two notices are true."
+    },
+    {
+      "n": 6,
+      "heading": "Try the three worlds",
+      "title": "Try the three worlds",
+      "stage": "HARD",
+      "narration": "If the lamp is on the left, all three notices are true. If it is in the middle, only the left notice is true. If it is on the right, only the right notice is true. The truth counts are three, one and one. None is two."
+    },
+    {
+      "n": 7,
+      "heading": "Repair one printed word",
+      "title": "Repair one printed word",
+      "stage": "PROOF",
+      "narration": "The mechanic finds a printing error. The middle notice should say the lamp is not behind the left door. Only that column of the truth table flips. The counts become two, two and two. Now every hiding place fits. Fixing a contradiction has not identified one door."
+    },
+    {
+      "n": 8,
+      "heading": "What extra clue settles it?",
+      "title": "What extra clue settles it?",
+      "stage": "RECAP",
+      "narration": "A sensor now reports that the left and right notices have different truth values. With the corrected notices, the left and right statements are both true for a lamp on the left. They differ for a lamp in the middle or on the right. A second sensor says the right notice is false. Only the middle door passes both checks."
+    }
+  ]
+}

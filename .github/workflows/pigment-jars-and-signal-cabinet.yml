@@ -1,0 +1,34 @@
+name: Record and review pigment jars and signal cabinet
+on:
+  push:
+    branches: [codex/pigment-and-signal-dec08]
+    paths:
+      - .github/workflows/pigment-jars-and-signal-cabinet.yml
+      - production/scripts/S183.json
+      - production/scripts/S185.json
+      - production/lesson-films/pigment_jars.py
+      - production/lesson-films/signal_cabinet.py
+  workflow_dispatch:
+jobs:
+  study:
+    permissions:
+      contents: write
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lesson: S183
+            slug: s183-pigment-jars
+            title: Three pigment jars
+            notes: Match a common pigment in two recipes, then test whole scoops and a fixed difference.
+          - lesson: S185
+            slug: s185-signal-cabinet
+            title: The lighthouse signal cabinet
+            notes: Test notices in every possible cabinet and trace the effect of repairing one clue.
+    uses: ./.github/workflows/produce-original-study.yml
+    with:
+      lesson: ${{ matrix.lesson }}
+      release_slug: ${{ matrix.slug }}
+      release_title: ${{ matrix.title }}
+      release_notes: ${{ matrix.notes }}
