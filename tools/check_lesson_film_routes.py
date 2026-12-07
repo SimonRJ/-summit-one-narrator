@@ -16,8 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PROFILES = {
     'iphone-portrait': ('iPhone 13', False),
     'iphone-landscape': ('iPhone 13', True),
-    'ipad-portrait': ('iPad (gen 7)', False),
-    'ipad-landscape': ('iPad (gen 7)', True),
+    'ipad-portrait': ('iPad (gen 5)', False),
+    'ipad-landscape': ('iPad (gen 5)', True),
     'pc': ('Desktop Chrome', False),
 }
 

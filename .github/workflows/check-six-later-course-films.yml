@@ -1,0 +1,187 @@
+name: Verify and release the six later-course films
+on:
+  push:
+    branches: [codex/original-lesson-films-dec08]
+    paths: [.github/workflows/check-six-later-course-films.yml]
+  workflow_dispatch:
+jobs:
+  wait-S122:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    permissions:
+      actions: read
+    steps:
+      - name: Wait for the exact reviewed master
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 200); do
+            match=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47941188845/artifacts?per_page=100" --jq '[.artifacts[] | select(.name=="S122-reviewed-candidate" and .expired==false)] | length')
+            if [[ "$match" == 1 ]]; then exit 0; fi
+            status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47941188845" --jq .status)
+            if [[ "$status" == completed ]]; then echo "No S122 master in the completed recording run."; exit 1; fi
+            sleep 30
+          done
+          exit 1
+  verify-S122:
+    needs: wait-S122
+    permissions:
+      actions: read
+      contents: write
+    uses: ./.github/workflows/produce-original-study.yml
+    with:
+      lesson: S122
+      release_slug: s122-herb-beds
+      release_title: 'A fence for two herb beds'
+      release_notes: 'Original animated lesson with its Voice C master, captions and route checks.'
+      candidate_run: '47941188845'
+  wait-S179:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    permissions:
+      actions: read
+    steps:
+      - name: Wait for the exact reviewed master
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 200); do
+            match=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47941188845/artifacts?per_page=100" --jq '[.artifacts[] | select(.name=="S179-reviewed-candidate" and .expired==false)] | length')
+            if [[ "$match" == 1 ]]; then exit 0; fi
+            status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47941188845" --jq .status)
+            if [[ "$status" == completed ]]; then echo "No S179 master in the completed recording run."; exit 1; fi
+            sleep 30
+          done
+          exit 1
+  verify-S179:
+    needs: wait-S179
+    permissions:
+      actions: read
+      contents: write
+    uses: ./.github/workflows/produce-original-study.yml
+    with:
+      lesson: S179
+      release_slug: s179-tide-survey
+      release_title: 'The tide survey boat'
+      release_notes: 'Original animated lesson with its Voice C master, captions and route checks.'
+      candidate_run: '47941188845'
+  wait-S148:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    permissions:
+      actions: read
+    steps:
+      - name: Wait for the exact reviewed master
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 200); do
+            match=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47942428906/artifacts?per_page=100" --jq '[.artifacts[] | select(.name=="S148-reviewed-candidate" and .expired==false)] | length')
+            if [[ "$match" == 1 ]]; then exit 0; fi
+            status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47942428906" --jq .status)
+            if [[ "$status" == completed ]]; then echo "No S148 master in the completed recording run."; exit 1; fi
+            sleep 30
+          done
+          exit 1
+  verify-S148:
+    needs: wait-S148
+    permissions:
+      actions: read
+      contents: write
+    uses: ./.github/workflows/produce-original-study.yml
+    with:
+      lesson: S148
+      release_slug: s148-pier-lanterns
+      release_title: 'Lanterns along the pier'
+      release_notes: 'Original animated lesson with its Voice C master, captions and route checks.'
+      candidate_run: '47942428906'
+  wait-S157:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    permissions:
+      actions: read
+    steps:
+      - name: Wait for the exact reviewed master
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 200); do
+            match=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47942428906/artifacts?per_page=100" --jq '[.artifacts[] | select(.name=="S157-reviewed-candidate" and .expired==false)] | length')
+            if [[ "$match" == 1 ]]; then exit 0; fi
+            status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47942428906" --jq .status)
+            if [[ "$status" == completed ]]; then echo "No S157 master in the completed recording run."; exit 1; fi
+            sleep 30
+          done
+          exit 1
+  verify-S157:
+    needs: wait-S157
+    permissions:
+      actions: read
+      contents: write
+    uses: ./.github/workflows/produce-original-study.yml
+    with:
+      lesson: S157
+      release_slug: s157-broken-sleeper
+      release_title: 'The broken sleeper'
+      release_notes: 'Original animated lesson with its Voice C master, captions and route checks.'
+      candidate_run: '47942428906'
+  wait-S153:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    permissions:
+      actions: read
+    steps:
+      - name: Wait for the exact reviewed master
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 200); do
+            match=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47943024193/artifacts?per_page=100" --jq '[.artifacts[] | select(.name=="S153-reviewed-candidate" and .expired==false)] | length')
+            if [[ "$match" == 1 ]]; then exit 0; fi
+            status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47943024193" --jq .status)
+            if [[ "$status" == completed ]]; then echo "No S153 master in the completed recording run."; exit 1; fi
+            sleep 30
+          done
+          exit 1
+  verify-S153:
+    needs: wait-S153
+    permissions:
+      actions: read
+      contents: write
+    uses: ./.github/workflows/produce-original-study.yml
+    with:
+      lesson: S153
+      release_slug: s153-museum-booths
+      release_title: 'Which museum booths stay open?'
+      release_notes: 'Original animated lesson with its Voice C master, captions and route checks.'
+      candidate_run: '47943024193'
+  wait-S158:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    permissions:
+      actions: read
+    steps:
+      - name: Wait for the exact reviewed master
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 200); do
+            match=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47943024193/artifacts?per_page=100" --jq '[.artifacts[] | select(.name=="S158-reviewed-candidate" and .expired==false)] | length')
+            if [[ "$match" == 1 ]]; then exit 0; fi
+            status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47943024193" --jq .status)
+            if [[ "$status" == completed ]]; then echo "No S158 master in the completed recording run."; exit 1; fi
+            sleep 30
+          done
+          exit 1
+  verify-S158:
+    needs: wait-S158
+    permissions:
+      actions: read
+      contents: write
+    uses: ./.github/workflows/produce-original-study.yml
+    with:
+      lesson: S158
+      release_slug: s158-parcel-weights
+      release_title: 'The parcel counterweight puzzle'
+      release_notes: 'Original animated lesson with its Voice C master, captions and route checks.'
+      candidate_run: '47943024193'
