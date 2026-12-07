@@ -186,10 +186,13 @@ jobs:
               for name in ('script.json', 'timeline.json', 'captions.vtt', 'narration.flac'):
                   archive.writestr(ZipInfo(name), (source / name).read_bytes())
           PY
+      - name: Fit the corrected S127 scene between the ten retained performances
+        if: inputs.lesson == 'S127'
+        run: python production/lesson-films/splice_one_corner.py
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ inputs.lesson }}-reviewed-candidate
-          path: build/candidate/
+          path: ${{ inputs.lesson == 'S127' && 'build/corner-edit/S127*' || 'build/candidate/' }}
           if-no-files-found: error
           retention-days: 30
       - uses: actions/upload-artifact@v4

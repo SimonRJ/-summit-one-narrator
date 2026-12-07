@@ -1,0 +1,17 @@
+name: Correct the single missing corner in S127
+on:
+  push:
+    branches: [codex/s127-corner-repair-dec08]
+    paths: [.github/workflows/s127-corner-repair.yml, production/lesson-films/splice_one_corner.py, production/lesson-films/one_corner.py, production/scripts/S127.json]
+  workflow_dispatch:
+jobs:
+  correct:
+    permissions:
+      contents: write
+      actions: read
+    uses: ./.github/workflows/produce-original-study.yml
+    with:
+      lesson: S127
+      release_slug: s127-single-corner
+      release_title: One corner, then six domino blocks
+      release_notes: Correct one spoken explanation and check the ten retained recordings against the original.
