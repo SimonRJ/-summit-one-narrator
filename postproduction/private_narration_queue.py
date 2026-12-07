@@ -1,4 +1,6 @@
 """Transport a single private narration take without printing the text or recording."""
+import base64
+import binascii
 import hashlib
 import json
 import os
@@ -17,10 +19,21 @@ REFERENCE = '0f3304a393ee504e9fa22537267ac03f150569a5fab0859616f261d009513362'
 
 def database(params, update=None):
     base = (os.environ.get('SUPABASE_URL') or 'https://dyidjdagwdvsczudkryt.supabase.co').rstrip('/')
-    token = os.environ.get('SUPABASE_SERVICE_ROLE_KEY')
+    token = os.environ.get('SUPABASE_SERVICE_ROLE_KEY', '').strip()
     if not token:
         raise SystemExit('Configure the GitHub Actions secret SUPABASE_SERVICE_ROLE_KEY to record private narration.')
-    headers = {'apikey': token, 'Authorization': 'Bearer '+token, 'Content-Type': 'application/json'}
+    headers = {'apikey': token, 'Content-Type': 'application/json'}
+    if not token.startswith('sb_secret_'):
+        try:
+            payload = token.split('.')[1]
+            claims = json.loads(base64.urlsafe_b64decode(payload + '=' * (-len(payload) % 4)))
+        except (IndexError, ValueError, UnicodeError, binascii.Error):
+            raise SystemExit('The repository secret has an unrecognised key format. Copy the full Supabase server key.') from None
+        if not isinstance(claims, dict) or claims.get('role') != 'service_role':
+            raise SystemExit('The repository secret must contain a server key with the service_role role.')
+        if claims.get('ref') and claims['ref'] != urllib.parse.urlsplit(base).hostname.split('.')[0]:
+            raise SystemExit('The repository secret belongs to a different Supabase project.')
+        headers['Authorization'] = 'Bearer ' + token
     if update is not None:
         headers['Prefer'] = 'return=minimal'
     url = base+'/rest/v1/protected_narration_work?'+urllib.parse.urlencode(params)
