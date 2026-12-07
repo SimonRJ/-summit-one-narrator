@@ -1,0 +1,348 @@
+{
+  "id": "S284",
+  "course_slot": 284,
+  "title": "The two market receipts",
+  "phase": "Advanced synthesis",
+  "visit": 4,
+  "scenes": [
+    {
+      "n": 1,
+      "stage": "INTRO",
+      "heading": "Eliminating an unknown by differences",
+      "narration": "When two totals share the same contribution, subtracting them removes that contribution. The difference isolates the part that changed. Put a label on each unknown before you use a symbol. As you work, keep the same label attached to the same quantity.",
+      "beats": [
+        {
+          "cue": "When two totals share the same contribution, subtracting them removes that contribution. The difference isolates the part that changed.",
+          "line": "Match one contribution, then subtract."
+        },
+        {
+          "cue": "Put a label on each unknown before you use a symbol. As you work, keep the same label attached to the same quantity.",
+          "line": "One symbol keeps one meaning."
+        }
+      ],
+      "art": {
+        "kind": "tiles",
+        "values": [
+          "Same part",
+          "Subtract",
+          "Remainder"
+        ],
+        "highlight": [],
+        "colours": []
+      },
+      "title": "Eliminating an unknown by differences"
+    },
+    {
+      "n": 2,
+      "stage": "EXAM",
+      "heading": "Where this idea helps",
+      "narration": "In AMC Upper Primary practice, look for bundles with matching parts or clues about what extra objects cost. A diagram or short equation can collect the clues in one place. In a Rossmoyne style puzzle, two or more conditions can constrain the same value. Substitute your result into the original conditions to prove it fits.",
+      "beats": [
+        {
+          "cue": "In AMC Upper Primary practice, look for bundles with matching parts or clues about what extra objects cost. A diagram or short equation can collect the clues in one place.",
+          "line": "AMC Upper Primary · cancel a common part"
+        },
+        {
+          "cue": "In a Rossmoyne style puzzle, two or more conditions can constrain the same value. Substitute your result into the original conditions to prove it fits.",
+          "line": "Rossmoyne-style · check every condition"
+        }
+      ],
+      "title": "Where this idea helps"
+    },
+    {
+      "n": 3,
+      "stage": "PUZZLE",
+      "heading": "Cancel a matching pair of items",
+      "narration": "One bun and two drinks cost twenty-seven dollars. Two buns and two drinks cost thirty-four dollars. Find the price of a bun. Compare what changed between the orders.",
+      "beats": [
+        {
+          "cue": "One bun and two drinks cost twenty-seven dollars. Two buns and two drinks cost thirty-four dollars. Find the price of a bun.",
+          "line": "B+2D=27; 2B+2D=34"
+        },
+        {
+          "cue": "Compare what changed between the orders.",
+          "line": "What accounts for the difference in prices?"
+        }
+      ],
+      "art": {
+        "kind": "table",
+        "rows": [
+          [
+            "Order",
+            "Buns",
+            "Drinks"
+          ],
+          [
+            "1",
+            "1",
+            "2"
+          ],
+          [
+            "2",
+            "2",
+            "2"
+          ]
+        ],
+        "highlight": []
+      },
+      "title": "Cancel a matching pair of items"
+    },
+    {
+      "n": 4,
+      "stage": "BASIC",
+      "heading": "Cancel a matching pair of items",
+      "narration": "The two drinks occur in both orders, so their total price cancels. Only one additional bun remains. The price increase is seven dollars. That is the cost of one bun.",
+      "beats": [
+        {
+          "cue": "The two drinks occur in both orders, so their total price cancels. Only one additional bun remains.",
+          "line": "(2B+2D)−(B+2D) = B"
+        },
+        {
+          "cue": "The price increase is seven dollars. That is the cost of one bun.",
+          "line": "B = 34 − 27 = $7"
+        }
+      ],
+      "art": {
+        "kind": "table",
+        "rows": [
+          [
+            "Order",
+            "Buns",
+            "Drinks"
+          ],
+          [
+            "1",
+            "1",
+            "2"
+          ],
+          [
+            "2",
+            "2",
+            "2"
+          ]
+        ],
+        "highlight": []
+      },
+      "title": "Cancel a matching pair of items"
+    },
+    {
+      "n": 5,
+      "stage": "PUZZLE",
+      "heading": "Scale a bundle to match one part",
+      "narration": "Three pens and one marker cost thirty-one dollars. Four pens and two markers cost forty-eight dollars. Find each price. Create two orders with the same number of markers first.",
+      "beats": [
+        {
+          "cue": "Three pens and one marker cost thirty-one dollars. Four pens and two markers cost forty-eight dollars.",
+          "line": "3P + M = 31; 4P + 2M = 48"
+        },
+        {
+          "cue": "Find each price. Create two orders with the same number of markers first.",
+          "line": "Make both orders contain 2 markers."
+        }
+      ],
+      "art": {
+        "kind": "table",
+        "rows": [
+          [
+            "Bundle",
+            "P",
+            "M"
+          ],
+          [
+            "First",
+            "3",
+            "1"
+          ],
+          [
+            "Second",
+            "4",
+            "2"
+          ]
+        ],
+        "highlight": []
+      },
+      "title": "Scale a bundle to match one part"
+    },
+    {
+      "n": 6,
+      "stage": "MEDIUM",
+      "heading": "Scale a bundle to match one part",
+      "narration": "Double the first bundle to make six pens and two markers costing sixty-two. Subtract the second bundle. This leaves two pens worth fourteen dollars. One pen costs seven dollars. Substitute into the first order to get ten dollars for a marker.",
+      "beats": [
+        {
+          "cue": "Double the first bundle to make six pens and two markers costing sixty-two.",
+          "line": "6P + 2M = 62"
+        },
+        {
+          "cue": "Subtract the second bundle. This leaves two pens worth fourteen dollars.",
+          "line": "2P = 14"
+        },
+        {
+          "cue": "One pen costs seven dollars. Substitute into the first order to get ten dollars for a marker.",
+          "line": "P = $7, M = $10"
+        }
+      ],
+      "art": {
+        "kind": "table",
+        "rows": [
+          [
+            "Bundle",
+            "P",
+            "M"
+          ],
+          [
+            "First",
+            "3",
+            "1"
+          ],
+          [
+            "Second",
+            "4",
+            "2"
+          ]
+        ],
+        "highlight": []
+      },
+      "title": "Scale a bundle to match one part"
+    },
+    {
+      "n": 7,
+      "stage": "PUZZLE",
+      "heading": "Choose a matching coefficient from both orders",
+      "narration": "A stall sells two kinds of pack, X and Y. An order of six X packs and two Y packs costs sixty-two dollars. An order of eight X packs and three Y packs costs eighty-six dollars. Find each unit price.",
+      "beats": [
+        {
+          "cue": "A stall sells two kinds of pack, X and Y. An order of six X packs and two Y packs costs sixty-two dollars.",
+          "line": "6X + 2Y = 62"
+        },
+        {
+          "cue": "An order of eight X packs and three Y packs costs eighty-six dollars. Find each unit price.",
+          "line": "8X + 3Y = 86"
+        }
+      ],
+      "art": {
+        "kind": "table",
+        "rows": [
+          [
+            "Scaled",
+            "X",
+            "Y"
+          ],
+          [
+            "First ×3",
+            "18",
+            "6"
+          ],
+          [
+            "Second ×2",
+            "16",
+            "6"
+          ]
+        ],
+        "highlight": []
+      },
+      "title": "Choose a matching coefficient from both orders"
+    },
+    {
+      "n": 8,
+      "stage": "HARD",
+      "heading": "Choose a matching coefficient from both orders",
+      "narration": "The smallest equal number of Y packs in the two scaled orders is six. Multiply the first entire equation by three and the second by two. Subtract the scaled first equation from the scaled second. That leaves minus two X packs worth minus fourteen dollars. Dividing gives seven dollars for X. Putting that into the first condition gives ten dollars for Y.",
+      "beats": [
+        {
+          "cue": "The smallest equal number of Y packs in the two scaled orders is six. Multiply the first entire equation by three and the second by two.",
+          "line": "Make both amounts of Y equal to 6."
+        },
+        {
+          "cue": "Subtract the scaled first equation from the scaled second. That leaves minus two X packs worth minus fourteen dollars.",
+          "line": "(16 − 18)X = 172 − 186"
+        },
+        {
+          "cue": "Dividing gives seven dollars for X. Putting that into the first condition gives ten dollars for Y.",
+          "line": "X = $7, Y = $10"
+        }
+      ],
+      "art": {
+        "kind": "table",
+        "rows": [
+          [
+            "Scaled",
+            "X",
+            "Y"
+          ],
+          [
+            "First ×3",
+            "18",
+            "6"
+          ],
+          [
+            "Second ×2",
+            "16",
+            "6"
+          ]
+        ],
+        "highlight": []
+      },
+      "title": "Choose a matching coefficient from both orders"
+    },
+    {
+      "n": 9,
+      "stage": "HARD",
+      "heading": "Check the challenge solution",
+      "narration": "Rebuild both purchases. The first costs sixty-two and the second costs eighty-six dollars. The difference equation had a nonzero coefficient for X. That forced its price before we substituted to find Y.",
+      "beats": [
+        {
+          "cue": "Rebuild both purchases. The first costs sixty-two and the second costs eighty-six dollars.",
+          "line": "6×7+2×10=62; 8×7+3×10=86"
+        },
+        {
+          "cue": "The difference equation had a nonzero coefficient for X. That forced its price before we substituted to find Y.",
+          "line": "Matching one term isolates the other."
+        }
+      ],
+      "title": "Check the challenge solution"
+    },
+    {
+      "n": 10,
+      "stage": "MISTAKES",
+      "heading": "Common mistakes",
+      "narration": "The other parts must match before they cancel. Scale an equation if the two numbers of matching objects differ. Multiplying an equation scales every coefficient and the total on the other side by the same factor.",
+      "beats": [
+        {
+          "cue": "The other parts must match before they cancel. Scale an equation if the two numbers of matching objects differ.",
+          "line": "Subtract totals with unequal hidden contributions"
+        },
+        {
+          "cue": "Multiplying an equation scales every coefficient and the total on the other side by the same factor.",
+          "line": "Change a coefficient without changing the total"
+        }
+      ],
+      "pairs": [
+        "Match the quantities first",
+        "Scale the whole equation"
+      ],
+      "title": "Common mistakes"
+    },
+    {
+      "n": 11,
+      "stage": "RECAP",
+      "heading": "Your exam checklist",
+      "narration": "Name the unknown quantity and write what each given relationship says about it. Label your equations with the units used in the story. Recheck the result by applying the original relationships, including each bound, whole-number rule or shared total.",
+      "beats": [
+        {
+          "cue": "Name the unknown quantity and write what each given relationship says about it. Label your equations with the units used in the story.",
+          "line": "Translate every condition"
+        },
+        {
+          "cue": "Recheck the result by applying the original relationships, including each bound, whole-number rule or shared total.",
+          "line": "Verify the result"
+        }
+      ],
+      "pairs": [
+        "Use the same units and the same unknown names.",
+        "Substitute back into the original conditions."
+      ],
+      "title": "Your exam checklist"
+    }
+  ]
+}
