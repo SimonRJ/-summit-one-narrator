@@ -1,0 +1,34 @@
+name: Record and review mail routes and painted crate
+on:
+  push:
+    branches: [codex/tram-and-crate-dec08]
+    paths:
+      - .github/workflows/mail-routes-and-painted-crate.yml
+      - production/scripts/S109.json
+      - production/scripts/S145.json
+      - production/lesson-films/mail_tram_junction.py
+      - production/lesson-films/three_crate_faces.py
+  workflow_dispatch:
+jobs:
+  study:
+    permissions:
+      contents: write
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lesson: S109
+            slug: s109-mail-tram
+            title: The mail tram junction
+            notes: Trace ticket histories through merges, a closure and an exclusive rule.
+          - lesson: S145
+            slug: s145-painted-crate
+            title: Three painted faces of a crate
+            notes: Keep paint on the correct unit faces as edge and corner cubes separate.
+    uses: ./.github/workflows/produce-original-study.yml
+    with:
+      lesson: ${{ matrix.lesson }}
+      release_slug: ${{ matrix.slug }}
+      release_title: ${{ matrix.title }}
+      release_notes: ${{ matrix.notes }}
