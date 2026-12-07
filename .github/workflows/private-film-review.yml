@@ -2,12 +2,27 @@ name: Deliver private challenge films for review
 on:
   push:
     branches: [main]
-    paths: ['production/private-film-review.json']
+    paths: ['production/private-film-review.json', 'postproduction/read_private_film.mjs', 'postproduction/upload_protected_media.mjs', 'tools/check_private_film_transfer.mjs', '.github/workflows/private-film-review.yml']
+  pull_request:
+    branches: [main]
+    paths: ['production/private-film-review.json', 'postproduction/read_private_film.mjs', 'postproduction/upload_protected_media.mjs', 'tools/check_private_film_transfer.mjs', '.github/workflows/private-film-review.yml']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tools/check_private_film_transfer.mjs
   deliver:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -25,7 +40,7 @@ jobs:
         env:
           SUPABASE_URL: https://dyidjdagwdvsczudkryt.supabase.co
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          PROTECTED_VIDEO_BUCKET: summit-one-review
+          PROTECTED_VIDEO_BUCKET: summit-one-challenge-review
         run: |
           node --input-type=module <<'JS'
           import {readFileSync} from 'node:fs';
@@ -35,3 +50,4 @@ jobs:
             execFileSync(process.execPath, ['postproduction/upload_protected_media.mjs','--staged',id,sha256], {stdio:'inherit'});
           }
           JS
+

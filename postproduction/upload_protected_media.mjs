@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import {importPrivateFilm} from './read_private_film.mjs';
+import {importPrivateFilm, preparePrivateReviewBucket, requirePrivateBucket, PRIVATE_REVIEW_BUCKET} from './read_private_film.mjs';
 import { createClient } from '@supabase/supabase-js';
 
 const root=process.argv[2];
@@ -9,12 +9,15 @@ const url=process.env.SUPABASE_URL, key=process.env.SUPABASE_SERVICE_ROLE_KEY;
 if(!url||!key) throw new Error('SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required');
 const bucket=process.env.PROTECTED_VIDEO_BUCKET||'summit-one-protected-video';
 const sb=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});
-const {data:destination,error:bucketError}=await sb.storage.getBucket(bucket);
-if(bucketError || !destination || destination.public)throw new Error('A private destination bucket is required.');
+if(bucket===PRIVATE_REVIEW_BUCKET){
+  if(root!=='--staged') throw new Error('Private review requires a staged, hash-verified film.');
+  await preparePrivateReviewBucket(sb);
+}
 if(root==='--staged'){
   await importPrivateFilm(sb,bucket,process.argv[3]||'',process.argv[4]||'');
   process.exit(0);
 }
+await requirePrivateBucket(sb,bucket);
 const ids=fs.readdirSync(root).filter(f=>f.endsWith('.mp4')).map(f=>f.replace(/\.mp4$/,''));
 if(!ids.length) throw new Error('No protected challenge MP4s found');
 const challengeId = /^(?:A\d{3}|K\d{3}|N[1-4]\.(?:26|27|28|29|30))$/;

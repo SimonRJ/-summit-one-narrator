@@ -3,6 +3,30 @@ import {createHash} from 'node:crypto';
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const challengeId = /^(?:A\d{3}|K\d{3}|N[1-4]\.(?:26|27|28|29|30))$/;
 
+export const PRIVATE_REVIEW_BUCKET = 'summit-one-challenge-review';
+
+export async function requirePrivateBucket(client, bucket){
+  const {data, error} = await client.storage.getBucket(bucket);
+  if(error || !data || data.id !== bucket || data.public !== false){
+    throw Error('A verified private destination bucket is required.');
+  }
+}
+
+export async function preparePrivateReviewBucket(client){
+  const {data, error} = await client.storage.listBuckets();
+  if(error || !Array.isArray(data)) throw Error('Unable to inspect private review storage.');
+  if(!data.some(bucket => bucket.id === PRIVATE_REVIEW_BUCKET)){
+    const result = await client.storage.createBucket(PRIVATE_REVIEW_BUCKET, {
+      public: false, allowedMimeTypes: ['video/mp4'], fileSizeLimit: 512 * 98304
+    });
+    // A concurrent run may have created it. In either case, verify the actual bucket.
+    if(result.error && !['409', 'Duplicate'].includes(String(result.error.statusCode ?? result.error.code))){
+      throw Error('Unable to create private review storage.');
+    }
+  }
+  await requirePrivateBucket(client, PRIVATE_REVIEW_BUCKET);
+}
+
 export function assemblePrivateFilm(parts, expectedHash){
   if(!/^[a-f0-9]{64}$/.test(expectedHash)) throw Error('Invalid expected media hash.');
   if(!parts.length || parts.length>512) throw Error('Incomplete staged film.');
@@ -19,6 +43,7 @@ export function assemblePrivateFilm(parts, expectedHash){
 
 export async function importPrivateFilm(client,bucket,filmId,mediaHash){
   if(!challengeId.test(filmId) || !/^[a-f0-9]{64}$/.test(mediaHash)) throw Error('Invalid film reference.');
+  await requirePrivateBucket(client, bucket);
   const source=()=>client.from('protected_film_parts');
   const parts=[];
   for(let from=0;from<512;from+=4){
@@ -28,7 +53,7 @@ export async function importPrivateFilm(client,bucket,filmId,mediaHash){
     parts.push(...data);
     if(data.length<4 || parts.length===parts[0]?.part_count) break;
   }
-  const name=bucket==='summit-one-review' ? filmId+'/'+mediaHash+'.mp4' : filmId+'.mp4';
+  const name=[PRIVATE_REVIEW_BUCKET, 'summit-one-review'].includes(bucket) ? filmId+'/'+mediaHash+'.mp4' : filmId+'.mp4';
   const storage=client.storage.from(bucket);
   // A retry after a completed transfer needs only the readback check.
   if(parts.length){
@@ -43,3 +68,4 @@ export async function importPrivateFilm(client,bucket,filmId,mediaHash){
   if(error) throw Error('Verified media stored. Removing its staged copy needs a retry.');
   console.log(`Private media verified for ${filmId} (${remote.length} bytes).`);
 }
+
