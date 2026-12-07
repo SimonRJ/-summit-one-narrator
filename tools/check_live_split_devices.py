@@ -78,7 +78,7 @@ def browser_test():
                     page.locator('.startExam[data-id="summit-amc-depth-original-30"]').click()
                     page.locator("#confirmStart").click()
                     def open_question(index):
-                        target = page.locator('[data-q="'+str(index)+'"]')
+                        target = page.locator('#questionMenu [data-q="'+str(index)+'"]')
                         target.wait_for(state="attached")
                         if not target.is_visible():
                             page.locator("#menuToggle").click()
@@ -91,10 +91,6 @@ def browser_test():
                     page.locator("#saveInteger").click()
                     expect(page.locator("#saveState")).to_have_text("Saved")
                     page.reload()
-                    if not page.locator('[data-q="0"]').count():
-                        resume = page.get_by_role("button",name="Resume timed attempt")
-                        if resume.count():
-                            resume.click()
                     open_question(0)
                     expect(page.locator('[data-choice="B"]')).to_have_attribute("aria-pressed","true")
                     open_question(5)
