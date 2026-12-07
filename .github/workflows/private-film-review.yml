@@ -16,9 +16,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /postproduction/
+            /tools/check_private_film_transfer.mjs
+            /tools/check_private_media.mjs
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Install media inspection tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
       - run: node --test tools/check_private_film_transfer.mjs tools/check_private_media.mjs
   deliver:
     needs: check
@@ -36,6 +45,10 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save @supabase/supabase-js@2.78.0
+      - name: Install media inspection tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
       - name: Copy staged films into private review storage and verify their contents
         env:
           SUPABASE_URL: https://dyidjdagwdvsczudkryt.supabase.co
@@ -55,4 +68,3 @@ jobs:
           SUPABASE_URL: https://dyidjdagwdvsczudkryt.supabase.co
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: node postproduction/inspect_private_review.mjs
-
