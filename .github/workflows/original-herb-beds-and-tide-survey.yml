@@ -1,0 +1,34 @@
+name: Record and review herb beds and tide survey
+on:
+  push:
+    branches: [codex/original-lesson-films-dec08]
+    paths:
+      - .github/workflows/original-herb-beds-and-tide-survey.yml
+      - production/scripts/S122.json
+      - production/scripts/S179.json
+      - production/lesson-films/herb_beds.py
+      - production/lesson-films/tide_survey.py
+  workflow_dispatch:
+jobs:
+  study:
+    permissions:
+      contents: write
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lesson: S122
+            slug: s122-herb-beds
+            title: A fence for two herb beds
+            notes: Trace a shared divider and prove which whole-number layouts maximise planting area.
+          - lesson: S179
+            slug: s179-tide-survey
+            title: The tide survey boat
+            notes: Trace a survey trip with a sampling stop and calculate average speed from elapsed time.
+    uses: ./.github/workflows/produce-original-study.yml
+    with:
+      lesson: ${{ matrix.lesson }}
+      release_slug: ${{ matrix.slug }}
+      release_title: ${{ matrix.title }}
+      release_notes: ${{ matrix.notes }}
