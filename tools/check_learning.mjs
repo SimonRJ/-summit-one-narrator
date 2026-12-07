@@ -29,7 +29,7 @@ for(let seed=0;seed<7;seed++){
  let maxArea=0;for(let a=1;a<2*n;a++)maxArea=Math.max(maxArea,a*(2*n-a));assert.equal(exercise('GEO-05',seed).value,maxArea);
 }
 const loadBackend=name=>{
- let source=fs.readFileSync(new URL('../supabase/functions/'+name+'/index.ts',import.meta.url),'utf8').replace(/^import .*;\n/gm,'').replace(/export /g,'');
+ let source=fs.readFileSync(new URL('../supabase/functions/'+name+'/index.ts',import.meta.url),'utf8').replace(/^import .*;\r?\n/gm,'').replace(/export /g,'');
  source=stripTypeScriptTypes(source);const ctx={Deno:{env:{get:()=>''},serve:()=>{}},Response,console,numericResponse};vm.createContext(ctx);vm.runInContext(source,ctx);return ctx;
 };
 const attempt=loadBackend('submit-problem-attempt');assert.equal(attempt.grade(12,'12'),true);assert.equal(attempt.grade(12,'120'),false);assert.equal(attempt.grade(12,'12 or 15'),null);assert.equal(attempt.grade('1/2','2/4'),true);assert.equal(attempt.grade('a long proof answer','12'),null);
