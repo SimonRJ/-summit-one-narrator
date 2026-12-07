@@ -1,0 +1,34 @@
+name: Record and review six-token triangle and tide clock gears
+on:
+  push:
+    branches: [codex/triangle-and-gears-dec08]
+    paths:
+      - .github/workflows/triangle-and-gears.yml
+      - production/scripts/S117.json
+      - production/scripts/S124.json
+      - production/lesson-films/six_token_triangle.py
+      - production/lesson-films/tide_clock_gears.py
+  workflow_dispatch:
+jobs:
+  study:
+    permissions:
+      contents: write
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lesson: S117
+            slug: s117-six-token-triangle
+            title: The six-token triangle
+            notes: Count corners twice and use opposite pairs to prove which tokens fit.
+          - lesson: S124
+            slug: s124-tide-clock
+            title: The tide clock gear train
+            notes: Trace passing teeth and distinguish an idle wheel from two wheels fixed to one axle.
+    uses: ./.github/workflows/produce-original-study.yml
+    with:
+      lesson: ${{ matrix.lesson }}
+      release_slug: ${{ matrix.slug }}
+      release_title: ${{ matrix.title }}
+      release_notes: ${{ matrix.notes }}

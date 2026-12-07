@@ -1,0 +1,63 @@
+{
+  "id": "S124",
+  "course_slot": 124,
+  "title": "The tide clock gear train",
+  "scenes": [
+    {
+      "n": 1,
+      "heading": "Count passing teeth",
+      "title": "Count passing teeth",
+      "stage": "INTRO",
+      "narration": "A hand crank drives a tide clock through toothed wheels. The teeth mesh without slipping. At a point of contact, each tooth passing on one wheel must be matched by a tooth on the other. Equal tooth counts passing the contact do not imply equal numbers of turns."
+    },
+    {
+      "n": 2,
+      "heading": "One wheel drives another",
+      "title": "One wheel drives another",
+      "stage": "BASIC",
+      "narration": "The crank wheel has twelve teeth. It drives a wheel with eighteen teeth. One full crank turn pushes twelve teeth past the contact. Mark the starting tooth on the larger wheel. Twelve out of its eighteen teeth is two thirds of a full turn."
+    },
+    {
+      "n": 3,
+      "heading": "Return both marks to the start",
+      "title": "Return both marks to the start",
+      "stage": "EXAMPLE",
+      "narration": "After three crank turns, thirty-six teeth have passed the contact. The larger wheel has made two full turns. It spins the opposite way because the wheels touch on their outside rims. Three clockwise crank turns give two anticlockwise turns on its neighbour."
+    },
+    {
+      "n": 4,
+      "heading": "Insert an idle wheel",
+      "title": "Insert an idle wheel",
+      "stage": "MEDIUM",
+      "narration": "Move the wheels apart and insert a twenty-four-tooth wheel between them. Three crank turns still pass thirty-six teeth into the idle wheel. It makes one and a half turns, and sends thirty-six teeth out at the second contact. The eighteen-tooth wheel still makes two turns."
+    },
+    {
+      "n": 5,
+      "heading": "What the idle wheel changed",
+      "title": "What the idle wheel changed",
+      "stage": "CHALLENGE",
+      "narration": "The idle wheel reverses the direction twice along the chain. Now the last wheel turns in the same direction as the crank. Its speed relative to the crank is unchanged. The intermediate wheel passed the same number of teeth at both contacts."
+    },
+    {
+      "n": 6,
+      "heading": "Fasten two wheels to one axle",
+      "title": "Fasten two wheels to one axle",
+      "stage": "HARD",
+      "narration": "Take out the idle wheel. The twelve-tooth crank again drives the eighteen-tooth wheel. On that wheel's axle, fasten a separate eight-tooth wheel that drives a twenty-tooth dial wheel. The two wheels on the same axle turn together even though they have different tooth counts."
+    },
+    {
+      "n": 7,
+      "heading": "Follow fifteen crank turns",
+      "title": "Follow fifteen crank turns",
+      "stage": "PROOF",
+      "narration": "Fifteen crank turns pass one hundred and eighty teeth. The eighteen-tooth wheel makes ten turns, and so does the eight-tooth wheel fixed to it. That sends eighty teeth into the dial wheel. With twenty teeth to a turn, the dial makes four full turns."
+    },
+    {
+      "n": 8,
+      "heading": "Why fifteen is the first whole count",
+      "title": "Why fifteen is the first whole count",
+      "stage": "RECAP",
+      "narration": "For each crank turn, the middle axle turns two thirds of a turn. The dial turns eight twentieths as fast as that axle. Multiply the fractions to get four fifteenths of a dial turn per crank turn. Four and fifteen share no factor greater than one. The first positive whole number of crank turns giving a whole dial count is fifteen."
+    }
+  ]
+}
