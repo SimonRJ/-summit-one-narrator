@@ -25,6 +25,9 @@ jobs:
           PY
   playback:
     needs: four-profiles
+    defaults:
+      run:
+        shell: bash
     container: mcr.microsoft.com/playwright/python:v1.58.0-noble
     runs-on: ubuntu-24.04
     timeout-minutes: 20
