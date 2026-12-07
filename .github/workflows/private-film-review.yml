@@ -1,0 +1,37 @@
+name: Deliver private challenge films for review
+on:
+  push:
+    branches: [main]
+    paths: ['production/private-film-review.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deliver:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            postproduction
+            production/private-film-review.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save @supabase/supabase-js@2.78.0
+      - name: Copy staged films into private review storage and verify their contents
+        env:
+          SUPABASE_URL: https://dyidjdagwdvsczudkryt.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          PROTECTED_VIDEO_BUCKET: summit-one-review
+        run: |
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          const films=JSON.parse(readFileSync('production/private-film-review.json','utf8'));
+          for (const {id, sha256} of films) {
+            execFileSync(process.execPath, ['postproduction/upload_protected_media.mjs','--staged',id,sha256], {stdio:'inherit'});
+          }
+          JS

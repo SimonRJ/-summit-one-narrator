@@ -28,7 +28,8 @@ export async function importPrivateFilm(client,bucket,filmId,mediaHash){
     parts.push(...data);
     if(data.length<4 || parts.length===parts[0]?.part_count) break;
   }
-  const name=filmId+'.mp4', storage=client.storage.from(bucket);
+  const name=bucket==='summit-one-review' ? filmId+'/'+mediaHash+'.mp4' : filmId+'.mp4';
+  const storage=client.storage.from(bucket);
   // A retry after a completed transfer needs only the readback check.
   if(parts.length){
     const film=assemblePrivateFilm(parts,mediaHash);
