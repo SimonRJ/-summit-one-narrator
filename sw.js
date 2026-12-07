@@ -130,7 +130,7 @@ const staticFiles = [
   "./login.js?v=accessible-form-20261122",
   "./supabase-client.js?v=auth-20261112",
   "./tests.html",
-  "./tests.js?v=full-marks-20261122",
+  "./tests.js?v=submit-clock-20261207",
   "./exam.css?v=deeper-20261121",
   "./manifest.webmanifest",
   "./icon.svg",

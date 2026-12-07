@@ -93,7 +93,7 @@ function clockForDisplay(){
  const clock=examClock(sitting.expires_at);
  if(!activeExam?.metadata?.amc_part)return clock;
  const elapsed=elapsedClock(sitting.started_at,sitting.expires_at);
- return {...clock,label:elapsed.label};
+ return {...clock,remainingLabel:clock.label,label:elapsed.label};
 }
 function reportSections(maxScore){
  if(activeExam?.metadata?.amc_part==="speed")return [[1,10,"Questions 1–10"],[11,20,"Questions 11–20"]];
@@ -258,7 +258,7 @@ async function resumeSitting(s){
 function updateTimer(){
   const clock=clockForDisplay();
   document.querySelectorAll("[data-exam-countdown]").forEach(el=>{
-    el.textContent=clock.label;el.classList.toggle("timer-prominent",clock.prominent);el.classList.toggle("timer-urgent",clock.urgent);
+    el.textContent=el.dataset.examCountdown==="remaining" ? (clock.remainingLabel ?? clock.label) : clock.label;el.classList.toggle("timer-prominent",clock.prominent);el.classList.toggle("timer-urgent",clock.urgent);
   });
   return clock;
 }
@@ -267,10 +267,9 @@ function startTimer(){
   const tick=()=>{if(updateTimer().seconds===0){clearInterval(timerHandle);finishExam(true)}};
   timerHandle=setInterval(tick,500);tick();
 }
-function timeRemaining(){return examClock(sitting.expires_at).label}
-function countdownHTML(id,extra=""){
+function countdownHTML(id,extra="",mode="display"){
   const clock=clockForDisplay();
-  return `<b id="${id}" data-exam-countdown class="timer ${extra} ${clock.prominent?"timer-prominent":""} ${clock.urgent?"timer-urgent":""}" aria-live="off">${clock.label}</b>`;
+  return `<b id="${id}" data-exam-countdown="${mode}" class="timer ${extra} ${clock.prominent?"timer-prominent":""} ${clock.urgent?"timer-urgent":""}" aria-live="off">${mode==="remaining" ? (clock.remainingLabel ?? clock.label) : clock.label}</b>`;
 }
 function isAnswered(n){return responses[n]!==undefined&&responses[n]!==null&&responses[n]!==""}
 function examFrame(content,overview=false){
@@ -315,7 +314,7 @@ function renderOverview(ending=false){
   const flagSummary='<section id="flaggedQuestions" class="flagged-questions" aria-label="Marked for review" hidden><b></b><div class="flag-links"></div></section>';
   const questionLinks=numbers=>numbers.map(n=>`<button class="exam-text-link" data-q="${questions.findIndex(q=>q.question_number===n)}">Q${n}</button>`).join(", ");
   examFrame(`<div class="qhead"><h1>${ending?"End competition":esc(activeExam.title)}</h1>${timerHTML()}</div>
-  ${ending?`<section class="end-confirm" aria-labelledby="endPrompt"><h2 id="endPrompt">Ready to submit and lock your exam?</h2><p class="submission-countdown">${activeExam?.metadata?.amc_part?"Elapsed time:":"You have"} ${countdownHTML("submitCountdown","submit-time")} ${activeExam?.metadata?.amc_part?"(the limit is "+activeExam.duration_minutes+":00).":"left."}</p><p>Have you given a response for every question and checked all your answers?</p>
+  ${ending?`<section class="end-confirm" aria-labelledby="endPrompt"><h2 id="endPrompt">Ready to submit and lock your exam?</h2><p class="submission-countdown">You have ${countdownHTML("submitCountdown","submit-time","remaining")} left.</p><p>Have you given a response for every question and checked all your answers?</p>
   ${missing.length?`<div id="missingAnswers" class="missing-answers"><b>${missing.length} unanswered ${missing.length===1?"question":"questions"}:</b> ${questionLinks(missing)}<p>These questions have no saved response and will receive no marks. Select a question above to return to it.</p></div>`:'<p id="allAnswered"><b>Every question has a saved response.</b></p>'}
   ${unsaved.length?`<div id="unsavedAnswers" class="missing-answers"><b>Unsaved integer answers: ${unsaved.map(esc).join(", ")}.</b> ${questionLinks(unsaved)}<p>Return and press <b>Save</b> if you want the changed answer marked. Otherwise, only the previously saved answer counts.</p></div>`:""}
   ${flagSummary}<p>Submitting now permanently locks this attempt. ${activeExam.repeatable?"You may start a new practice attempt afterwards; this result remains saved.":"You can review it at any time, but cannot change answers or attempt this paper again."}</p><div class="confirm-actions"><button id="cancelFinish">Go back and check</button><button id="confirmFinish">Submit and lock exam</button></div></section>`:`<p class="overview-help">The table lists all questions, their value and whether you have answered them. It does not show whether answers are correct.</p><button id="firstQuestion" class="exam-text-link">CLICK HERE TO GO TO FIRST QUESTION</button>`}
