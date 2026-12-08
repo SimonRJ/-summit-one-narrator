@@ -1,0 +1,51 @@
+{
+  "id": "S051",
+  "title": "The night-shift lampmaker",
+  "seconds": 152.166667,
+  "chapters": [
+    {
+      "title": "One shelf or the whole shop?",
+      "start": 0.0
+    },
+    {
+      "title": "Keep separate columns",
+      "start": 16.92
+    },
+    {
+      "title": "Fill the missing patch",
+      "start": 34.2
+    },
+    {
+      "title": "Use tomorrow’s shelf",
+      "start": 51.0
+    },
+    {
+      "title": "Take an order at sunrise",
+      "start": 68.76
+    },
+    {
+      "title": "An empty shelf",
+      "start": 87.48
+    },
+    {
+      "title": "Can the ledger identify the outage?",
+      "start": 106.68
+    },
+    {
+      "title": "Reverse the stock trick",
+      "start": 124.28
+    }
+  ],
+  "transcript": [
+    "A lampmaker finishes three lanterns on the first night. Each night after that she finishes twice as many new lanterns as on the previous night. Nothing leaves the shop. The night’s label belongs to one shelf. The stock count includes everything on all the shelves.",
+    "By the third sunrise the shelves hold three, six and twelve lanterns. Twelve is the last night’s work. Add the three shelves to find twenty-one on hand. On night four the new shelf gets twenty-four. The stock rises from twenty-one to forty-five.",
+    "Lay out the first four shelves end to end. Their combined length is forty-five lanterns. Add a spare group of three at the front. The spare three and the first three make six. That six joins the next six to make twelve, then twenty-four, then forty-eight.",
+    "This matching trick works after any whole number of nights. Stock plus the original three equals the next night’s output. After six nights the newest shelf holds ninety-six lanterns and the next would hold one hundred and ninety-two. Stock is therefore one hundred and eighty-nine.",
+    "A customer needs at least one hundred lanterns. After five nights the next shelf would hold ninety-six, so the shop has ninety-three. After six it has one hundred and eighty-nine. The first sunrise that can fill the order is the sixth, although that night alone supplied fewer than one hundred.",
+    "A storm cuts the power throughout night four. The planned schedule still advances, so night five produces forty-eight. By the sixth sunrise the shop is missing only night four’s twenty-four lanterns. Subtract twenty-four from one hundred and eighty-nine. The stock is one hundred and sixty-five.",
+    "For a fresh six-night run the clerk records one hundred and forty-one lanterns. Exactly one scheduled shelf is empty. The shortfall from one hundred and eighty-nine is forty-eight. Since all six shelf sizes differ, that missing amount identifies night five uniquely.",
+    "Another shop follows the same six-night rule with a different first shelf. Its complete stock is three hundred and fifteen. Six nights contain one plus two plus four plus eight plus sixteen plus thirty-two initial groups, or sixty-three groups. Divide three hundred and fifteen by sixty-three. This shop began with five lanterns."
+  ],
+  "bridge": "Cover every shelf except tonight's. Which count changes when you uncover them all?",
+  "sha256": "c8fc428e46b435dc69c4e5aab0b28b998a0b4ca43f25933df6c5a11bcc434e82"
+}
