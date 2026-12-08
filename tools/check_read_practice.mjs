@@ -64,8 +64,8 @@ for (const lesson of [...release.lessons, ...later.lessons]) {
  startingQuestions.add(cue);
 }
 assert.equal(startingQuestions.size, 283);
-const openingEdits=JSON.parse(fs.readFileSync(new URL('../tools/content/practice-revisions-20261121.json',import.meta.url))).openings;
-for(const [id,edit] of Object.entries(openingEdits)){
+const revisions = JSON.parse(fs.readFileSync(new URL('../tools/content/practice-revisions-20261121.json', import.meta.url)));
+for(const [id,edit] of Object.entries(revisions.openings)){
  const lesson=[...release.lessons,...later.lessons].find(item=>item.slot===Number(id.slice(1)));
  assert(lesson,id);
  for(const [field,value] of Object.entries(edit.example || {})) {
@@ -154,6 +154,14 @@ console.log('PASS: all 228 later lessons, 912 protected questions and their skil
 // Only title-case words observed inside a sentence can be treated as names;
 // repeated names retain their identities within a particular puzzle.
 const practice = [...release.lessons, ...later.lessons].flatMap(lesson => lesson.questions);
+const questionsById = new Map(practice.map(question => [question.id, question]));
+for (const [id, fields] of Object.entries(revisions.questions)) {
+  const question = questionsById.get(id);
+  assert(question, 'Missing reviewed practice question ' + id);
+  for (const [field, expected] of Object.entries(fields)) {
+    assert.deepEqual(question[field], expected, id + ' reviewed ' + field);
+  }
+}
 const possibleNames = new Set();
 for (const {prompt} of practice) {
   for (const match of prompt.matchAll(/\b[A-Z][a-z]+\b/g)) {
