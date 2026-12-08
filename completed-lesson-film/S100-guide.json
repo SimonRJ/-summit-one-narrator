@@ -1,0 +1,66 @@
+{
+  "id": "S100",
+  "title": "The alternating stop map",
+  "seconds": 190.933333,
+  "chapters": [
+    {
+      "title": "Read the legal edges",
+      "start": 0.0
+    },
+    {
+      "title": "Record places and positions",
+      "start": 16.6
+    },
+    {
+      "title": "Count neighbours of a corner",
+      "start": 33.4
+    },
+    {
+      "title": "Exclude corner-only contact",
+      "start": 48.73
+    },
+    {
+      "title": "Find a two-step path",
+      "start": 61.53
+    },
+    {
+      "title": "Compare the two middle stops",
+      "start": 77.18
+    },
+    {
+      "title": "Reserve both ends",
+      "start": 91.58
+    },
+    {
+      "title": "Locate each forbidden adjacency",
+      "start": 113.3
+    },
+    {
+      "title": "Find the remaining route",
+      "start": 139.2
+    },
+    {
+      "title": "Close both directions",
+      "start": 154.72
+    },
+    {
+      "title": "Check the whole walk",
+      "start": 169.28
+    }
+  ],
+  "transcript": [
+    "A route follows legal connections. Two places can look close on a picture without having an edge between them. Read exactly what makes them neighbours. When paths must avoid a particular connection, look for an easy total and subtract the routes that use that connection.",
+    "In AMC grid practice, sharing a side and sharing a corner are different. Mark the legal exits before counting routes. In a Rossmoyne style route problem, the order of visits can matter even when the same stops appear. Label both the places and the route positions.",
+    "A four by three board has a marked corner cell. Two cells are neighbours only if they share a full side. How many neighbours does it have? Test the cells directly across each of the four sides.",
+    "Two sides of a corner cell touch the boundary. Across each of its other two sides there is a cell on the board. A diagonal cell touches only at a point. The marked corner has exactly two neighbours.",
+    "On a grid, start at intersection one, three and stop at two, four. Every move is one horizontal or vertical step. List the possible intermediate points on a two-step route.",
+    "Moving right then up passes through two, three. Moving up then right passes through one, four. Any other first move leaves you more than one step from the finish. There are only two legal routes in exactly two steps.",
+    "There are three red stops and three blue stops, each labelled. Every move goes between opposite colours. All those connections are open except the one joining red two and blue one. Start at red one, finish at blue three, and visit every stop exactly once. How many routes are legal?",
+    "Start with all alternating routes. The two available red stops fit their slots in two orders. The two available blue stops also fit in two orders. Now inspect the closed connection. Red two can come immediately before blue one in just one pair of slots. Blue one can come immediately before red two in two pairs of slots. In each case, the last free stop of each colour has only one place to go.",
+    "A route contains only one red two and one blue one. Its forbidden pair has a unique orientation and position, so there are three forbidden routes. Subtract those from all alternating routes. The number of legal routes is one.",
+    "Sharing a corner does not count as sharing a full side. Apply the exact adjacency definition each time you list neighbours. A closed two-way connection is forbidden in either direction. Check both ways it could appear in the route.",
+    "Sketch the legal edges and mark the endpoint rules. Decide whether the question counts endpoints, intermediate stops or whole routes. Look for a forced pattern such as alternating colours. Count those routes before removing any restricted cases, and check you removed each once."
+  ],
+  "bridge": "Hold R1 at the start and B3 at the finish. In which two directions could the closed connection appear?",
+  "sha256": "7ce493bee663d5bbf3b3d65f377dc103e3fc56384230f10a31a2a1dcfbe4995e"
+}
