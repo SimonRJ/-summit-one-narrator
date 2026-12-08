@@ -1,0 +1,211 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.300
+A recurrence tells you how a new state follows
+
+00:00:03.300 --> 00:00:04.490
+from earlier ones.
+
+00:00:04.900 --> 00:00:07.950
+Write the starting state and exactly what is repeated.
+
+00:00:08.640 --> 00:00:11.210
+If a state can be reached in more than one way,
+
+00:00:11.480 --> 00:00:13.570
+split the count by the final step.
+
+00:00:13.980 --> 00:00:16.870
+This can turn a branching tree into a short table.
+
+00:00:17.720 --> 00:00:20.820
+AMC Upper Primary questions can use growing shapes
+
+00:00:20.820 --> 00:00:22.190
+or repeated moves.
+
+00:00:22.800 --> 00:00:24.780
+Translate the pattern into a stated rule
+
+00:00:24.780 --> 00:00:26.230
+before extending it.
+
+00:00:26.760 --> 00:00:30.400
+In a Mawa style investigation, change a starting rule or
+
+00:00:30.400 --> 00:00:31.370
+block one route.
+
+00:00:31.740 --> 00:00:34.510
+Explain how that adjustment spreads through the table.
+
+00:00:35.320 --> 00:00:36.890
+Start a sequence at six.
+
+00:00:37.180 --> 00:00:39.030
+Add four to get each next term.
+
+00:00:39.420 --> 00:00:40.830
+What are the first four terms?
+
+00:00:41.340 --> 00:00:43.660
+Remember the starting value already counts as
+
+00:00:43.660 --> 00:00:44.550
+the first term.
+
+00:00:48.100 --> 00:00:50.010
+The first addition produces ten.
+
+00:00:50.400 --> 00:00:53.450
+Repeat the same addition to get fourteen, then eighteen.
+
+00:00:53.820 --> 00:00:56.600
+Each difference is the same, so the rule predicts the
+
+00:00:56.600 --> 00:00:59.060
+list from its first term without any guess
+
+00:00:59.060 --> 00:00:59.950
+about the pattern.
+
+00:01:00.740 --> 00:01:02.490
+A display starts at four.
+
+00:01:02.880 --> 00:01:06.350
+Each new reading is twice the last reading, minus one.
+
+00:01:06.680 --> 00:01:08.830
+Find its value after five changes.
+
+00:01:09.480 --> 00:01:11.760
+Try tracking the distance from one as well as
+
+00:01:11.760 --> 00:01:12.690
+the reading itself.
+
+00:01:16.390 --> 00:01:18.680
+If a reading equals one plus a gap,
+
+00:01:18.870 --> 00:01:21.450
+doubling and subtracting one makes it one plus
+
+00:01:21.450 --> 00:01:22.500
+twice that gap.
+
+00:01:22.810 --> 00:01:24.460
+The gap doubles each time.
+
+00:01:24.990 --> 00:01:26.500
+The first gap is three.
+
+00:01:26.730 --> 00:01:29.530
+After five changes it is three times two to
+
+00:01:29.530 --> 00:01:30.440
+the power five.
+
+00:01:30.910 --> 00:01:32.140
+Add back the fixed one.
+
+00:01:32.510 --> 00:01:34.340
+The final reading is ninety-seven.
+
+00:01:34.850 --> 00:01:37.200
+Compare the first two steps to check the pattern.
+
+00:01:37.980 --> 00:01:39.170
+Start on rung zero.
+
+00:01:39.540 --> 00:01:41.930
+A move goes up one or two rungs.
+
+00:01:42.380 --> 00:01:45.290
+Rung three is broken, so no route can land there.
+
+00:01:45.740 --> 00:01:48.360
+How many different move sequences finish exactly
+
+00:01:48.360 --> 00:01:49.450
+on rung nine?
+
+00:01:49.900 --> 00:01:52.010
+Count by the last jump onto each rung.
+
+00:01:55.550 --> 00:01:58.700
+There is one way to be at the start: make no jumps.
+
+00:01:59.230 --> 00:02:01.740
+There are zero ways to land on the broken rung.
+
+00:02:02.010 --> 00:02:04.570
+To arrive at an allowed rung, the previous rung is
+
+00:02:04.570 --> 00:02:06.280
+either one below or two below.
+
+00:02:06.550 --> 00:02:08.880
+Add the counts of those disjoint kinds of route.
+
+00:02:09.370 --> 00:02:10.600
+Fill the table in order.
+
+00:02:10.830 --> 00:02:13.680
+The two entries just before the finish are six and ten.
+
+00:02:14.090 --> 00:02:15.440
+Their sum is sixteen.
+
+00:02:16.340 --> 00:02:19.580
+The broken rung stops landings, but a jump of two can
+
+00:02:19.580 --> 00:02:20.410
+go over it.
+
+00:02:20.640 --> 00:02:23.300
+That is why an open rung after it can still have
+
+00:02:23.300 --> 00:02:24.290
+a positive count.
+
+00:02:25.060 --> 00:02:27.210
+The last-jump cases partition the routes.
+
+00:02:27.660 --> 00:02:30.400
+No route can end with both a one-rung jump and
+
+00:02:30.400 --> 00:02:31.390
+a two-rung jump.
+
+00:02:32.180 --> 00:02:34.930
+Put one at the starting state when counting routes.
+
+00:02:35.420 --> 00:02:38.540
+The one empty route is what gives the first legal jump a
+
+00:02:38.540 --> 00:02:39.470
+route to extend.
+
+00:02:39.920 --> 00:02:42.470
+A broken rung removes the routes landing there.
+
+00:02:42.560 --> 00:02:44.970
+A move that jumps over it can still be legal.
+
+00:02:45.780 --> 00:02:48.350
+State the starting values and the recurrence.
+
+00:02:48.920 --> 00:02:51.300
+Work in an order where every entry you need has
+
+00:02:51.300 --> 00:02:52.510
+already been found.
+
+00:02:52.860 --> 00:02:55.910
+Check the first steps and any exceptional states.
+
+00:02:56.580 --> 00:02:59.060
+If counting routes, explain why the last-step
+
+00:02:59.060 --> 00:03:00.450
+cases cannot overlap.
