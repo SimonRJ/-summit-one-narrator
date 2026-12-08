@@ -74,7 +74,7 @@ const pairingExamples = new Map([
 
 export function digitPairingCorrection(movie) {
   const pair = pairingExamples.get(movie?.split(/[?#]/, 1)[0]);
-  return pair ? "Chapter 8 correction. Keep the hundreds digit fixed and swap the tens and units. For example, "
+  return pair ? "Correction to the exam-style challenge. Keep the hundreds digit fixed and swap the tens and units. For example, "
     + pair + ". Both numbers are multiples of nine." : "";
 }
 export const INTRO_MEDIA_VERSION = "lesson-intros-v2";
