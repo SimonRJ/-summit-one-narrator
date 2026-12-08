@@ -9,22 +9,33 @@ export function introductionCatalogueComplete() {
   return studiesLoaded && remoteLoaded;
 }
 
-function loadRecordedStudies() {
-  if (recordedCatalogue) return recordedCatalogue;
-  recordedCatalogue = fetch(new URL("./data/recorded-studies.json?v=lesson-films-20261203l", import.meta.url), {signal: AbortSignal.timeout(5500)})
+function readLocalCatalogue(path) {
+  return fetch(new URL(path, import.meta.url), {signal: AbortSignal.timeout(5500)})
     .then(response => {
       if (!response.ok) throw Error("Recorded lesson guides are unavailable");
       return response.json();
-    })
-    .then(catalogue => {
+    });
+}
+
+function loadRecordedStudies() {
+  if (recordedCatalogue) return recordedCatalogue;
+  recordedCatalogue = Promise.allSettled([
+    readLocalCatalogue("./data/recorded-studies.json?v=lesson-films-20261203l"),
+    readLocalCatalogue("./data/published-lesson-films.json")
+  ]).then(results => {
+    for (const [index, result] of results.entries()) {
+      if (result.status !== "fulfilled") continue;
+      const catalogue = result.value;
       for (const [id, guide] of Object.entries(catalogue.lessons)) {
         const slot = Number(id.slice(1));
         const base = (guide.release || catalogue.release) + (guide.fileStem || id);
-        recorded.set(slot, {id, slot, status: "verified", ...guide,
+        recorded.set(slot, {id, slot, status: "verified", ...guide, assignedEdition: index === 1,
           movie: base + ".mp4", poster: base + "-poster.jpg"});
       }
-      studiesLoaded = true;
-    }).catch(() => { recordedCatalogue = undefined; });
+    }
+    studiesLoaded = results.every(result => result.status === "fulfilled");
+    if (!studiesLoaded) recordedCatalogue = undefined;
+  }).catch(() => { recordedCatalogue = undefined; });
   return recordedCatalogue;
 }
 

@@ -1,0 +1,1339 @@
+{
+  "lessons": {
+    "S051": {
+      "title": "The night-shift lampmaker",
+      "seconds": 152.166667,
+      "sha256": "e1c95ba710bfd08d156a7bf29ae647027dadd5219865e5d34f23ee3dfd377eb5",
+      "bridge": "Cover every shelf except tonight's. Which count changes when you uncover them all?",
+      "transcript": [
+        "A lampmaker finishes three lanterns on the first night. Each night after that she finishes twice as many new lanterns as on the previous night. Nothing leaves the shop. The night’s label belongs to one shelf. The stock count includes everything on all the shelves.",
+        "By the third sunrise the shelves hold three, six and twelve lanterns. Twelve is the last night’s work. Add the three shelves to find twenty-one on hand. On night four the new shelf gets twenty-four. The stock rises from twenty-one to forty-five.",
+        "Lay out the first four shelves end to end. Their combined length is forty-five lanterns. Add a spare group of three at the front. The spare three and the first three make six. That six joins the next six to make twelve, then twenty-four, then forty-eight.",
+        "This matching trick works after any whole number of nights. Stock plus the original three equals the next night’s output. After six nights the newest shelf holds ninety-six lanterns and the next would hold one hundred and ninety-two. Stock is therefore one hundred and eighty-nine.",
+        "A customer needs at least one hundred lanterns. After five nights the next shelf would hold ninety-six, so the shop has ninety-three. After six it has one hundred and eighty-nine. The first sunrise that can fill the order is the sixth, although that night alone supplied fewer than one hundred.",
+        "A storm cuts the power throughout night four. The planned schedule still advances, so night five produces forty-eight. By the sixth sunrise the shop is missing only night four’s twenty-four lanterns. Subtract twenty-four from one hundred and eighty-nine. The stock is one hundred and sixty-five.",
+        "For a fresh six-night run the clerk records one hundred and forty-one lanterns. Exactly one scheduled shelf is empty. The shortfall from one hundred and eighty-nine is forty-eight. Since all six shelf sizes differ, that missing amount identifies night five uniquely.",
+        "Another shop follows the same six-night rule with a different first shelf. Its complete stock is three hundred and fifteen. Six nights contain one plus two plus four plus eight plus sixteen plus thirty-two initial groups, or sixty-three groups. Divide three hundred and fifteen by sixty-three. This shop began with five lanterns."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s051-lantern-shelves-c43a0fd5ee2a/",
+      "chapters": [
+        {
+          "title": "One shelf or the whole shop?",
+          "start": 0.0
+        },
+        {
+          "title": "Keep separate columns",
+          "start": 16.92
+        },
+        {
+          "title": "Fill the missing patch",
+          "start": 34.2
+        },
+        {
+          "title": "Use tomorrow’s shelf",
+          "start": 51.0
+        },
+        {
+          "title": "Take an order at sunrise",
+          "start": 68.76
+        },
+        {
+          "title": "An empty shelf",
+          "start": 87.48
+        },
+        {
+          "title": "Can the ledger identify the outage?",
+          "start": 106.68
+        },
+        {
+          "title": "Reverse the stock trick",
+          "start": 124.28
+        }
+      ]
+    },
+    "S052": {
+      "title": "The last jump onto rung nine",
+      "seconds": 185.666667,
+      "sha256": "e1e88362663c2b78007b8b43d1474dc7f40936d568fa32a2fc7696d3ae1bbbea",
+      "bridge": "Point to both possible previous landings. Which one is missing at the broken rung?",
+      "transcript": [
+        "A recurrence tells you how a new state follows from earlier ones. Write the starting state and exactly what is repeated. If a state can be reached in more than one way, split the count by the final step. This can turn a branching tree into a short table.",
+        "AMC Upper Primary questions can use growing shapes or repeated moves. Translate the pattern into a stated rule before extending it. In a Mawa style investigation, change a starting rule or block one route. Explain how that adjustment spreads through the table.",
+        "Start a sequence at six. Add four to get each next term. What are the first four terms? Remember the starting value already counts as the first term.",
+        "The first addition produces ten. Repeat the same addition to get fourteen, then eighteen. Each difference is the same, so the rule predicts the list from its first term without any guess about the pattern.",
+        "A display starts at four. Each new reading is twice the last reading, minus one. Find its value after five changes. Try tracking the distance from one as well as the reading itself.",
+        "If a reading equals one plus a gap, doubling and subtracting one makes it one plus twice that gap. The gap doubles each time. The first gap is three. After five changes it is three times two to the power five. Add back the fixed one. The final reading is ninety-seven. Compare the first two steps to check the pattern.",
+        "Start on rung zero. A move goes up one or two rungs. Rung three is broken, so no route can land there. How many different move sequences finish exactly on rung nine? Count by the last jump onto each rung.",
+        "There is one way to be at the start: make no jumps. There are zero ways to land on the broken rung. To arrive at an allowed rung, the previous rung is either one below or two below. Add the counts of those disjoint kinds of route. Fill the table in order. The two entries just before the finish are six and ten. Their sum is sixteen.",
+        "The broken rung stops landings, but a jump of two can go over it. That is why an open rung after it can still have a positive count. The last-jump cases partition the routes. No route can end with both a one-rung jump and a two-rung jump.",
+        "Put one at the starting state when counting routes. The one empty route is what gives the first legal jump a route to extend. A broken rung removes the routes landing there. A move that jumps over it can still be legal.",
+        "State the starting values and the recurrence. Work in an order where every entry you need has already been found. Check the first steps and any exceptional states. If counting routes, explain why the last-step cases cannot overlap."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s052-last-jump-230b1700f9e9/",
+      "chapters": [
+        {
+          "title": "The technique",
+          "start": 0.0
+        },
+        {
+          "title": "Where it shows up",
+          "start": 17.72
+        },
+        {
+          "title": "Basic example",
+          "start": 35.32
+        },
+        {
+          "title": "Medium example",
+          "start": 60.74
+        },
+        {
+          "title": "Exam-style challenge",
+          "start": 97.98
+        },
+        {
+          "title": "Common mistakes",
+          "start": 152.18
+        },
+        {
+          "title": "Exam checklist",
+          "start": 165.78
+        }
+      ]
+    },
+    "S059": {
+      "title": "The four sealed seed envelopes",
+      "seconds": 156.8,
+      "sha256": "bb75d007f8e5291c6e7f4a58b74a9ce005b2ec4341c055b9cb66dc4c911d3555",
+      "bridge": "Lay out one, two, four and eight equal units before removing any envelope.",
+      "transcript": [
+        "Four sealed envelopes are marked A, B, C and D. Each contains twice the seeds in the one before it. Together they weigh seventy-five seeds on a counting scale. Tear a paper strip into units the size of envelope A. The other envelopes are worth two, four and eight such units.",
+        "The row of envelopes represents fifteen equal units. Divide the total of seventy-five seeds by fifteen. One unit is five seeds. The envelopes therefore contain five, ten, twenty and forty. Add the four counts to check the scale.",
+        "A second packing line uses the same four-envelope rule with a different first amount. Someone removes envelope C. The three envelopes on the scale contain seventy-seven seeds. The remaining unit counts are one, two and eight. They add to eleven, so one original unit is seven seeds.",
+        "Envelope C was four units, which means twenty-eight seeds. The complete consignment weighed one hundred and five seeds. The surviving envelopes hold seven, fourteen and fifty-six. Together those three do return seventy-seven. Multiplying the observed total by two would not restore the missing envelope.",
+        "In a third consignment exactly one envelope has disappeared, but its letter is unknown. Eighty-four seeds remain. Could you tell which envelope vanished if A originally held a positive whole number of seeds? Test the four possible remaining unit totals before guessing any seed counts.",
+        "Removing A leaves fourteen units. Removing B leaves thirteen, removing C leaves eleven, and removing D leaves seven. Eighty-four is divisible by fourteen and seven, but by neither thirteen nor eleven. Two losses remain possible. A missing label can prevent a unique answer.",
+        "The smallest envelope still present contains twelve seeds. If A was removed, each unit was six and the smallest survivor B contained twelve. If D was removed, each unit was twelve and the smallest survivor A also contained twelve. That extra weighing has failed to distinguish them.",
+        "Weigh the largest survivor instead. If A vanished, the survivors hold twelve, twenty-four and forty-eight. If D vanished, they also hold twelve, twenty-four and forty-eight. No weighing of those three envelopes can distinguish the histories. Recover an original letter or the complete packing total to settle the loss."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s059-seed-envelopes-c43a0fd5ee2a/",
+      "chapters": [
+        {
+          "title": "A bag of unknown size",
+          "start": 0.0
+        },
+        {
+          "title": "Rebuild the smallest envelope",
+          "start": 20.11
+        },
+        {
+          "title": "When one envelope leaves",
+          "start": 36.91
+        },
+        {
+          "title": "Restore the absent amount",
+          "start": 56.27
+        },
+        {
+          "title": "An unlabelled loss",
+          "start": 75.79
+        },
+        {
+          "title": "Cross out fractional seeds",
+          "start": 94.35
+        },
+        {
+          "title": "Will a second weighing settle it?",
+          "start": 112.91
+        },
+        {
+          "title": "Choose a useful measurement",
+          "start": 132.27
+        }
+      ]
+    },
+    "S060": {
+      "title": "Four queues at the name-card table",
+      "seconds": 198.8,
+      "sha256": "689cec7dcd0abad4612c7f32c5f70beeeb17e6805b4f484e3c54899cd9b8adef",
+      "bridge": "Separate AB-only and CD-only orders before adding their counts.",
+      "transcript": [
+        "An arrangement depends on order. When two named objects must stay next to each other, treat them as one movable block first. Once you place the block, restore the allowed orders inside it. That internal choice is part of the count.",
+        "In AMC practice, neighbour rules may appear in seating plans, passwords, queues or objects on a shelf. Start with the rule that restricts the most. Rossmoyne style counting can combine two neighbour conditions. A block count and an overlap check prevent double counting.",
+        "Line up three distinct name cards named A, B and C. How many different orders can you make? Keep track of which objects are still free after you choose the first one.",
+        "There are three choices for the first position. Each first choice leaves two for the second and then one for the last. Multiply three times two times one. Each full set of choices produces a different line. There are six orders.",
+        "There are five distinct name cards in a row. A and B must be adjacent. How many arrangements are possible? A might sit before or after B. Take both possibilities into account.",
+        "Compress A and B into one block. Now there are just four objects to arrange. Those objects can be ordered in twenty-four ways. In each arrangement the pair can be A B or B A. Multiply by two, giving forty-eight original arrangements. The block can be identified in each one.",
+        "Line up six distinct name cards, including A, B, C and D. Consider two pairs: A with B, and C with D. How many orders make exactly one of those pairs adjacent? Draw the two possible adjacency conditions as overlapping sets.",
+        "There are seven hundred and twenty total orders. The number making A and B adjacent is twice one hundred and twenty, or two hundred and forty. The other pair has the same count. If both pairs are adjacent, arrange four objects with two blocks. Each block has two internal orders, giving ninety-six shared arrangements. The shared arrangements have been counted in both single-pair totals. Decide whether you need to remove the overlap once or twice.",
+        "In each single-pair total, remove the ninety-six orders where both pairs are adjacent. Add the two remaining, disjoint counts. The answer is two hundred and eighty-eight. Check that your accepted arrangements satisfy the exact condition about how many adjacent pairs there are.",
+        "When a required adjacent pair is one block, count both internal orders if the problem allows them. The block is still a group of two distinct objects. A pair that is forbidden to sit together is often easiest to count as a complement. The overlap of two forbidden conditions can be counted twice.",
+        "Mark whether order matters. For a required pair, draw a bracket around the neighbours and count what can move. Work out the order inside each block. For multiple restrictions, choose disjoint cases or show the overlap explicitly."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s060-card-queues-230b1700f9e9/",
+      "chapters": [
+        {
+          "title": "The technique",
+          "start": 0.0
+        },
+        {
+          "title": "Where it shows up",
+          "start": 15.0
+        },
+        {
+          "title": "Basic example",
+          "start": 32.28
+        },
+        {
+          "title": "Medium example",
+          "start": 62.17
+        },
+        {
+          "title": "Exam-style challenge",
+          "start": 95.58
+        },
+        {
+          "title": "Common mistakes",
+          "start": 160.5
+        },
+        {
+          "title": "Exam checklist",
+          "start": 179.54
+        }
+      ]
+    },
+    "S068": {
+      "title": "Four claims in a chain",
+      "seconds": 182.933333,
+      "sha256": "b62954b898420f4f08fa13898b7601b6d592461b8a49defc8bd651bc008cb94a",
+      "bridge": "Trace the sameness and opposition links before deciding whether Mo tells the truth.",
+      "transcript": [
+        "In a truth-teller puzzle, a person's type agrees with the truth of their statement. A truth-teller's statement is true, and a liar's statement is false. Turn each sentence into a short condition. Then combine the conditions before assigning everyone's type.",
+        "AMC logic practice can ask who made a correct statement or which claims can all hold at once. Keep a small table of cases. A Rossmoyne style argument may need to rule out every alternative. Use a contradiction if some proposed assignment cannot fit its own statements.",
+        "Everyone in a puzzle is either always truthful or always lies. Iris says: I am a liar. Can Iris say that consistently? Check what would happen under each of the two possible types.",
+        "If Iris is truthful, the claim of being a liar is false. That type cannot make the statement. If Iris is a liar, the claim is true. That also contradicts the type. Neither case works.",
+        "Two people are each truthful or a liar. Kai says that both of them are liars. Work out the types of both people. The second person makes no statement. Can the first claim its own type consistently?",
+        "If Kai were truthful, both would be liars by the statement. That contradicts the idea that Kai is truthful. The claim must be false. Since Kai really is a liar, the other person has to be truthful to make the pair different.",
+        "Iris says Kai is truthful. Kai says Lia is a liar. Lia says Mo is truthful. Mo says that Iris and Lia are the same type. Everyone is either always truthful or always lies. Who is truthful?",
+        "A claim that someone is truthful makes the two types match. A claim that they lie makes the types opposite. Follow the first two links from Iris to Lia. Those two links make Iris and Lia opposite types. This determines the final statement without guessing any individual type. The statement by Mo is false. So Mo is a liar.",
+        "Now use the statement about Mo to identify Lia, which is a liar. Then Kai is truthful and Iris is truthful. Check each sentence with that assignment. The last statement fixed one type, and each link then forced the next, proving there is only one assignment.",
+        "A liar's entire stated sentence must be false. When the sentence says both people lie, one truthful person is enough to make it false. Checking one person's statement is a start. All statements must agree with the proposed types at the same time.",
+        "Mark each statement as a condition. Decide whether it gives same types, opposite types, or another relationship. Look for a type forced by several conditions. Then check the remaining assignments against all the statements."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s068-truth-chain-230b1700f9e9/",
+      "chapters": [
+        {
+          "title": "The technique — match each speaker to the truth of their claim",
+          "start": 0.0
+        },
+        {
+          "title": "Exam clue — rule out a case by contradiction",
+          "start": 16.12
+        },
+        {
+          "title": "Easy — can Iris say “I am a liar”?",
+          "start": 34.04
+        },
+        {
+          "title": "Medium — Kai says both people are liars",
+          "start": 62.33
+        },
+        {
+          "title": "Exam challenge — follow four speakers’ claims",
+          "start": 92.86
+        },
+        {
+          "title": "Common mistake — what makes “both are liars” false?",
+          "start": 149.3
+        },
+        {
+          "title": "Recap — follow the links and check every statement",
+          "start": 165.3
+        }
+      ]
+    },
+    "S074": {
+      "title": "The rectangle that fits 135 tiles",
+      "seconds": 186.633333,
+      "sha256": "1e27454c2fbfb46b9c60747dade723f5f29e77d1f9c4a4a60a975237ce74a15e",
+      "bridge": "Hold the side difference at six. How does the area change when the shorter side grows?",
+      "transcript": [
+        "A proof needs reasons that cover every allowed case. To prove a unique answer, show that it works and that every different answer fails. A bound or an increasing pattern can eliminate an entire range in one step.",
+        "AMC practice may ask for the only integer satisfying a clue. Use the constraint to get a narrow range before testing candidates. Mawa application practice rewards clear reasons. A proof can use inequalities, a complete list, or a pattern you justify for all values.",
+        "List the multiples of five from twenty through thirty-two, counting both endpoints. Explain how you know the list is complete. Find the first eligible multiple and step forward by the divisor.",
+        "The first eligible value is twenty. The preceding multiple is fifteen, below the lower limit. The full list is twenty, twenty-five and thirty. The next multiple is thirty-five, which is already above the upper limit.",
+        "Two positive whole numbers add to seventeen. Neither can exceed twelve. List all pairs, counting a swapped pair only once. Call the smaller number x and use this to bound x from both sides.",
+        "The larger number is seventeen minus x, so x is at least five. Since x is the smaller, it is at most eight. Each integer in that range gives exactly one partner. There are four pairs. All of them meet the cap.",
+        "An integer-sided rectangle has area one hundred and thirty-five square units. Its longer side is six units greater than its shorter side. Find its two side lengths and prove that no second pair of positive integer lengths works.",
+        "Let x be the shorter side. The area is x times x plus six, with both terms positive. Try eight for x and check the area. The next integer, nine, gives nine times fifteen, exactly one hundred and thirty-five. That proves this pair exists.",
+        "Every increase in x increases both positive factors. The area increases strictly. Any x below nine gives too little area and any x above gives too much. The dimensions are therefore uniquely nine and fifteen units. They check both the area and the side difference.",
+        "One candidate that works proves existence only. Give a bound, exhaustive list or increasing rule to exclude every other candidate. When working with a closed interval, its boundary values are eligible. Test whether the inequality is strict before dropping an endpoint.",
+        "State what you need to prove: all answers, at least one answer, or exactly one answer. List the restrictions that define a legal candidate. Use a complete range or a justified relationship. Verify the survivor or survivors in the original problem before writing your answer."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s074-rectangle-proof-230b1700f9e9/",
+      "chapters": [
+        {
+          "title": "What proves uniqueness?",
+          "start": 0
+        },
+        {
+          "title": "Bound a set of candidates",
+          "start": 14.36
+        },
+        {
+          "title": "Multiples in a closed interval",
+          "start": 32.6
+        },
+        {
+          "title": "All pairs that sum to 17",
+          "start": 62.65
+        },
+        {
+          "title": "Can a second rectangle work?",
+          "start": 93.02
+        },
+        {
+          "title": "A witness and an exclusion",
+          "start": 147.39
+        },
+        {
+          "title": "Choose a complete proof",
+          "start": 164.99
+        }
+      ]
+    },
+    "S109": {
+      "title": "The mail tram junction",
+      "seconds": 129.433333,
+      "sha256": "6bc65b378f501a95d92cfb7ca32e0dc2c1018fe70b1a6d0591bb7584638e3fa3",
+      "bridge": "Close D to F on the diagram. Which two complete ticket histories disappear?",
+      "transcript": [
+        "Mail trams run from the depot on the left to the harbour on the right. A ticket records each junction it visits. Follow the direction of every arrow. Two tickets are different if even one junction name differs. How many tickets can lead to the same harbour?",
+        "The depot can send a tram to A or B. From A it can go to C or D. From B it can go to D or E. By the time we reach the middle column, C has one incoming ticket, D has two and E has one.",
+        "The two tickets at D read depot, A, D and depot, B, D. If both now head to F, both still count. A merge does not erase earlier stamps. C also connects to F, so three different tickets can arrive at F.",
+        "D also connects to G, and E connects to G. That gives G two tickets through D and one through E. From either F or G there is one final track to the harbour. Three plus three gives six different full routes.",
+        "A repair crew closes the track from D to F. How many full routes disappear? Exactly two tickets could reach D. Each had one way to finish using that closed track, going from F to the harbour. Two routes disappear, leaving four.",
+        "The repair is over and all tracks reopen. A special stamp is given to a route that visits B or G, but not both. Count the routes that qualify. This time decide which of the two named junctions the winning ticket will use.",
+        "If the route visits B and avoids G, it must travel through D and then F. Going to E would force it to G. That gives one ticket. If it visits G and avoids B, it starts through A, then D, then G. That gives one more.",
+        "The qualifying routes are depot, B, D, F, harbour and depot, A, D, G, harbour. A ticket through both B and G fails the word exactly. Check by scanning the six original routes. Only these two carry one of the named junctions."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s109-mail-tram-a292467767f6/",
+      "chapters": [
+        {
+          "title": "Stamp a ticket at each junction",
+          "start": 0.0
+        },
+        {
+          "title": "Follow the first split",
+          "start": 17.24
+        },
+        {
+          "title": "A merge keeps the earlier history",
+          "start": 31.8
+        },
+        {
+          "title": "Finish the whole network",
+          "start": 46.04
+        },
+        {
+          "title": "Close one track",
+          "start": 60.6
+        },
+        {
+          "title": "Read a different ticket rule",
+          "start": 76.12
+        },
+        {
+          "title": "Require one stamp and forbid the other",
+          "start": 91.32
+        },
+        {
+          "title": "Audit the two tickets",
+          "start": 107.0
+        }
+      ]
+    },
+    "S117": {
+      "title": "The six-token triangle",
+      "seconds": 144.0,
+      "sha256": "029113921c9e473090efc611b1b49829f75529ef89919dd82f1d464f7ea54753",
+      "bridge": "Trace the side opposite a corner. Why must its middle token be one greater when every side totals ten?",
+      "transcript": [
+        "A triangular frame has three corner sockets and one socket halfway along each side. Put the numbers one through six into the six sockets, using each exactly once. The three numbers along any side must have the same total. Where does a token get counted more than once?",
+        "Walk the blue side, the gold side and the green side. A middle socket lies on one walk. A corner lies on two walks. If we add all the side totals, we count every token once and then count each corner one extra time.",
+        "The six tokens total twenty-one. Suppose every side totals nine. The three side totals add to twenty-seven. The difference is six, so the corners must sum to six. The three smallest distinct tokens already total six. The corners are one, two and three.",
+        "Between corners one and two the middle must be six. Between two and three it must be four. Between three and one it must be five. Every unused token fits one middle socket. Check a whole circuit before returning the tokens to the tray.",
+        "Can every side total twelve? Three times twelve gives thirty-six. Subtract the token total of twenty-one. The corners must sum to fifteen, the sum of the three largest tokens. Put four, five and six at the corners. The missing middles are three, one and two.",
+        "For a harder frame, three side totals of ten give thirty. The corner total is nine. Look at the side opposite one chosen corner. Its two endpoints together weigh nine minus the chosen corner. How much must its middle add to bring the side to ten?",
+        "The opposite middle must be one more than its corner. We need three disjoint pairs of consecutive numbers covering one through six. One must pair with two because there is no zero. Three now pairs with four, and five with six. The smaller numbers are the corners.",
+        "Put one, three and five at the corners. Opposite one goes two; opposite three goes four; opposite five goes six. The side joining one and three totals ten because its middle is six. Check the other two sides. Turning the frame changes its orientation but keeps these same opposite pairs."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s117-six-token-triangle-33d760b12171/",
+      "chapters": [
+        {
+          "title": "One token at every marked spot",
+          "start": 0.0
+        },
+        {
+          "title": "Trace all three sides",
+          "start": 18.36
+        },
+        {
+          "title": "Separate the extra corners",
+          "start": 33.72
+        },
+        {
+          "title": "Finish a side of nine",
+          "start": 52.12
+        },
+        {
+          "title": "Try the largest side total",
+          "start": 68.44
+        },
+        {
+          "title": "Make each side total ten",
+          "start": 86.51
+        },
+        {
+          "title": "Pair a corner with its opposite",
+          "start": 102.35
+        },
+        {
+          "title": "Check the new triangle",
+          "start": 119.63
+        }
+      ]
+    },
+    "S124": {
+      "title": "The tide clock gear train",
+      "seconds": 141.6,
+      "sha256": "dde25bc47ab39621831898dee926e28a32e99bb02319cde43c3add5ee5c44570",
+      "bridge": "Follow the two wheels on the middle axle. Why do their turns agree while their tooth counts differ?",
+      "transcript": [
+        "A hand crank drives a tide clock through toothed wheels. The teeth mesh without slipping. At a point of contact, each tooth passing on one wheel must be matched by a tooth on the other. Equal tooth counts passing the contact do not imply equal numbers of turns.",
+        "The crank wheel has twelve teeth. It drives a wheel with eighteen teeth. One full crank turn pushes twelve teeth past the contact. Mark the starting tooth on the larger wheel. Twelve out of its eighteen teeth is two thirds of a full turn.",
+        "After three crank turns, thirty-six teeth have passed the contact. The larger wheel has made two full turns. It spins the opposite way because the wheels touch on their outside rims. Three clockwise crank turns give two anticlockwise turns on its neighbour.",
+        "Move the wheels apart and insert a twenty-four-tooth wheel between them. Three crank turns still pass thirty-six teeth into the idle wheel. It makes one and a half turns, and sends thirty-six teeth out at the second contact. The eighteen-tooth wheel still makes two turns.",
+        "The idle wheel reverses the direction twice along the chain. Now the last wheel turns in the same direction as the crank. Its speed relative to the crank is unchanged. The intermediate wheel passed the same number of teeth at both contacts.",
+        "Take out the idle wheel. The twelve-tooth crank again drives the eighteen-tooth wheel. On that wheel's axle, fasten a separate eight-tooth wheel that drives a twenty-tooth dial wheel. The two wheels on the same axle turn together even though they have different tooth counts.",
+        "Fifteen crank turns pass one hundred and eighty teeth. The eighteen-tooth wheel makes ten turns, and so does the eight-tooth wheel fixed to it. That sends eighty teeth into the dial wheel. With twenty teeth to a turn, the dial makes four full turns.",
+        "For each crank turn, the middle axle turns two thirds of a turn. The dial turns eight twentieths as fast as that axle. Multiply the fractions to get four fifteenths of a dial turn per crank turn. Four and fifteen share no factor greater than one. The first positive whole number of crank turns giving a whole dial count is fifteen."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s124-tide-clock-33d760b12171/",
+      "chapters": [
+        {
+          "title": "Count passing teeth",
+          "start": 0.0
+        },
+        {
+          "title": "One wheel drives another",
+          "start": 17.71
+        },
+        {
+          "title": "Return both marks to the start",
+          "start": 33.87
+        },
+        {
+          "title": "Insert an idle wheel",
+          "start": 50.83
+        },
+        {
+          "title": "What the idle wheel changed",
+          "start": 67.95
+        },
+        {
+          "title": "Fasten two wheels to one axle",
+          "start": 82.67
+        },
+        {
+          "title": "Follow fifteen crank turns",
+          "start": 99.15
+        },
+        {
+          "title": "Why fifteen is the first whole count",
+          "start": 115.79
+        }
+      ]
+    },
+    "S125": {
+      "title": "The three score trays",
+      "seconds": 182.16666666666666,
+      "sha256": "2eb21e6d733de88fdbf79d20edf3a0a5fbfae9be42bcc7159f8ac9800e1db4c3",
+      "bridge": "How many points leave each higher tray before all three scores agree?",
+      "transcript": [
+        "Two score trays begin with the same number of counters. Put four extra counters on the gold tray. Gold now leads by four. The lead describes the space between the scores. It does not tell you how many counters either team has collected.",
+        "Watch one gold counter cross into the blue tray. Gold has lost a point, and blue has gained one. The gap has shrunk by two while the total has stayed fixed. This distinction matters whenever an umpire transfers a point scored for the wrong side.",
+        "Two teams score forty-five points in total. The winner leads by seven. Find both scores. Imagine removing the extra points the winner has above the losing score.",
+        "Subtract the seven extra points. The remaining thirty-eight splits evenly between two equal parts. The two scores are nineteen and twenty-six. Restore the original margin to check.",
+        "The middle score is four above the lowest. The highest is six above the middle. Together the scores total fifty-three. Find the three scores. Take the lowest score as x.",
+        "The scores are x, x plus four, and x plus ten. The highest has both gaps above the lowest. Subtract the extras from the total and divide by three. The lowest score is thirteen. Add the margins back in order, giving thirteen, seventeen and twenty-three.",
+        "Teams A, B and C share eighty-four points. A leads B by five, and B leads C by fourteen. Give points from A and B to C so all scores become equal. How many points must each higher team give?",
+        "Write C as c. Then B equals c plus fourteen, and A equals c plus nineteen. Add the scores and subtract the extra amounts. This gives three c equal to fifty-one, so C has seventeen. The original scores were thirty-six, thirty-one and seventeen. The equal score is twenty-eight, one third of the fixed total.",
+        "A gives eight and B gives three. Subtract these from the first two scores and add both to C. All scores then equal twenty-eight. The total is still eighty-four, so this is the only possible equal score.",
+        "A winning margin measures how far ahead the winner is. It is not either team's score. When the same points move from one team to another, the shared total stays constant. Only its distribution changes.",
+        "At the end, check the scoreboard in two directions. First add the team totals before and after the transfer. The same counters should still be there. Then follow each moved counter from its old team to its new team. A point sent from the leader to the trailer closes their gap by two."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s125-score-tray-passages-44e4f9456431/",
+      "chapters": [
+        {
+          "title": "The technique",
+          "start": 0.0
+        },
+        {
+          "title": "Where it shows up",
+          "start": 16.28
+        },
+        {
+          "title": "Basic example",
+          "start": 31.966666666666665
+        },
+        {
+          "title": "Medium example",
+          "start": 58.03666666666666
+        },
+        {
+          "title": "Exam-style challenge",
+          "start": 91.12666666666667
+        },
+        {
+          "title": "Common mistakes",
+          "start": 147.08666666666667
+        },
+        {
+          "title": "Exam checklist",
+          "start": 160.36666666666667
+        }
+      ]
+    },
+    "S142": {
+      "title": "The changing counter pile",
+      "seconds": 183.133333,
+      "sha256": "157dae006da9d98bbcfe6bafc901e5320b8ebaddb618a130a3b249cc2a710054",
+      "bridge": "Rebuild each former whole from the fraction that remains at that step.",
+      "transcript": [
+        "A fraction tells you about a particular whole. When the whole changes, the same fraction can describe a different number of pieces. Draw equal parts for the first whole, then mark which amount becomes the whole for the next instruction.",
+        "In AMC practice, a fraction of the original pile and a fraction of what is left can occur in the same problem. Underline the words after of. A Rossmoyne style word puzzle may reveal the ending and ask you to recover the starting quantity. Reverse one change at a time.",
+        "There are twenty-four tokens. A player takes one of four equal parts. How many tokens remain? Show the difference between the amount removed and the amount the question asks for.",
+        "One part has six tokens. The remaining three parts contain eighteen tokens. Check by adding the removed part back. eighteen plus six returns twenty-four.",
+        "A box starts with seventy-two chalk pieces. A class uses one of four equal parts. Then another class uses one of three equal parts of what is left. How many pieces remain after both classes? Label the whole for each fraction.",
+        "After the first class the remaining count is fifty-four, since seventy-two divided by four were used. The next whole is now fifty-four. Divide it into three equal parts. The second class uses eighteen pieces. Subtract the second use to get thirty-six. This is two of the second whole's parts.",
+        "Take one of four equal parts from a pile. Add a gift of nine pieces. Then take one of three equal parts of that new amount. There are forty-two pieces left. How many were in the original pile?",
+        "The ending forty-two pieces represent two of the last three equal parts. Find one part, then rebuild that whole. Undo the gift by subtracting nine. The remaining fifty-four pieces are what was left after the first removal. Those were three of the original four equal parts. Restoring the missing part gives seventy-two.",
+        "Run the recipe forward. Remove eighteen from seventy-two to get fifty-four. Add the gift to get sixty-three. The final removal is twenty-one. That leaves forty-two, the stated ending. Each fraction has used its own whole.",
+        "Add fractions directly only when they refer to the same original whole. A fraction of what is left uses a new whole. When reversing a removal, divide the remaining amount by the number of remaining parts first. The denominator names the size of the full set of parts.",
+        "Write the word original, remaining or new above each fraction. Draw equal parts for that named whole. If the ending is known, rebuild the last whole first. Then reverse any addition and earlier removal."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s142-counter-pile-230b1700f9e9/",
+      "chapters": [
+        {
+          "title": "The technique",
+          "start": 0.0
+        },
+        {
+          "title": "Where it shows up",
+          "start": 15.0
+        },
+        {
+          "title": "Basic example",
+          "start": 32.92
+        },
+        {
+          "title": "Medium example",
+          "start": 57.38
+        },
+        {
+          "title": "Exam-style challenge",
+          "start": 96.07
+        },
+        {
+          "title": "Common mistakes",
+          "start": 147.88
+        },
+        {
+          "title": "Exam checklist",
+          "start": 165.64
+        }
+      ]
+    },
+    "S145": {
+      "title": "Three painted faces of a crate",
+      "seconds": 141.3,
+      "sha256": "4b1de81a18c709178cbe960fe35b20fa70cbf37409edad805974f6e81137958b",
+      "bridge": "Point to the one corner shared by three painted faces. Why is it excluded from every two-colour edge count?",
+      "transcript": [
+        "A solid crate is built from unit cubes. It measures four cubes across, three from front to back and two layers high. Paint goes only on the named outside faces. The painter can pull the crate apart afterwards to inspect which colours each little cube collected.",
+        "Paint the top red and the front blue. Twelve little cubes touch the top because its grid is four by three. Eight touch the front because that grid is four by two. Can we add twelve and eight to count the painted cubes?",
+        "Four cubes lie along the top front edge. Each has a red face and a blue face. Counting top cubes and front cubes counted those four twice. Twelve plus eight minus four gives sixteen distinct painted cubes. The other eight have neither colour.",
+        "To count red alone, remove the four shared cubes from twelve. Eight remain. For blue alone, remove those same four from eight. Four remain. Twelve cubes show exactly one colour, while four show both. Their sum returns the sixteen painted cubes.",
+        "Now paint the right face white. The top, front and right faces meet at one corner. That one cube has three colours. The painter wants the cubes with exactly two colours. Trace each edge where two painted faces meet, but stop before the three-colour corner.",
+        "The top front edge is four cubes long. Removing the common corner leaves three. The top right edge is three cubes long and leaves two. The front right edge is two cubes high and leaves one. The three leftover edge pieces are disjoint, so six cubes have exactly two colours.",
+        "A cube stays clean only if it is below the top layer, behind the front row and away from the rightmost column. The unpainted block has one possible layer, two possible rows and three possible columns. That gives six clean cubes.",
+        "The crate contains twenty-four cubes. Remove six clean cubes, six cubes with exactly two colours, and the one three-colour corner. Eleven cubes must have exactly one colour. The four groups total twenty-four. Every cube belongs to just one group according to its number of colours."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s145-painted-crate-a292467767f6/",
+      "chapters": [
+        {
+          "title": "The crate takes three colours",
+          "start": 0.0
+        },
+        {
+          "title": "Paint the top and front",
+          "start": 17.72
+        },
+        {
+          "title": "Find the shared edge",
+          "start": 32.28
+        },
+        {
+          "title": "Ask for exactly one colour",
+          "start": 48.92
+        },
+        {
+          "title": "Paint one more face",
+          "start": 65.4
+        },
+        {
+          "title": "Three different edge lengths",
+          "start": 82.84
+        },
+        {
+          "title": "Find the cubes with no paint",
+          "start": 100.92
+        },
+        {
+          "title": "Use the whole crate to check",
+          "start": 117.08
+        }
+      ]
+    },
+    "S148": {
+      "title": "Lanterns along the pier",
+      "seconds": 131.033333,
+      "sha256": "adea6fcc7dda8690722d5e67a0fa8cd890363e4281a11939d672fded9835016c",
+      "bridge": "Separate the lantern layouts by which end posts glow. Can one layout belong to two of your groups?",
+      "transcript": [
+        "The harbour keeper has a row of numbered lantern posts. Tonight two neighbouring lanterns must never shine together. We need a list of lighting patterns that somebody else can audit. Watch how fixing the first light makes each later choice easier to see.",
+        "Try five posts and light exactly two. Fix the first lit post at one. Post two must stay dark, so the second light can go at three, four or five. That gives three patterns with the first light at one.",
+        "Now the first light is at two. The second light can go at four or five. Starting at three leaves only five. Starting any farther along leaves no legal partner. Three plus two plus one gives six patterns, each listed once.",
+        "Extend the pier to seven posts. Light exactly three, still keeping neighbours apart. This time somebody wants to recognise the patterns from the ends of the pier. Sort them by whether both ends shine, neither end shines, or exactly one end shines.",
+        "Light posts one and seven. The third lamp may be at three, four or five. That is three patterns. Now darken both ends. Fitting three lamps into the five middle posts forces a lamp at two, four and six. There is just one pattern in this case.",
+        "Suppose only the left end shines. Post two is blocked and seven is dark, so two lamps must fit among three, four, five and six. List their pairs in order. Three and five, three and six, or four and six. Exactly three patterns survive.",
+        "Reflect each of those three patterns to get three with only the right end shining. None is in the left-only group. Altogether we have three with both ends, one with neither and six with exactly one end. The count is ten.",
+        "Write the three lit post numbers in order. Keep the first number, subtract one from the second and two from the third. The new numbers are distinct and between one and five. Any three of those five numbers can be expanded back. There are ten such triples, confirming our count."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s148-pier-lanterns-0763ac0386da/",
+      "chapters": [
+        {
+          "title": "A dark post between lights",
+          "start": 0.0
+        },
+        {
+          "title": "Five posts and two lamps",
+          "start": 15.8
+        },
+        {
+          "title": "Move the first lamp",
+          "start": 29.56
+        },
+        {
+          "title": "Seven posts and three lamps",
+          "start": 43.64
+        },
+        {
+          "title": "Both ends or neither",
+          "start": 59.48
+        },
+        {
+          "title": "One end shines",
+          "start": 76.44
+        },
+        {
+          "title": "Turn the pier around",
+          "start": 94.36
+        },
+        {
+          "title": "A second way to check",
+          "start": 108.6
+        }
+      ]
+    },
+    "S153": {
+      "title": "Which museum booths stay open?",
+      "seconds": 141.1,
+      "sha256": "623c616f95e4fbd6b422952c702f3bfa85858944c994496f539e4d98e89c0c63",
+      "bridge": "Spot a booth visited by both crews. How often should it count as closed?",
+      "transcript": [
+        "The museum map has five columns of booths, labelled from A to E, and four rows. Two crews are preparing exhibits. If either crew needs a booth, visitors must keep out. The crews can work in the same booth, but the booth can only close once.",
+        "The lighting crew needs every booth in columns D and E. The painting crew needs the entire first and last rows. Count the lighting closures in blue and the painting closures in gold. Before adding, look for booths carrying both marks.",
+        "The two columns contain eight booths. The two rows contain ten. At each crossing we counted a booth twice. There are four crossings, so fourteen different booths close. Out of twenty, six stay open. Look for the three open booths in each of the middle rows.",
+        "Tomorrow the museum uses a square gallery with five rows and five columns. A camera travels along each of the two corner-to-corner diagonals. For safety, each booth on either camera track must close. Predict the number of closed booths before the second camera moves.",
+        "Each camera visits five booths. Their tracks cross at the centre booth, C three. That single booth carries both marks. Five plus five minus one gives nine closed booths, leaving sixteen open. A booth next door to a diagonal is safe unless its own square lies on a track.",
+        "The cleaners also close every booth touching the outer edge of the map. How many booths can visitors still use? Start again with a smaller universe. The border leaves a three by three interior, so only nine booths need another decision.",
+        "Inside that little square each diagonal closes three booths. Their shared centre still belongs to both tracks. Three plus three minus one gives five distinct interior closures. Four interior booths stay open. Find one directly above, below, left and right of the centre.",
+        "The surviving booths are C two, B three, D three and C four. That list checks the subtraction without counting any border booth again. A useful first question is whether your total describes the entire floor or just the interior you are counting now."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s153-museum-booths-0763ac0386da/",
+      "chapters": [
+        {
+          "title": "Count the open booths",
+          "start": 0.0
+        },
+        {
+          "title": "Two closures on one map",
+          "start": 17.24
+        },
+        {
+          "title": "Give back the overlap",
+          "start": 33.4
+        },
+        {
+          "title": "The diagonal gallery",
+          "start": 50.04
+        },
+        {
+          "title": "Catch the shared centre",
+          "start": 67.0
+        },
+        {
+          "title": "Now the border closes",
+          "start": 85.71
+        },
+        {
+          "title": "Inspect the smaller map",
+          "start": 101.55
+        },
+        {
+          "title": "Check by naming survivors",
+          "start": 120.43
+        }
+      ]
+    },
+    "S157": {
+      "title": "The broken sleeper",
+      "seconds": 134.233333,
+      "sha256": "fb440bb6c919ce6ada615ede1f98cc07f118fcc69697815cd2bddbef2b97ddc0",
+      "bridge": "Point to the two possible starts for the final command. How does a forbidden landing affect each?",
+      "transcript": [
+        "A small inspection robot starts at mark zero on a straight railway model. Each command moves it forward either one mark or three marks. A route is the ordered list of commands. Jumping over a mark and landing on it are different events.",
+        "Look at mark three. A final short move must start from two. A final long move must start from zero. There is one route of each kind. Three short moves and one long move are different routes, although they finish together.",
+        "Write one at the start. It counts the single empty list of commands that leaves the robot at zero. Marks one and two each get one route. For later marks, add the counts one mark back and three marks back. Those two groups have different last commands.",
+        "Mark four is damaged. The robot may jump over four, but may never land there. Replace its count with zero. Do not remove the mark or slide the labels together. The physical lengths of the two moves must stay one and three.",
+        "To reach five, the robot can only jump from two. To reach six, add the one route from five and the two from three. That makes three. Seven gets three from six and none from four. Eight gets three from seven and one from five, giving four routes.",
+        "Imagine repairing mark four. The two possible final commands now bring three routes to four. Continuing the additions gives four at five, six at six, nine at seven and thirteen at eight. Which of those thirteen routes did the broken sleeper rule out?",
+        "A route that lands on four separates there into a beginning and an ending. There are three ways to travel four marks from zero. There are the same three ways to travel four more marks to eight. Pairing the choices gives nine forbidden routes. Thirteen minus nine leaves four.",
+        "Every move goes forward. A route can land on four only once, so cutting there gives exactly one pair of smaller routes. If a jump passes over four, there is no cut at four. Those jumping routes are precisely the ones the subtraction keeps."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s157-broken-sleeper-0763ac0386da/",
+      "chapters": [
+        {
+          "title": "A robot inspects the sleepers",
+          "start": 0.0
+        },
+        {
+          "title": "How can a route finish?",
+          "start": 15.16
+        },
+        {
+          "title": "Put a count at zero",
+          "start": 30.68
+        },
+        {
+          "title": "A sleeper is broken",
+          "start": 47.0
+        },
+        {
+          "title": "Follow the detour",
+          "start": 61.72
+        },
+        {
+          "title": "Count without the damage",
+          "start": 79.32
+        },
+        {
+          "title": "Split at the forbidden landing",
+          "start": 96.6
+        },
+        {
+          "title": "Why the split works",
+          "start": 113.88
+        }
+      ]
+    },
+    "S158": {
+      "title": "The parcel counterweight puzzle",
+      "seconds": 153.433333,
+      "sha256": "378ac2a8a1a3ccc9d9520d1fa1008c17ab9ba218472f930b3911232c90a6700f",
+      "bridge": "How many grams change when one small piece is replaced by one large piece?",
+      "transcript": [
+        "A dispatch desk seals parcels using two sizes of counterweight. The small pieces weigh four grams each and the large pieces weigh seven grams each. Identical pieces may be used repeatedly. Can a scale reading determine exactly which pieces are inside?",
+        "For a parcel weighing forty-five grams, try counts of large pieces from zero upwards. There cannot be seven large pieces because those alone weigh forty-nine grams. For each count, the mass that remains must split into whole four-gram pieces.",
+        "The remainders after removing zero through six large pieces are forty-five, thirty-eight, thirty-one, twenty-four, seventeen, ten and three grams. Only twenty-four is a multiple of four. It comes from three large pieces. Six small pieces fill the gap. That proves uniqueness.",
+        "A second parcel weighs seventy-three grams. Start with three large pieces again. Fifty-two grams remain, enough for thirteen small pieces. Now swap seven small pieces for four large pieces. Both groups weigh twenty-eight grams. The scale reading stays the same.",
+        "The new parcel has six small pieces and seven large pieces. Four more large pieces would already weigh seventy-seven grams. To see that there is no hidden choice between three and seven, notice the remaining mass drops seven grams at every step. Its remainder on division by four repeats only after four steps.",
+        "Here is a third parcel. Its label states exactly thirteen pieces; the scale shows an odd whole number of grams between seventy and seventy-four inclusive. Start with thirteen small pieces. What happens to the total each time you replace one small piece with a large one?",
+        "Thirteen small pieces give fifty-two grams. Each replacement adds exactly three grams. Six replacements reach seventy and seven reach seventy-three. Five replacements give sixty-seven, below the window, and eight give seventy-six, above it. The odd reading selects seventy-three.",
+        "There must be seven large pieces and six small pieces. Their masses add to forty-nine plus twenty-four, which is seventy-three. Their counts add to thirteen. Because the total increases at every replacement, no count outside the two tested inside the window can secretly return to it."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s158-parcel-weights-0763ac0386da/",
+      "chapters": [
+        {
+          "title": "Rebuild a parcel from its mass",
+          "start": 0.0
+        },
+        {
+          "title": "Forty-five grams",
+          "start": 17.24
+        },
+        {
+          "title": "Eliminate every other count",
+          "start": 33.56
+        },
+        {
+          "title": "A reading can have two explanations",
+          "start": 54.2
+        },
+        {
+          "title": "Bound the possible swaps",
+          "start": 71.8
+        },
+        {
+          "title": "A label supplies one more clue",
+          "start": 91.95
+        },
+        {
+          "title": "A narrow window",
+          "start": 110.51
+        },
+        {
+          "title": "Check both clues",
+          "start": 130.19
+        }
+      ]
+    },
+    "S179": {
+      "title": "The tide survey boat",
+      "seconds": 124.966667,
+      "sha256": "9a4c33f53c900b8f8ed12d28bac3d01b15b10d4240719ce02cf40b962e79aebc",
+      "bridge": "Trace the boat’s journey. Which section uses time without adding distance?",
+      "transcript": [
+        "A survey boat travels along a straight marked channel. A clock keeps ticking while the boat waits for a sample bottle to fill. On our chart, time runs to the right and distance from the jetty runs upwards. Watch what a pause looks like.",
+        "The boat leaves the jetty at noon and reaches the three-kilometre buoy at twelve fifteen. Put a dot at fifteen minutes and three kilometres. Draw a straight line from the start because the boat keeps a steady speed during this leg.",
+        "Fifteen minutes is a quarter of an hour. Four trips at that same pace would cover twelve kilometres in one hour. The speed on the outward leg is twelve kilometres per hour. You can read the same rate from the rise of the line.",
+        "The boat stays at the buoy for ten minutes to take its sample. The dot moves right along the time axis while its height stays at three kilometres. At twelve twenty-five it is still exactly as far from the jetty as before.",
+        "The boat now heads straight back at six kilometres per hour. At that rate, covering three kilometres takes half an hour. Follow the falling line to the jetty. The return takes thirty minutes, so the clock reads twelve fifty-five when the boat arrives.",
+        "What was its average speed for the entire outing, including the stop? It travelled three kilometres each way. Its total distance is six kilometres, although its final position is the jetty. The clock measured fifty-five minutes, or eleven twelfths of an hour.",
+        "Divide six by eleven twelfths. That gives seventy-two elevenths of a kilometre per hour. As a check, multiply that rate by eleven twelfths of an hour. The elevens cancel, and seventy-two divided by twelve gives six kilometres again.",
+        "Imagine leaving the buoy immediately. The descending line starts ten minutes earlier and reaches the jetty after forty-five minutes. Six kilometres in three quarters of an hour gives eight kilometres per hour. Waiting lowered the average even though neither travelling speed changed."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s179-tide-survey-0763ac0386da/",
+      "chapters": [
+        {
+          "title": "Read the survey log",
+          "start": 0.0
+        },
+        {
+          "title": "Plot the first trip",
+          "start": 15.16
+        },
+        {
+          "title": "Change minutes to hours",
+          "start": 29.4
+        },
+        {
+          "title": "Let the clock run",
+          "start": 42.84
+        },
+        {
+          "title": "Make the return journey",
+          "start": 57.08
+        },
+        {
+          "title": "Average the whole outing",
+          "start": 72.28
+        },
+        {
+          "title": "Distance divided by elapsed time",
+          "start": 88.76
+        },
+        {
+          "title": "What changes if the wait vanishes?",
+          "start": 104.28
+        }
+      ]
+    },
+    "S180": {
+      "title": "The ferry loading book",
+      "seconds": 141.4,
+      "sha256": "fa0d1dc780fd332d0a410037d56d793beedb5e678040e34b9d0e1e9a8f39f4e4",
+      "bridge": "Pick a load with two carts. Which ledger line is recovered by reading it from the bow?",
+      "transcript": [
+        "A tiny freight ferry has one straight lane. A crate takes one space, and a cart takes two consecutive spaces. Loads begin at the bow and leave no gaps. Identical crates are interchangeable, as are identical carts. How can the harbour clerk list the loads without recording one twice?",
+        "Use a four-space practice lane. If every item is a crate, there is only one load. With one cart, it may occupy spaces one and two, two and three, or three and four. With two carts the entire lane is filled end to end. Five loads altogether.",
+        "Return to six spaces. On the page for one cart, slide that cart from the bow towards the stern. There are five possible starts. A sixth start would leave half the cart in the water. Once the cart is parked, every empty space must contain a crate.",
+        "If two carts are aboard, they use four spaces. Two crates fill the last two spaces. Think of the load as four items in order, whatever their widths. Which two of the four item positions hold carts? Item positions are different from painted spaces.",
+        "If the first cart is item one, the second cart may be item two, three or four. If the first cart is item two, the second may be three or four. If the first cart is item three, the second must be four. The counts are three, two and one.",
+        "Expand each pair of item positions into a drawing. Draw a wide rectangle at a cart position and a narrow square at a crate position. All six drawings fill the lane exactly. Reading any drawing back from the bow recovers just one line of the ledger.",
+        "The six-space lane holds at most three carts. Zero carts gives one load, one cart gives five, two carts gives six, and three carts gives one. The four pages total thirteen. A load cannot belong to two pages because the cart count is visible.",
+        "A rough-water rule forbids two carts from touching. Reopen only the page for two carts. Of the six lines, keep item positions one and three, one and four, or two and four. Each pair has at least one crate between its carts. Exactly three loads pass."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s180-ferry-ledger-c509f20e9dd6/",
+      "chapters": [
+        {
+          "title": "The ferry has six marked spaces",
+          "start": 0.0
+        },
+        {
+          "title": "Begin with four spaces",
+          "start": 19.63
+        },
+        {
+          "title": "Use a different page for each cart count",
+          "start": 36.1
+        },
+        {
+          "title": "Two carts need a better list",
+          "start": 52.26
+        },
+        {
+          "title": "Open the captain’s ledger",
+          "start": 68.9
+        },
+        {
+          "title": "Give each line a real load",
+          "start": 85.85
+        },
+        {
+          "title": "Close all four pages",
+          "start": 101.85
+        },
+        {
+          "title": "Check with a new restriction",
+          "start": 119.29
+        }
+      ]
+    },
+    "S181": {
+      "title": "The triangular skylight",
+      "seconds": 137.766667,
+      "sha256": "5babea613b19e2c5fdeca91c05b26c3b37a6f06e0b4860c6850ea9d0ea8f2741",
+      "bridge": "Raise the edge mark two units. Which offcut gains more area than the other loses?",
+      "transcript": [
+        "A rectangular pane is twelve units wide and eight units high. The glazier marks one point on each of three edges and joins the marks. To price the bright triangular centre, the glazier measures the plain glass around it. Why might the outside be easier to measure?",
+        "Start with a smaller right triangle. Its horizontal side is six units and its vertical side is four. Copy it and turn the copy halfway around. The two triangles fit into a six by four rectangle. Each covers twelve square units.",
+        "Return to the large pane. Put the first mark at the bottom left corner. Put the next on the top edge, three units from the left. Put the last on the right edge, two units above the bottom. The lines between the marks trap three corner triangles outside.",
+        "The top left offcut has perpendicular legs eight and three. Its area is twelve. The top right offcut has legs nine and six, giving twenty-seven. The bottom right offcut has legs twelve and two, giving twelve. Their interiors do not overlap.",
+        "The pane contains ninety-six square units. The three plain offcuts take fifty-one altogether, leaving forty-five for the bright triangle. Follow its three sides. Each side separates the bright glass from exactly one offcut, so this subtraction accounts for the whole pane.",
+        "Now raise the right-hand mark from two to four units above the bottom. Predict the change without measuring a sloping side. The left offcut stays the same. The top right offcut becomes shorter, but the bottom right offcut becomes taller.",
+        "At the top right, losing two units of height on a base of nine removes nine square units from that offcut. At the bottom right, gaining two units on a base of twelve adds twelve square units. The plain glass gains three overall, so the bright glass loses three.",
+        "With the raised mark, the offcut areas are twelve, eighteen and twenty-four. They use fifty-four of the ninety-six square units, leaving forty-two. That agrees with the original forty-five minus three. Only perpendicular base and height measurements entered either calculation."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s181-triangular-skylight-c509f20e9dd6/",
+      "chapters": [
+        {
+          "title": "A glazier cuts a bright triangle",
+          "start": 0.0
+        },
+        {
+          "title": "Use the rectangle as a measuring tool",
+          "start": 18.2
+        },
+        {
+          "title": "Mark the three edge points",
+          "start": 34.04
+        },
+        {
+          "title": "Collect the offcuts",
+          "start": 49.08
+        },
+        {
+          "title": "Price the bright glass",
+          "start": 65.88
+        },
+        {
+          "title": "Move the right mark",
+          "start": 83.64
+        },
+        {
+          "title": "Two changes compete",
+          "start": 98.68
+        },
+        {
+          "title": "Recalculate the new pane",
+          "start": 115.96
+        }
+      ]
+    },
+    "S185": {
+      "title": "The lighthouse signal cabinet",
+      "seconds": 133.9,
+      "sha256": "ab26448789044cfd1c7c89398f47c3cf02e0342bd71a9ffdfabd456d7b06756b",
+      "bridge": "Choose a hiding place. Read across its row before counting true notices.",
+      "transcript": [
+        "A harbour mechanic locks one signal lamp behind one of three doors, left, middle or right. Exactly one of the three notices on the doors is true. A notice can talk about another door. Test a proposed hiding place by evaluating every notice in that same world.",
+        "The left notice says the lamp is in the middle. The middle notice says the lamp is not in the middle. Those two statements disagree about the same fact. Whichever door contains the lamp, exactly one of those two notices already tells the truth.",
+        "The right notice says the lamp is either behind the middle door or behind the right door. Since exactly one notice in all may be true, this third notice must be false. The lamp is in neither of those two places. Only the left door remains.",
+        "Place the lamp behind the left door. The left notice is false. The middle notice is true because the middle door is empty. The right notice is false because the lamp is on the left. The row contains exactly one truth, as required.",
+        "On a second visit the left notice says the lamp is not behind the right door. The middle notice says the lamp is behind the left door. The right notice says the lamp is not behind the middle door. This time exactly two notices are true.",
+        "If the lamp is on the left, all three notices are true. If it is in the middle, only the left notice is true. If it is on the right, only the right notice is true. The truth counts are three, one and one. None is two.",
+        "The mechanic finds a printing error. The middle notice should say the lamp is not behind the left door. Only that column of the truth table flips. The counts become two, two and two. Now every hiding place fits. Fixing a contradiction has not identified one door.",
+        "A sensor now reports that the left and right notices have different truth values. With the corrected notices, the left and right statements are both true for a lamp on the left. They differ for a lamp in the middle or on the right. A second sensor says the right notice is false. Only the middle door passes both checks."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s185-signal-cabinet-005a8c99c6ac/",
+      "chapters": [
+        {
+          "title": "One lamp and three doors",
+          "start": 0.0
+        },
+        {
+          "title": "Read the first set of notices",
+          "start": 18.04
+        },
+        {
+          "title": "Use up the truth allowance",
+          "start": 33.56
+        },
+        {
+          "title": "Test the actual assignment",
+          "start": 48.91
+        },
+        {
+          "title": "The notices change",
+          "start": 63.63
+        },
+        {
+          "title": "Try the three worlds",
+          "start": 77.71
+        },
+        {
+          "title": "Repair one printed word",
+          "start": 92.43
+        },
+        {
+          "title": "What extra clue settles it?",
+          "start": 110.03
+        }
+      ]
+    },
+    "S186": {
+      "title": "The seed-tray cutting table",
+      "seconds": 140.0,
+      "sha256": "65acdc41e16fa79ebf79b944b12ad6f41bdb2338261c74f66bb3ec7d9d5dbf55",
+      "bridge": "Mark the four floor edges before you attach the long and short walls.",
+      "transcript": [
+        "A gardener orders a rectangular seed tray with a floor and four walls. The floor measures eight centimetres by five. The walls rise three centimetres. There is no lid. Imagine cutting the tray open along four upright corners and laying the walls flat around the floor.",
+        "Hinge a long wall to an eight-centimetre floor edge. Its width is eight and its height is three. The opposite wall matches it. The two short edges each take a five-by-three wall. Every wall meets the floor along one full edge.",
+        "The floor uses forty square centimetres. The two long panels use forty-eight together, and the short panels use thirty together. The invoice is for one hundred and eighteen square centimetres of card. A lid would add another forty, so check the order before adding it.",
+        "The unfolded cross fits inside a rectangle fourteen centimetres by eleven. Each corner of that rectangle is an empty three-by-three square. Start with one hundred and fifty-four square centimetres and cut away four nines. The same one hundred and eighteen remains.",
+        "Now raise the walls from three centimetres to four. The floor stays exactly as it was. The extra card is a strip one centimetre high running around the entire floor. Its length is twice eight plus twice five, or twenty-six centimetres.",
+        "Another order uses the same eight-by-five floor and one hundred and seventy square centimetres of card. Subtract the forty used for the floor. The remaining one hundred and thirty is spread around a twenty-six-centimetre boundary. Divide to find walls five centimetres tall.",
+        "That five-centimetre tray opens into a cross eighteen centimetres wide and fifteen centimetres tall. The supplier offers a seventeen-by-sixteen sheet. In either edge-aligned orientation, the eighteen-centimetre span is too long. Enough total area alone cannot guarantee a fit.",
+        "Try a six-by-four floor and walls two centimetres tall. The floor costs twenty-four square centimetres and the walls forty more. Alternatively, unfold the ten-by-eight rectangle and remove four squares of area four. Both routes give sixty-four square centimetres."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s186-seed-tray-f3a6a1f41822/",
+      "chapters": [
+        {
+          "title": "The five-panel order",
+          "start": 0.0
+        },
+        {
+          "title": "Hinge each wall to the correct edge",
+          "start": 18.04
+        },
+        {
+          "title": "Invoice for a single tray",
+          "start": 33.56
+        },
+        {
+          "title": "The flat sheet has four holes",
+          "start": 49.24
+        },
+        {
+          "title": "A deeper tray on the same floor",
+          "start": 65.88
+        },
+        {
+          "title": "Read an unknown wall height",
+          "start": 81.24
+        },
+        {
+          "title": "Can the cross turn inside the sheet?",
+          "start": 98.36
+        },
+        {
+          "title": "Check the invoice two ways",
+          "start": 118.04
+        }
+      ]
+    },
+    "S187": {
+      "title": "The reversible ticket counter",
+      "seconds": 146.233333,
+      "sha256": "ce4a4e59760d41ebbb32f2ddaf0b9c7a1de236020300bfb0a74b80fce39a8788",
+      "bridge": "Keep the two outside wheels coupled. Which wheel decides whether the ticket is even?",
+      "transcript": [
+        "A four-window ticket counter prints the same four-digit number forwards and backwards. Its two outside wheels must match. So must its two inside wheels. The outside digit cannot be zero. Watch what changes when you click just one pair of wheels.",
+        "Start with four zero zero four. Move both inside wheels one step. The new ticket is four one one four. The hundreds wheel adds one hundred, and the tens wheel adds ten. Each inside click therefore raises the ticket value by one hundred and ten.",
+        "Leave the middle pair at one. Advance the outside pair from four to five. The thousands wheel and the units wheel together add one thousand and one. That is ninety-one groups of eleven. An inside click adds ten groups of eleven.",
+        "Build a ticket from zero by choosing the two pair settings. Every contribution is a whole number of elevens. For instance five one one five consists of five lots of one thousand and one, plus one hundred and ten. Its quotient on division by eleven is four hundred and sixty-five.",
+        "A ticket is a multiple of twenty-two exactly when it is a multiple of eleven and is even. We already have the elevens. The units wheel controls evenness. Since it matches the thousands wheel, the outside choices are two, four, six and eight.",
+        "The inspector also rejects tickets whose inside digit equals the outside digit. Fix the outside pair at six. There are ten settings for the inside wheels, including zero. Only six is barred, leaving nine. Each of the four possible outside settings has nine partners, for thirty-six tickets.",
+        "A torn ticket shows an outside digit of eight and a digit sum of twenty-six. The two eights supply sixteen. The identical inside digits must share the remaining ten equally. The restored ticket reads eight five five eight. It is even, and its unequal pairs pass inspection.",
+        "Suppose the inside digit must now be smaller than the even outside digit. For an outside two the inside choices are zero and one. The outside digits four, six and eight allow four, six and eight choices. Adding these counts gives twenty tickets without listing ninety palindromes."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s187-reversible-tickets-f3a6a1f41822/",
+      "chapters": [
+        {
+          "title": "Tickets the inspector can reverse",
+          "start": 0.0
+        },
+        {
+          "title": "Click the inside wheels",
+          "start": 17.08
+        },
+        {
+          "title": "Click the outside wheels",
+          "start": 34.52
+        },
+        {
+          "title": "Why every ticket divides by eleven",
+          "start": 48.92
+        },
+        {
+          "title": "The inspector asks for twenty-two",
+          "start": 67.31
+        },
+        {
+          "title": "Different inside and outside digits",
+          "start": 83.63
+        },
+        {
+          "title": "Use a torn ticket stub",
+          "start": 103.95
+        },
+        {
+          "title": "A stricter inspection",
+          "start": 122.51
+        }
+      ]
+    },
+    "S188": {
+      "title": "The ribbon printer and its clock",
+      "seconds": 151.833333,
+      "sha256": "54ff7a770b1bb1343ede00a478d1f2484e9df5ba806a64b4a8ce3c8d8755dc8f",
+      "bridge": "Lay the seconds scale beside the centimetres scale. Mark the start before you count gaps.",
+      "transcript": [
+        "A printer feeds paper ribbon past a red ink nozzle. A label on the motor says seventy-two centimetres per minute. The timer on the nozzle counts seconds. If you multiply seventy-two by the number on that timer immediately, your answer will be sixty times too large.",
+        "Under the ribbon place a ruler from zero to seventy-two centimetres. Beside it put a clock strip from zero to sixty seconds. The ends line up because one minute of running feeds exactly one ruler of ribbon. Ten seconds lines up with twelve centimetres.",
+        "The first strip runs for twenty-five seconds. Twenty seconds feeds twenty-four centimetres, and another five feeds six. The ink line is thirty centimetres long. Alternatively, divide seventy-two by sixty first. The motor feeds one point two centimetres each second.",
+        "For a new order the clock starts at zero. The ribbon feeds for fifteen seconds, stops for ten, then feeds for another twenty. Although forty-five seconds have passed, the ribbon moves for only thirty-five. The first stretch is eighteen centimetres and the second is twenty-four.",
+        "For a striped label the machine runs at seventy-two centimetres per minute for twenty seconds. It switches to ninety centimetres per minute for sixteen seconds. The first interval feeds twenty-four centimetres. The second rate is one and a half centimetres per second, so its interval feeds another twenty-four.",
+        "An inspector knows a ribbon moved for forty seconds and ended up fifty-four centimetres long. At first the motor ran at seventy-two centimetres per minute. Later it ran at ninety. Pretend the entire forty seconds used the slower setting. That would feed forty-eight centimetres.",
+        "The real strip is six centimetres longer than that imaginary one. Each second switched to fast adds just three tenths of a centimetre, the difference between the two speeds. Twenty fast seconds add six centimetres. The other twenty seconds were slow. Check twenty-four plus thirty equals fifty-four.",
+        "A new strip runs at the slow setting for forty seconds. A stamp lands at the starting instant and every ten seconds through the final instant. Mark zero, ten, twenty, thirty and forty. There are five stamps but only four gaps. Four twelve-centimetre gaps cover forty-eight centimetres."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s188-ribbon-clock-3a363daade66/",
+      "chapters": [
+        {
+          "title": "A moving ribbon",
+          "start": 0.0
+        },
+        {
+          "title": "Line up the rulers",
+          "start": 17.4
+        },
+        {
+          "title": "Print for twenty-five seconds",
+          "start": 33.88
+        },
+        {
+          "title": "A stop leaves no ink",
+          "start": 52.6
+        },
+        {
+          "title": "Two different motor settings",
+          "start": 70.36
+        },
+        {
+          "title": "Find a missing changeover",
+          "start": 89.24
+        },
+        {
+          "title": "Price each faster second",
+          "start": 107.96
+        },
+        {
+          "title": "Stamp points or count gaps?",
+          "start": 127.95
+        }
+      ]
+    },
+    "S195": {
+      "title": "Three tunnels in a cube",
+      "seconds": 143.833333,
+      "sha256": "404d310d1b8b320e5f3ff20e43204b3213b32b190eb5818942e9bb9a32c9da4a",
+      "bridge": "Find the already-empty voxel on the middle slice before counting the next drill.",
+      "transcript": [
+        "Build a solid cube five small cubes wide, five high and five deep. A drill the width of one small cube cuts straight from front to back through the central position. Exactly five cubes are removed. Keep a separate drawing for each horizontal layer so an empty space stays empty.",
+        "At the same middle height, drill from left to right through the centre. There are five positions on that line, but one position is already air. The second drill removes only four fresh cubes. The union of the two tunnels has nine positions.",
+        "Now drill vertically through the common centre. This shaft has one position in each of the five layers. Its central position is empty already. Four more cubes come away. Altogether thirteen cubes are missing, leaving one hundred and twelve out of one hundred and twenty-five.",
+        "In the middle layer, five positions across and five along form a plus sign of nine holes. In each of the four other layers there is only the roof shaft, one hole. Nine plus four gives thirteen from the slices as well. The centre has never been removed twice.",
+        "Add the three tunnel lengths to get fifteen. Each pair of tunnels meets at one cube, so subtract three pair crossings. That leaves twelve. But the common centre appeared three times and was then subtracted three times. Put it back once to count it once. The answer is thirteen.",
+        "Keep the horizontal tunnels fixed. This time drill the roof shaft over the leftmost position of the left-to-right tunnel, away from the front-to-back tunnel. The horizontal tunnels still remove nine. The vertical drill still meets one empty position. Again it removes four more.",
+        "Start from the same two horizontal tunnels again. Move the proposed shaft to a corner of the roof. In the middle layer the corner lies on neither arm. All five shaft positions still contain cubes. The total removed becomes fourteen, leaving one hundred and eleven.",
+        "Try a three-by-three-by-three solid with all three tunnels passing through its centre. The middle layer loses a plus sign of five cubes. Each outer layer loses one. Seven are missing, so twenty survive. A different side length changes the arm lengths but keeps one common centre."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s195-cube-tunnels-3a363daade66/",
+      "chapters": [
+        {
+          "title": "Look through a cube of cubes",
+          "start": 0.0
+        },
+        {
+          "title": "A crossing tunnel",
+          "start": 19.47
+        },
+        {
+          "title": "Send a shaft through the roof",
+          "start": 34.35
+        },
+        {
+          "title": "Audit by horizontal slices",
+          "start": 51.47
+        },
+        {
+          "title": "Count overlapping pairs carefully",
+          "start": 68.1
+        },
+        {
+          "title": "Move the roof shaft",
+          "start": 85.86
+        },
+        {
+          "title": "Miss both tunnels",
+          "start": 103.62
+        },
+        {
+          "title": "Rebuild a smaller solid",
+          "start": 120.58
+        }
+      ]
+    },
+    "S197": {
+      "title": "The mosaic cutting-room shifts",
+      "seconds": 152.6,
+      "sha256": "9d4bf814da696ef0a2d295bb819a6f0909e20a3f735ceb290a6db16503a76a49",
+      "bridge": "Mark every change of worker on the clock before adding any pieces.",
+      "transcript": [
+        "A workshop cuts glass squares for a mosaic. Noor can finish six squares per minute. Eli can finish four. They have separate tools and never cut the same piece. If they both work for one whole minute, their outputs add to ten squares. Their minutes do not add.",
+        "Noor opens the workshop alone and starts a sixty-eight-square order. During the first three minutes the rack gains eighteen squares. Draw a vertical line at minute three. Everything to its left belongs to Noor. Fifty squares remain when Eli arrives.",
+        "After the line both cutters work without a break. Together they cut the remaining fifty squares in five minutes. The order takes eight minutes from opening. Noor has worked eight minutes and produced forty-eight. Eli has worked five and supplied twenty. The rack holds sixty-eight.",
+        "On another morning Noor starts alone again. At minute three Eli joins, but at minute five Noor spends two minutes sharpening. Draw boundaries at minutes three, five and seven. The rack gains eighteen, then twenty, then eight. Only forty-six squares are complete when Noor returns.",
+        "This order asks for seventy-one squares. After the sharpening break twenty-five are still needed. At a steady combined rate of ten per minute, twenty-five squares of work take two and a half minutes. This calculation treats glass cutting as continuous work on a batch.",
+        "Now suppose each cutter works on one square at a time. Each completed square is handed over immediately, and both cutters start a fresh square when Noor returns. Noor finishes one every ten seconds and Eli one every fifteen. How many fully finished squares can they hand over in the next twenty-five seconds?",
+        "Noor hands over at seconds ten and twenty. Eli hands over at fifteen. That makes three finished pieces by second twenty-five. Their unfinished pieces still carry work, but no one can put them into the mosaic yet. A continuous-work answer and a count of completed items answer different questions.",
+        "At second thirty both cutters finish a square together. The total jumps from three to five. Four pieces are available for the first time at thirty seconds, even though there is no instant when the rack contains exactly four. Check whether an order asks for at least four or exactly four."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s197-mosaic-shifts-98fa66182828/",
+      "chapters": [
+        {
+          "title": "Two cutters at the bench",
+          "start": 0.0
+        },
+        {
+          "title": "The first three minutes",
+          "start": 18.19
+        },
+        {
+          "title": "Finish with both cutters",
+          "start": 34.51
+        },
+        {
+          "title": "A sharpening break",
+          "start": 51.95
+        },
+        {
+          "title": "Finish partway through a minute",
+          "start": 71.15
+        },
+        {
+          "title": "A different counting rule",
+          "start": 88.26
+        },
+        {
+          "title": "Count finished pieces only",
+          "start": 109.06
+        },
+        {
+          "title": "The first four-piece handover",
+          "start": 129.54
+        }
+      ]
+    },
+    "S347": {
+      "title": "The discount till",
+      "seconds": 197.033333,
+      "sha256": "1391a01105b94e04da2bcc53fc87724c128e3116daa2e516b5613221fa3ea83d",
+      "bridge": "When the discount is applied, which amount on the till is now the whole?",
+      "transcript": [
+        "A percentage is a fraction with denominator one hundred. A fraction, a decimal and a percentage can describe the same share. Give every percentage a base amount. If the base changes, the absolute size of the same percent changes too.",
+        "In AMC practice, percentages may compare scores, discounts or part of a collection. Convert to one form to make fair comparisons. A Rossmoyne style problem may apply two percentage changes. Keep the base for each change and work with exact multipliers.",
+        "Find sixty percent of ninety-five. Write the percent as an exact fraction before multiplying. Can you simplify the fraction to make each part easier to find?",
+        "sixty percent means sixty over one hundred. Its simplified form is three over five. Take this fraction of ninety-five. The result is fifty-seven. It is smaller than the original because the percent is below one hundred.",
+        "Team A answers twenty out of fifty-five correctly. Team B answers sixty-two out of one hundred and thirty-five correctly. Which accuracy is higher? Compare the fractions, since the teams faced different numbers of questions.",
+        "Express the shares over a common denominator, or compare the cross products. Multiply twenty by one hundred and thirty-five for A. For B multiply sixty-two by fifty-five. Compare the numerators over the same positive denominator. Team B has the higher accuracy. It has the larger numerator after a fair comparison. The totals of correct answers alone were not enough.",
+        "A price is increased by ten percent. The new price is then reduced by thirty percent. The final price is six hundred and sixteen dollars. What was the original price? Each percent acts on the price immediately before that change.",
+        "The discount leaves seventy percent of the increased price. Undo it by dividing the final price by seven over ten. The increased price was eight hundred and eighty dollars. It is one hundred and ten percent of the original. Divide again to undo that increase. The original price was eight hundred dollars. Check by applying the increase first and taking the discount from that result.",
+        "The combined multiplier is eleven over ten times seven over ten, which is seventy-seven over one hundred. Multiplying the original price by that factor returns the final price. Subtracting the two percentage numbers would use the same base for both changes.",
+        "Compare proportions with a common denominator. A larger numerator by itself says little when the totals differ. A price reduction of twenty percent leaves eighty percent. Use the amount that remains as a multiplier.",
+        "Name the base under every percentage. Convert to a fraction or a multiplier you can check exactly. When several percentages act in sequence, write one multiplier for each step. Reverse division and multiplication in the correct order."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s347-discount-till-2b7d370ba75a/",
+      "chapters": [
+        {
+          "title": "Fractions, percentages and proportional comparisons",
+          "start": 0.0
+        },
+        {
+          "title": "Where this idea helps",
+          "start": 15.96
+        },
+        {
+          "title": "Take a percent of a whole",
+          "start": 33.72
+        },
+        {
+          "title": "Take a percent of a whole",
+          "start": 46.98
+        },
+        {
+          "title": "Compare two unequal sample sizes",
+          "start": 61.54
+        },
+        {
+          "title": "Compare two unequal sample sizes",
+          "start": 79.27
+        },
+        {
+          "title": "Reverse two percentage changes",
+          "start": 104.7
+        },
+        {
+          "title": "Reverse two percentage changes",
+          "start": 123.55
+        },
+        {
+          "title": "Check the challenge solution",
+          "start": 147.22
+        },
+        {
+          "title": "Common mistakes",
+          "start": 164.18
+        },
+        {
+          "title": "Your exam checklist",
+          "start": 177.94
+        }
+      ]
+    }
+  }
+}

@@ -1,9 +1,10 @@
 const scope = new URL(self.registration.scope);
-const CACHE="summit-one-lesson-films-20261203l";
+const CACHE="summit-one-lesson-films-20261208";
 const cachePrefix = scope.pathname + ':summit-one-';
 const cacheName = scope.pathname + ':' + CACHE;
 const reader = new URL('offline-reader.html', scope).href;
 const staticFiles = [
+  "./data/published-lesson-films.json",
   "./fonts/stix-two-math-normal-all-8b2a6834cf.woff2",
   "./fonts/source-code-pro-normal-cyrillic-ext-dd503d60c3.woff2",
   "./fonts/source-code-pro-normal-cyrillic-fd7699ecbd.woff2",
@@ -149,6 +150,7 @@ const staticFiles = [
 ].map(path => new URL(path, scope).href);
 const allowed = new Set(staticFiles);
 const filmCatalogues = new Set([
+  'data/published-lesson-films.json',
   'data/recorded-studies.json',
   'data/read-watch-practise.json',
   'data/read-watch-practise-later.json'
