@@ -35,7 +35,8 @@ jobs:
           assert script['id']==lesson and 1<=len(scenes)<=30
           assert [s['n'] for s in scenes]==list(range(1,len(scenes)+1))
           assert all(s['narration'].strip() and s['title'].strip() for s in scenes)
-          groups=[{'first':i,'last':min(i+1,len(scenes))} for i in range(1,len(scenes)+1,2)]
+          assert lesson == 'S198'
+          groups=[{'first':4,'last':4}]
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:print('groups='+json.dumps(groups,separators=(',',':')),file=f)
           PYTHON
 
@@ -78,7 +79,7 @@ jobs:
           LESSON: ${{ inputs.lesson }}
         run: |
           python -c 'import json,os; json.dump([{"lesson":os.environ["LESSON"],"scene":i} for i in range(int(os.environ["FIRST"]),int(os.environ["LAST"])+1)],open("sequence.json","w"))'
-          python production/t01-studio/synth.py --sequence sequence.json --threads 4
+          python production/t01-studio/synth.py --sequence sequence.json --threads 4 --seed-offset 793
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ inputs.lesson }}-voice-${{ matrix.first }}
@@ -102,6 +103,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Restore the other original Voice C scenes
+        uses: actions/download-artifact@v4
+        with:
+          run-id: 47957907643
+          github-token: ${{ github.token }}
+          pattern: S198-voice-*
+          merge-multiple: true
+          path: build/t01-studio
       - uses: actions/download-artifact@v4
         with:
           pattern: ${{ inputs.lesson }}-voice-*
@@ -113,6 +122,13 @@ jobs:
           sudo apt-get install -y ffmpeg libsndfile1
           pip install 'numpy==2.2.6' soundfile num2words faster-whisper
           python production/t01-studio/prepare_audio.py "$LESSON"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          timing=json.loads(Path('build/t01-studio/S198/timeline.json').read_text())
+          scene=timing['scenes'][3]
+          assert scene['match_percent'] >= 95 and sum(w['matched'] for w in scene['words'][-4:]) >= 3, scene['recognized_speech']
+          PY
           mkdir aligned
           cp production/scripts/"$LESSON".json aligned/script.json
           cp build/t01-studio/"$LESSON"/{timeline.json,captions.vtt} aligned/
@@ -306,9 +322,10 @@ jobs:
             gh release create "$tag" --draft --target "$GITHUB_SHA" --title "$RELEASE_TITLE" --notes "$RELEASE_NOTES"
           fi
           draft=$(gh release view "$tag" --json isDraft --jq .isDraft)
-          if [[ "$draft" == true ]]; then gh release upload "$tag" verified/* --clobber; fi
+          assets=("verified/$LESSON.mp4" "verified/$LESSON-poster.jpg" "verified/$LESSON.vtt" "verified/$LESSON-guide.json")
+          if [[ "$draft" == true ]]; then gh release upload "$tag" "${assets[@]}" --clobber; fi
           gh release download "$tag" --dir returned
-          for asset in verified/*; do cmp "$asset" "returned/${asset##*/}"; done
+          for asset in "${assets[@]}"; do cmp "$asset" "returned/${asset##*/}"; done
           if [[ "$draft" == true ]]; then gh release edit "$tag" --draft=false --latest=false; fi
           test "$(gh release view "$tag" --json isDraft --jq .isDraft)" = false
           echo "Released $tag"

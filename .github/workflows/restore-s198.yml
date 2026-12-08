@@ -1,0 +1,17 @@
+name: Restore the complete S198 narration passage
+on:
+  push:
+    branches: [codex/s198-complete-passage-dec08]
+    paths: ['.github/workflows/restore-s198.yml']
+  workflow_dispatch:
+jobs:
+  study:
+    permissions:
+      contents: write
+      actions: read
+    uses: ./.github/workflows/produce-original-study.yml
+    with:
+      lesson: S198
+      release_slug: s198-courier-badge
+      release_title: The courier and its badge
+      release_notes: Complete narrated lesson with illustrated examples, timed captions and a reading guide.
