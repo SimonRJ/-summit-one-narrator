@@ -16,13 +16,12 @@ ROOT = Path(__file__).resolve().parents[1]
 CATALOGUE = load_published_studies(ROOT / 'data')
 GUIDES = CATALOGUE['lessons']
 ALTERNATE = 'https://github.com/SimonRJ/-summit-one-narrator/releases/download/test-edition/'
-COURSE = json.loads((ROOT / 'data/sessions-372.json').read_text())['sessions']
-# Keep external-catalogue fixtures distinct from real recorded releases. A new
-# recorded edition must take precedence over its older external listing.
-UNRECORDED = [f"S{row['slot']:03}" for row in COURSE
-              if row['type'] == 'LESSON' and row['slot'] > 68
-              and f"S{row['slot']:03}" not in GUIDES]
-PENDING_ID, VERIFIED_ID = UNRECORDED[:2]
+# Exercise a pending and an external-only film even after all 283 films ship.
+# Omit these two real lesson slots only in the isolated browser fixture.
+PENDING_ID, VERIFIED_ID = 'S109', 'S117'
+VISIBLE_RECORDED_IDS = set(GUIDES) - {PENDING_ID, VERIFIED_ID}
+COURSE = json.loads((ROOT / 'data/sessions-372.json').read_text(encoding='utf8'))['sessions']
+LESSON_SLOTS = [row['slot'] for row in COURSE if row['type'] == 'LESSON']
 RECORDED_ID = 'S102' if 'S102' in GUIDES else next(iter(GUIDES))
 PENDING_SLOT, VERIFIED_SLOT = int(PENDING_ID[1:]), int(VERIFIED_ID[1:])
 
@@ -43,9 +42,25 @@ async def exercise(page, base):
     async def fixture(route):
         req = route.request
         url = urlparse(req.url)
-        if url.path.endswith('/data/recorded-studies.json') and mode == 'separate-release':
-            guides = {**GUIDES, 'S137': {**GUIDES['S137'], 'release': ALTERNATE}}
-            return await route.fulfill(json={**CATALOGUE, 'lessons': guides})
+        if url.path.endswith(('/data/recorded-studies.json', '/data/published-lesson-films.json')):
+            response = await route.fetch()
+            data = await response.json()
+            guides = data['lessons']
+            if mode == 'full-library':
+                if url.path.endswith('/data/published-lesson-films.json'):
+                    # The first six lessons have standalone players. Create only
+                    # the remaining catalogue rows needed for this gallery test.
+                    for slot in LESSON_SLOTS:
+                        key = f'S{slot:03}'
+                        if slot > 6 and key not in GUIDES:
+                            guides[key] = {'title': f'Catalogue example {slot}', 'seconds': 90,
+                                           'release': 'https://example.invalid/study/'}
+            else:
+                for key in (PENDING_ID, VERIFIED_ID):
+                    guides.pop(key, None)
+            if mode == 'separate-release' and 'S137' in guides:
+                guides['S137']['release'] = ALTERNATE
+            return await route.fulfill(json=data)
         if url.hostname == 'raw.githubusercontent.com':
             if mode == 'slow-external':
                 await external_release.wait()
@@ -77,7 +92,8 @@ async def exercise(page, base):
     recorded_row = gallery.locator(f'li[data-intro-slot="{int(RECORDED_ID[1:])}"]')
     await expect(recorded_row).to_contain_text(GUIDES[RECORDED_ID]['title'])
     await expect(recorded_row).not_to_contain_text('Older external edition')
-    await expect(page.locator('#introProgress')).to_have_text(f'{len(GUIDES)+7} of 283 lesson introductions available')
+    local_count = 6 + len(VISIBLE_RECORDED_IDS)
+    await expect(page.locator('#introProgress')).to_have_text(f'{local_count+1} of 283 lesson introductions available')
     await fits()
     await visit(f'watch-lesson-intro.html?slot={PENDING_SLOT}')
     await expect(status).to_contain_text('No lesson introduction is published')
@@ -104,7 +120,7 @@ async def exercise(page, base):
     mode='offline'
     await visit('lesson-introduction-videos.html')
     await expect(page.locator('#introProgress')).to_contain_text('The full catalogue could not be loaded.')
-    await expect(gallery.locator('li')).to_have_count(len(GUIDES)+6)
+    await expect(gallery.locator('li')).to_have_count(local_count)
     await visit(f'watch-lesson-intro.html?slot={VERIFIED_SLOT}')
     await expect(status).to_contain_text('Reconnect')
     await expect(film).to_be_hidden()
@@ -118,6 +134,18 @@ async def exercise(page, base):
         await visit(f'watch-lesson-intro.html?slot={slot}')
         await expect(film.locator('source')).to_have_attribute('src', f'{release}S{slot}.mp4')
         await expect(film).to_have_attribute('poster', f'{release}S{slot}-poster.jpg')
+    mode = 'full-library'
+    await visit('lesson-introduction-videos.html')
+    await expect(page.locator('#introProgress')).to_have_text('283 of 283 lesson introductions available')
+    await expect(gallery.locator('li')).to_have_count(len(LESSON_SLOTS))
+    slots = await gallery.locator('li a[href]').evaluate_all(
+        """links => links.map(a => {
+          const url = new URL(a.href);
+          const standalone = url.pathname.match(/watch-intro-s(\\d+)\\.html$/);
+          return Number(standalone ? standalone[1] : url.searchParams.get('slot'));
+        })""")
+    assert slots == LESSON_SLOTS
+    await fits()
     await visit('watch-lesson-intro.html?slot=0')
     await expect(status).to_contain_text('Choose a lesson')
     for slot in range(1,7):
