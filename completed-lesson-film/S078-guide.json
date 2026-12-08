@@ -1,0 +1,51 @@
+{
+  "id": "S078",
+  "title": "The folded shade on a window",
+  "seconds": 150.4,
+  "chapters": [
+    {
+      "title": "A rectangular window",
+      "start": 0.0
+    },
+    {
+      "title": "Pull down one corner",
+      "start": 19.0
+    },
+    {
+      "title": "Count the clear glass",
+      "start": 35.48
+    },
+    {
+      "title": "Fit a second shade",
+      "start": 51.48
+    },
+    {
+      "title": "Turn the shade round",
+      "start": 69.24
+    },
+    {
+      "title": "Measure the overlap",
+      "start": 87.47
+    },
+    {
+      "title": "A useful scale drawing",
+      "start": 104.91
+    },
+    {
+      "title": "Return the double count",
+      "start": 123.94
+    }
+  ],
+  "transcript": [
+    "A workshop window is eight squares wide and six squares tall. Each square represents one square decimetre. A shade covers part of the glass. Counting the squares behind a sloping edge is awkward. Start by finding the whole window: six rows of eight, or forty-eight square decimetres.",
+    "A triangular shade reaches four units across the top and three units down the left. Complete a four-by-three rectangle around it. The diagonal splits this small rectangle into two equal triangles, so the shade covers six square decimetres.",
+    "Cut the little rectangle out in your imagination. Thirty-six square decimetres of the window lie outside it. Inside it, six are still clear. Together that gives forty-two. You can also subtract the six shaded units directly from the whole forty-eight.",
+    "Fit another triangular shade in the bottom right corner. Its legs run six along the bottom and two up the right side. Its area is half of twelve, or six. The two shades occupy different bands of the window and do not overlap. The clear glass measures thirty-six.",
+    "The maker slides the lower shade to the upper right corner, keeping legs six and two along the top and right. Now both triangles reach along the top edge. Their top intervals overlap between positions two and four. Counting both shaded areas in full would count a small triangle twice.",
+    "Mark horizontal distance from the left and depth below the top. The first sloping edge runs from depth three at the left to zero at position four. The other runs from zero at position two to depth two at position eight. At their intersection, the two depths must agree.",
+    "Call the depth one share. From position two, the horizontal run to that depth is three shares. From position four going left, the run is four thirds of a share. Together those runs span two units. Thirteen thirds of a share equals two, so the depth is six thirteenths of a unit.",
+    "The overlap triangle has base two units along the top and height six thirteenths. Its area is six thirteenths of a square decimetre. Subtract both six-unit shades from forty-eight, then add back the overlap. The clear area is thirty-six and six thirteenths. Moving equal-area shades changed the amount of uncovered glass."
+  ],
+  "bridge": "Locate the region subtracted twice. How wide is its base, and how deep do the two edges meet?",
+  "sha256": "edba780208cbf8f509b0a2fc65cfb0c4f1311badf736724cb91be266db798cc1"
+}
