@@ -1392,7 +1392,7 @@
           "id": "RWL2-101-B",
           "family": "DATA-01:continuation:B",
           "title": "Even total",
-          "prompt": "Two fair coins are tossed. What is the probability that the number of heads is even, including zero? Give a fraction.",
+          "prompt": "Two fair coins are tossed independently. What is the probability that the number of heads is even, including zero? Give a fraction.",
           "hint": "List the four ordered toss pairs."
         },
         {
@@ -3624,8 +3624,8 @@
         {
           "id": "RWL2-153-D",
           "family": "COUNT-04:continuation:D",
-          "title": "Recover the overlap",
-          "prompt": "At a fair, 46 people each visit at least one of two tents. The art tent gets 31 visitors. Exactly 15 people visit both tents. How many visit the music tent only?",
+          "title": "Visitors beyond the art tent",
+          "prompt": "At a fair, each of 46 visitors went to the art tent, the music tent, or both. The art tent counted 31 visitors, including the 11 who went to both tents. How many went only to the music tent?",
           "hint": "Which visitors have never entered the art tent?"
         }
       ]
