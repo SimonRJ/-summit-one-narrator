@@ -1269,6 +1269,312 @@
         }
       ]
     },
+    "S198": {
+      "title": "The courier with a two-sided badge",
+      "seconds": 143.5,
+      "sha256": "acdc1a81abbdb9fc162b1dbef15feab002aa104347f6055e9b03d35eab90fb97",
+      "bridge": "Use both the room and the badge to decide whether the courier has returned.",
+      "transcript": [
+        "A toy courier leaves its depot with a white badge. After one move it reaches the gate. After two moves it enters the red room wearing white. The depot and the gate are one-way entrances. We can follow the remaining journey by recording both the room and the badge.",
+        "In the red room a white badge sends the courier to the blue room, still wearing white. Blue with white sends it back to red and turns the badge black. Red with black sends it to green with black. Green with black sends it to red and turns the badge white.",
+        "Write the room and badge after two, three and four moves. They are red white, blue white and red black. The red room has appeared twice. Yet the courier’s next room differs on those two visits. Room colour alone cannot certify a repeating state.",
+        "After five moves the courier is green black. At six it is red white, exactly as at move two. The same instruction now applies again, so all four transitions repeat. The loop length is four. Its starting move number is two. The two entrance moves never repeat.",
+        "Count from the first red-white visit. Fifty-one minus two is forty-nine. Forty-nine consists of twelve whole loops and one extra move. Start red white and go one step to blue white. You can check against move three, forty-eight moves earlier.",
+        "Count the positions after moves two through seventeen inclusive. There are sixteen positions, hence four full loops. Each loop contains red black and green black. Eight of those positions show the black badge. The end numbers are included, so the count is seventeen minus two plus one.",
+        "An inspector watches from move zero, at the depot, through move seventeen. How many positions does she see in all? Eighteen. The depot and gate add two white-badge positions before the sixteen loop positions. The black count stays eight, but the fraction is eight eighteenths, or four ninths.",
+        "A photograph shows only the red room after the gate. The move could be two or four, and there are later possibilities. A white badge in the red room narrows the choices to two, six, ten and so on. A full state locates a place in the loop, while the cycle count can still be unknown."
+      ],
+      "release": "https://simonrj.github.io/-summit-one-narrator/media/lesson-films/S198-acdc1a81abbd/",
+      "chapters": [
+        {
+          "title": "A depot outside the loop",
+          "start": 0.0
+        },
+        {
+          "title": "Four instructions on the wall",
+          "start": 16.76
+        },
+        {
+          "title": "Seeing red twice is not enough",
+          "start": 33.07
+        },
+        {
+          "title": "Find the first complete return",
+          "start": 49.71
+        },
+        {
+          "title": "Predict move fifty-one",
+          "start": 68.43
+        },
+        {
+          "title": "How often is the badge black?",
+          "start": 84.59
+        },
+        {
+          "title": "The two entrance moves matter",
+          "start": 103.15
+        },
+        {
+          "title": "Can a room identify the move?",
+          "start": 121.87
+        }
+      ]
+    },
+    "S199": {
+      "title": "The stained-glass workshop",
+      "seconds": 137.3,
+      "sha256": "8bdbb0cb6edca6973f08b23b0a76051467f50b79b907ac2ac99868da10a54376",
+      "bridge": "Follow the two painted edges before they touch. How much outside boundary does one centimetre of seam remove?",
+      "transcript": [
+        "A glassmaker lays two square panes on felt. Each side measures three centimetres. She runs a bead of blue paint around the first square and amber paint around the second. She has painted twelve centimetres on each pane.",
+        "Slide the amber pane to the left until its whole side touches the blue pane. The glass now forms a rectangle six centimetres wide and three high. A finger tracing around the outside travels eighteen centimetres. Where did the other six go?",
+        "Pull the panes apart a little. The gap reveals one blue line and one amber line, both three centimetres long. Push them together and both lines disappear from the outside walk. A single seam removed twice its own length from the perimeter.",
+        "The next blue pane is four centimetres wide and three high. The amber pane is two wide and five high. They share just two centimetres of edge. Each perimeter is fourteen. Remove four centimetres from their combined twenty-eight. The outside walk is twenty-four.",
+        "A label on another pair says eighteen centimetres and sixteen centimetres around the separate panes. The completed shape measures twenty-six around. Eight centimetres of paint disappeared from the outside. Half came from each pane, so the hidden seam is four centimetres long.",
+        "Three equal squares have sides of four centimetres. The glassmaker joins them in a row. The two seams each measure four. Starting from forty-eight centimetres of paint, subtract twice the total seam length. Thirty-two centimetres remain on the outside.",
+        "Move the last square above the middle one to make an elbow. It still shares one full edge with the middle square. The first and last panes meet at just a corner. A single point has zero length, so the elbow still measures thirty-two centimetres around.",
+        "A record card says two separate panes measure twenty and sixteen centimetres around. Their outside walk after joining is also thirty-six. Could a seam two centimetres long connect them? Such a seam would remove four centimetres. The card fits a corner contact, but not the proposed two-centimetre seam."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s199-stained-glass-46b19af7e747/",
+      "chapters": [
+        {
+          "title": "Two panes on the bench",
+          "start": 0.0
+        },
+        {
+          "title": "Slide the edges together",
+          "start": 15.0
+        },
+        {
+          "title": "Take the seam apart",
+          "start": 30.68
+        },
+        {
+          "title": "An offset join",
+          "start": 45.88
+        },
+        {
+          "title": "The lost measurement",
+          "start": 63.16
+        },
+        {
+          "title": "Three panes in a row",
+          "start": 80.6
+        },
+        {
+          "title": "Turn the last pane",
+          "start": 97.56
+        },
+        {
+          "title": "Test the record card",
+          "start": 113.72
+        }
+      ]
+    },
+    "S200": {
+      "title": "The two ferry banks",
+      "seconds": 130.1,
+      "sha256": "e388b0acf5785f74778e7660cb36fec6e6f065daa848f71d90699d46325e341b",
+      "bridge": "A pair of crossings returns the boat to its original bank. Which additional fact would prove that it can reach a particular pier?",
+      "transcript": [
+        "Every ferry in this map crosses the river. There are three piers on each bank. A boat can choose among several crossings, but none takes it along its own bank. Put the boat at the western pier called Ash.",
+        "From Ash take the ferry to Elm, return to Birch, then cross to Fir. The pier names change, but the bank changes on every leg. Three crossings carry the boat from west to east. Another route with three legs must finish on the same bank.",
+        "Cover the first two arrows with one loop of string. Those two crossings return the boat to its starting bank, although it may reach a different pier. Any even number of legs can be grouped into pairs. An odd number leaves one unpaired crossing.",
+        "An itinerary leaves Ash and lists seventeen crossings. Its final ticket names Cedar, on the west. Pair the first sixteen legs. They take the boat back to the west bank. The seventeenth crosses east, so that final ticket cannot be right.",
+        "The timetable shows Ash to Elm, Elm to Birch, Birch to Fir and Fir to Ash. This closed trip uses four legs. A closed trip through these piers always returns to its starting bank, so its length must be even.",
+        "A visitor wants exactly two legs from Ash to Cedar. Read their eastern neighbours on the map. Ash connects to Elm and Fir. Cedar connects only to Gum. They have no shared eastern neighbour. Two legs have the right parity, yet this trip is impossible.",
+        "Try four legs instead. Ash to Elm is the first. Cross to Birch, take the next ferry to Gum, then finish at Cedar. All four connections appear on the map. The sequence of piers proves that this particular four-leg trip exists.",
+        "A new footbridge now joins Ash and Birch without crossing the river. Walk across it, take the ferry to Elm, then take the ferry back to Ash. That three-leg loop returns to its start. The old pairing argument depended on every single leg changing banks."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s200-ferry-banks-46b19af7e747/",
+      "chapters": [
+        {
+          "title": "Piers on opposite banks",
+          "start": 0.0
+        },
+        {
+          "title": "Draw three crossings",
+          "start": 14.2
+        },
+        {
+          "title": "Crossings in pairs",
+          "start": 29.56
+        },
+        {
+          "title": "A distant destination",
+          "start": 44.92
+        },
+        {
+          "title": "A return walk",
+          "start": 61.4
+        },
+        {
+          "title": "Is even always enough?",
+          "start": 76.92
+        },
+        {
+          "title": "Find a route that works",
+          "start": 93.56
+        },
+        {
+          "title": "The footbridge changes the rule",
+          "start": 109.24
+        }
+      ]
+    },
+    "S201": {
+      "title": "The flagmaker's bundles",
+      "seconds": 140.466667,
+      "sha256": "a559b137c1a857c1fef53b4ff32ef75dc47fe9ef36d569879a3b60d9c3bf7e06",
+      "bridge": "Does the description give a bare peg or a spare flag? Which number should land on both finishing marks?",
+      "transcript": [
+        "A flagmaker tests a pile of flags on strips of four pegs. The last strip has one bare peg. A second rack holds strips of six. Its last strip also has one bare peg. Imagine borrowing one flag and placing it on the bare peg in either test.",
+        "With the borrowed flag, every strip in either rack is full. Mark four, eight and twelve on one ruler. Mark six and twelve on the other. Twelve is the first positive total the racks share. Every twelfth position repeats that agreement.",
+        "If twelve flags make both racks finish exactly, eleven makes both short by one. Twenty-four complete flags give a second possibility of twenty-three. Check twenty-three directly. Four goes into it with three left over, and six goes into it with five left over.",
+        "The order must contain at least twenty-three flags and at most forty-seven. Add the borrowed flag to both limits. In the new window, twenty-four, thirty-six and forty-eight fill both racks. Return the borrowed flag in every case. The orders are twenty-three, thirty-five and forty-seven.",
+        "The buyer adds a rack with nine pegs per strip. The order must also be one short on this rack. Of the three filled totals on the ruler, only thirty-six divides by nine. That leaves thirty-five flags for the order.",
+        "Lay out thirty-five flags on strips of four. The last holds three. On strips of six the last holds five. On strips of nine the last holds eight. In every arrangement precisely one empty peg remains at the end.",
+        "A different packing slip asks for one flag left over after full strips of four and after full strips of six. This time set one flag aside. From twenty-three through forty-seven, the possible complete piles are twenty-four and thirty-six. The orders are twenty-five and thirty-seven.",
+        "A bare peg asks for one more flag. A loose flag asks you to remove one. Both moves lead to full racks, but they stand on opposite sides of a shared multiple. At thirty-six, the short order is thirty-five and the surplus order is thirty-seven."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s201-flag-bundles-46b19af7e747/",
+      "chapters": [
+        {
+          "title": "A peg short",
+          "start": 0.0
+        },
+        {
+          "title": "The finishing numbers",
+          "start": 18.04
+        },
+        {
+          "title": "Return the borrowed flag",
+          "start": 32.76
+        },
+        {
+          "title": "Read the end posts",
+          "start": 50.36
+        },
+        {
+          "title": "An extra rack",
+          "start": 68.92
+        },
+        {
+          "title": "Test the packing slip",
+          "start": 83.48
+        },
+        {
+          "title": "A different kind of leftover",
+          "start": 98.84
+        },
+        {
+          "title": "Keep the two moves opposite",
+          "start": 118.36
+        }
+      ]
+    },
+    "S202": {
+      "title": "The two print studios",
+      "seconds": 140.8,
+      "sha256": "2d37f72741a30c21b2a83958f432c687558a05352aea7127c43b50e7578f1a3f",
+      "bridge": "Before comparing two printing bills, count the designs as well as the posters. How many times is the press set up?",
+      "transcript": [
+        "The indigo studio charges six dollars to set its press, then three dollars for every poster. For a single job, the setup charge appears once. When four posters leave the press, the ink charges add twelve dollars to the six. The bill reads eighteen dollars.",
+        "The bill for five posters is twenty-one dollars. Compare it with the four-poster bill. Only three dollars have changed. The setup is already paid on both bills. This difference isolates the price of one extra poster.",
+        "A torn price card shows two bills for the same design. Three posters cost fifteen dollars and seven posters cost twenty-seven. Four extra posters cost twelve dollars, so each costs three. Subtract nine dollars of printing from the smaller bill to recover the six-dollar setup.",
+        "The ochre studio asks fourteen dollars to set up, then one dollar per poster. Before any printing, its setup costs eight dollars more. On each poster it saves two dollars against indigo. Track the price gap as one poster after another rolls out.",
+        "Four savings of two dollars exactly cover the eight-dollar setup gap. For four posters each printer charges eighteen dollars. For five posters indigo charges twenty-one and ochre nineteen. The higher setup wins only after the fourth poster.",
+        "A customer has twenty-three dollars for a single job. At indigo, set aside six, leaving seventeen. Five complete posters use fifteen of those dollars, and a sixth would cost too much. At ochre, fourteen goes to setup and nine remain. Nine posters fit exactly.",
+        "The customer orders four posters for each of two different designs. Each design needs its own setup. At indigo, two setups cost twelve and eight posters cost twenty-four. At ochre, two setups cost twenty-eight and the printing costs eight. Both bills are thirty-six.",
+        "Someone priced the eight posters as a single indigo job at thirty dollars. Count the design changes on the order. Restoring the second six-dollar setup brings the total to thirty-six. The quantity printed and the number of setups answer different questions on the same invoice."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s202-print-studios-46b19af7e747/",
+      "chapters": [
+        {
+          "title": "Set the press",
+          "start": 0.0
+        },
+        {
+          "title": "Separate the two amounts",
+          "start": 18.04
+        },
+        {
+          "title": "Recover the setup charge",
+          "start": 32.6
+        },
+        {
+          "title": "Another printer",
+          "start": 50.04
+        },
+        {
+          "title": "The equal bills",
+          "start": 66.68
+        },
+        {
+          "title": "A spending limit",
+          "start": 82.36
+        },
+        {
+          "title": "Two designs need two setups",
+          "start": 100.6
+        },
+        {
+          "title": "Audit the last line",
+          "start": 119.32
+        }
+      ]
+    },
+    "S284": {
+      "title": "Three stalls and a duplicate bill",
+      "seconds": 149.733333,
+      "sha256": "c549034f443e6d89521d3d9f790452621645283b10530180357eacf958b53388",
+      "bridge": "Point to a complete receipt. When you double the quantities on it, what must happen to its price?",
+      "transcript": [
+        "At the market, a torn price label is no help. Two customers still have their receipts. Both bought two drinks. One customer bought one bun and paid twenty-seven dollars. The other bought two buns and paid thirty-four. Lay one receipt beside the other and cover the identical drinks.",
+        "The second bag holds one extra bun and costs seven dollars more. That pins down the bun price even before we know what a drink costs. The first customer spent twenty dollars on the pair of drinks. Each drink therefore costs ten dollars.",
+        "At the print stall, three pens and a marker cost twenty-three dollars. Four pens and two markers cost thirty-eight dollars. Crossing out markers now would erase different amounts of money. Make a second copy of the smaller receipt and combine the two copies.",
+        "Two small orders contain six pens and two markers for forty-six dollars. The larger receipt lists four pens and the same two markers for thirty-eight. Remove the matching markers. Eight extra dollars pay for two extra pens, making each pen four dollars. The marker accounts for the remaining eleven dollars on the small receipt.",
+        "A caterer buys six red packs and two blue packs for fifty-eight dollars. The next buyer pays eighty-two dollars for eight red and three blue. A single copy of either order cannot match the blue packs in the other. What is the first blue-pack count both orders can reach?",
+        "Three copies of the first bill have eighteen red packs and six blue for one hundred and seventy-four dollars. Two copies of the second have sixteen red and six blue for one hundred and sixty-four. Subtract the smaller pile from the larger. Ten dollars buys two red packs, so red costs five.",
+        "Six red packs take thirty dollars from the first bill. The remaining twenty-eight dollars bought two blue packs. Blue costs fourteen. On the second bill eight reds cost forty dollars and three blues cost forty-two. Their sum matches eighty-two, exactly what the second buyer paid.",
+        "Suppose the second receipt had been a photocopy of two first orders instead. Twelve red and four blue would cost one hundred and sixteen dollars. Subtraction would erase every pack and every dollar. Red at seven and blue at eight would then fit just as well as red at five and blue at fourteen. A duplicate bill repeats information."
+      ],
+      "release": "https://simonrj.github.io/-summit-one-narrator/media/lesson-films/S284-c549034f443e/",
+      "chapters": [
+        {
+          "title": "One more bun",
+          "start": 0.0
+        },
+        {
+          "title": "What survives the cancellation?",
+          "start": 18.84
+        },
+        {
+          "title": "Compare marker orders",
+          "start": 34.36
+        },
+        {
+          "title": "Duplicate everything on the receipt",
+          "start": 49.72
+        },
+        {
+          "title": "Two pack sizes at the spice stall",
+          "start": 70.03
+        },
+        {
+          "title": "Make six blue packs on each side",
+          "start": 86.83
+        },
+        {
+          "title": "Put each price back in its own bill",
+          "start": 106.34
+        },
+        {
+          "title": "When a third bill adds no clue",
+          "start": 124.42
+        }
+      ]
+    },
     "S347": {
       "title": "The discount till",
       "seconds": 197.033333,
