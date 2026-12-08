@@ -1,0 +1,51 @@
+{
+  "id": "S228",
+  "title": "The three identical till slips",
+  "seconds": 136.333333,
+  "chapters": [
+    {
+      "title": "A price written in letters",
+      "start": 0.0
+    },
+    {
+      "title": "Read the last column first",
+      "start": 18.52
+    },
+    {
+      "title": "Try a zero in the units",
+      "start": 34.52
+    },
+    {
+      "title": "Carry from three fives",
+      "start": 51.16
+    },
+    {
+      "title": "Bound the tens column",
+      "start": 67.16
+    },
+    {
+      "title": "Divide the candidates",
+      "start": 83.16
+    },
+    {
+      "title": "Rebuild the receipt",
+      "start": 100.44
+    },
+    {
+      "title": "Why guessing is not enough",
+      "start": 115.32
+    }
+  ],
+  "transcript": [
+    "Three identical items each cost a two-digit number of cents written A B. The total has three digits written C B B. Each letter always represents one digit and different letters mean different digits. A and C cannot be zero. What is the price of one item?",
+    "Three copies of digit B must finish with B again. Subtract one B in your head. Twice B has to end in zero. Among digits zero through nine that happens only for zero and five. Put both candidates on separate slips.",
+    "With B equal to zero, the units column sends no carry. The tens column adds three copies of A and must also end in zero. The only digit whose triple ends in zero is zero itself. That cannot start a two-digit price. Discard this slip.",
+    "B must be five. Three fives total fifteen, so write five in the units column and send one ten across. The tens column now contains three copies of A plus the carried one. Its result must end in the other printed five.",
+    "Even if A were nine, three times nine plus one is twenty-eight. The only possible column totals ending in five below twenty-nine are five, fifteen and twenty-five. Remove the carry from each to get four, fourteen and twenty-four.",
+    "Three copies of A must make one of those three values. Four and fourteen do not divide evenly by three. Twenty-four does, giving A equal to eight. The tens total was twenty-five, so the hundreds carry is two. This gives C equal to two.",
+    "One item costs eighty-five cents. Two cost one hundred and seventy, and three cost two hundred and fifty-five. The last two digits really are both five. The leading digit two differs from both eight and five.",
+    "A lucky guess of eighty-five would verify one receipt. The two units candidates and the bounded list of tens totals also explain uniqueness. If a digit puzzle asks for all possible prices, keep the crossed-out choices until you can explain why each one failed."
+  ],
+  "bridge": "If three units digits produce the same units digit again, which two digits could they be?",
+  "sha256": "0377bb15bd857ab0276fd5364e8273436be5bc075e1ee800348138655c487b5d"
+}

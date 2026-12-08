@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.860
+Three identical items each cost a two-digit number of
+
+00:00:03.860 --> 00:00:04.970
+cents written A B.
+
+00:00:05.400 --> 00:00:08.130
+The total has three digits written C B B.
+
+00:00:08.700 --> 00:00:11.780
+Each letter always represents one digit and different
+
+00:00:11.780 --> 00:00:13.450
+letters mean different digits.
+
+00:00:14.000 --> 00:00:15.570
+A and C cannot be zero.
+
+00:00:16.020 --> 00:00:17.670
+What is the price of one item?
+
+00:00:18.520 --> 00:00:22.010
+Three copies of digit B must finish with B again.
+
+00:00:22.500 --> 00:00:24.110
+Subtract one B in your head.
+
+00:00:24.580 --> 00:00:26.410
+Twice B has to end in zero.
+
+00:00:26.980 --> 00:00:29.880
+Among digits zero through nine that happens only for
+
+00:00:29.880 --> 00:00:31.010
+zero and five.
+
+00:00:31.440 --> 00:00:33.610
+Put both candidates on separate slips.
+
+00:00:34.520 --> 00:00:38.130
+With B equal to zero, the units column sends no carry.
+
+00:00:38.480 --> 00:00:41.840
+The tens column adds three copies of A and must also
+
+00:00:41.840 --> 00:00:42.710
+end in zero.
+
+00:00:43.420 --> 00:00:46.590
+The only digit whose triple ends in zero is zero itself.
+
+00:00:46.840 --> 00:00:48.930
+That cannot start a two-digit price.
+
+00:00:49.300 --> 00:00:50.230
+Discard this slip.
+
+00:00:51.160 --> 00:00:52.530
+B must be five.
+
+00:00:52.720 --> 00:00:56.480
+Three fives total fifteen, so write five in the units
+
+00:00:56.480 --> 00:00:58.610
+column and send one ten across.
+
+00:00:59.080 --> 00:01:02.360
+The tens column now contains three copies of A plus
+
+00:01:02.360 --> 00:01:03.230
+the carried one.
+
+00:01:03.540 --> 00:01:06.290
+Its result must end in the other printed five.
+
+00:01:07.160 --> 00:01:09.720
+Even if A were nine, three times nine plus
+
+00:01:09.720 --> 00:01:11.090
+one is twenty-eight.
+
+00:01:11.460 --> 00:01:14.600
+The only possible column totals ending in five below
+
+00:01:14.600 --> 00:01:17.950
+twenty-nine are five, fifteen and twenty-five.
+
+00:01:18.500 --> 00:01:20.580
+Remove the carry from each to get four,
+
+00:01:20.580 --> 00:01:22.350
+fourteen and twenty-four.
+
+00:01:23.160 --> 00:01:26.630
+Three copies of A must make one of those three values.
+
+00:01:27.180 --> 00:01:29.850
+Four and fourteen do not divide evenly by three.
+
+00:01:30.300 --> 00:01:33.110
+Twenty-four does, giving A equal to eight.
+
+00:01:33.640 --> 00:01:36.500
+The tens total was twenty-five, so the hundreds
+
+00:01:36.500 --> 00:01:37.590
+carry is two.
+
+00:01:37.920 --> 00:01:39.550
+This gives C equal to two.
+
+00:01:40.440 --> 00:01:42.890
+One item costs eighty-five cents.
+
+00:01:43.340 --> 00:01:46.608
+Two cost one hundred and seventy, and three cost two
+
+00:01:46.608 --> 00:01:47.650
+hundred and fifty-five.
+
+00:01:48.340 --> 00:01:50.790
+The last two digits really are both five.
+
+00:01:51.160 --> 00:01:54.470
+The leading digit two differs from both eight and five.
+
+00:01:55.320 --> 00:01:58.410
+A lucky guess of eighty-five would verify one receipt.
+
+00:01:58.900 --> 00:02:01.640
+The two units candidates and the bounded list of tens
+
+00:02:01.640 --> 00:02:03.490
+totals also explain uniqueness.
+
+00:02:04.120 --> 00:02:06.770
+If a digit puzzle asks for all possible prices,
+
+00:02:07.160 --> 00:02:10.000
+keep the crossed-out choices until you can explain why
+
+00:02:10.000 --> 00:02:10.950
+each one failed.
