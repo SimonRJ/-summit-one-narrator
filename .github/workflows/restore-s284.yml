@@ -1,0 +1,17 @@
+name: Restore the complete S284 narration passage
+on:
+  push:
+    branches: [codex/s284-complete-passage-dec08]
+    paths: ['.github/workflows/restore-s284.yml']
+  workflow_dispatch:
+jobs:
+  study:
+    permissions:
+      contents: write
+      actions: read
+    uses: ./.github/workflows/produce-original-study.yml
+    with:
+      lesson: S284
+      release_slug: s284-three-market-bills
+      release_title: Three market bills
+      release_notes: Complete narrated lesson with illustrated examples, timed captions and a reading guide.
