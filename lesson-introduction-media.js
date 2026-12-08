@@ -49,17 +49,34 @@ export function assignPublishedLessonFilms(lessons, films) {
   for (const lesson of lessons.values()) {
     const ownId = "S" + String(lesson.slot).padStart(3, "0");
     const film = byId.get(ownId) || byId.get(lesson.videoId);
-    if (!film) continue;
-    const dedicated = film.id === ownId;
-    const bridge = dedicated || lesson.movie !== film.movie ? film.bridge : lesson.bridge;
-    Object.assign(lesson, {videoId: film.id, videoTitle: film.title, movie: film.movie,
-      bridge, filmUse: dedicated ? "dedicated" : "technique"});
+    if (film) {
+      const dedicated = film.id === ownId;
+      const bridge = dedicated || lesson.movie !== film.movie ? film.bridge : lesson.bridge;
+      Object.assign(lesson, {videoId: film.id, videoTitle: film.title, movie: film.movie,
+        bridge, filmUse: dedicated ? "dedicated" : "technique"});
+    }
+    const movie = lesson.filmUse || !lessonIntroId(lesson.slot)
+      ? lesson.movie : introMediaSource(lesson.videoId).movie;
+    const correction = digitPairingCorrection(movie);
+    if (correction && !lesson.bridge?.includes(correction)) {
+      lesson.bridge = [lesson.bridge, correction].filter(Boolean).join(" ");
+    }
   }
 }
 const repository = "SimonRJ/-summit-one-narrator";
 const catalogueRoot = "https://raw.githubusercontent.com/" + repository
   + "/refs/heads/lesson-intro-catalog/data/";
 const releaseRoot = "https://github.com/" + repository + "/releases/download/lesson-introductions/";
+const pairingExamples = new Map([
+  [releaseRoot + "S114-Intro.mp4", "234 pairs with 243"],
+  [releaseRoot + "S146-Intro.mp4", "315 pairs with 351"]
+]);
+
+export function digitPairingCorrection(movie) {
+  const pair = pairingExamples.get(movie?.split(/[?#]/, 1)[0]);
+  return pair ? "Chapter 8 correction. Keep the hundreds digit fixed and swap the tens and units. For example, "
+    + pair + ". Both numbers are multiples of nine." : "";
+}
 export const INTRO_MEDIA_VERSION = "lesson-intros-v2";
 const updatedMedia = { S001: "intro-20261116-illustrated", S002: "intro-20261116-illustrated", S003: "intro-20261116-illustrated", S004: "intro-20261116-illustrated", S005: "intro-20261116-illustrated", S006: "intro-20261116-illustrated" };
 
