@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:02.770
+A solid crate is built from unit cubes.
+
+00:00:03.320 --> 00:00:06.540
+It measures four cubes across, three from front to back
+
+00:00:06.540 --> 00:00:07.950
+and two layers high.
+
+00:00:08.500 --> 00:00:10.730
+Paint goes only on the named outside faces.
+
+00:00:11.360 --> 00:00:14.040
+The painter can pull the crate apart afterwards to
+
+00:00:14.040 --> 00:00:16.610
+inspect which colours each little cube collected.
+
+00:00:17.720 --> 00:00:19.550
+Paint the top red and the front blue.
+
+00:00:20.160 --> 00:00:22.960
+Twelve little cubes touch the top because its grid is
+
+00:00:22.960 --> 00:00:23.910
+four by three.
+
+00:00:24.500 --> 00:00:27.750
+Eight touch the front because that grid is four by two.
+
+00:00:28.160 --> 00:00:31.050
+Can we add twelve and eight to count the painted cubes?
+
+00:00:32.280 --> 00:00:34.650
+Four cubes lie along the top front edge.
+
+00:00:35.200 --> 00:00:37.310
+Each has a red face and a blue face.
+
+00:00:37.760 --> 00:00:40.180
+Counting top cubes and front cubes counted
+
+00:00:40.180 --> 00:00:41.330
+those four twice.
+
+00:00:42.200 --> 00:00:44.520
+Twelve plus eight minus four gives sixteen
+
+00:00:44.520 --> 00:00:46.030
+distinct painted cubes.
+
+00:00:46.540 --> 00:00:48.030
+The other eight have neither colour.
+
+00:00:48.920 --> 00:00:51.280
+To count red alone, remove the four shared
+
+00:00:51.280 --> 00:00:52.270
+cubes from twelve.
+
+00:00:52.560 --> 00:00:53.070
+Eight remain.
+
+00:00:53.680 --> 00:00:56.390
+For blue alone, remove those same four from eight.
+
+00:00:56.840 --> 00:00:57.310
+Four remain.
+
+00:00:58.000 --> 00:01:00.110
+Twelve cubes show exactly one colour,
+
+00:01:00.360 --> 00:01:01.510
+while four show both.
+
+00:01:02.120 --> 00:01:04.390
+Their sum returns the sixteen painted cubes.
+
+00:01:05.400 --> 00:01:06.850
+Now paint the right face white.
+
+00:01:07.500 --> 00:01:10.510
+The top, front and right faces meet at one corner.
+
+00:01:11.000 --> 00:01:12.650
+That one cube has three colours.
+
+00:01:13.360 --> 00:01:16.230
+The painter wants the cubes with exactly two colours.
+
+00:01:16.860 --> 00:01:19.450
+Trace each edge where two painted faces meet,
+
+00:01:19.860 --> 00:01:22.010
+but stop before the three-colour corner.
+
+00:01:22.840 --> 00:01:25.330
+The top front edge is four cubes long.
+
+00:01:25.600 --> 00:01:27.690
+Removing the common corner leaves three.
+
+00:01:28.100 --> 00:01:31.110
+The top right edge is three cubes long and leaves two.
+
+00:01:31.700 --> 00:01:34.730
+The front right edge is two cubes high and leaves one.
+
+00:01:35.140 --> 00:01:37.530
+The three leftover edge pieces are disjoint,
+
+00:01:37.700 --> 00:01:39.890
+so six cubes have exactly two colours.
+
+00:01:40.920 --> 00:01:44.210
+A cube stays clean only if it is below the top layer,
+
+00:01:44.460 --> 00:01:47.650
+behind the front row and away from the rightmost column.
+
+00:01:48.360 --> 00:01:50.810
+The unpainted block has one possible layer,
+
+00:01:51.080 --> 00:01:53.850
+two possible rows and three possible columns.
+
+00:01:54.160 --> 00:01:56.050
+That gives six clean cubes.
+
+00:01:57.080 --> 00:01:59.290
+The crate contains twenty-four cubes.
+
+00:01:59.800 --> 00:02:03.300
+Remove six clean cubes, six cubes with exactly two
+
+00:02:03.300 --> 00:02:05.510
+colours, and the one three-colour corner.
+
+00:02:06.040 --> 00:02:08.490
+Eleven cubes must have exactly one colour.
+
+00:02:09.100 --> 00:02:10.990
+The four groups total twenty-four.
+
+00:02:11.520 --> 00:02:14.880
+Every cube belongs to just one group according to its
+
+00:02:14.880 --> 00:02:15.770
+number of colours.

@@ -1,0 +1,51 @@
+{
+  "id": "S145",
+  "title": "Three painted faces of a crate",
+  "seconds": 141.3,
+  "chapters": [
+    {
+      "title": "The crate takes three colours",
+      "start": 0.0
+    },
+    {
+      "title": "Paint the top and front",
+      "start": 17.72
+    },
+    {
+      "title": "Find the shared edge",
+      "start": 32.28
+    },
+    {
+      "title": "Ask for exactly one colour",
+      "start": 48.92
+    },
+    {
+      "title": "Paint one more face",
+      "start": 65.4
+    },
+    {
+      "title": "Three different edge lengths",
+      "start": 82.84
+    },
+    {
+      "title": "Find the cubes with no paint",
+      "start": 100.92
+    },
+    {
+      "title": "Use the whole crate to check",
+      "start": 117.08
+    }
+  ],
+  "transcript": [
+    "A solid crate is built from unit cubes. It measures four cubes across, three from front to back and two layers high. Paint goes only on the named outside faces. The painter can pull the crate apart afterwards to inspect which colours each little cube collected.",
+    "Paint the top red and the front blue. Twelve little cubes touch the top because its grid is four by three. Eight touch the front because that grid is four by two. Can we add twelve and eight to count the painted cubes?",
+    "Four cubes lie along the top front edge. Each has a red face and a blue face. Counting top cubes and front cubes counted those four twice. Twelve plus eight minus four gives sixteen distinct painted cubes. The other eight have neither colour.",
+    "To count red alone, remove the four shared cubes from twelve. Eight remain. For blue alone, remove those same four from eight. Four remain. Twelve cubes show exactly one colour, while four show both. Their sum returns the sixteen painted cubes.",
+    "Now paint the right face white. The top, front and right faces meet at one corner. That one cube has three colours. The painter wants the cubes with exactly two colours. Trace each edge where two painted faces meet, but stop before the three-colour corner.",
+    "The top front edge is four cubes long. Removing the common corner leaves three. The top right edge is three cubes long and leaves two. The front right edge is two cubes high and leaves one. The three leftover edge pieces are disjoint, so six cubes have exactly two colours.",
+    "A cube stays clean only if it is below the top layer, behind the front row and away from the rightmost column. The unpainted block has one possible layer, two possible rows and three possible columns. That gives six clean cubes.",
+    "The crate contains twenty-four cubes. Remove six clean cubes, six cubes with exactly two colours, and the one three-colour corner. Eleven cubes must have exactly one colour. The four groups total twenty-four. Every cube belongs to just one group according to its number of colours."
+  ],
+  "bridge": "Point to the one corner shared by three painted faces. Why is it excluded from every two-colour edge count?",
+  "sha256": "bb3664c8edf64b4ec59a99d8a731ea2f957212e8a936f74fb958bbd0f2639b65"
+}
