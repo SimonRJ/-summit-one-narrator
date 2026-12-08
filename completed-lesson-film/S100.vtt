@@ -1,0 +1,205 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.390
+A route follows legal connections.
+
+00:00:02.980 --> 00:00:05.500
+Two places can look close on a picture without having an
+
+00:00:05.500 --> 00:00:06.570
+edge between them.
+
+00:00:06.800 --> 00:00:08.750
+Read exactly what makes them neighbours.
+
+00:00:09.380 --> 00:00:11.770
+When paths must avoid a particular connection,
+
+00:00:12.060 --> 00:00:14.720
+look for an easy total and subtract the routes that
+
+00:00:14.720 --> 00:00:15.750
+use that connection.
+
+00:00:16.600 --> 00:00:19.960
+In AMC grid practice, sharing a side and sharing a
+
+00:00:19.960 --> 00:00:21.050
+corner are different.
+
+00:00:21.640 --> 00:00:23.810
+Mark the legal exits before counting routes.
+
+00:00:24.420 --> 00:00:27.300
+In a Rossmoyne style route problem, the order of visits
+
+00:00:27.300 --> 00:00:29.830
+can matter even when the same stops appear.
+
+00:00:30.260 --> 00:00:32.470
+Label both the places and the route positions.
+
+00:00:33.400 --> 00:00:36.110
+A four by three board has a marked corner cell.
+
+00:00:36.500 --> 00:00:39.490
+Two cells are neighbours only if they share a full side.
+
+00:00:39.840 --> 00:00:41.390
+How many neighbours does it have?
+
+00:00:41.900 --> 00:00:44.930
+Test the cells directly across each of the four sides.
+
+00:00:48.730 --> 00:00:51.300
+Two sides of a corner cell touch the boundary.
+
+00:00:51.890 --> 00:00:54.010
+Across each of its other two sides there is a cell
+
+00:00:54.010 --> 00:00:54.700
+on the board.
+
+00:00:55.230 --> 00:00:57.660
+A diagonal cell touches only at a point.
+
+00:00:58.030 --> 00:01:00.420
+The marked corner has exactly two neighbours.
+
+00:01:01.530 --> 00:01:05.250
+On a grid, start at intersection one, three and stop
+
+00:01:05.250 --> 00:01:06.480
+at two, four.
+
+00:01:06.890 --> 00:01:09.880
+Every move is one horizontal or vertical step.
+
+00:01:10.310 --> 00:01:12.550
+List the possible intermediate points on
+
+00:01:12.550 --> 00:01:13.540
+a two-step route.
+
+00:01:17.180 --> 00:01:19.930
+Moving right then up passes through two, three.
+
+00:01:20.440 --> 00:01:22.870
+Moving up then right passes through one, four.
+
+00:01:23.300 --> 00:01:26.040
+Any other first move leaves you more than one step
+
+00:01:26.040 --> 00:01:26.830
+from the finish.
+
+00:01:27.280 --> 00:01:30.530
+There are only two legal routes in exactly two steps.
+
+00:01:31.580 --> 00:01:33.860
+There are three red stops and three blue
+
+00:01:33.860 --> 00:01:35.580
+stops, each labelled.
+
+00:01:35.580 --> 00:01:37.750
+Every move goes between opposite colours.
+
+00:01:38.260 --> 00:01:41.040
+All those connections are open except the one joining
+
+00:01:41.040 --> 00:01:42.490
+red two and blue one.
+
+00:01:42.900 --> 00:01:46.120
+Start at red one, finish at blue three, and visit every
+
+00:01:46.120 --> 00:01:47.630
+stop exactly once.
+
+00:01:48.200 --> 00:01:49.610
+How many routes are legal?
+
+00:01:53.300 --> 00:01:55.290
+Start with all alternating routes.
+
+00:01:55.680 --> 00:01:57.920
+The two available red stops fit their slots
+
+00:01:57.920 --> 00:01:58.930
+in two orders.
+
+00:01:59.340 --> 00:02:02.330
+The two available blue stops also fit in two orders.
+
+00:02:02.900 --> 00:02:04.630
+Now inspect the closed connection.
+
+00:02:05.080 --> 00:02:08.260
+Red two can come immediately before blue one in just one
+
+00:02:08.260 --> 00:02:09.170
+pair of slots.
+
+00:02:09.940 --> 00:02:12.580
+Blue one can come immediately before red two in two
+
+00:02:12.580 --> 00:02:13.430
+pairs of slots.
+
+00:02:13.920 --> 00:02:17.320
+In each case, the last free stop of each colour has only
+
+00:02:17.320 --> 00:02:18.410
+one place to go.
+
+00:02:19.200 --> 00:02:22.750
+A route contains only one red two and one blue one.
+
+00:02:23.060 --> 00:02:25.820
+Its forbidden pair has a unique orientation and
+
+00:02:25.820 --> 00:02:28.450
+position, so there are three forbidden routes.
+
+00:02:29.340 --> 00:02:31.630
+Subtract those from all alternating routes.
+
+00:02:32.100 --> 00:02:33.950
+The number of legal routes is one.
+
+00:02:34.720 --> 00:02:37.890
+Sharing a corner does not count as sharing a full side.
+
+00:02:38.580 --> 00:02:41.280
+Apply the exact adjacency definition each time
+
+00:02:41.280 --> 00:02:42.290
+you list neighbours.
+
+00:02:43.180 --> 00:02:45.000
+A closed two-way connection is forbidden
+
+00:02:45.000 --> 00:02:46.210
+in either direction.
+
+00:02:46.680 --> 00:02:48.490
+Check both ways it could appear in the route.
+
+00:02:49.280 --> 00:02:52.390
+Sketch the legal edges and mark the endpoint rules.
+
+00:02:52.720 --> 00:02:54.930
+Decide whether the question counts endpoints,
+
+00:02:55.180 --> 00:02:57.190
+intermediate stops or whole routes.
+
+00:02:57.580 --> 00:03:00.330
+Look for a forced pattern such as alternating colours.
+
+00:03:00.660 --> 00:03:03.570
+Count those routes before removing any restricted cases,
+
+00:03:03.800 --> 00:03:05.690
+and check you removed each once.
