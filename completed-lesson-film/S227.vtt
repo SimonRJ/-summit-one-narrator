@@ -1,0 +1,148 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.760
+A toy climbs stairs, moving up either one step with its
+
+00:00:03.760 --> 00:00:05.410
+foot or two steps with a spring.
+
+00:00:05.960 --> 00:00:08.840
+After a spring jump it must take a single step before it
+
+00:00:08.840 --> 00:00:10.010
+can use the spring again.
+
+00:00:10.540 --> 00:00:12.750
+Count routes by their exact sequence of moves.
+
+00:00:13.720 --> 00:00:16.860
+Give each stair a green pocket for routes ending with a
+
+00:00:16.860 --> 00:00:20.120
+single step and a purple pocket for routes ending with
+
+00:00:20.120 --> 00:00:20.950
+a spring jump.
+
+00:00:21.440 --> 00:00:23.690
+At the floor, put one token in green.
+
+00:00:24.080 --> 00:00:26.340
+This represents the empty route with a spring
+
+00:00:26.340 --> 00:00:27.290
+ready to use.
+
+00:00:28.120 --> 00:00:30.310
+Stair one gets one green route.
+
+00:00:30.720 --> 00:00:33.900
+Stair two gets a green route from stair one and a purple
+
+00:00:33.900 --> 00:00:35.410
+route straight from the floor.
+
+00:00:36.040 --> 00:00:39.420
+For stair three, either route on stair two may add a
+
+00:00:39.420 --> 00:00:42.880
+single step, while only the green route on stair one may
+
+00:00:42.880 --> 00:00:43.590
+add a jump.
+
+00:00:44.440 --> 00:00:47.300
+To fill a green pocket, add both pockets on
+
+00:00:47.300 --> 00:00:48.310
+the previous stair.
+
+00:00:48.520 --> 00:00:51.280
+To fill a purple pocket, copy only green from
+
+00:00:51.280 --> 00:00:52.350
+two stairs lower.
+
+00:00:53.140 --> 00:00:55.630
+Stair four gets three green and one purple.
+
+00:00:55.840 --> 00:00:58.480
+The tempting route made of two jumps would have used the
+
+00:00:58.480 --> 00:00:59.950
+spring twice in a row.
+
+00:01:00.760 --> 00:01:04.160
+Stair five gets four green from stair four and two
+
+00:01:04.160 --> 00:01:05.620
+purple from stair three.
+
+00:01:05.620 --> 00:01:08.890
+Stair six gets six green and three purple.
+
+00:01:09.320 --> 00:01:10.670
+The answer is nine routes.
+
+00:01:11.320 --> 00:01:13.880
+Count both pockets at the finish, since the toy does not
+
+00:01:13.880 --> 00:01:15.030
+need to make another move.
+
+00:01:15.800 --> 00:01:17.610
+Now stair four is broken.
+
+00:01:18.100 --> 00:01:21.070
+The toy may jump over it but must never land there.
+
+00:01:21.400 --> 00:01:24.430
+Empty both pockets on stair four and work upwards again.
+
+00:01:24.880 --> 00:01:27.330
+At stair five there are no green routes from below,
+
+00:01:27.540 --> 00:01:29.560
+but two purple routes can jump from green
+
+00:01:29.560 --> 00:01:30.550
+on stair three.
+
+00:01:31.320 --> 00:01:33.740
+Both routes reaching stair five have just
+
+00:01:33.740 --> 00:01:34.630
+used the spring.
+
+00:01:35.020 --> 00:01:37.870
+They can take one step to six, giving two green there.
+
+00:01:38.340 --> 00:01:40.680
+There is no purple route to six because stair
+
+00:01:40.680 --> 00:01:41.750
+four was closed.
+
+00:01:42.180 --> 00:01:45.220
+At stair seven there are again two green routes and
+
+00:01:45.220 --> 00:01:46.230
+no purple ones.
+
+00:01:47.160 --> 00:01:50.160
+Allow two jumps in a row for one new version of the toy
+
+00:01:50.160 --> 00:01:51.630
+and restore stair four.
+
+00:01:51.980 --> 00:01:55.130
+The sequence jump then jump now reaches four legally.
+
+00:01:55.600 --> 00:01:58.130
+There are five routes to four instead of four.
+
+00:01:58.380 --> 00:02:01.040
+The old two-pocket rule recorded a genuine movement
+
+00:02:01.040 --> 00:02:04.130
+restriction, so changing the toy changes the count.

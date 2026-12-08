@@ -1,0 +1,51 @@
+{
+  "id": "S227",
+  "title": "The stairs with a tired spring",
+  "seconds": 129.433333,
+  "chapters": [
+    {
+      "title": "One hop or a spring jump",
+      "start": 0.0
+    },
+    {
+      "title": "Two arrival pockets",
+      "start": 13.72
+    },
+    {
+      "title": "Fill the first stairs",
+      "start": 28.12
+    },
+    {
+      "title": "The rule for adding tokens",
+      "start": 44.44
+    },
+    {
+      "title": "Up to stair six",
+      "start": 60.76
+    },
+    {
+      "title": "A broken tread",
+      "start": 75.8
+    },
+    {
+      "title": "A bottleneck above the break",
+      "start": 91.32
+    },
+    {
+      "title": "Test a changed instruction",
+      "start": 107.16
+    }
+  ],
+  "transcript": [
+    "A toy climbs stairs, moving up either one step with its foot or two steps with a spring. After a spring jump it must take a single step before it can use the spring again. Count routes by their exact sequence of moves.",
+    "Give each stair a green pocket for routes ending with a single step and a purple pocket for routes ending with a spring jump. At the floor, put one token in green. This represents the empty route with a spring ready to use.",
+    "Stair one gets one green route. Stair two gets a green route from stair one and a purple route straight from the floor. For stair three, either route on stair two may add a single step, while only the green route on stair one may add a jump.",
+    "To fill a green pocket, add both pockets on the previous stair. To fill a purple pocket, copy only green from two stairs lower. Stair four gets three green and one purple. The tempting route made of two jumps would have used the spring twice in a row.",
+    "Stair five gets four green from stair four and two purple from stair three. Stair six gets six green and three purple. The answer is nine routes. Count both pockets at the finish, since the toy does not need to make another move.",
+    "Now stair four is broken. The toy may jump over it but must never land there. Empty both pockets on stair four and work upwards again. At stair five there are no green routes from below, but two purple routes can jump from green on stair three.",
+    "Both routes reaching stair five have just used the spring. They can take one step to six, giving two green there. There is no purple route to six because stair four was closed. At stair seven there are again two green routes and no purple ones.",
+    "Allow two jumps in a row for one new version of the toy and restore stair four. The sequence jump then jump now reaches four legally. There are five routes to four instead of four. The old two-pocket rule recorded a genuine movement restriction, so changing the toy changes the count."
+  ],
+  "bridge": "When a spring jump is the next move, which pocket two stairs lower may supply it?",
+  "sha256": "1969a4ac9dd8bd3f8dac29848ba22fd3e1bca7670c63e04a4a28fc04eed44ecb"
+}
