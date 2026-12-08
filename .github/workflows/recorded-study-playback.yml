@@ -2,7 +2,7 @@ name: Recorded lesson playback
 on:
   push:
     branches: [main]
-    paths: ['data/recorded-studies.json', 'data/published-lesson-films.json', 'tools/public_film_catalogue.py', 'lesson-introduction-media.js', 'lesson-introduction-library.js', 'tools/check_recorded_studies.py', 'tools/check_public_catalogue.py', 'watch-lesson-intro.html', 'watch-intro-s*.html', 'lesson-introduction-videos.html', '.github/workflows/recorded-study-playback.yml']
+    paths: ['index.html', 'app-main.js', 'learning-ui.js', 'reviewed-lesson.js', 'lesson-introduction-watch.js', 'data/recorded-studies.json', 'data/published-lesson-films.json', 'tools/public_film_catalogue.py', 'lesson-introduction-media.js', 'lesson-introduction-library.js', 'tools/check_recorded_studies.py', 'tools/check_public_catalogue.py', 'watch-lesson-intro.html', 'watch-intro-s*.html', 'lesson-introduction-videos.html', '.github/workflows/recorded-study-playback.yml']
   workflow_dispatch:
 permissions:
   contents: read
