@@ -54,22 +54,18 @@
     "S052": {
       "title": "The last jump onto rung nine",
       "seconds": 185.666667,
-      "sha256": "e1e88362663c2b78007b8b43d1474dc7f40936d568fa32a2fc7696d3ae1bbbea",
+      "sha256": "68a9843e44301b019c4682ac3f19fd08bcb24fdfb4d3c352533ee8181074e0f8",
       "bridge": "Point to both possible previous landings. Which one is missing at the broken rung?",
       "transcript": [
         "A recurrence tells you how a new state follows from earlier ones. Write the starting state and exactly what is repeated. If a state can be reached in more than one way, split the count by the final step. This can turn a branching tree into a short table.",
         "AMC Upper Primary questions can use growing shapes or repeated moves. Translate the pattern into a stated rule before extending it. In a Mawa style investigation, change a starting rule or block one route. Explain how that adjustment spreads through the table.",
-        "Start a sequence at six. Add four to get each next term. What are the first four terms? Remember the starting value already counts as the first term.",
-        "The first addition produces ten. Repeat the same addition to get fourteen, then eighteen. Each difference is the same, so the rule predicts the list from its first term without any guess about the pattern.",
-        "A display starts at four. Each new reading is twice the last reading, minus one. Find its value after five changes. Try tracking the distance from one as well as the reading itself.",
-        "If a reading equals one plus a gap, doubling and subtracting one makes it one plus twice that gap. The gap doubles each time. The first gap is three. After five changes it is three times two to the power five. Add back the fixed one. The final reading is ninety-seven. Compare the first two steps to check the pattern.",
-        "Start on rung zero. A move goes up one or two rungs. Rung three is broken, so no route can land there. How many different move sequences finish exactly on rung nine? Count by the last jump onto each rung.",
-        "There is one way to be at the start: make no jumps. There are zero ways to land on the broken rung. To arrive at an allowed rung, the previous rung is either one below or two below. Add the counts of those disjoint kinds of route. Fill the table in order. The two entries just before the finish are six and ten. Their sum is sixteen.",
-        "The broken rung stops landings, but a jump of two can go over it. That is why an open rung after it can still have a positive count. The last-jump cases partition the routes. No route can end with both a one-rung jump and a two-rung jump.",
+        "Start a sequence at six. Add four to get each next term. What are the first four terms? Remember the starting value already counts as the first term. The first addition produces ten. Repeat the same addition to get fourteen, then eighteen. Each difference is the same, so the rule predicts the list from its first term without any guess about the pattern.",
+        "A display starts at four. Each new reading is twice the last reading, minus one. Find its value after five changes. Try tracking the distance from one as well as the reading itself. If a reading equals one plus a gap, doubling and subtracting one makes it one plus twice that gap. The gap doubles each time. The first gap is three. After five changes it is three times two to the power five. Add back the fixed one. The final reading is ninety-seven. Compare the first two steps to check the pattern.",
+        "Start on rung zero. A move goes up one or two rungs. Rung three is broken, so no route can land there. How many different move sequences finish exactly on rung nine? Count by the last jump onto each rung. There is one way to be at the start: make no jumps. There are zero ways to land on the broken rung. To arrive at an allowed rung, the previous rung is either one below or two below. Add the counts of those disjoint kinds of route. Fill the table in order. The two entries just before the finish are six and ten. Their sum is sixteen. The broken rung stops landings, but a jump of two can go over it. That is why an open rung after it can still have a positive count. The last-jump cases partition the routes. No route can end with both a one-rung jump and a two-rung jump.",
         "Put one at the starting state when counting routes. The one empty route is what gives the first legal jump a route to extend. A broken rung removes the routes landing there. A move that jumps over it can still be legal.",
         "State the starting values and the recurrence. Work in an order where every entry you need has already been found. Check the first steps and any exceptional states. If counting routes, explain why the last-step cases cannot overlap."
       ],
-      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s052-last-jump-230b1700f9e9/",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-film-s052-68a9843e4430/",
       "chapters": [
         {
           "title": "The technique",
@@ -199,6 +195,52 @@
         {
           "title": "Exam checklist",
           "start": 179.54
+        }
+      ]
+    },
+    "S062": {
+      "title": "Complement counting and inclusion–exclusion",
+      "seconds": 170.5,
+      "sha256": "03cb675e9970fdc783d7195bee36333a44a8f8124d03c3b8b2d03f66683d75f2",
+      "bridge": "In the film’s list from 1 through 84, follow the number 30. How often does it enter the three single lists, the three pair overlaps and the triple overlap? It should contribute exactly once to the excluded total.",
+      "transcript": [
+        "The complement of an event is everything outside it. When that opposite set is simpler, count it and subtract from the whole. When an item satisfies two rules, the two rule totals overlap. Correct those overlaps before subtracting the union.",
+        "AMC practice can ask for at least one or for none. Those conditions are opposites inside the same sample space. A Mawa style extension may combine several rules for the same number. Show how many times a number is counted when it obeys more than one rule.",
+        "Write a string of four letters. Each position can be H or T. How many strings have at least one T? Consider how many strings have no T anywhere. Every position has two choices. There are sixteen possible strings before the condition. Only the all-H string has no T. Subtract it to leave fifteen strings with at least one T.",
+        "In a class, eleven students play tennis, nine swim and four do both. How many do at least one? Someone in both activities still counts as a single student. Adding the two activity totals gives twenty. It includes each of the four shared students twice. Remove one copy of the overlap. There are sixteen students who do at least one of the activities.",
+        "Consider integers from one through eighty-four, inclusive. How many are divisible by none of two, three and five? Count the union of the three unwanted lists first. Count each individual list by the multiples up to eighty-four minus the multiples below the start. The three counts are forty-two, twenty-eight and sixteen. A shared number is a multiple of the least common multiple for that pair. Subtract the pair counts fourteen, eight and five to correct double counting. A triple match has been added three times and removed three times. Add the two triple matches back so that they contribute once. There are sixty-one excluded integers after the overlap corrections. The whole inclusive range contains eighty-four integers. Subtract the excluded count once from the whole range, leaving twenty-three integers.",
+        "The opposite of at least one is zero. Exactly one can leave out outcomes where two or more rules are true. Three-way overlap belongs to all three pair intersections. Add it back after subtracting those intersections.",
+        "Define the whole set using the bounds in the question. Write the exact complementary condition. If the excluded rules overlap, correct the union first. Then subtract it once and check that the result is between zero and the total."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-film-s062-03cb675e9970/",
+      "chapters": [
+        {
+          "title": "The technique",
+          "start": 0.0
+        },
+        {
+          "title": "Where it shows up",
+          "start": 16.76
+        },
+        {
+          "title": "Basic example",
+          "start": 33.24
+        },
+        {
+          "title": "Medium example",
+          "start": 59.13
+        },
+        {
+          "title": "Exam-style challenge",
+          "start": 85.5
+        },
+        {
+          "title": "Common mistakes",
+          "start": 139.08
+        },
+        {
+          "title": "Exam checklist",
+          "start": 153.16
         }
       ]
     },
@@ -2352,6 +2394,57 @@
         {
           "title": "Test both inequalities",
           "start": 116.76
+        }
+      ]
+    },
+    "S226": {
+      "title": "Four bicycles at the repair shop",
+      "seconds": 136.633333,
+      "sha256": "b52a37a03c9d06af8a594489750bdb29210e0f2da605150f2c3223b2323233a6",
+      "bridge": "Leave the last clue covered. Which appointment can you already write in ink?",
+      "transcript": [
+        "A bicycle shop has one appointment on each day from Tuesday to Friday. Four bicycles named Amber, Birch, Cedar and Dune each need one appointment. A mechanic has lost the diary but remembers four clues. No bicycle may occupy two days.",
+        "Birch comes on the day immediately after Amber. Clip those two cards together in that order. Treat the clip as one object alongside Cedar and Dune. The three objects can be arranged in six orders, and opening the clip restores four appointment days.",
+        "Cedar comes later in the week than Amber. In a row beginning with Cedar that clue fails. It also fails in the row starting Dune, Cedar, Amber, Birch. Three orders survive: Amber Birch Cedar Dune, Amber Birch Dune Cedar, and Dune Amber Birch Cedar.",
+        "Dune's rider cannot attend on Friday. Cross out the surviving row ending in Dune. The other rows both end in Cedar. Even without the last clue the mechanic can restore Friday's appointment with certainty.",
+        "Dune's rider also cannot attend on Tuesday. The row beginning with Dune disappears. Read the remaining diary from Tuesday onward: Amber, Birch, Dune, Cedar. Check the clipped pair and Cedar's later date directly against these four cards.",
+        "Cover the final message and ask what still follows. Cedar remains on Friday in both surviving rows. Amber might come on Tuesday or Wednesday. Write both possible Amber days instead of guessing one from the completed diary.",
+        "A trainee remembers only that Birch is later than Amber, and loses the word immediately. Keep Cedar later than Amber and keep Dune off Tuesday and Friday. Amber, Dune, Birch, Cedar now satisfies the weaker clues. It was impossible with the original clipped pair.",
+        "The original six rows covered every legal placement of the two-card clip among the two single cards. Each discarded row breaks a named clue, and the last row satisfies all four. That is both a construction of the diary and a reason that no second diary works."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-film-s226-b52a37a03c9d/",
+      "chapters": [
+        {
+          "title": "Lay out four appointments",
+          "start": 0.0
+        },
+        {
+          "title": "Clip two name cards together",
+          "start": 17.4
+        },
+        {
+          "title": "Set aside impossible rows",
+          "start": 34.04
+        },
+        {
+          "title": "The Friday rider",
+          "start": 52.6
+        },
+        {
+          "title": "A message from Tuesday",
+          "start": 66.2
+        },
+        {
+          "title": "Which clue mattered?",
+          "start": 82.04
+        },
+        {
+          "title": "Test the meaning of after",
+          "start": 96.92
+        },
+        {
+          "title": "Prove the diary is complete",
+          "start": 115.32
         }
       ]
     },
