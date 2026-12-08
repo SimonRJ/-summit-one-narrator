@@ -1,0 +1,51 @@
+{
+  "id": "S198",
+  "title": "The courier with a two-sided badge",
+  "seconds": 143.5,
+  "chapters": [
+    {
+      "title": "A depot outside the loop",
+      "start": 0.0
+    },
+    {
+      "title": "Four instructions on the wall",
+      "start": 16.76
+    },
+    {
+      "title": "Seeing red twice is not enough",
+      "start": 33.07
+    },
+    {
+      "title": "Find the first complete return",
+      "start": 49.71
+    },
+    {
+      "title": "Predict move fifty-one",
+      "start": 68.43
+    },
+    {
+      "title": "How often is the badge black?",
+      "start": 84.59
+    },
+    {
+      "title": "The two entrance moves matter",
+      "start": 103.15
+    },
+    {
+      "title": "Can a room identify the move?",
+      "start": 121.87
+    }
+  ],
+  "transcript": [
+    "A toy courier leaves its depot with a white badge. After one move it reaches the gate. After two moves it enters the red room wearing white. The depot and the gate are one-way entrances. We can follow the remaining journey by recording both the room and the badge.",
+    "In the red room a white badge sends the courier to the blue room, still wearing white. Blue with white sends it back to red and turns the badge black. Red with black sends it to green with black. Green with black sends it to red and turns the badge white.",
+    "Write the room and badge after two, three and four moves. They are red white, blue white and red black. The red room has appeared twice. Yet the courier’s next room differs on those two visits. Room colour alone cannot certify a repeating state.",
+    "After five moves the courier is green black. At six it is red white, exactly as at move two. The same instruction now applies again, so all four transitions repeat. The loop length is four. Its starting move number is two. The two entrance moves never repeat.",
+    "Count from the first red-white visit. Fifty-one minus two is forty-nine. Forty-nine consists of twelve whole loops and one extra move. Start red white and go one step to blue white. You can check against move three, forty-eight moves earlier.",
+    "Count the positions after moves two through seventeen inclusive. There are sixteen positions, hence four full loops. Each loop contains red black and green black. Eight of those positions show the black badge. The end numbers are included, so the count is seventeen minus two plus one.",
+    "An inspector watches from move zero, at the depot, through move seventeen. How many positions does she see in all? Eighteen. The depot and gate add two white-badge positions before the sixteen loop positions. The black count stays eight, but the fraction is eight eighteenths, or four ninths.",
+    "A photograph shows only the red room after the gate. The move could be two or four, and there are later possibilities. A white badge in the red room narrows the choices to two, six, ten and so on. A full state locates a place in the loop, while the cycle count can still be unknown."
+  ],
+  "bridge": "Use both the room and the badge to decide whether the courier has returned.",
+  "sha256": "228ac2077037d41b25f3f82a2c57b1490bd4967eeedde71120b75a0a482e72ea"
+}
