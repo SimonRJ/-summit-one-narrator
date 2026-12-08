@@ -1,0 +1,51 @@
+{
+  "id": "S114",
+  "title": "The locker maker’s missing fours",
+  "seconds": 147.833333,
+  "chapters": [
+    {
+      "title": "Three wheels and a printed label",
+      "start": 0.0
+    },
+    {
+      "title": "Turn the question around",
+      "start": 16.76
+    },
+    {
+      "title": "Count labels with just one four",
+      "start": 34.2
+    },
+    {
+      "title": "Find the missing twenty-eight",
+      "start": 49.72
+    },
+    {
+      "title": "Change the printing rule",
+      "start": 67.0
+    },
+    {
+      "title": "A smaller order for the printer",
+      "start": 87.15
+    },
+    {
+      "title": "A swap that stays inside",
+      "start": 105.07
+    },
+    {
+      "title": "Count how much ink was used",
+      "start": 125.23
+    }
+  ],
+  "transcript": [
+    "A locker maker sets three number wheels, each showing a digit from zero through nine. Every setting is printed exactly as it appears. That makes zero zero four a different label from zero four zero. Count the labels that use a four somewhere.",
+    "There are a thousand settings altogether. Cover the four on each wheel. Each now offers nine choices, leaving nine times nine times nine settings. Seven hundred and twenty-nine labels escape every four. Subtracting these from a thousand leaves two hundred and seventy-one.",
+    "Pick which wheel supplies the only four. There are three choices for its position. The other two wheels must avoid four and each has nine choices. That makes eighty-one labels per position, or two hundred and forty-three labels with exactly one four.",
+    "Exactly two fours leave one ordinary wheel. Choose its position in three ways and its digit in nine ways. That gives twenty-seven labels. The setting four four four contributes one more. Adding these to the labels with one four reconstructs the earlier count.",
+    "Now print ordinary three-digit numbers from one hundred through nine hundred and ninety-nine. There are nine hundred numbers. To avoid four, the first digit has eight choices because zero cannot lead. The others still have nine each. Subtract six hundred and forty-eight from nine hundred to get two hundred and fifty-two.",
+    "A new order asks for multiples of nine from one hundred through six hundred and ninety-nine. Which end in four? Test the digit sum within each hundreds group. Five hundred and four and five hundred and ninety-four both qualify. Each of the other five groups supplies one number.",
+    "For every qualifying number ending in four, keep the hundreds digit fixed and exchange tens and units. Two hundred and thirty-four becomes two hundred and forty-three. Their digit sums agree. Swapping back undoes the move, so exactly seven qualifying numbers also have four in the tens position.",
+    "Multiples of nine beginning with four run from four hundred and five to four hundred and ninety-five in steps of nine. That contributes eleven hundreds fours. Seven tens fours and seven units fours bring the ink count to twenty-five. Why does one hundred and forty-four contribute twice?"
+  ],
+  "bridge": "Which wheel must stay fixed when you swap two digits in the printer's smaller order?",
+  "sha256": "4a6a14d37a095bd98e4b9c972d515c084133c280298148f86892bb91f0ba5e00"
+}
