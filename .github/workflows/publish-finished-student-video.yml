@@ -1,0 +1,65 @@
+name: Publish a finished student video
+
+on:
+  push:
+    branches:
+      - 'codex/student-video/**'
+    paths:
+      - 'completed-lesson-film/*.mp4'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            completed-lesson-film
+            docs/lesson-introduction-review-register-20261116.csv
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Verify the student video
+        id: video
+        shell: python
+        run: |
+          import csv, hashlib, os, re
+          from pathlib import Path
+
+          branch = re.fullmatch(r"codex/student-video/(S[0-9]{3})-([0-9a-f]{12})", os.environ["GITHUB_REF_NAME"])
+          if branch is None:
+              raise ValueError("Unexpected video branch")
+          lesson, prefix = branch.groups()
+          with open("docs/lesson-introduction-review-register-20261116.csv", encoding="utf-8-sig") as stream:
+              lessons = {row["id"]: row for row in csv.DictReader(stream)}
+          assert lessons[lesson]["individual_review"] != "final editorial review complete"
+          folder = Path("completed-lesson-film")
+          movie = folder / (lesson + ".mp4")
+          assert set(folder.iterdir()) == {movie} and movie.is_file() and not movie.is_symlink()
+          with movie.open("rb") as source:
+              assert source.read(8)[4:] == b"ftyp"
+              source.seek(0)
+              digest = hashlib.file_digest(source, "sha256").hexdigest()
+          assert digest.startswith(prefix)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print("lesson=" + lesson, "tag=lesson-film-" + lesson.lower() + "-" + prefix, sep="\n", file=output)
+      - name: Publish the finished video and compare the download
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LESSON: ${{ steps.video.outputs.lesson }}
+          TAG: ${{ steps.video.outputs.tag }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$GITHUB_SHA" --latest=false --title "$LESSON student video" --notes "Finished student video."
+          fi
+          file="$LESSON.mp4"
+          names=$(gh release view "$TAG" --json assets --jq '.assets[].name')
+          if ! grep -Fxq "$file" <<< "$names"; then
+            gh release upload "$TAG" "completed-lesson-film/$file"
+          fi
+          gh release download "$TAG" --pattern "$file" --dir "$RUNNER_TEMP/student-video"
+          cmp "completed-lesson-film/$file" "$RUNNER_TEMP/student-video/$file"
