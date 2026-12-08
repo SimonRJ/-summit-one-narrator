@@ -1,4 +1,4 @@
-import {digitPairingCorrection,introductionCatalogueComplete,introMediaSource,loadIntroductionCatalogue,loadIntroductionDetails,loadRecordedIntroduction} from "./lesson-introduction-media.js?v=lesson-films-20261208";
+import {digitPairingCorrection,introductionCatalogueComplete,introMediaSource,loadIntroductionCatalogue,loadIntroductionDetails,loadRecordedIntroduction} from "./lesson-introduction-media.js?v=lesson-films-20261208-pairing-guide";
 
 const formatTime = value => Math.floor(value / 60) + ":" + String(Math.floor(value % 60)).padStart(2,"0");
 const watchHref = slot => "watch-lesson-intro.html?slot=" + slot;
