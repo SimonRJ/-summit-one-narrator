@@ -13,9 +13,15 @@ from urllib.request import urlopen
 
 from PIL import Image, ImageDraw, ImageFont
 import six_challenge_models
+import five_reasoning_models
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCES = {
+    "S052": ("4178da2ad5489a45f4ebbaca41d165a8f83b19e1ba8080b51fd68ea22f1ec3d2", 6, 9),
+    "S060": ("fb25b5788f1e64268b728908080782467f0e3135ebb19ea566644670fdf80675", 6, 9),
+    "S068": ("c742adb84b372626ddc5508484b7222568df32cba4e2c168fa62f78a215f5fdf", 6, 9),
+    "S074": ("abb5a784da1090665a299512d44eca9e2a535e7fe0d85ad56570328638b320bb", 6, 9),
+    "S142": ("b14cb396544c271e673d0dd1da99a3cb63ed55da51dd1317c4fa6e3c90b924e3", 6, 9),
     "S104": ("a50f53058499b90fa6807b50a2a6f66965ea200ac30a498bc703ad82fd9edf03", 6, 9),
     "S110": ("7b8ed0b7c56470437a5566881ef4c7c985f01f73516662783f5db0873d7d7ef3", 6, 9),
     "S115": ("50c70f1ab93e1b57b6e8aa9fdad92136065b1ba8111130f422e503c432f1f040", 6, 9),
@@ -141,21 +147,37 @@ def verify_math():
 def build(id,dest):
     verify_math()
     six_challenge_models.verify_math()
+    five_reasoning_models.verify_math()
     models = {
         **six_challenge_models.MODELS,
+        **five_reasoning_models.MODELS,
         "S129": (walkers,"Two runners on one track","Draw both runners at the second start. When do their distances first add to one full lap?"),
         "S134": (seats,"Pair the theatre rows","Pair the first and last seating rows. Why does moving both ends inward leave each pair total unchanged?"),
     }
     model,title,bridge=models[id]
     dest.mkdir(parents=True,exist_ok=True)
     expected,first,stop=SOURCES[id]
-    release=BASE+id+"-Intro"
+    release=BASE+id+"-Intro"+("-Illustrated" if id in five_reasoning_models.MODELS else "")
     source=dest/"original.mp4"
-    with urlopen(release+".json") as response:
+    guide_url=release+".json"
+    if id in five_reasoning_models.MODELS:
+        guide_url=("https://raw.githubusercontent.com/SimonRJ/-summit-one-narrator/refs/heads/lesson-intro-catalog/data/lesson-intros/"
+                   +id+(".json" if id=="S142" else "-Illustrated.json"))
+    with urlopen(guide_url) as response:
         guide=json.load(response)
     with urlopen(release+".mp4") as response:
         source.write_bytes(response.read())
-    assert sha256(source.read_bytes()).hexdigest()==expected==guide["sha256"]
+    assert sha256(source.read_bytes()).hexdigest()==expected
+    if id=="S142":
+        reference=dest/"spoken-reference.mp4"
+        with urlopen(BASE+id+"-Intro.mp4") as response:
+            reference.write_bytes(response.read())
+        assert sha256(reference.read_bytes()).hexdigest()==guide["sha256"]
+        def waveform(file):
+            return subprocess.check_output(["ffmpeg","-v","error","-i",str(file),"-map","0:a:0","-ac","1","-ar","16000","-f","s16le","-"])
+        assert waveform(reference)==waveform(source),"Illustrated narration differs from its verified guide"
+    else:
+        assert expected==guide["sha256"]
     starts=[s["start"] for s in guide["scenes"]]
     start,end=starts[first],starts[stop]
     fps=15
