@@ -1,14 +1,25 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {edition,questionOrder,readCard,phaseFor} from '../reviewed-lesson.js';
+import {assignPublishedLessonFilms} from '../lesson-introduction-media.js';
 const read = p=>JSON.parse(fs.readFileSync(new URL('../data/'+p,import.meta.url),'utf8'));
 const course=read('sessions-372.json').sessions;
 const bank=read('lesson-challenges.json').items;
 const release=read('read-watch-practise.json');
 const recorded=read('recorded-studies.json');
+const later = read('read-watch-practise-later.json');
+const published = read('published-lesson-films.json').lessons;
+const lessonBySlot = new Map([...release.lessons, ...later.lessons].map(l => [l.slot, l]));
+const originalMovies = new Map([...lessonBySlot].map(([slot, lesson]) => [slot, lesson.movie]));
+const editions = Object.entries({...recorded.lessons, ...published}).map(([id, guide]) => {
+  const slot = Number(id.slice(1));
+  assert(lessonBySlot.has(slot), id);
+  return {...guide, id, slot, movie: (guide.release || recorded.release) + (guide.fileStem || id) + '.mp4'};
+});
+assignPublishedLessonFilms(lessonBySlot, editions);
 function checkFilm(lesson) {
  const id = lesson.videoId;
- const guide = recorded.lessons[id];
+ const guide = published[id] || recorded.lessons[id];
  assert(/^https:\/\//.test(lesson.movie));
  if (!guide) {
   assert(lesson.videoTitle && lesson.movie.includes(id+'-Intro'));
@@ -20,7 +31,7 @@ function checkFilm(lesson) {
   assert.equal(lesson.filmUse,'dedicated');
   assert.equal(lesson.bridge,guide.bridge);
  }
- assert.equal(guide.chapters.length,guide.transcript.length);
+ assert(guide.transcript.length >= guide.chapters.length && guide.transcript.every(line => line.trim()));
  assert(guide.chapters.length >= 7);
  assert.equal(guide.chapters[0].start,0);
  assert(guide.chapters.every((ch,i) => ch.start < guide.seconds && (!i || ch.start > guide.chapters[i-1].start)));
@@ -45,7 +56,6 @@ for(const l of release.lessons){
 assert.equal(count,220);assert.equal(phaseFor(0),'Read');assert.equal(phaseFor(1),'Watch');assert.equal(phaseFor(2),'Practise');
 console.log('PASS: '+release.lessons.length+' lessons, '+count+' new problems, '+retained+' retained; read/watch/practise order and answer protection.');
 
-const later = read('read-watch-practise-later.json');
 const startingQuestions = new Set();
 for (const lesson of [...release.lessons, ...later.lessons]) {
  const cue = lesson.example.prediction;
@@ -62,7 +72,10 @@ for(const [id,edit] of Object.entries(openingEdits)){
   assert.deepEqual(lesson.example[field],value,id+' example '+field);
  }
  for (const field of ['headline','intro','bridge','recap']) {
-  if (field in edit) assert.equal(lesson[field],edit[field],id+' '+field);
+  const film = published[lesson.videoId] || recorded.lessons[lesson.videoId];
+  const revisedBridge = film && (lesson.videoId === id || originalMovies.get(lesson.slot) !== lesson.movie);
+  const expected = field === 'bridge' && revisedBridge ? film.bridge : edit[field];
+  if (expected !== undefined) assert.equal(lesson[field],expected,id+' '+field);
  }
 }
 const laterSlots = course.filter(s => s.type === 'LESSON' && s.slot > 68).map(s => s.slot);
@@ -119,6 +132,7 @@ assert.equal(originalDedicatedSlots.size,58);
 const expectedDedicatedSlots = new Set([
  ...originalDedicatedSlots,
  ...Object.keys(recorded.lessons).map(id=>Number(id.slice(1))).filter(slot=>slot>68),
+ ...editions.map(film=>film.slot).filter(slot=>slot>68),
 ]);
 assert([...expectedDedicatedSlots].every(slot=>laterSlots.includes(slot)),
  'A dedicated film is assigned outside the later teaching lessons');

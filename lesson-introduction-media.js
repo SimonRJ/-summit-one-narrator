@@ -23,13 +23,13 @@ function loadRecordedStudies() {
     readLocalCatalogue("./data/recorded-studies.json?v=lesson-films-20261203l"),
     readLocalCatalogue("./data/published-lesson-films.json")
   ]).then(results => {
-    for (const [index, result] of results.entries()) {
+    for (const result of results) {
       if (result.status !== "fulfilled") continue;
       const catalogue = result.value;
       for (const [id, guide] of Object.entries(catalogue.lessons)) {
         const slot = Number(id.slice(1));
         const base = (guide.release || catalogue.release) + (guide.fileStem || id);
-        recorded.set(slot, {id, slot, status: "verified", ...guide, assignedEdition: index === 1,
+        recorded.set(slot, {id, slot, status: "verified", ...guide,
           movie: base + ".mp4", poster: base + "-poster.jpg"});
       }
     }
@@ -42,6 +42,19 @@ function loadRecordedStudies() {
 export async function loadRecordedIntroduction(slot) {
   await loadRecordedStudies();
   return recorded.get(slot);
+}
+
+export function assignPublishedLessonFilms(lessons, films) {
+  const byId = new Map(films.filter(film => film.movie).map(film => [film.id, film]));
+  for (const lesson of lessons.values()) {
+    const ownId = "S" + String(lesson.slot).padStart(3, "0");
+    const film = byId.get(ownId) || byId.get(lesson.videoId);
+    if (!film) continue;
+    const dedicated = film.id === ownId;
+    const bridge = dedicated || lesson.movie !== film.movie ? film.bridge : lesson.bridge;
+    Object.assign(lesson, {videoId: film.id, videoTitle: film.title, movie: film.movie,
+      bridge, filmUse: dedicated ? "dedicated" : "technique"});
+  }
 }
 const repository = "SimonRJ/-summit-one-narrator";
 const catalogueRoot = "https://raw.githubusercontent.com/" + repository

@@ -20,8 +20,8 @@ import { problemFigure } from "./problem-figures.js";
 import {mountLessonPager} from "./lesson-pager.js?v=responsive-20261113";
 import {learningScreens} from "./lesson-screenflow.js?v=data-audit-20261114";
 import {buildCourseNavigation} from "./course-menu.js?v=menu-20261113";
-import {mountCourseMenu} from "./course-menu-ui.js?v=lesson-films-20261203l";
-import {introMediaSource,lessonIntroId,loadIntroductionCatalogue,introductionGuideHref} from "./lesson-introduction-media.js?v=lesson-films-20261203l";
+import {mountCourseMenu} from "./course-menu-ui.js?v=lesson-films-20261208";
+import {introMediaSource,lessonIntroId,loadIntroductionCatalogue,introductionGuideHref,assignPublishedLessonFilms} from "./lesson-introduction-media.js?v=lesson-films-20261208";
 
 const app=document.getElementById("app");
 const problemTemplate=document.getElementById("problemTemplate");
@@ -240,11 +240,7 @@ async function boot(){
     // Recover a completed session if the separate progress write lost its connection.
     let contiguous=0;while(completedRecords.some(r=>r.session_number===contiguous+1))contiguous++;
     if(contiguous>(progress.completed_sessions||0))progress=await saveProgress({completed_sessions:contiguous,current_session:Math.min(372,contiguous+1),xp:contiguous*100,rank:earnedRankBySessions(contiguous),overall_percent:contiguous/372*100});
-    for (const film of await introCatalogue) {
-      const lesson = reviewedLessons.get(film.slot);
-      if (film.assignedEdition && lesson) Object.assign(lesson, {videoId: film.id,
-        videoTitle: film.title, movie: film.movie, bridge: film.bridge, filmUse: "dedicated"});
-    }
+    assignPublishedLessonFilms(reviewedLessons, await introCatalogue);
     wireNav();updateNavProgress(); const requestedView=new URLSearchParams(location.search).get("view");if(location.hash==="#repairs"||requestedView==="repairs")await openRepairs();else if(requestedView==="roadmap")await renderRoadmap();else if(requestedView==="review")await renderReview();else if(requestedView==="profile")await renderProfile();else if(requestedView==="technique")renderTechniqueRefresher();else renderHome();
   }catch(e){app.innerHTML='<section class="panel hero-panel"><h1>Unable to load Summit One</h1><p class="muted">'+esc(e.message)+'</p></section>'}
 }
