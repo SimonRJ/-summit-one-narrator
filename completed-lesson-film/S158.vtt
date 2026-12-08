@@ -1,0 +1,172 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:02.780
+A dispatch desk seals parcels using two
+
+00:00:02.780 --> 00:00:04.050
+sizes of counterweight.
+
+00:00:04.500 --> 00:00:07.200
+The small pieces weigh four grams each and the large
+
+00:00:07.200 --> 00:00:09.090
+pieces weigh seven grams each.
+
+00:00:09.940 --> 00:00:11.970
+Identical pieces may be used repeatedly.
+
+00:00:12.840 --> 00:00:15.120
+Can a scale reading determine exactly which
+
+00:00:15.120 --> 00:00:16.010
+pieces are inside?
+
+00:00:17.240 --> 00:00:20.660
+For a parcel weighing forty-five grams, try counts of
+
+00:00:20.660 --> 00:00:22.390
+large pieces from zero upwards.
+
+00:00:22.980 --> 00:00:25.840
+There cannot be seven large pieces because those alone
+
+00:00:25.840 --> 00:00:27.290
+weigh forty-nine grams.
+
+00:00:27.980 --> 00:00:30.880
+For each count, the mass that remains must split into
+
+00:00:30.880 --> 00:00:32.410
+whole four-gram pieces.
+
+00:00:33.560 --> 00:00:36.360
+The remainders after removing zero through six large
+
+00:00:36.360 --> 00:00:39.510
+pieces are forty-five, thirty-eight, thirty-one,
+
+00:00:40.020 --> 00:00:43.290
+twenty-four, seventeen, ten and three grams.
+
+00:00:44.220 --> 00:00:46.650
+Only twenty-four is a multiple of four.
+
+00:00:47.240 --> 00:00:49.090
+It comes from three large pieces.
+
+00:00:49.520 --> 00:00:51.490
+Six small pieces fill the gap.
+
+00:00:51.940 --> 00:00:52.970
+That proves uniqueness.
+
+00:00:54.200 --> 00:00:56.450
+A second parcel weighs seventy-three grams.
+
+00:00:57.160 --> 00:00:58.790
+Start with three large pieces again.
+
+00:00:59.600 --> 00:01:00.590
+Fifty-two grams remain,
+
+00:01:00.780 --> 00:01:02.530
+enough for thirteen small pieces.
+
+00:01:03.260 --> 00:01:06.230
+Now swap seven small pieces for four large pieces.
+
+00:01:06.820 --> 00:01:08.590
+Both groups weigh twenty-eight grams.
+
+00:01:09.200 --> 00:01:10.850
+The scale reading stays the same.
+
+00:01:11.800 --> 00:01:14.060
+The new parcel has six small pieces and
+
+00:01:14.060 --> 00:01:15.170
+seven large pieces.
+
+00:01:15.760 --> 00:01:17.520
+Four more large pieces would already
+
+00:01:17.520 --> 00:01:19.110
+weigh seventy-seven grams.
+
+00:01:19.900 --> 00:01:22.600
+To see that there is no hidden choice between three and
+
+00:01:22.600 --> 00:01:25.780
+seven, notice the remaining mass drops seven grams
+
+00:01:25.780 --> 00:01:26.890
+at every step.
+
+00:01:27.300 --> 00:01:29.840
+Its remainder on division by four repeats only
+
+00:01:29.840 --> 00:01:30.910
+after four steps.
+
+00:01:31.950 --> 00:01:33.180
+Here is a third parcel.
+
+00:01:33.850 --> 00:01:37.190
+Its label states exactly thirteen pieces; the scale
+
+00:01:37.190 --> 00:01:40.050
+shows an odd whole number of grams between seventy
+
+00:01:40.050 --> 00:01:41.800
+and seventy-four inclusive.
+
+00:01:42.650 --> 00:01:44.560
+Start with thirteen small pieces.
+
+00:01:45.210 --> 00:01:48.000
+What happens to the total each time you replace one
+
+00:01:48.000 --> 00:01:49.650
+small piece with a large one?
+
+00:01:50.510 --> 00:01:53.400
+Thirteen small pieces give fifty-two grams.
+
+00:01:54.050 --> 00:01:56.420
+Each replacement adds exactly three grams.
+
+00:01:57.150 --> 00:01:59.110
+Six replacements reach seventy and
+
+00:01:59.110 --> 00:02:00.600
+seven reach seventy-three.
+
+00:02:01.170 --> 00:02:04.110
+Five replacements give sixty-seven, below the window,
+
+00:02:04.110 --> 00:02:06.960
+and eight give seventy-six, above it.
+
+00:02:07.270 --> 00:02:09.000
+The odd reading selects seventy-three.
+
+00:02:10.190 --> 00:02:13.420
+There must be seven large pieces and six small pieces.
+
+00:02:13.810 --> 00:02:16.270
+Their masses add to forty-nine plus twenty-four,
+
+00:02:16.270 --> 00:02:17.720
+which is seventy-three.
+
+00:02:18.390 --> 00:02:19.920
+Their counts add to thirteen.
+
+00:02:20.690 --> 00:02:23.060
+Because the total increases at every replacement,
+
+00:02:23.510 --> 00:02:26.730
+no count outside the two tested inside the window can
+
+00:02:26.730 --> 00:02:28.200
+secretly return to it.

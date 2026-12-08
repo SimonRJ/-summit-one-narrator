@@ -1,0 +1,51 @@
+{
+  "id": "S158",
+  "title": "The parcel counterweight puzzle",
+  "seconds": 153.433333,
+  "chapters": [
+    {
+      "title": "Rebuild a parcel from its mass",
+      "start": 0.0
+    },
+    {
+      "title": "Forty-five grams",
+      "start": 17.24
+    },
+    {
+      "title": "Eliminate every other count",
+      "start": 33.56
+    },
+    {
+      "title": "A reading can have two explanations",
+      "start": 54.2
+    },
+    {
+      "title": "Bound the possible swaps",
+      "start": 71.8
+    },
+    {
+      "title": "A label supplies one more clue",
+      "start": 91.95
+    },
+    {
+      "title": "A narrow window",
+      "start": 110.51
+    },
+    {
+      "title": "Check both clues",
+      "start": 130.19
+    }
+  ],
+  "transcript": [
+    "A dispatch desk seals parcels using two sizes of counterweight. The small pieces weigh four grams each and the large pieces weigh seven grams each. Identical pieces may be used repeatedly. Can a scale reading determine exactly which pieces are inside?",
+    "For a parcel weighing forty-five grams, try counts of large pieces from zero upwards. There cannot be seven large pieces because those alone weigh forty-nine grams. For each count, the mass that remains must split into whole four-gram pieces.",
+    "The remainders after removing zero through six large pieces are forty-five, thirty-eight, thirty-one, twenty-four, seventeen, ten and three grams. Only twenty-four is a multiple of four. It comes from three large pieces. Six small pieces fill the gap. That proves uniqueness.",
+    "A second parcel weighs seventy-three grams. Start with three large pieces again. Fifty-two grams remain, enough for thirteen small pieces. Now swap seven small pieces for four large pieces. Both groups weigh twenty-eight grams. The scale reading stays the same.",
+    "The new parcel has six small pieces and seven large pieces. Four more large pieces would already weigh seventy-seven grams. To see that there is no hidden choice between three and seven, notice the remaining mass drops seven grams at every step. Its remainder on division by four repeats only after four steps.",
+    "Here is a third parcel. Its label states exactly thirteen pieces; the scale shows an odd whole number of grams between seventy and seventy-four inclusive. Start with thirteen small pieces. What happens to the total each time you replace one small piece with a large one?",
+    "Thirteen small pieces give fifty-two grams. Each replacement adds exactly three grams. Six replacements reach seventy and seven reach seventy-three. Five replacements give sixty-seven, below the window, and eight give seventy-six, above it. The odd reading selects seventy-three.",
+    "There must be seven large pieces and six small pieces. Their masses add to forty-nine plus twenty-four, which is seventy-three. Their counts add to thirteen. Because the total increases at every replacement, no count outside the two tested inside the window can secretly return to it."
+  ],
+  "bridge": "How many grams change when one small piece is replaced by one large piece?",
+  "sha256": "bb17927533f794f09b6d977ace8c330c04c4105c564377d19cb70ca77579078f"
+}
