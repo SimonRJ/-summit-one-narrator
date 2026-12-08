@@ -2202,6 +2202,57 @@
         }
       ]
     },
+    "S222": {
+      "title": "The survey drone turns left",
+      "seconds": 137.9,
+      "sha256": "40828cef6b810d566e89726f5842d71b2a212fd58b262a3d051caed291de9b89",
+      "bridge": "Place an arrow before and after the corner. Does the measurement describe the interior or the change of heading?",
+      "transcript": [
+        "A survey drone flies along the boundary of a convex courtyard. At each corner it turns left to face down the next straight side. Lay a small arrow on the first street. Compare its direction just before and just after each corner.",
+        "On a square the arrow turns ninety degrees at each of four corners. After the fourth turn it points in its original direction. The four turns add to a full three hundred and sixty degrees. The lengths of the streets never entered that count.",
+        "Stretch one street straight beyond a corner. The turning angle lies between the forward extension and the next street. The inside angle shares a straight line with it, so their sum is one hundred and eighty degrees. A turn of fifty corresponds to an inside angle of one hundred and thirty.",
+        "A five-sided courtyard has four measured turns: sixty, eighty, ninety and fifty degrees. Their sum is two hundred and eighty. One complete circuit needs three hundred and sixty. The missing turn is eighty degrees, making its inside angle one hundred.",
+        "A different courtyard has equal turns of forty-five degrees. Eight such turns are needed for one full turn, so the boundary has eight corners. Each inside angle is one hundred and thirty-five degrees. Equal sides alone would not have told us the turning angle.",
+        "A six-corner courtyard has two equal unknown turns. The other four turns measure fifty, forty, ninety and sixty degrees. Those account for two hundred and forty degrees. Split the remaining one hundred and twenty evenly. Each missing turn is sixty degrees.",
+        "Another instrument reports an inside angle of one hundred and ninety degrees. Subtracting that from a straight angle gives a negative turn of ten degrees. That would be a right turn along this route. It cannot belong to the convex, all-left courtyard described.",
+        "A pilot records six left turns of one hundred and twenty degrees. They total seven hundred and twenty, or two full turns. A single simple circuit of a convex courtyard turns through only one full turn. The pilot's list could describe two laps of a triangle, three turns on each lap."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-film-s222-40828cef6b81/",
+      "chapters": [
+        {
+          "title": "Point down the first street",
+          "start": 0.0
+        },
+        {
+          "title": "A square flight",
+          "start": 14.84
+        },
+        {
+          "title": "Inside and outside a corner",
+          "start": 29.56
+        },
+        {
+          "title": "One missing turn",
+          "start": 46.99
+        },
+        {
+          "title": "Read a regular courtyard",
+          "start": 64.75
+        },
+        {
+          "title": "Combine two instruments",
+          "start": 81.07
+        },
+        {
+          "title": "Could this be a convex corner?",
+          "start": 98.67
+        },
+        {
+          "title": "A route can revisit a direction",
+          "start": 114.83
+        }
+      ]
+    },
     "S284": {
       "title": "Three stalls and a duplicate bill",
       "seconds": 149.733333,
