@@ -1,0 +1,93 @@
+name: Publish a film with its existing public guide
+
+on:
+  push:
+    branches:
+      - 'codex/public-film-edition/**'
+      - 'codex/copy-public-film-guide/**'
+    paths:
+      - 'completed-lesson-film/*.mp4'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            completed-lesson-film
+            data
+          persist-credentials: false
+      - name: Collect the existing learner materials from their public addresses
+        id: assets
+        shell: python
+        run: |
+          import hashlib, json, os, re
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+
+          def get(url):
+              with urlopen(Request(url, headers={"User-Agent": "Summit-One-public-learner-files"}), timeout=90) as response:
+                  return response.read()
+
+          name = os.environ["GITHUB_REF_NAME"]
+          branch = re.fullmatch(r"codex/(public-film-edition|copy-public-film-guide)/(S[0-9]{3})-([0-9a-f]{12})", name)
+          if branch is None:
+              raise ValueError("Unexpected film branch")
+          mode, lesson, prefix = branch.groups()
+          folder = Path("completed-lesson-film")
+          movie = folder / (lesson + ".mp4")
+          assert set(folder.iterdir()) == {movie} and movie.is_file() and not movie.is_symlink()
+          with movie.open("rb") as stream:
+              assert stream.read(8)[4:] == b"ftyp"
+              stream.seek(0)
+              digest = hashlib.file_digest(stream, "sha256").hexdigest()
+          assert digest.startswith(prefix)
+          tag = "lesson-film-" + lesson.lower() + "-" + prefix
+          if mode == "copy-public-film-guide":
+              public_movie = "https://github.com/SimonRJ/-summit-one-narrator/releases/download/" + tag + "/" + lesson + ".mp4"
+              assert hashlib.sha256(get(public_movie)).hexdigest() == digest
+          catalogue = {}
+          for filename in ("recorded-studies.json", "published-lesson-films.json"):
+              catalogue.update(json.loads((Path("data") / filename).read_text())["lessons"])
+          current = catalogue[lesson]
+          address = current["release"]
+          assert re.fullmatch(r"https://github\.com/SimonRJ/-summit-one-narrator/releases/download/[a-z0-9-]+/", address) or re.fullmatch(
+              r"https://simonrj\.github\.io/-summit-one-narrator/media/lesson-films/" + lesson + r"-[0-9a-f]{12}/", address)
+          previous = json.loads(get(address + lesson + "-guide.json"))
+          assert previous["id"] == lesson and previous["sha256"] == current["sha256"] != digest
+          guide = {field: previous[field] for field in ("id","title","seconds","chapters","transcript","bridge","sha256")}
+          guide["chapters"] = [{"title": ch["title"], "start": ch["start"]} for ch in guide["chapters"]]
+          assert guide["chapters"] == current["chapters"] and guide["transcript"] == current["transcript"]
+          guide["sha256"] = digest
+          text = json.dumps(guide, ensure_ascii=False, indent=2)
+          (folder / (lesson + "-guide.json")).write_bytes(text.replace("\n", "\r\n").encode("utf8"))
+          poster = get(address + lesson + "-poster.jpg")
+          assert poster[:2] == b"\xff\xd8"
+          (folder / (lesson + "-poster.jpg")).write_bytes(poster)
+          if mode == "public-film-edition":
+              captions = get(address + lesson + ".vtt")
+              assert captions.startswith(b"WEBVTT")
+              (folder / (lesson + ".vtt")).write_bytes(captions)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("tag=" + tag, file=out)
+      - name: Release the finished package and verify the download
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.assets.outputs.tag }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$GITHUB_SHA" --latest=false --title "$TAG" --notes "Learner film with its existing public guide, captions and poster."
+          fi
+          names=$(gh release view "$TAG" --json assets --jq '.assets[].name')
+          for file in completed-lesson-film/*; do
+            name=$(basename "$file")
+            if ! grep -Fxq "$name" <<< "$names"; then gh release upload "$TAG" "$file"; fi
+          done
+          gh release download "$TAG" --dir "$RUNNER_TEMP/learner-film"
+          diff -qr completed-lesson-film "$RUNNER_TEMP/learner-film"
