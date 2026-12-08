@@ -12,6 +12,7 @@ jobs:
     uses: ./.github/workflows/produce-original-study.yml
     with:
       lesson: S127
+      aligned_run: '47946792084'
       release_slug: s127-single-corner
       release_title: One corner, then six domino blocks
       release_notes: Correct one spoken explanation and check the ten retained recordings against the original.

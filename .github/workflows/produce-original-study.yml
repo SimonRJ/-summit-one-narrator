@@ -7,12 +7,13 @@ on:
       release_title: {required: true, type: string}
       release_notes: {required: true, type: string}
       candidate_run: {required: false, type: string, default: ''}
+      aligned_run: {required: false, type: string, default: ''}
 permissions:
   contents: read
   actions: read
 jobs:
   plan:
-    if: inputs.candidate_run == ''
+    if: inputs.candidate_run == '' && inputs.aligned_run == ''
     runs-on: ubuntu-24.04
     outputs:
       groups: ${{ steps.plan.outputs.groups }}
@@ -133,6 +134,7 @@ jobs:
 
   render:
     needs: align
+    if: always() && !cancelled() && inputs.candidate_run == '' && (needs.align.result == 'success' || inputs.aligned_run != '')
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     steps:
@@ -149,6 +151,8 @@ jobs:
         with:
           name: ${{ inputs.lesson }}-aligned-voice
           path: build/original-recording
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.aligned_run || github.run_id }}
       - name: Draw, encode and compare the master with its artwork and speech
         env:
           LESSON: ${{ inputs.lesson }}
