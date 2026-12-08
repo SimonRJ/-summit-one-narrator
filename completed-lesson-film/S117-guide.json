@@ -1,0 +1,51 @@
+{
+  "id": "S117",
+  "title": "The six-token triangle",
+  "seconds": 144.0,
+  "chapters": [
+    {
+      "title": "One token at every marked spot",
+      "start": 0.0
+    },
+    {
+      "title": "Trace all three sides",
+      "start": 18.36
+    },
+    {
+      "title": "Separate the extra corners",
+      "start": 33.72
+    },
+    {
+      "title": "Finish a side of nine",
+      "start": 52.12
+    },
+    {
+      "title": "Try the largest side total",
+      "start": 68.44
+    },
+    {
+      "title": "Make each side total ten",
+      "start": 86.51
+    },
+    {
+      "title": "Pair a corner with its opposite",
+      "start": 102.35
+    },
+    {
+      "title": "Check the new triangle",
+      "start": 119.63
+    }
+  ],
+  "transcript": [
+    "A triangular frame has three corner sockets and one socket halfway along each side. Put the numbers one through six into the six sockets, using each exactly once. The three numbers along any side must have the same total. Where does a token get counted more than once?",
+    "Walk the blue side, the gold side and the green side. A middle socket lies on one walk. A corner lies on two walks. If we add all the side totals, we count every token once and then count each corner one extra time.",
+    "The six tokens total twenty-one. Suppose every side totals nine. The three side totals add to twenty-seven. The difference is six, so the corners must sum to six. The three smallest distinct tokens already total six. The corners are one, two and three.",
+    "Between corners one and two the middle must be six. Between two and three it must be four. Between three and one it must be five. Every unused token fits one middle socket. Check a whole circuit before returning the tokens to the tray.",
+    "Can every side total twelve? Three times twelve gives thirty-six. Subtract the token total of twenty-one. The corners must sum to fifteen, the sum of the three largest tokens. Put four, five and six at the corners. The missing middles are three, one and two.",
+    "For a harder frame, three side totals of ten give thirty. The corner total is nine. Look at the side opposite one chosen corner. Its two endpoints together weigh nine minus the chosen corner. How much must its middle add to bring the side to ten?",
+    "The opposite middle must be one more than its corner. We need three disjoint pairs of consecutive numbers covering one through six. One must pair with two because there is no zero. Three now pairs with four, and five with six. The smaller numbers are the corners.",
+    "Put one, three and five at the corners. Opposite one goes two; opposite three goes four; opposite five goes six. The side joining one and three totals ten because its middle is six. Check the other two sides. Turning the frame changes its orientation but keeps these same opposite pairs."
+  ],
+  "bridge": "Trace the side opposite a corner. Why must its middle token be one greater when every side totals ten?",
+  "sha256": "8a9c966fc00b1da50dfbd3e958c28995590013e546ff4623fa7d8acda74f2740"
+}

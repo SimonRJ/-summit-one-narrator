@@ -1,0 +1,157 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.760
+A triangular frame has three corner sockets and one
+
+00:00:03.760 --> 00:00:05.710
+socket halfway along each side.
+
+00:00:06.220 --> 00:00:08.910
+Put the numbers one through six into the six sockets,
+
+00:00:09.220 --> 00:00:10.910
+using each exactly once.
+
+00:00:11.840 --> 00:00:13.860
+The three numbers along any side must have
+
+00:00:13.860 --> 00:00:14.710
+the same total.
+
+00:00:15.180 --> 00:00:17.350
+Where does a token get counted more than once?
+
+00:00:18.360 --> 00:00:21.770
+Walk the blue side, the gold side and the green side.
+
+00:00:22.280 --> 00:00:24.030
+A middle socket lies on one walk.
+
+00:00:24.260 --> 00:00:25.790
+A corner lies on two walks.
+
+00:00:26.640 --> 00:00:29.860
+If we add all the side totals, we count every token once
+
+00:00:29.860 --> 00:00:32.890
+and then count each corner one extra time.
+
+00:00:33.720 --> 00:00:35.470
+The six tokens total twenty-one.
+
+00:00:36.000 --> 00:00:38.070
+Suppose every side totals nine.
+
+00:00:38.480 --> 00:00:40.770
+The three side totals add to twenty-seven.
+
+00:00:41.380 --> 00:00:44.910
+The difference is six, so the corners must sum to six.
+
+00:00:45.560 --> 00:00:48.570
+The three smallest distinct tokens already total six.
+
+00:00:49.020 --> 00:00:51.250
+The corners are one, two and three.
+
+00:00:52.120 --> 00:00:55.290
+Between corners one and two the middle must be six.
+
+00:00:55.920 --> 00:00:58.290
+Between two and three it must be four.
+
+00:00:58.800 --> 00:01:01.190
+Between three and one it must be five.
+
+00:01:01.900 --> 00:01:04.110
+Every unused token fits one middle socket.
+
+00:01:04.600 --> 00:01:06.760
+Check a whole circuit before returning the tokens
+
+00:01:06.760 --> 00:01:07.550
+to the tray.
+
+00:01:08.440 --> 00:01:10.070
+Can every side total twelve?
+
+00:01:10.780 --> 00:01:12.530
+Three times twelve gives thirty-six.
+
+00:01:13.360 --> 00:01:15.170
+Subtract the token total of twenty-one.
+
+00:01:16.120 --> 00:01:18.800
+The corners must sum to fifteen, the sum of the
+
+00:01:18.800 --> 00:01:19.740
+three largest tokens.
+
+00:01:19.740 --> 00:01:22.650
+Put four, five and six at the corners.
+
+00:01:25.280 --> 00:01:25.990
+The missing middles are three, one and two.
+
+00:01:26.510 --> 00:01:28.850
+For a harder frame, three side totals of
+
+00:01:28.850 --> 00:01:29.880
+ten give thirty.
+
+00:01:30.410 --> 00:01:31.780
+The corner total is nine.
+
+00:01:32.310 --> 00:01:34.440
+Look at the side opposite one chosen corner.
+
+00:01:35.090 --> 00:01:37.370
+Its two endpoints together weigh nine minus
+
+00:01:37.370 --> 00:01:38.400
+the chosen corner.
+
+00:01:38.750 --> 00:01:41.480
+How much must its middle add to bring the side to ten?
+
+00:01:42.350 --> 00:01:45.040
+The opposite middle must be one more than its corner.
+
+00:01:45.630 --> 00:01:48.290
+We need three disjoint pairs of consecutive numbers
+
+00:01:48.290 --> 00:01:49.700
+covering one through six.
+
+00:01:50.530 --> 00:01:53.080
+One must pair with two because there is no zero.
+
+00:01:53.530 --> 00:01:56.380
+Three now pairs with four, and five with six.
+
+00:01:57.050 --> 00:01:58.520
+The smaller numbers are the corners.
+
+00:01:59.630 --> 00:02:01.960
+Put one, three and five at the corners.
+
+00:02:02.770 --> 00:02:05.640
+Opposite one goes two; opposite three goes four;
+
+00:02:05.910 --> 00:02:07.400
+opposite five goes six.
+
+00:02:08.110 --> 00:02:11.130
+The side joining one and three totals ten because its
+
+00:02:11.130 --> 00:02:12.040
+middle is six.
+
+00:02:12.410 --> 00:02:13.780
+Check the other two sides.
+
+00:02:14.410 --> 00:02:17.250
+Turning the frame changes its orientation but keeps
+
+00:02:17.250 --> 00:02:18.660
+these same opposite pairs.
