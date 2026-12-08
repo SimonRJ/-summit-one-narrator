@@ -10,8 +10,9 @@ PAPER,INK,RED="#f3e8ce","#322828","#b7624e"
 
 def check_maths():
     assert [(b,d) for b in range(35) for d in range(35) if b+2*d==27 and 2*b+2*d==34]==[(7,10)]
-    assert [(p,m) for p in range(49) for m in range(49) if 3*p+m==31 and 4*p+2*m==48]==[(7,10)]
-    assert [(x,y) for x in range(87) for y in range(87) if 6*x+2*y==62 and 8*x+3*y==86]==[(7,10)]
+    assert [(p,m) for p in range(39) for m in range(39) if 3*p+m==23 and 4*p+2*m==38]==[(4,11)]
+    assert [(x,y) for x in range(83) for y in range(83) if 6*x+2*y==58 and 8*x+3*y==82]==[(5,14)]
+    assert all(6*x+2*y==58 and 12*x+4*y==116 for x,y in ((5,14),(7,8)))
 
 
 def receipt(a,x,rows,total,cancel=0):
@@ -29,26 +30,30 @@ def receipt(a,x,rows,total,cancel=0):
 
 def draw(a,n,c):
     a.label(HEAD[n-1],60,76,39,PAPER,bold=True)
-    if n<=4:
+    if n<=2:
         first,second=(1,2,27),(2,2,34)
         labels=("Bun","Drink")
-        cancel=c.reveal("price cancels") if n==4 else 0
-        message="Extra bun = $34 − $27 = $7"
-        reveal=c.reveal("seven dollars") if n==4 else 0
-    elif n in (5,6):
-        scale=2 if n==6 and c.reveal("Double the first bundle") else 1
-        first,second=(3*scale,scale,31*scale),(4,2,48)
+        cancel=c.reveal("cover the identical drinks") if n==1 else 1
+        message="Extra bun = $34 − $27 = $7     |     Drink = $10"
+        reveal=c.reveal("ten dollars") if n==2 else 0
+    elif n in (3,4):
+        scale=2 if n==4 else 1
+        first,second=(3*scale,scale,23*scale),(4,2,38)
         labels=("Pen","Marker")
-        cancel=c.reveal("Subtract the second bundle") if n==6 else 0
-        message="2 pens = $14      1 pen = $7      1 marker = $10"
-        reveal=c.reveal("ten dollars for a marker") if n==6 else 0
+        cancel=c.reveal("Remove the matching markers") if n==4 else 0
+        message="2 pens = $8      1 pen = $4      1 marker = $11"
+        reveal=c.reveal("eleven dollars") if n==4 else 0
     else:
-        scaled=n==8 and c.reveal("Multiply the first entire equation")
-        first,second=((18,6,186),(16,6,172)) if scaled else ((6,2,62),(8,3,86))
-        labels=("Pack X","Pack Y")
-        cancel=c.reveal("Subtract the scaled first equation") if n==8 else 0
-        message="16X − 18X = $172 − $186     →     −2X = −$14" if n==8 else "6 × 7 + 2 × 10 = 62       8 × 7 + 3 × 10 = 86"
-        reveal=c.reveal("minus fourteen dollars") if n==8 else (1 if n>=9 else 0)
+        first,second=((18,6,174),(16,6,164)) if n==6 else ((6,2,58),(8,3,82))
+        labels=("Red pack","Blue pack")
+        cancel=c.reveal("Subtract the smaller pile") if n==6 else 0
+        message="2 red packs = $174 − $164 = $10" if n==6 else "8 × $5 + 3 × $14 = $82"
+        reveal=c.reveal("Ten dollars") if n==6 else c.reveal("Their sum matches") if n==7 else 0
+        if n==8:
+            second=(12,4,116)
+            first=(12,4,116) if c.reveal("Subtraction")>.5 else (6,2,58)
+            message="Both fit:   red $7, blue $8    |    red $5, blue $14"
+            reveal=c.reveal("just as well")
     for x,values in ((92,first),(687,second)):
         one,two,total=values
         receipt(a,x,((labels[0],one),(labels[1],two)),total,cancel)

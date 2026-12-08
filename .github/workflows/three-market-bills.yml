@@ -1,0 +1,17 @@
+name: Record the three market bills and the duplicate receipt
+on:
+  push:
+    branches: [codex/three-market-bills-dec08]
+    paths: [.github/workflows/three-market-bills.yml, production/scripts/S284.json, production/lesson-films/market_receipts.py]
+  workflow_dispatch:
+jobs:
+  production:
+    permissions:
+      contents: write
+      actions: read
+    uses: ./.github/workflows/produce-original-study.yml
+    with:
+      lesson: S284
+      release_slug: s284-three-market-bills
+      release_title: Three stalls and a duplicate bill
+      release_notes: Compare three independent shops and prove why a duplicate receipt cannot determine both prices.
