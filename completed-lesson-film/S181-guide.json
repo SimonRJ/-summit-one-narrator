@@ -1,0 +1,51 @@
+{
+  "id": "S181",
+  "title": "The triangular skylight",
+  "seconds": 137.766667,
+  "chapters": [
+    {
+      "title": "A glazier cuts a bright triangle",
+      "start": 0.0
+    },
+    {
+      "title": "Use the rectangle as a measuring tool",
+      "start": 18.2
+    },
+    {
+      "title": "Mark the three edge points",
+      "start": 34.04
+    },
+    {
+      "title": "Collect the offcuts",
+      "start": 49.08
+    },
+    {
+      "title": "Price the bright glass",
+      "start": 65.88
+    },
+    {
+      "title": "Move the right mark",
+      "start": 83.64
+    },
+    {
+      "title": "Two changes compete",
+      "start": 98.68
+    },
+    {
+      "title": "Recalculate the new pane",
+      "start": 115.96
+    }
+  ],
+  "transcript": [
+    "A rectangular pane is twelve units wide and eight units high. The glazier marks one point on each of three edges and joins the marks. To price the bright triangular centre, the glazier measures the plain glass around it. Why might the outside be easier to measure?",
+    "Start with a smaller right triangle. Its horizontal side is six units and its vertical side is four. Copy it and turn the copy halfway around. The two triangles fit into a six by four rectangle. Each covers twelve square units.",
+    "Return to the large pane. Put the first mark at the bottom left corner. Put the next on the top edge, three units from the left. Put the last on the right edge, two units above the bottom. The lines between the marks trap three corner triangles outside.",
+    "The top left offcut has perpendicular legs eight and three. Its area is twelve. The top right offcut has legs nine and six, giving twenty-seven. The bottom right offcut has legs twelve and two, giving twelve. Their interiors do not overlap.",
+    "The pane contains ninety-six square units. The three plain offcuts take fifty-one altogether, leaving forty-five for the bright triangle. Follow its three sides. Each side separates the bright glass from exactly one offcut, so this subtraction accounts for the whole pane.",
+    "Now raise the right-hand mark from two to four units above the bottom. Predict the change without measuring a sloping side. The left offcut stays the same. The top right offcut becomes shorter, but the bottom right offcut becomes taller.",
+    "At the top right, losing two units of height on a base of nine removes nine square units from that offcut. At the bottom right, gaining two units on a base of twelve adds twelve square units. The plain glass gains three overall, so the bright glass loses three.",
+    "With the raised mark, the offcut areas are twelve, eighteen and twenty-four. They use fifty-four of the ninety-six square units, leaving forty-two. That agrees with the original forty-five minus three. Only perpendicular base and height measurements entered either calculation."
+  ],
+  "bridge": "Raise the edge mark two units. Which offcut gains more area than the other loses?",
+  "sha256": "190161c214b098a77dca16959bc824f459d0375c28a4168f43f1c195e81a5558"
+}
