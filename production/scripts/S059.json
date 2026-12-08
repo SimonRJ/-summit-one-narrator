@@ -1,0 +1,63 @@
+{
+  "id": "S059",
+  "course_slot": 59,
+  "title": "The four sealed seed envelopes",
+  "scenes": [
+    {
+      "n": 1,
+      "heading": "A bag of unknown size",
+      "title": "A bag of unknown size",
+      "stage": "INTRO",
+      "narration": "Four sealed envelopes are marked A, B, C and D. Each contains twice the seeds in the one before it. Together they weigh seventy-five seeds on a counting scale. Tear a paper strip into units the size of envelope A. The other envelopes are worth two, four and eight such units."
+    },
+    {
+      "n": 2,
+      "heading": "Rebuild the smallest envelope",
+      "title": "Rebuild the smallest envelope",
+      "stage": "BASIC",
+      "narration": "The row of envelopes represents fifteen equal units. Divide the total of seventy-five seeds by fifteen. One unit is five seeds. The envelopes therefore contain five, ten, twenty and forty. Add the four counts to check the scale."
+    },
+    {
+      "n": 3,
+      "heading": "When one envelope leaves",
+      "title": "When one envelope leaves",
+      "stage": "BASIC",
+      "narration": "A second packing line uses the same four-envelope rule with a different first amount. Someone removes envelope C. The three envelopes on the scale contain seventy-seven seeds. The remaining unit counts are one, two and eight. They add to eleven, so one original unit is seven seeds."
+    },
+    {
+      "n": 4,
+      "heading": "Restore the absent amount",
+      "title": "Restore the absent amount",
+      "stage": "MEDIUM",
+      "narration": "Envelope C was four units, which means twenty-eight seeds. The complete consignment weighed one hundred and five seeds. The surviving envelopes hold seven, fourteen and fifty-six. Together those three do return seventy-seven. Multiplying the observed total by two would not restore the missing envelope."
+    },
+    {
+      "n": 5,
+      "heading": "An unlabelled loss",
+      "title": "An unlabelled loss",
+      "stage": "MEDIUM",
+      "narration": "In a third consignment exactly one envelope has disappeared, but its letter is unknown. Eighty-four seeds remain. Could you tell which envelope vanished if A originally held a positive whole number of seeds? Test the four possible remaining unit totals before guessing any seed counts."
+    },
+    {
+      "n": 6,
+      "heading": "Cross out fractional seeds",
+      "title": "Cross out fractional seeds",
+      "stage": "CHALLENGE",
+      "narration": "Removing A leaves fourteen units. Removing B leaves thirteen, removing C leaves eleven, and removing D leaves seven. Eighty-four is divisible by fourteen and seven, but by neither thirteen nor eleven. Two losses remain possible. A missing label can prevent a unique answer."
+    },
+    {
+      "n": 7,
+      "heading": "Will a second weighing settle it?",
+      "title": "Will a second weighing settle it?",
+      "stage": "PROOF",
+      "narration": "The smallest envelope still present contains twelve seeds. If A was removed, each unit was six and the smallest survivor B contained twelve. If D was removed, each unit was twelve and the smallest survivor A also contained twelve. That extra weighing has failed to distinguish them."
+    },
+    {
+      "n": 8,
+      "heading": "Choose a useful measurement",
+      "title": "Choose a useful measurement",
+      "stage": "RECAP",
+      "narration": "Weigh the largest survivor instead. If A vanished, the survivors hold twelve, twenty-four and forty-eight. If D vanished, they also hold twelve, twenty-four and forty-eight. No weighing of those three envelopes can distinguish the histories. Recover an original letter or the complete packing total to settle the loss."
+    }
+  ]
+}

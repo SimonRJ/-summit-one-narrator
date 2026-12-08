@@ -1,0 +1,36 @@
+name: Record and review the lantern shelves and seed envelopes
+on:
+  push:
+    branches: [codex/lantern-shelves-seed-envelopes-dec08]
+    paths:
+      - .github/workflows/shelves-and-envelopes.yml
+      - production/scripts/S051.json
+      - production/scripts/S059.json
+      - production/lesson-films/night_lampmaker.py
+      - production/lesson-films/seed_envelopes.py
+  workflow_dispatch:
+jobs:
+  study:
+    permissions:
+      contents: write
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lesson: S051
+            slug: s051-lantern-shelves
+            title: The night-shift lampmaker
+            notes: Distinguish nightly output from stock and infer a missing shelf.
+          - lesson: S059
+            slug: s059-seed-envelopes
+            title: The four sealed seed envelopes
+            notes: Rebuild a missing envelope and test two indistinguishable histories.
+    uses: ./.github/workflows/produce-original-study.yml
+    with:
+      lesson: ${{ matrix.lesson }}
+      release_slug: ${{ matrix.slug }}
+      release_title: ${{ matrix.title }}
+      release_notes: ${{ matrix.notes }}
+
+
