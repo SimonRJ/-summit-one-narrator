@@ -1,0 +1,51 @@
+{
+  "id": "S148",
+  "title": "Lanterns along the pier",
+  "seconds": 131.033333,
+  "chapters": [
+    {
+      "title": "A dark post between lights",
+      "start": 0.0
+    },
+    {
+      "title": "Five posts and two lamps",
+      "start": 15.8
+    },
+    {
+      "title": "Move the first lamp",
+      "start": 29.56
+    },
+    {
+      "title": "Seven posts and three lamps",
+      "start": 43.64
+    },
+    {
+      "title": "Both ends or neither",
+      "start": 59.48
+    },
+    {
+      "title": "One end shines",
+      "start": 76.44
+    },
+    {
+      "title": "Turn the pier around",
+      "start": 94.36
+    },
+    {
+      "title": "A second way to check",
+      "start": 108.6
+    }
+  ],
+  "transcript": [
+    "The harbour keeper has a row of numbered lantern posts. Tonight two neighbouring lanterns must never shine together. We need a list of lighting patterns that somebody else can audit. Watch how fixing the first light makes each later choice easier to see.",
+    "Try five posts and light exactly two. Fix the first lit post at one. Post two must stay dark, so the second light can go at three, four or five. That gives three patterns with the first light at one.",
+    "Now the first light is at two. The second light can go at four or five. Starting at three leaves only five. Starting any farther along leaves no legal partner. Three plus two plus one gives six patterns, each listed once.",
+    "Extend the pier to seven posts. Light exactly three, still keeping neighbours apart. This time somebody wants to recognise the patterns from the ends of the pier. Sort them by whether both ends shine, neither end shines, or exactly one end shines.",
+    "Light posts one and seven. The third lamp may be at three, four or five. That is three patterns. Now darken both ends. Fitting three lamps into the five middle posts forces a lamp at two, four and six. There is just one pattern in this case.",
+    "Suppose only the left end shines. Post two is blocked and seven is dark, so two lamps must fit among three, four, five and six. List their pairs in order. Three and five, three and six, or four and six. Exactly three patterns survive.",
+    "Reflect each of those three patterns to get three with only the right end shining. None is in the left-only group. Altogether we have three with both ends, one with neither and six with exactly one end. The count is ten.",
+    "Write the three lit post numbers in order. Keep the first number, subtract one from the second and two from the third. The new numbers are distinct and between one and five. Any three of those five numbers can be expanded back. There are ten such triples, confirming our count."
+  ],
+  "bridge": "Separate the lantern layouts by which end posts glow. Can one layout belong to two of your groups?",
+  "sha256": "8506d7bd3d23a4d3f16b49681bddbd24d50c22a17856e60006b2a75eca297a24"
+}
