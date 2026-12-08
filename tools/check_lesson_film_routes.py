@@ -11,6 +11,8 @@ from urllib.parse import urljoin
 from playwright.async_api import async_playwright, expect
 
 from browser_lesson_fixed import MOCK
+from content.recorded_practice import apply_recorded_film
+from public_film_catalogue import load_published_studies
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILES = {
@@ -140,7 +142,7 @@ async def capture_worked_example(player, guide, output):
 async def verify(site, lesson, profile, digest, output, *, consumer_slot=None):
     gallery_slot = int(lesson[1:])
     slot = gallery_slot if consumer_slot is None else consumer_slot
-    catalog = json.loads((ROOT / 'data/recorded-studies.json').read_text())
+    catalog = load_published_studies(ROOT / 'data')
     guide = catalog['lessons'][lesson]
     bridge = guide['bridge']
     if slot != gallery_slot:
@@ -149,8 +151,10 @@ async def verify(site, lesson, profile, digest, output, *, consumer_slot=None):
                      if row['slot'] == slot]
         assert len(consumers) == 1, f'Unknown or ambiguous consumer slot {slot}'
         consumer = consumers[0]
+        earlier = consumer['movie']
+        apply_recorded_film(consumer,catalog)
         assert consumer['videoId'] == lesson and consumer['filmUse'] == 'technique'
-        bridge = consumer['bridge']
+        bridge = guide['bridge'] if earlier != consumer['movie'] else consumer['bridge']
     base = guide.get('release') or catalog['release']
     stem = guide.get('fileStem', lesson)
     movie = urljoin(site, base + stem + '.mp4')

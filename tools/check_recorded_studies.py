@@ -7,6 +7,7 @@ from pathlib import Path
 from playwright.async_api import TimeoutError as PlaywrightTimeoutError, async_playwright, expect
 
 from browser_lesson_fixed import MOCK
+from public_film_catalogue import load_published_studies
 from check_lesson_film_routes import expect_bridge
 
 
@@ -65,7 +66,7 @@ async def check_course_players(browser, site, lesson, guide, release):
 
 
 async def run(site, engine, shard=None):
-    catalogue = json.loads((ROOT / 'data/recorded-studies.json').read_text())
+    catalogue = load_published_studies(ROOT / 'data')
     async with async_playwright() as playwright:
         browser = await (playwright.webkit.launch() if engine == 'webkit'
                          else playwright.chromium.launch(channel='chrome'))

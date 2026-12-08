@@ -4,6 +4,8 @@ Uses the trusted local mock from the older comprehensive browser test; no user s
 import ast,asyncio,json,os,shutil
 from pathlib import Path
 from playwright.async_api import async_playwright, expect
+from content.recorded_practice import apply_recorded_film
+from public_film_catalogue import load_published_studies
 ROOT=Path(__file__).resolve().parents[1]
 SCREENSHOTS=Path(os.environ.get('SUMMIT_SCREENSHOT_DIR', ROOT/'docs'))
 SCREENSHOTS.mkdir(parents=True, exist_ok=True)
@@ -258,8 +260,10 @@ async def verify_later_lessons(browser):
  import json
  volume=json.loads((ROOT/'data/read-watch-practise-later.json').read_text())
  lessons={l['slot']:l for l in volume['lessons']}
+ published=load_published_studies(ROOT/'data')
  for slot in (69,158,318,333,370):
   lesson=lessons[slot]
+  apply_recorded_film(lesson,published)
   ctx=await browser.new_context(viewport={'width':390,'height':844},service_workers='block')
   await ctx.add_init_script(f"""window.fixture={{records:[],attempts:[],exams:[],
    progress:{{completed_sessions:{slot-1},current_session:{slot},xp:0,rank:0,state:{{}}}},writes:[],fail:false}}""")

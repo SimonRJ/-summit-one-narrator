@@ -9,10 +9,11 @@ from threading import Thread
 from urllib.parse import urlparse
 
 from playwright.async_api import async_playwright, expect
+from public_film_catalogue import load_published_studies
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CATALOGUE = json.loads((ROOT / 'data/recorded-studies.json').read_text())
+CATALOGUE = load_published_studies(ROOT / 'data')
 GUIDES = CATALOGUE['lessons']
 ALTERNATE = 'https://github.com/SimonRJ/-summit-one-narrator/releases/download/test-edition/'
 COURSE = json.loads((ROOT / 'data/sessions-372.json').read_text())['sessions']
