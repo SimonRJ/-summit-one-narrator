@@ -1,0 +1,51 @@
+{
+  "id": "S207",
+  "title": "The branching light display",
+  "seconds": 133.3,
+  "chapters": [
+    {
+      "title": "Switch on one row",
+      "start": 0.0
+    },
+    {
+      "title": "Watch the third row",
+      "start": 14.84
+    },
+    {
+      "title": "The running meter",
+      "start": 29.72
+    },
+    {
+      "title": "One broken cable",
+      "start": 43.96
+    },
+    {
+      "title": "Price the fault",
+      "start": 61.88
+    },
+    {
+      "title": "Read the total backwards",
+      "start": 76.12
+    },
+    {
+      "title": "An impossible reading",
+      "start": 95.8
+    },
+    {
+      "title": "When the wiring merges",
+      "start": 111.32
+    }
+  ],
+  "transcript": [
+    "A light display has two lamps on its first row. Each lit lamp sends a signal to three new lamps on the row below. The wiring never joins two signals at the same lamp. One row at a time, count the newly lit lamps.",
+    "The two lamps send six signals into row two. Each of those six switches on three more in row three. That gives eighteen new lamps on the third row. Multiplying twice carries the count from the first row to the third.",
+    "A meter counts every lamp switched on since the display began. At the end of row three its reading is two plus six plus eighteen, or twenty-six. The eighteen on the row and the twenty-six on the meter answer different questions.",
+    "Reset the display. One of the first six cables is broken, leaving only five lamps lit on row two. All later cables work. Row three now receives fifteen signals, and row four receives forty-five. A single early break changes every later row below it.",
+    "With no break, row four would light fifty-four lamps. The broken cable removes nine from that row: one lost lamp on row two would have reached three on row three, and those three would have reached nine on row four.",
+    "A separate display has the same three-way wiring but an unknown number of lamps on row one. After three complete rows its meter reads fifty-two. One starting lamp accounts for one plus three plus nine lamps, a family of thirteen. Divide fifty-two by thirteen to find four starting lamps.",
+    "Could an intact three-row display of this kind have a total of fifty? Each starting lamp contributes exactly thirteen to the meter. Three families give thirty-nine and four give fifty-two. No whole number of starting lamps fits fifty.",
+    "Finally, two cables end at the same lamp. The controller sends two signals but only one new lamp lights at that junction. The multiply-by-three rule counted distinct destinations. Check for shared destinations before using the family count on an unfamiliar display."
+  ],
+  "bridge": "Trace one broken cable to the bottom row. How can you count the lamps it would have reached?",
+  "sha256": "03005c3121a508d12152c6455dbe31efb7b77b3a3e9be4539839f38d58199a35"
+}
