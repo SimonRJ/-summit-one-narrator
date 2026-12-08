@@ -1,0 +1,51 @@
+{
+  "id": "S153",
+  "title": "Which museum booths stay open?",
+  "seconds": 141.1,
+  "chapters": [
+    {
+      "title": "Count the open booths",
+      "start": 0.0
+    },
+    {
+      "title": "Two closures on one map",
+      "start": 17.24
+    },
+    {
+      "title": "Give back the overlap",
+      "start": 33.4
+    },
+    {
+      "title": "The diagonal gallery",
+      "start": 50.04
+    },
+    {
+      "title": "Catch the shared centre",
+      "start": 67.0
+    },
+    {
+      "title": "Now the border closes",
+      "start": 85.71
+    },
+    {
+      "title": "Inspect the smaller map",
+      "start": 101.55
+    },
+    {
+      "title": "Check by naming survivors",
+      "start": 120.43
+    }
+  ],
+  "transcript": [
+    "The museum map has five columns of booths, labelled from A to E, and four rows. Two crews are preparing exhibits. If either crew needs a booth, visitors must keep out. The crews can work in the same booth, but the booth can only close once.",
+    "The lighting crew needs every booth in columns D and E. The painting crew needs the entire first and last rows. Count the lighting closures in blue and the painting closures in gold. Before adding, look for booths carrying both marks.",
+    "The two columns contain eight booths. The two rows contain ten. At each crossing we counted a booth twice. There are four crossings, so fourteen different booths close. Out of twenty, six stay open. Look for the three open booths in each of the middle rows.",
+    "Tomorrow the museum uses a square gallery with five rows and five columns. A camera travels along each of the two corner-to-corner diagonals. For safety, each booth on either camera track must close. Predict the number of closed booths before the second camera moves.",
+    "Each camera visits five booths. Their tracks cross at the centre booth, C three. That single booth carries both marks. Five plus five minus one gives nine closed booths, leaving sixteen open. A booth next door to a diagonal is safe unless its own square lies on a track.",
+    "The cleaners also close every booth touching the outer edge of the map. How many booths can visitors still use? Start again with a smaller universe. The border leaves a three by three interior, so only nine booths need another decision.",
+    "Inside that little square each diagonal closes three booths. Their shared centre still belongs to both tracks. Three plus three minus one gives five distinct interior closures. Four interior booths stay open. Find one directly above, below, left and right of the centre.",
+    "The surviving booths are C two, B three, D three and C four. That list checks the subtraction without counting any border booth again. A useful first question is whether your total describes the entire floor or just the interior you are counting now."
+  ],
+  "bridge": "Spot a booth visited by both crews. How often should it count as closed?",
+  "sha256": "b5b18ffb2c2233c83885a19df4d7c53e42e6226abb650c74b7b4f6f364d30b8a"
+}
