@@ -1,0 +1,51 @@
+{
+  "id": "S109",
+  "title": "The mail tram junction",
+  "seconds": 129.433333,
+  "chapters": [
+    {
+      "title": "Stamp a ticket at each junction",
+      "start": 0.0
+    },
+    {
+      "title": "Follow the first split",
+      "start": 17.24
+    },
+    {
+      "title": "A merge keeps the earlier history",
+      "start": 31.8
+    },
+    {
+      "title": "Finish the whole network",
+      "start": 46.04
+    },
+    {
+      "title": "Close one track",
+      "start": 60.6
+    },
+    {
+      "title": "Read a different ticket rule",
+      "start": 76.12
+    },
+    {
+      "title": "Require one stamp and forbid the other",
+      "start": 91.32
+    },
+    {
+      "title": "Audit the two tickets",
+      "start": 107.0
+    }
+  ],
+  "transcript": [
+    "Mail trams run from the depot on the left to the harbour on the right. A ticket records each junction it visits. Follow the direction of every arrow. Two tickets are different if even one junction name differs. How many tickets can lead to the same harbour?",
+    "The depot can send a tram to A or B. From A it can go to C or D. From B it can go to D or E. By the time we reach the middle column, C has one incoming ticket, D has two and E has one.",
+    "The two tickets at D read depot, A, D and depot, B, D. If both now head to F, both still count. A merge does not erase earlier stamps. C also connects to F, so three different tickets can arrive at F.",
+    "D also connects to G, and E connects to G. That gives G two tickets through D and one through E. From either F or G there is one final track to the harbour. Three plus three gives six different full routes.",
+    "A repair crew closes the track from D to F. How many full routes disappear? Exactly two tickets could reach D. Each had one way to finish using that closed track, going from F to the harbour. Two routes disappear, leaving four.",
+    "The repair is over and all tracks reopen. A special stamp is given to a route that visits B or G, but not both. Count the routes that qualify. This time decide which of the two named junctions the winning ticket will use.",
+    "If the route visits B and avoids G, it must travel through D and then F. Going to E would force it to G. That gives one ticket. If it visits G and avoids B, it starts through A, then D, then G. That gives one more.",
+    "The qualifying routes are depot, B, D, F, harbour and depot, A, D, G, harbour. A ticket through both B and G fails the word exactly. Check by scanning the six original routes. Only these two carry one of the named junctions."
+  ],
+  "bridge": "Close D to F on the diagram. Which two complete ticket histories disappear?",
+  "sha256": "b87c343c080e420abe5709efa7a24b85c8eb6de3b327bcef04132b1b091a5cee"
+}

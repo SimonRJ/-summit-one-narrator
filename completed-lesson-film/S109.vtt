@@ -1,0 +1,139 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.880
+Mail trams run from the depot on the left to the harbour
+
+00:00:03.880 --> 00:00:04.610
+on the right.
+
+00:00:05.120 --> 00:00:07.230
+A ticket records each junction it visits.
+
+00:00:07.880 --> 00:00:09.570
+Follow the direction of every arrow.
+
+00:00:10.180 --> 00:00:12.120
+Two tickets are different if even one
+
+00:00:12.120 --> 00:00:13.390
+junction name differs.
+
+00:00:14.060 --> 00:00:16.250
+How many tickets can lead to the same harbour?
+
+00:00:17.240 --> 00:00:19.930
+The depot can send a tram to A or B.
+
+00:00:20.420 --> 00:00:22.290
+From A it can go to C or D.
+
+00:00:22.640 --> 00:00:24.570
+From B it can go to D or E.
+
+00:00:25.280 --> 00:00:27.820
+By the time we reach the middle column, C has one
+
+00:00:27.820 --> 00:00:30.930
+incoming ticket, D has two and E has one.
+
+00:00:31.800 --> 00:00:35.010
+The two tickets at D read depot, A, D and depot, B, D.
+
+00:00:35.200 --> 00:00:38.010
+If both now head to F, both still count.
+
+00:00:38.640 --> 00:00:40.650
+A merge does not erase earlier stamps.
+
+00:00:41.300 --> 00:00:44.380
+C also connects to F, so three different tickets can
+
+00:00:44.380 --> 00:00:45.190
+arrive at F.
+
+00:00:46.040 --> 00:00:49.150
+D also connects to G, and E connects to G.
+
+00:00:49.660 --> 00:00:52.670
+That gives G two tickets through D and one through E.
+
+00:00:53.220 --> 00:00:55.880
+From either F or G there is one final track
+
+00:00:55.880 --> 00:00:56.470
+to the harbour.
+
+00:00:57.200 --> 00:00:59.530
+Three plus three gives six different full routes.
+
+00:01:00.600 --> 00:01:03.270
+A repair crew closes the track from D to F.
+
+00:01:03.620 --> 00:01:05.070
+How many full routes disappear?
+
+00:01:05.640 --> 00:01:07.590
+Exactly two tickets could reach D.
+
+00:01:08.300 --> 00:01:11.070
+Each had one way to finish using that closed track,
+
+00:01:11.260 --> 00:01:12.710
+going from F to the harbour.
+
+00:01:13.280 --> 00:01:15.290
+Two routes disappear, leaving four.
+
+00:01:16.120 --> 00:01:18.730
+The repair is over and all tracks reopen.
+
+00:01:19.340 --> 00:01:22.670
+A special stamp is given to a route that visits B or G,
+
+00:01:22.840 --> 00:01:23.590
+but not both.
+
+00:01:24.380 --> 00:01:25.550
+Count the routes that qualify.
+
+00:01:25.980 --> 00:01:29.100
+This time decide which of the two named junctions the
+
+00:01:29.100 --> 00:01:30.410
+winning ticket will use.
+
+00:01:31.320 --> 00:01:34.400
+If the route visits B and avoids G, it must travel
+
+00:01:34.400 --> 00:01:35.790
+through D and then F.
+
+00:01:36.140 --> 00:01:37.950
+Going to E would force it to G.
+
+00:01:38.120 --> 00:01:39.270
+That gives one ticket.
+
+00:01:39.980 --> 00:01:43.230
+If it visits G and avoids B, it starts through A,
+
+00:01:43.360 --> 00:01:44.730
+then D, then G.
+
+00:01:44.960 --> 00:01:46.110
+That gives one more.
+
+00:01:47.000 --> 00:01:50.490
+The qualifying routes are depot, B, D, F,
+
+00:01:50.940 --> 00:01:53.730
+harbour and depot, A, D, G, harbour.
+
+00:01:54.200 --> 00:01:57.550
+A ticket through both B and G fails the word exactly.
+
+00:01:58.320 --> 00:02:00.710
+Check by scanning the six original routes.
+
+00:02:01.360 --> 00:02:03.970
+Only these two carry one of the named junctions.
