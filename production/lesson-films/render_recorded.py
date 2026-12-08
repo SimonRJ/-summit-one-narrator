@@ -23,6 +23,10 @@ sys.path.insert(0, str(ROOT / "production/t01-studio"))
 from stage import Stage, Moment, WHITE, between, blend, clamp, ease, lettering, mix, rgb
 
 LESSONS = {
+    "S199": "glass_seams",
+    "S200": "ferry_banks",
+    "S201": "peg_racks",
+    "S202": "print_studios",
     "S197": "mosaic_shifts",
     "S198": "courier_badge",
     "S051": "night_lampmaker",

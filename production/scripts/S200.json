@@ -1,0 +1,63 @@
+{
+  "id": "S200",
+  "course_slot": 200,
+  "title": "The two ferry banks",
+  "scenes": [
+    {
+      "n": 1,
+      "heading": "Piers on opposite banks",
+      "title": "Piers on opposite banks",
+      "stage": "INTRO",
+      "narration": "Every ferry in this map crosses the river. There are three piers on each bank. A boat can choose among several crossings, but none takes it along its own bank. Put the boat at the western pier called Ash."
+    },
+    {
+      "n": 2,
+      "heading": "Draw three crossings",
+      "title": "Draw three crossings",
+      "stage": "BASIC",
+      "narration": "From Ash take the ferry to Elm, return to Birch, then cross to Fir. The pier names change, but the bank changes on every leg. Three crossings carry the boat from west to east. Another route with three legs must finish on the same bank."
+    },
+    {
+      "n": 3,
+      "heading": "Crossings in pairs",
+      "title": "Crossings in pairs",
+      "stage": "BASIC",
+      "narration": "Cover the first two arrows with one loop of string. Those two crossings return the boat to its starting bank, although it may reach a different pier. Any even number of legs can be grouped into pairs. An odd number leaves one unpaired crossing."
+    },
+    {
+      "n": 4,
+      "heading": "A distant destination",
+      "title": "A distant destination",
+      "stage": "MEDIUM",
+      "narration": "An itinerary leaves Ash and lists seventeen crossings. Its final ticket names Cedar, on the west. Pair the first sixteen legs. They take the boat back to the west bank. The seventeenth crosses east, so that final ticket cannot be right."
+    },
+    {
+      "n": 5,
+      "heading": "A return walk",
+      "title": "A return walk",
+      "stage": "MEDIUM",
+      "narration": "The timetable shows Ash to Elm, Elm to Birch, Birch to Fir and Fir to Ash. This closed trip uses four legs. A closed trip through these piers always returns to its starting bank, so its length must be even."
+    },
+    {
+      "n": 6,
+      "heading": "Is even always enough?",
+      "title": "Is even always enough?",
+      "stage": "HARD",
+      "narration": "A visitor wants exactly two legs from Ash to Cedar. Read their eastern neighbours on the map. Ash connects to Elm and Fir. Cedar connects only to Gum. They have no shared eastern neighbour. Two legs have the right parity, yet this trip is impossible."
+    },
+    {
+      "n": 7,
+      "heading": "Find a route that works",
+      "title": "Find a route that works",
+      "stage": "HARD",
+      "narration": "Try four legs instead. Ash to Elm is the first. Cross to Birch, take the next ferry to Gum, then finish at Cedar. All four connections appear on the map. The sequence of piers proves that this particular four-leg trip exists."
+    },
+    {
+      "n": 8,
+      "heading": "The footbridge changes the rule",
+      "title": "The footbridge changes the rule",
+      "stage": "RECAP",
+      "narration": "A new footbridge now joins Ash and Birch without crossing the river. Walk across it, take the ferry to Elm, then take the ferry back to Ash. That three-leg loop returns to its start. The old pairing argument depended on every single leg changing banks."
+    }
+  ]
+}

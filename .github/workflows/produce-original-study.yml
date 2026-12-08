@@ -306,9 +306,10 @@ jobs:
             gh release create "$tag" --draft --target "$GITHUB_SHA" --title "$RELEASE_TITLE" --notes "$RELEASE_NOTES"
           fi
           draft=$(gh release view "$tag" --json isDraft --jq .isDraft)
-          if [[ "$draft" == true ]]; then gh release upload "$tag" verified/* --clobber; fi
+          assets=("verified/$LESSON.mp4" "verified/$LESSON-poster.jpg" "verified/$LESSON.vtt" "verified/$LESSON-guide.json")
+          if [[ "$draft" == true ]]; then gh release upload "$tag" "${assets[@]}" --clobber; fi
           gh release download "$tag" --dir returned
-          for asset in verified/*; do cmp "$asset" "returned/${asset##*/}"; done
+          for asset in "${assets[@]}"; do cmp "$asset" "returned/${asset##*/}"; done
           if [[ "$draft" == true ]]; then gh release edit "$tag" --draft=false --latest=false; fi
           test "$(gh release view "$tag" --json isDraft --jq .isDraft)" = false
           echo "Released $tag"

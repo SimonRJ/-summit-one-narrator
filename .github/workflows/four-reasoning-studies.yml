@@ -1,0 +1,34 @@
+name: Record four original reasoning studies
+on:
+  push:
+    branches: [codex/glass-ferries-flags-and-print-dec08]
+    paths: ['.github/workflows/four-reasoning-studies.yml']
+  workflow_dispatch:
+jobs:
+  study:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - lesson: S199
+            slug: s199-stained-glass
+            title: The stained-glass workshop
+          - lesson: S200
+            slug: s200-ferry-banks
+            title: The two ferry banks
+          - lesson: S201
+            slug: s201-flag-bundles
+            title: The flagmaker's bundles
+          - lesson: S202
+            slug: s202-print-studios
+            title: The two print studios
+    permissions:
+      contents: write
+      actions: read
+    uses: ./.github/workflows/produce-original-study.yml
+    with:
+      lesson: ${{ matrix.lesson }}
+      release_slug: ${{ matrix.slug }}
+      release_title: ${{ matrix.title }}
+      release_notes: Original Summit One lesson film with a worked investigation, illustrated reasoning and synchronised captions.
