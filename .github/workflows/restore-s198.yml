@@ -2,7 +2,7 @@ name: Restore the complete S198 narration passage
 on:
   push:
     branches: [codex/s198-complete-passage-dec08]
-    paths: ['.github/workflows/restore-s198.yml']
+    paths: ['.github/workflows/restore-s198.yml', 'production/scripts/S198.json']
   workflow_dispatch:
 jobs:
   study:
