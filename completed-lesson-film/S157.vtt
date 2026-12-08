@@ -1,0 +1,160 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.700
+A small inspection robot starts at mark zero on a
+
+00:00:03.700 --> 00:00:04.870
+straight railway model.
+
+00:00:05.400 --> 00:00:07.580
+Each command moves it forward either one mark
+
+00:00:07.580 --> 00:00:08.550
+or three marks.
+
+00:00:09.120 --> 00:00:10.790
+A route is the ordered list of commands.
+
+00:00:11.500 --> 00:00:13.220
+Jumping over a mark and landing on it
+
+00:00:13.220 --> 00:00:14.090
+are different events.
+
+00:00:15.160 --> 00:00:16.270
+Look at mark three.
+
+00:00:16.820 --> 00:00:19.110
+A final short move must start from two.
+
+00:00:19.640 --> 00:00:22.030
+A final long move must start from zero.
+
+00:00:22.440 --> 00:00:24.050
+There is one route of each kind.
+
+00:00:25.000 --> 00:00:27.620
+Three short moves and one long move are different
+
+00:00:27.620 --> 00:00:29.670
+routes, although they finish together.
+
+00:00:30.680 --> 00:00:31.990
+Write one at the start.
+
+00:00:32.320 --> 00:00:34.940
+It counts the single empty list of commands that leaves
+
+00:00:34.940 --> 00:00:36.190
+the robot at zero.
+
+00:00:36.720 --> 00:00:39.540
+Marks one and two each get one route.
+
+00:00:39.540 --> 00:00:42.360
+For later marks, add the counts one mark back and
+
+00:00:42.360 --> 00:00:43.330
+three marks back.
+
+00:00:43.840 --> 00:00:45.790
+Those two groups have different last commands.
+
+00:00:47.000 --> 00:00:48.370
+Mark four is damaged.
+
+00:00:49.040 --> 00:00:52.110
+The robot may jump over four, but may never land there.
+
+00:00:52.620 --> 00:00:53.850
+Replace its count with zero.
+
+00:00:54.440 --> 00:00:57.010
+Do not remove the mark or slide the labels together.
+
+00:00:57.620 --> 00:00:59.860
+The physical lengths of the two moves must stay
+
+00:00:59.860 --> 00:01:00.890
+one and three.
+
+00:01:01.720 --> 00:01:04.730
+To reach five, the robot can only jump from two.
+
+00:01:05.200 --> 00:01:08.120
+To reach six, add the one route from five and the
+
+00:01:08.120 --> 00:01:09.070
+two from three.
+
+00:01:09.440 --> 00:01:10.310
+That makes three.
+
+00:01:10.960 --> 00:01:13.850
+Seven gets three from six and none from four.
+
+00:01:14.280 --> 00:01:17.010
+Eight gets three from seven and one from five,
+
+00:01:17.220 --> 00:01:18.250
+giving four routes.
+
+00:01:19.320 --> 00:01:21.720
+Imagine repairing mark four.
+
+00:01:21.720 --> 00:01:24.320
+The two possible final commands now bring three
+
+00:01:24.320 --> 00:01:25.230
+routes to four.
+
+00:01:26.200 --> 00:01:29.290
+Continuing the additions gives four at five, six at six,
+
+00:01:29.680 --> 00:01:31.990
+nine at seven and thirteen at eight.
+
+00:01:32.600 --> 00:01:34.540
+Which of those thirteen routes did the broken
+
+00:01:34.540 --> 00:01:35.750
+sleeper rule out?
+
+00:01:36.600 --> 00:01:39.420
+A route that lands on four separates there into a
+
+00:01:39.420 --> 00:01:40.610
+beginning and an ending.
+
+00:01:41.100 --> 00:01:43.810
+There are three ways to travel four marks from zero.
+
+00:01:44.380 --> 00:01:46.880
+There are the same three ways to travel four more
+
+00:01:46.880 --> 00:01:47.810
+marks to eight.
+
+00:01:48.400 --> 00:01:50.590
+Pairing the choices gives nine forbidden routes.
+
+00:01:51.160 --> 00:01:52.990
+Thirteen minus nine leaves four.
+
+00:01:53.880 --> 00:01:55.070
+Every move goes forward.
+
+00:01:55.440 --> 00:01:58.500
+A route can land on four only once, so cutting there
+
+00:01:58.500 --> 00:02:01.030
+gives exactly one pair of smaller routes.
+
+00:02:01.780 --> 00:02:04.970
+If a jump passes over four, there is no cut at four.
+
+00:02:05.520 --> 00:02:07.600
+Those jumping routes are precisely the ones
+
+00:02:07.600 --> 00:02:08.790
+the subtraction keeps.
