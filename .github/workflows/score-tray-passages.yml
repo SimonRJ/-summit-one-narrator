@@ -1,0 +1,17 @@
+name: Replace the three repeated score-tray passages
+on:
+  push:
+    branches: [codex/score-tray-passages-dec08]
+    paths: [.github/workflows/score-tray-passages.yml, production/scripts/S125.json, production/lesson-films/splice_score_trays.py]
+  workflow_dispatch:
+jobs:
+  edit:
+    permissions:
+      contents: write
+      actions: read
+    uses: ./.github/workflows/produce-score-passages.yml
+    with:
+      lesson: S125
+      release_slug: s125-score-tray-passages
+      release_title: The three score trays
+      release_notes: Replace the three repeated passages while preserving the eight original worked-example scenes and their compressed narration packets.
