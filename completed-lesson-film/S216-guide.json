@@ -1,0 +1,51 @@
+{
+  "id": "S216",
+  "title": "The lane judges reverse a result",
+  "seconds": 132.0,
+  "chapters": [
+    {
+      "title": "A two-lane meet",
+      "start": 0.0
+    },
+    {
+      "title": "Give every lane a starting score",
+      "start": 16.12
+    },
+    {
+      "title": "Rebuild the scoreboard",
+      "start": 31.96
+    },
+    {
+      "title": "A second way to read the margin",
+      "start": 47.8
+    },
+    {
+      "title": "Reverse one lane decision",
+      "start": 62.68
+    },
+    {
+      "title": "Could the margin be six?",
+      "start": 78.2
+    },
+    {
+      "title": "Allow one dead heat",
+      "start": 92.76
+    },
+    {
+      "title": "What a total conceals",
+      "start": 109.08
+    }
+  ],
+  "transcript": [
+    "Rust and Blue race twelve heats. Every heat has one winner, earns three meet points for that team and gives the other team one point. No points are lost. The judge writes thirty points for Rust. Can you tell how many heats Rust won?",
+    "Imagine recording every Rust result as a loss first. Twelve losses would earn twelve points. In a heat Rust actually won, replace its one losing point by three winning points. Each replacement adds exactly two to Rust's score.",
+    "Rust's eighteen extra points correspond to nine wins. The other three heats were losses. Check Rust directly: nine winning scores give twenty-seven and three losing scores give three. Blue has three wins and nine losses, so its score is eighteen.",
+    "A Rust win contributes a two-point lead and a Blue win contributes a two-point deficit. Nine wins against three is a net six winning heats. Six times two is the twelve-point lead on the scoreboard. The two methods agree.",
+    "The finish photograph shows that one heat awarded to Rust actually went to Blue. Move two points away from Rust and add two to Blue. The corrected totals are twenty-eight and twenty. A two-point change to one team changed the margin by four.",
+    "With twelve decisive heats the two win counts add to twelve, so their difference is even. Doubling that difference gives a margin divisible by four. A six-point margin cannot occur under these rules, whichever team finishes ahead.",
+    "At a later meet one of twelve heats is tied. A tie gives two points to each team. Eleven heats remain decisive. If Rust wins seven and Blue wins four, the final totals are twenty-seven and twenty-one. Their difference really is six this time.",
+    "Suppose the scores are twenty-eight and twenty with ties now allowed. Eight Rust wins and four Blue wins fit. So do seven Rust wins, three Blue wins and two ties. Both ledgers have twelve heats and the same score margin. An extra clue is needed to separate them."
+  ],
+  "bridge": "When one race result reverses, where do the two points go and what happens to the lead?",
+  "sha256": "bcec84b8cfa778fcec8430f3fec0e7d8ddbc8556c4831b85489b8e24ed2660a2"
+}
