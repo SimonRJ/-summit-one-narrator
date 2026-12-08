@@ -1,6 +1,25 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {examClock,elapsedClock,answerGaps} from "../exam-rules.js";
+import {readinessHTML} from "../learning-ui.js";
+
+function planAt(time, completed=0, second={status:'not_yet_verified'}){
+ return readinessHTML({now:Date.parse(time),records:[],taxonomy:{categories:[]},
+  progress:{completed_sessions:completed},milestones:{amc_2028:second}});
+}
+assert.match(planAt('2027-08-02T15:59:59Z'),/Your 2027 AMC study plan/);
+assert.match(planAt('2027-08-02T16:00:00Z'),/2027 AMC window is open/);
+assert.match(planAt('2027-08-05T15:59:59Z'),/2027 AMC window is open/);
+assert.match(planAt('2027-08-05T16:00:00Z'),/Your 2028 AMC study plan/);
+const secondPlan=planAt('2028-07-18T00:00:00+08:00',359);
+assert.match(secondPlan,/<b>1<\/b><span>sessions to the second AMC milestone/);
+assert.match(secondPlan,/about 6 more before the start of August 2028/);
+assert.match(planAt('2028-08-01T00:00:00+08:00'),/August 2028 is your planning month/);
+assert.match(planAt('2028-09-01T00:00:00+08:00'),/Review both years of practice/);
+const exampleWindow={status:'official_current',start_date:'2028-08-15',end_date:'2028-08-17'};
+assert.match(planAt('2028-08-10T00:00:00+08:00',372,exampleWindow),/opens on <b>15 August 2028/);
+assert.match(planAt('2028-08-17T23:59:59+08:00',372,exampleWindow),/2028 AMC window is open/);
+assert.match(planAt('2028-08-18T00:00:00+08:00',372,exampleWindow),/Review both years of practice/);
 
 const start=Date.parse("2026-11-13T07:00:00.000Z");
 const speedEnd=new Date(start+20*60_000).toISOString();
