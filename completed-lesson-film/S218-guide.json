@@ -1,0 +1,51 @@
+{
+  "id": "S218",
+  "title": "A domino frieze for a doorway",
+  "seconds": 135.5,
+  "chapters": [
+    {
+      "title": "A strip with two rows",
+      "start": 0.0
+    },
+    {
+      "title": "Inspect the first cell",
+      "start": 16.76
+    },
+    {
+      "title": "Two columns, then three",
+      "start": 33.4
+    },
+    {
+      "title": "Four columns",
+      "start": 50.04
+    },
+    {
+      "title": "Build the count shelf",
+      "start": 67.0
+    },
+    {
+      "title": "Fit a brass fastening",
+      "start": 82.84
+    },
+    {
+      "title": "A joint in the middle",
+      "start": 97.56
+    },
+    {
+      "title": "Count the crossing friezes",
+      "start": 113.4
+    }
+  ],
+  "transcript": [
+    "A doorway frieze has two rows of square cells. Cover every cell with dominoes. Each domino covers two cells sharing a side. The frame marks a left end, so two arrangements that are mirror images may count separately. Begin with a single column.",
+    "The top-left cell has just two possible partners. A vertical domino fills the first column and leaves a shorter strip. A horizontal domino occupies the first two top cells. Then the bottom-left cell must also point right: its upper neighbour is already covered.",
+    "A two-column strip admits a pair of vertical dominoes or a pair of horizontal dominoes. For three columns, a vertical start leaves either of those two tilings. A horizontal start must have its partner below, leaving one last vertical. Altogether three ways.",
+    "Stand a vertical domino at the left of a four-column strip. Three possible endings remain. Start instead with a horizontal pair and two endings remain. These two families cannot overlap because their very first dominoes point in different directions. There are five tilings.",
+    "Set a card marked one under width zero. It means one way to finish when no empty cell remains. Width one also has one way. Adding the counts from the last two widths now gives two, three, five, eight and thirteen through width six.",
+    "A fastening on a six-column frame requires the domino covering the top-left cell to be horizontal. That fixes the first two columns. Four columns remain, giving five permitted tilings out of the thirteen that would fit a plain frame.",
+    "A different six-column frame has a joint between columns three and four. No domino may cross it. Each three-column half has three tilings. A choice for the left half can pair with any choice for the right, giving nine friezes with a clear middle joint.",
+    "The plain frame had thirteen arrangements. Nine keep the middle joint clear, so four cross it. Check directly: crossing the middle forces a horizontal domino in both rows there. Two columns remain on each side, with two choices apiece. Two times two gives the same four."
+  ],
+  "bridge": "Find the first domino. What part of the frieze is forced by its direction?",
+  "sha256": "ce6db9a31d78b6777ea9be542c7d586acf73d494a10466fbe1d9ce5041c959af"
+}
