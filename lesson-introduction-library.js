@@ -45,8 +45,40 @@ async function addToGallery(gallery) {
   if (status && status.textContent !== count) status.textContent = count;
 }
 
+async function showGuide(entry, correction, retry) {
+  try {
+    const details = await loadIntroductionDetails(entry.id);
+    if (details.id !== entry.id || !Array.isArray(details.chapters) || !Array.isArray(details.transcript)) {
+      throw new Error("Invalid chapter data");
+    }
+    const chapters = document.getElementById("introChapters");
+    for (const chapter of details.chapters) {
+      if (typeof chapter.title !== "string" || !Number.isFinite(chapter.start) || chapter.start < 0) continue;
+      const row = element("li");
+      const jump = element("button", chapter.title + " ");
+      jump.type = "button";
+      jump.dataset.time = String(chapter.start);
+      jump.append(element("span", formatTime(chapter.start)));
+      row.append(jump);
+      chapters.append(row);
+    }
+    const transcript = document.getElementById("introTranscript");
+    for (const line of details.transcript) {
+      transcript.append(element("p", line));
+      if (correction && /two end digits|four row totals/i.test(line)) transcript.append(element("p", correction));
+    }
+    document.getElementById("introContents").hidden = false;
+  } catch {
+    const guideStatus = document.getElementById("introGuideStatus");
+    guideStatus.textContent = "Chapters and transcript could not load.";
+    guideStatus.hidden = false;
+    retry.hidden = false;
+  }
+}
+
 async function showVideo(route) {
-  const number = new URLSearchParams(window.location.search).get("slot") || "";
+  const params = new URLSearchParams(window.location.search);
+  const number = params.get("slot") || "";
   const status = document.getElementById("introStatus");
   const slot = Number(number);
   if (!/^[0-9]{1,3}$/.test(number) || slot < 1 || slot > 372) {
@@ -76,18 +108,36 @@ async function showVideo(route) {
   document.getElementById("introLessonNumber").textContent = "Lesson " + entry.slot + " · " + formatTime(entry.seconds);
   const player = document.getElementById("introFilm");
   const media = introMediaSource(entry.id);
+  const releases = "https://github.com/SimonRJ/-summit-one-narrator/releases/download/";
+  const hasRevision = media.movie === releases + "lesson-introductions/S146-Intro.mp4";
+  const showRevision = hasRevision && params.get("edition") === "revised";
   player.setAttribute("aria-label", entry.title + " with English captions");
-  player.poster = media.poster;
-  const correction = lessonFilmCorrection(media.movie);
+  if (showRevision) {
+    const numberLabel = document.getElementById("introLessonNumber");
+    numberLabel.textContent = "Lesson " + entry.slot + " · Revised film";
+    player.addEventListener("loadedmetadata", () => {
+      if (Number.isFinite(player.duration)) numberLabel.textContent += " · " + formatTime(player.duration);
+    }, {once: true});
+  } else {
+    player.poster = media.poster;
+  }
+  const correction = showRevision ? "" : lessonFilmCorrection(media.movie);
   const chapterNote = correction || {
     "S019-Intro-Illustrated.mp4": "At 0:45 the two squares removed are the two leftmost squares of the top row. The domino shown fits the two squares that remain in that row.",
     "S020-Intro-Illustrated.mp4": "At 2:18, twelve full cycles account for powers 1 to 48. The next exponent is 49. It occupies position 1 in the next cycle.",
     "S102-Intro.mp4": "Correction: keep the hundreds digit fixed and swap tens and units, so 153 becomes 135. The film’s phrase “two end digits” is incorrect here."
   }[new URL(media.movie, document.baseURI).pathname.split("/").pop()];
-  if (chapterNote) player.after(element("p", chapterNote));
+  if (chapterNote && !showRevision) player.after(element("p", chapterNote));
+  if (hasRevision) {
+    const editionLink = element("a", showRevision ? "Earlier film with chapters and transcript" : "Watch the revised film");
+    editionLink.href = watchHref(slot) + (showRevision ? "" : "&edition=revised");
+    const editionNav = element("p");
+    editionNav.append(editionLink);
+    route.append(editionNav);
+  }
 
   const source = element("source");
-  source.src = media.movie;
+  source.src = showRevision ? releases + "lesson-film-s146-ae8626853663/S146.mp4" : media.movie;
   source.type = "video/mp4";
   function playbackUnavailable() {
     status.textContent = "The video could not load. Check your connection and try again.";
@@ -101,34 +151,7 @@ async function showVideo(route) {
   route.hidden = false;
   status.hidden = true;
 
-  try {
-    const details = await loadIntroductionDetails(entry.id);
-    if (details.id !== entry.id || !Array.isArray(details.chapters) || !Array.isArray(details.transcript)) {
-      throw new Error("Invalid chapter data");
-    }
-    const chapters = document.getElementById("introChapters");
-    for (const chapter of details.chapters) {
-      if (typeof chapter.title !== "string" || !Number.isFinite(chapter.start) || chapter.start < 0) continue;
-      const row = element("li");
-      const jump = element("button", chapter.title + " ");
-      jump.type = "button";
-      jump.dataset.time = String(chapter.start);
-      jump.append(element("span", formatTime(chapter.start)));
-      row.append(jump);
-      chapters.append(row);
-    }
-    const transcript = document.getElementById("introTranscript");
-    for (const line of details.transcript) {
-      transcript.append(element("p", line));
-      if (correction && /two end digits|four row totals/i.test(line)) transcript.append(element("p", correction));
-    }
-    document.getElementById("introContents").hidden = false;
-  } catch {
-    const guideStatus = document.getElementById("introGuideStatus");
-    guideStatus.textContent = "Chapters and transcript could not load.";
-    guideStatus.hidden = false;
-    retry.hidden = false;
-  }
+  if (!showRevision) await showGuide(entry, correction, retry);
 
   const next = (await catalogueReady).find(item => item.slot > entry.slot && item.status === "verified");
   if (next) {
