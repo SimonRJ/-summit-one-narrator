@@ -1,0 +1,51 @@
+{
+  "id": "S219",
+  "title": "The two tasting bells",
+  "seconds": 141.133333,
+  "chapters": [
+    {
+      "title": "A kitchen clock",
+      "start": 0.0
+    },
+    {
+      "title": "Write two timetables",
+      "start": 16.6
+    },
+    {
+      "title": "Why the answer repeats",
+      "start": 32.44
+    },
+    {
+      "title": "Start one bell late",
+      "start": 50.04
+    },
+    {
+      "title": "Only the gap is fixed",
+      "start": 66.36
+    },
+    {
+      "title": "An impossible delay",
+      "start": 80.12
+    },
+    {
+      "title": "A different shared factor",
+      "start": 98.52
+    },
+    {
+      "title": "Read the kitchen notice",
+      "start": 116.6
+    }
+  ],
+  "transcript": [
+    "A teaching kitchen rings one bell every six minutes and another every eight. At opening, both ring together at minute zero. The cook writes down just the times when both sound. Should the next entry be fourteen minutes, forty-eight minutes, or something else?",
+    "The six-minute bell rings at six, twelve, eighteen and twenty-four. The eight-minute bell rings at eight, sixteen and twenty-four. The first positive time in both lists is twenty-four. Adding the two waiting times does not describe either timetable.",
+    "Twenty-four is four six-minute intervals and three eight-minute intervals. After a meeting both bells start their cycles together again. The next meetings are at forty-eight and seventy-two. A timer that starts at the opening instant should count zero only when that instant is included.",
+    "On Tuesday the six-minute bell rings at zero as usual, but the eight-minute bell first rings at minute two. Its timetable runs two, ten, eighteen and twenty-six. Eighteen also belongs to the six-minute timetable. The delay changes the first meeting.",
+    "Once both bells sound at eighteen, advance twenty-four minutes to find the next meeting at forty-two. Then come sixty-six and ninety. Eighteen is the first meeting, but eighteen minutes is not the gap between meetings.",
+    "On Wednesday the eight-minute bell first sounds at minute one. Adding eight always keeps its times odd. Multiples of six are even. The two lists cannot meet. Six and eight share the factor two, and a one-minute delay puts their times into opposite parity classes.",
+    "Try bells with periods nine and twelve. The nine-minute bell starts at zero and the twelve-minute bell starts at three. The first list contains nine, eighteen and twenty-seven. The second goes three, fifteen and twenty-seven. The first meeting is at minute twenty-seven.",
+    "For the nine-and-twelve schedule the next meeting is thirty-six minutes after twenty-seven, at sixty-three. A notice says both bells sound at minute thirty-six. The nine-minute bell does; the delayed bell sounds at twenty-seven and thirty-nine. A common period predicts intervals, while the actual start times fix the meetings."
+  ],
+  "bridge": "Use the first actual meeting and the common period to locate the next bell meeting.",
+  "sha256": "1ba23283b9bb2de577e3bccedb08201dbe92d24aa3db465c747b28d56a150619"
+}
