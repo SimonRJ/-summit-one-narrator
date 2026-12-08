@@ -1524,6 +1524,108 @@
         }
       ]
     },
+    "S205": {
+      "title": "The archive label punch",
+      "seconds": 136.0,
+      "sha256": "a204f9d9eac717dbb6f16789ff230542ca366879173ad31c4ea6fd621522b938",
+      "bridge": "For which card does the hole counter advance twice while the card tray advances only once?",
+      "transcript": [
+        "A label punch makes one hole for every printed three. Feed in the label thirteen. It earns one hole. Label thirty-three earns two holes on the same piece of card. Keep a tray for the cards and a separate counter for the holes.",
+        "Arrange the labels twenty-eight through thirty-four. The first two have no three. Every label from thirty to thirty-four has a three in its tens column, so five cards enter the tray. Thirty-three makes one extra hole. Six holes have been punched.",
+        "For the labels one through thirty-nine, mark the tens column first. It contributes on thirty, thirty-one and so on through thirty-nine. Ten holes come from that column. The ones column contributes on three, thirteen, twenty-three and thirty-three, giving four more.",
+        "Fourteen is the number of holes, but the tray holds only thirteen cards. Thirty-three appeared in both column lists. For a card count, subtract that one shared card. For a hole count, keep both of its printed threes.",
+        "The next drawer uses two positions even for small numbers. Its codes run from zero zero to nine nine. Ten codes have three in their first position. Ten have three in their last position. They share the code three three, so nineteen different labels contain a three.",
+        "Check nineteen without listing any threes. The first position can take any of the nine other digits. Independently, so can the second. Eighty-one labels avoid three altogether. Subtracting from the hundred labels leaves nineteen with a three somewhere.",
+        "The operator wants cards with exactly one hole. Choose which of the two positions contains the three. Fill the other position with any of nine different digits. That gives eighteen cards. The nineteenth card in the tray is three three, with two holes.",
+        "For ordinary two-digit numbers the first position cannot be zero. Code zero three would leave the drawer, taking one single-hole card with it. Among ten through ninety-nine, seventeen cards have exactly one printed three, while thirty-three still has two."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-film-s205-a204f9d9eac7/",
+      "chapters": [
+        {
+          "title": "A label and its holes",
+          "start": 0.0
+        },
+        {
+          "title": "Lay out a short shelf",
+          "start": 15.64
+        },
+        {
+          "title": "Separate the columns",
+          "start": 31.95
+        },
+        {
+          "title": "Count the cards instead",
+          "start": 49.23
+        },
+        {
+          "title": "A drawer of two-digit codes",
+          "start": 63.63
+        },
+        {
+          "title": "Turn away from the threes",
+          "start": 80.75
+        },
+        {
+          "title": "Exactly one hole",
+          "start": 97.23
+        },
+        {
+          "title": "Leading zero on the card",
+          "start": 114.03
+        }
+      ]
+    },
+    "S206": {
+      "title": "The orchard inspection crates",
+      "seconds": 139.5,
+      "sha256": "17ea7bfa6ca0920d80b65d967e27a48b4d1a3e04c84e39bed17148b33ef1a37d",
+      "bridge": "If you pick a pear from the whole delivery, how many possible pears came from each crate?",
+      "transcript": [
+        "A grower packs twelve pears in a small crate and thirty in a large crate. Half of the small crate is ripe. A third of the large crate is ripe. Drop a coloured marker beside every ripe pear. The small crate contributes six markers, the large crate ten.",
+        "Empty both crates onto the sorting table. Sixteen of the forty-two pears are ripe. Divide numerator and denominator by two. The fraction ripe in the pooled harvest is eight twenty-firsts. Each pear has exactly one place on that table.",
+        "Suppose someone averages the two fractions and obtains five twelfths. That calculation gives the two crates equal influence. An equal vote would fit a different experiment: choose one crate by a fair coin, then one pear from that crate. It does not describe sampling one pear from the whole table.",
+        "Try two crates of twelve pears apiece, still half ripe in the first and one third in the second. There are now six ripe pears and four ripe pears. Ten of twenty-four are ripe. For these equal crate sizes the pooled fraction really does equal five twelfths.",
+        "Another delivery contains a crate of twelve with six ripe and a crate of eighteen with six ripe. The buyer wants exactly half the pears in the combined delivery to be ripe. How many entirely ripe pears should the grower add?",
+        "There are twelve ripe and eighteen unripe pears. For the two counts to match, leave all eighteen unripe pears alone and add six ripe ones. Then eighteen of thirty-six are ripe. Adding only three would bring the ripe count to fifteen, but it would also change the total.",
+        "A packed table holds forty pears and one quarter are ripe. A labelled crate accounts for fifteen of the pears and six of the ripe ones. Remove those counts together. The other crate holds twenty-five pears, four of them ripe. Its ripe fraction is four twenty-fifths.",
+        "The grower replaces that second label with one fifth ripe. One fifth of twenty-five is five. Together with the known six, the table would now contain eleven ripe pears. The original tally was ten. The difference of one pear exposes the wrong label."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-film-s206-17ea7bfa6ca0/",
+      "chapters": [
+        {
+          "title": "Two inspection crates",
+          "start": 0.0
+        },
+        {
+          "title": "Pool the harvest",
+          "start": 17.56
+        },
+        {
+          "title": "Give each crate one vote",
+          "start": 33.72
+        },
+        {
+          "title": "Change the packing",
+          "start": 53.39
+        },
+        {
+          "title": "A delivery to complete",
+          "start": 70.99
+        },
+        {
+          "title": "Balance ripe and unripe",
+          "start": 84.91
+        },
+        {
+          "title": "Recover the unknown crate",
+          "start": 101.71
+        },
+        {
+          "title": "An impossible label",
+          "start": 119.15
+        }
+      ]
+    },
     "S284": {
       "title": "Three stalls and a duplicate bill",
       "seconds": 149.733333,

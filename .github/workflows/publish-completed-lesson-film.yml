@@ -1,0 +1,66 @@
+name: Publish a completed lesson film
+
+on:
+  push:
+    branches:
+      - 'codex/publish-lesson-media/**'
+    paths:
+      - 'completed-lesson-film/**'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: completed-lesson-film
+          persist-credentials: false
+      - name: Verify the four finished learner files
+        id: files
+        shell: python
+        run: |
+          import hashlib, json, os, re
+          from pathlib import Path
+          branch = os.environ["GITHUB_REF_NAME"]
+          match = re.fullmatch(r"codex/publish-lesson-media/(S[0-9]{3})-([a-f0-9]{12})", branch)
+          if match is None:
+              raise ValueError("Unexpected publication branch")
+          lesson, prefix = match.groups()
+          folder = Path("completed-lesson-film")
+          movie, captions = folder / (lesson + ".mp4"), folder / (lesson + ".vtt")
+          poster, guide = folder / (lesson + "-poster.jpg"), folder / (lesson + "-guide.json")
+          assert set(folder.iterdir()) == {movie, captions, poster, guide}
+          assert all(p.is_file() and not p.is_symlink() for p in folder.iterdir())
+          info = json.loads(guide.read_text(encoding="utf-8"))
+          assert set(info) == {"id","title","seconds","chapters","transcript","bridge","sha256"}
+          assert info["id"] == lesson and len(info["transcript"]) == len(info["chapters"]) > 0
+          assert all(set(c) == {"title","start"} for c in info["chapters"])
+          with movie.open("rb") as stream:
+              assert stream.read(8)[4:] == b"ftyp"
+              stream.seek(0)
+              digest = hashlib.file_digest(stream, "sha256").hexdigest()
+          assert digest == info["sha256"] and digest[:12] == prefix
+          assert captions.read_text(encoding="utf-8").startswith("WEBVTT") and poster.read_bytes()[:2] == b"\xff\xd8"
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print(f"lesson={lesson}", f"tag=lesson-film-{lesson.lower()}-{prefix}", sep="\n", file=output)
+      - name: Publish and read back the finished files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.files.outputs.tag }}
+          LESSON: ${{ steps.files.outputs.lesson }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$GITHUB_SHA" --latest=false --title "$LESSON lesson film" --notes "Lesson film, captions, poster and chapter guide."
+          fi
+          names=$(gh release view "$TAG" --json assets --jq '.assets[].name')
+          for file in completed-lesson-film/*; do
+            name=$(basename "$file")
+            if ! grep -Fxq "$name" <<< "$names"; then gh release upload "$TAG" "$file"; fi
+          done
+          gh release download "$TAG" --dir "$RUNNER_TEMP/learner-film"
+          diff -qr completed-lesson-film "$RUNNER_TEMP/learner-film"
