@@ -1,5 +1,5 @@
 const scope = new URL(self.registration.scope);
-const CACHE="summit-one-lesson-films-20261208-pairing-guide";
+const CACHE="summit-one-lesson-films-20261208-challenges";
 const cachePrefix = scope.pathname + ':summit-one-';
 const cacheName = scope.pathname + ':' + CACHE;
 const reader = new URL('offline-reader.html', scope).href;
@@ -103,18 +103,18 @@ const staticFiles = [
   "./teaching-videos.html",
   "./lesson-introduction-videos.html",
   "./watch-lesson-intro.html",
-  "./lesson-introduction-library.js?v=lesson-films-20261208-pairing-guide",
+  "./lesson-introduction-library.js?v=lesson-films-20261208-challenges",
   "./lesson-introduction-watch.js?v=lesson-intros-v7",
   "./boot-loader.js?v=identity-math-20261113",
   "./boot-loader.css?v=cinematic-20261113",
   "./main.css?v=worked-films-20261122",
   "./summit-polish.css?v=craft-20261121",
-  "./app-main.js?v=lesson-films-20261208-pairing-guide",
+  "./app-main.js?v=lesson-films-20261208-challenges",
   "./workshop-studies.js?v=workshops-20261122",
   "./course-menu.js?v=menu-20261113",
-  "./course-menu-ui.js?v=lesson-films-20261208-pairing-guide",
+  "./course-menu-ui.js?v=lesson-films-20261208-challenges",
   "./data/recorded-studies.json?v=lesson-films-20261203l",
-  "./lesson-introduction-media.js?v=lesson-films-20261208-pairing-guide",
+  "./lesson-introduction-media.js?v=lesson-films-20261208-challenges",
   "./lesson-pager.js?v=responsive-20261113",
   "./lesson-screenflow.js?v=data-audit-20261114",
   "./lesson-player.js",

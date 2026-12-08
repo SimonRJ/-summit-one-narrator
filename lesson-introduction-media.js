@@ -57,7 +57,7 @@ export function assignPublishedLessonFilms(lessons, films) {
     }
     const movie = lesson.filmUse || !lessonIntroId(lesson.slot)
       ? lesson.movie : introMediaSource(lesson.videoId).movie;
-    const correction = digitPairingCorrection(movie);
+    const correction = lessonFilmCorrection(movie);
     if (correction && !lesson.bridge?.includes(correction)) {
       lesson.bridge = [lesson.bridge, correction].filter(Boolean).join(" ");
     }
@@ -76,6 +76,13 @@ export function digitPairingCorrection(movie) {
   const pair = pairingExamples.get(movie?.split(/[?#]/, 1)[0]);
   return pair ? "Correction to the exam-style challenge. Keep the hundreds digit fixed and swap the tens and units. For example, "
     + pair + ". Both numbers are multiples of nine." : "";
+}
+export function lessonFilmCorrection(movie) {
+  if (movie?.split(/[?#]/, 1)[0] === releaseRoot + "S130-Intro.mp4") {
+    return "Correction to the exam-style challenge. The four team counts are 150, 225, 100 and 60. "
+      + "The last two groups have three artists with one builder or one coder. Together the four groups make 535 teams.";
+  }
+  return digitPairingCorrection(movie);
 }
 export const INTRO_MEDIA_VERSION = "lesson-intros-v2";
 const updatedMedia = { S001: "intro-20261116-illustrated", S002: "intro-20261116-illustrated", S003: "intro-20261116-illustrated", S004: "intro-20261116-illustrated", S005: "intro-20261116-illustrated", S006: "intro-20261116-illustrated" };

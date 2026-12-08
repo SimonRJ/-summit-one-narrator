@@ -1,4 +1,4 @@
-import {digitPairingCorrection,introductionCatalogueComplete,introMediaSource,loadIntroductionCatalogue,loadIntroductionDetails,loadRecordedIntroduction} from "./lesson-introduction-media.js?v=lesson-films-20261208-pairing-guide";
+import {lessonFilmCorrection,introductionCatalogueComplete,introMediaSource,loadIntroductionCatalogue,loadIntroductionDetails,loadRecordedIntroduction} from "./lesson-introduction-media.js?v=lesson-films-20261208-challenges";
 
 const formatTime = value => Math.floor(value / 60) + ":" + String(Math.floor(value % 60)).padStart(2,"0");
 const watchHref = slot => "watch-lesson-intro.html?slot=" + slot;
@@ -78,8 +78,8 @@ async function showVideo(route) {
   const media = introMediaSource(entry.id);
   player.setAttribute("aria-label", entry.title + " with English captions");
   player.poster = media.poster;
-  const pairingNote = digitPairingCorrection(media.movie);
-  const chapterNote = pairingNote || {
+  const correction = lessonFilmCorrection(media.movie);
+  const chapterNote = correction || {
     "S019-Intro-Illustrated.mp4": "At 0:45 the two squares removed are the two leftmost squares of the top row. The domino shown fits the two squares that remain in that row.",
     "S020-Intro-Illustrated.mp4": "At 2:18, twelve full cycles account for powers 1 to 48. The next exponent is 49. It occupies position 1 in the next cycle.",
     "S102-Intro.mp4": "Correction: keep the hundreds digit fixed and swap tens and units, so 153 becomes 135. The film’s phrase “two end digits” is incorrect here."
@@ -120,7 +120,7 @@ async function showVideo(route) {
     const transcript = document.getElementById("introTranscript");
     for (const line of details.transcript) {
       transcript.append(element("p", line));
-      if (pairingNote && /two end digits/i.test(line)) transcript.append(element("p", pairingNote));
+      if (correction && /two end digits|four row totals/i.test(line)) transcript.append(element("p", correction));
     }
     document.getElementById("introContents").hidden = false;
   } catch {
