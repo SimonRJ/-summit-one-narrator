@@ -617,7 +617,7 @@
     "S117": {
       "title": "The six-token triangle",
       "seconds": 144.0,
-      "sha256": "8a9c966fc00b1da50dfbd3e958c28995590013e546ff4623fa7d8acda74f2740",
+      "sha256": "7ba6054e16e8ff4d3410ebed82ab0f4c58011edd5a4cf66c8fbc3bf7c519eaad",
       "bridge": "Trace the side opposite a corner. Why must its middle token be one greater when every side totals ten?",
       "transcript": [
         "A triangular frame has three corner sockets and one socket halfway along each side. Put the numbers one through six into the six sockets, using each exactly once. The three numbers along any side must have the same total. Where does a token get counted more than once?",
@@ -629,7 +629,7 @@
         "The opposite middle must be one more than its corner. We need three disjoint pairs of consecutive numbers covering one through six. One must pair with two because there is no zero. Three now pairs with four, and five with six. The smaller numbers are the corners.",
         "Put one, three and five at the corners. Opposite one goes two; opposite three goes four; opposite five goes six. The side joining one and three totals ten because its middle is six. Check the other two sides. Turning the frame changes its orientation but keeps these same opposite pairs."
       ],
-      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-film-s117-8a9c966fc00b/",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-film-s117-7ba6054e16e8/",
       "chapters": [
         {
           "title": "One token at every marked spot",
@@ -1431,7 +1431,7 @@
     "S187": {
       "title": "The reversible ticket counter",
       "seconds": 146.233333,
-      "sha256": "ce4a4e59760d41ebbb32f2ddaf0b9c7a1de236020300bfb0a74b80fce39a8788",
+      "sha256": "b303b408294045a1a62dd5265fbd8b55eb3b1b87a826240b9eb24eb077125264",
       "bridge": "Keep the two outside wheels coupled. Which wheel decides whether the ticket is even?",
       "transcript": [
         "A four-window ticket counter prints the same four-digit number forwards and backwards. Its two outside wheels must match. So must its two inside wheels. The outside digit cannot be zero. Watch what changes when you click just one pair of wheels.",
@@ -1443,7 +1443,7 @@
         "A torn ticket shows an outside digit of eight and a digit sum of twenty-six. The two eights supply sixteen. The identical inside digits must share the remaining ten equally. The restored ticket reads eight five five eight. It is even, and its unequal pairs pass inspection.",
         "Suppose the inside digit must now be smaller than the even outside digit. For an outside two the inside choices are zero and one. The outside digits four, six and eight allow four, six and eight choices. Adding these counts gives twenty tickets without listing ninety palindromes."
       ],
-      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s187-reversible-tickets-f3a6a1f41822/",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-film-s187-b303b4082940/",
       "chapters": [
         {
           "title": "Tickets the inspector can reverse",
