@@ -1,0 +1,63 @@
+{
+  "id": "S197",
+  "course_slot": 197,
+  "title": "The mosaic cutting-room shifts",
+  "scenes": [
+    {
+      "n": 1,
+      "heading": "Two cutters at the bench",
+      "title": "Two cutters at the bench",
+      "stage": "INTRO",
+      "narration": "A workshop cuts glass squares for a mosaic. Noor can finish six squares per minute. Eli can finish four. They have separate tools and never cut the same piece. If they both work for one whole minute, their outputs add to ten squares. Their minutes do not add."
+    },
+    {
+      "n": 2,
+      "heading": "The first three minutes",
+      "title": "The first three minutes",
+      "stage": "BASIC",
+      "narration": "Noor opens the workshop alone and starts a sixty-eight-square order. During the first three minutes the rack gains eighteen squares. Draw a vertical line at minute three. Everything to its left belongs to Noor. Fifty squares remain when Eli arrives."
+    },
+    {
+      "n": 3,
+      "heading": "Finish with both cutters",
+      "title": "Finish with both cutters",
+      "stage": "BASIC",
+      "narration": "After the line both cutters work without a break. Together they cut the remaining fifty squares in five minutes. The order takes eight minutes from opening. Noor has worked eight minutes and produced forty-eight. Eli has worked five and supplied twenty. The rack holds sixty-eight."
+    },
+    {
+      "n": 4,
+      "heading": "A sharpening break",
+      "title": "A sharpening break",
+      "stage": "MEDIUM",
+      "narration": "On another morning Noor starts alone again. At minute three Eli joins, but at minute five Noor spends two minutes sharpening. Draw boundaries at minutes three, five and seven. The rack gains eighteen, then twenty, then eight. Only forty-six squares are complete when Noor returns."
+    },
+    {
+      "n": 5,
+      "heading": "Finish partway through a minute",
+      "title": "Finish partway through a minute",
+      "stage": "MEDIUM",
+      "narration": "This order asks for seventy-one squares. After the sharpening break twenty-five are still needed. At a steady combined rate of ten per minute, twenty-five squares of work take two and a half minutes. This calculation treats glass cutting as continuous work on a batch."
+    },
+    {
+      "n": 6,
+      "heading": "A different counting rule",
+      "title": "A different counting rule",
+      "stage": "CHALLENGE",
+      "narration": "Now suppose each cutter works on one square at a time. Each completed square is handed over immediately, and both cutters start a fresh square when Noor returns. Noor finishes one every ten seconds and Eli one every fifteen. How many fully finished squares can they hand over in the next twenty-five seconds?"
+    },
+    {
+      "n": 7,
+      "heading": "Count finished pieces only",
+      "title": "Count finished pieces only",
+      "stage": "PROOF",
+      "narration": "Noor hands over at seconds ten and twenty. Eli hands over at fifteen. That makes three finished pieces by second twenty-five. Their unfinished pieces still carry work, but no one can put them into the mosaic yet. A continuous-work answer and a count of completed items answer different questions."
+    },
+    {
+      "n": 8,
+      "heading": "The first four-piece handover",
+      "title": "The first four-piece handover",
+      "stage": "RECAP",
+      "narration": "At second thirty both cutters finish a square together. The total jumps from three to five. Four pieces are available for the first time at thirty seconds, even though there is no instant when the rack contains exactly four. Check whether an order asks for at least four or exactly four."
+    }
+  ]
+}

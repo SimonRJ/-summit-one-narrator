@@ -1,0 +1,36 @@
+name: Record and review the mosaic shift clock and courier badge
+on:
+  push:
+    branches: [codex/mosaic-shifts-courier-badge-dec08]
+    paths:
+      - .github/workflows/mosaic-shifts-and-courier.yml
+      - production/scripts/S197.json
+      - production/scripts/S198.json
+      - production/lesson-films/mosaic_shifts.py
+      - production/lesson-films/courier_badge.py
+  workflow_dispatch:
+jobs:
+  study:
+    permissions:
+      contents: write
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lesson: S197
+            slug: s197-mosaic-shifts
+            title: The mosaic cutting-room shifts
+            notes: Split work intervals and distinguish completed pieces from continuous output.
+          - lesson: S198
+            slug: s198-courier-badge
+            title: The courier with a two-sided badge
+            notes: Track full states across a transient path and a four-state cycle.
+    uses: ./.github/workflows/produce-original-study.yml
+    with:
+      lesson: ${{ matrix.lesson }}
+      release_slug: ${{ matrix.slug }}
+      release_title: ${{ matrix.title }}
+      release_notes: ${{ matrix.notes }}
+
+
