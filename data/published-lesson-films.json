@@ -870,7 +870,7 @@
     "S145": {
       "title": "Three painted faces of a crate",
       "seconds": 141.3,
-      "sha256": "4b1de81a18c709178cbe960fe35b20fa70cbf37409edad805974f6e81137958b",
+      "sha256": "bb3664c8edf64b4ec59a99d8a731ea2f957212e8a936f74fb958bbd0f2639b65",
       "bridge": "Point to the one corner shared by three painted faces. Why is it excluded from every two-colour edge count?",
       "transcript": [
         "A solid crate is built from unit cubes. It measures four cubes across, three from front to back and two layers high. Paint goes only on the named outside faces. The painter can pull the crate apart afterwards to inspect which colours each little cube collected.",
@@ -882,7 +882,7 @@
         "A cube stays clean only if it is below the top layer, behind the front row and away from the rightmost column. The unpainted block has one possible layer, two possible rows and three possible columns. That gives six clean cubes.",
         "The crate contains twenty-four cubes. Remove six clean cubes, six cubes with exactly two colours, and the one three-colour corner. Eleven cubes must have exactly one colour. The four groups total twenty-four. Every cube belongs to just one group according to its number of colours."
       ],
-      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s145-painted-crate-a292467767f6/",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-film-s145-bb3664c8edf6/",
       "chapters": [
         {
           "title": "The crate takes three colours",
@@ -921,7 +921,7 @@
     "S148": {
       "title": "Lanterns along the pier",
       "seconds": 131.033333,
-      "sha256": "adea6fcc7dda8690722d5e67a0fa8cd890363e4281a11939d672fded9835016c",
+      "sha256": "8506d7bd3d23a4d3f16b49681bddbd24d50c22a17856e60006b2a75eca297a24",
       "bridge": "Separate the lantern layouts by which end posts glow. Can one layout belong to two of your groups?",
       "transcript": [
         "The harbour keeper has a row of numbered lantern posts. Tonight two neighbouring lanterns must never shine together. We need a list of lighting patterns that somebody else can audit. Watch how fixing the first light makes each later choice easier to see.",
@@ -933,7 +933,7 @@
         "Reflect each of those three patterns to get three with only the right end shining. None is in the left-only group. Altogether we have three with both ends, one with neither and six with exactly one end. The count is ten.",
         "Write the three lit post numbers in order. Keep the first number, subtract one from the second and two from the third. The new numbers are distinct and between one and five. Any three of those five numbers can be expanded back. There are ten such triples, confirming our count."
       ],
-      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s148-pier-lanterns-0763ac0386da/",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-film-s148-8506d7bd3d23/",
       "chapters": [
         {
           "title": "A dark post between lights",
@@ -972,7 +972,7 @@
     "S153": {
       "title": "Which museum booths stay open?",
       "seconds": 141.1,
-      "sha256": "623c616f95e4fbd6b422952c702f3bfa85858944c994496f539e4d98e89c0c63",
+      "sha256": "b5b18ffb2c2233c83885a19df4d7c53e42e6226abb650c74b7b4f6f364d30b8a",
       "bridge": "Spot a booth visited by both crews. How often should it count as closed?",
       "transcript": [
         "The museum map has five columns of booths, labelled from A to E, and four rows. Two crews are preparing exhibits. If either crew needs a booth, visitors must keep out. The crews can work in the same booth, but the booth can only close once.",
@@ -984,7 +984,7 @@
         "Inside that little square each diagonal closes three booths. Their shared centre still belongs to both tracks. Three plus three minus one gives five distinct interior closures. Four interior booths stay open. Find one directly above, below, left and right of the centre.",
         "The surviving booths are C two, B three, D three and C four. That list checks the subtraction without counting any border booth again. A useful first question is whether your total describes the entire floor or just the interior you are counting now."
       ],
-      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s153-museum-booths-0763ac0386da/",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-film-s153-b5b18ffb2c22/",
       "chapters": [
         {
           "title": "Count the open booths",
@@ -1023,7 +1023,7 @@
     "S157": {
       "title": "The broken sleeper",
       "seconds": 134.233333,
-      "sha256": "fb440bb6c919ce6ada615ede1f98cc07f118fcc69697815cd2bddbef2b97ddc0",
+      "sha256": "e3e728042303ad4489b87f1bbe4f75fb42d5c039c8feb0d62473f10635f8ce64",
       "bridge": "Point to the two possible starts for the final command. How does a forbidden landing affect each?",
       "transcript": [
         "A small inspection robot starts at mark zero on a straight railway model. Each command moves it forward either one mark or three marks. A route is the ordered list of commands. Jumping over a mark and landing on it are different events.",
@@ -1035,7 +1035,7 @@
         "A route that lands on four separates there into a beginning and an ending. There are three ways to travel four marks from zero. There are the same three ways to travel four more marks to eight. Pairing the choices gives nine forbidden routes. Thirteen minus nine leaves four.",
         "Every move goes forward. A route can land on four only once, so cutting there gives exactly one pair of smaller routes. If a jump passes over four, there is no cut at four. Those jumping routes are precisely the ones the subtraction keeps."
       ],
-      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s157-broken-sleeper-0763ac0386da/",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-film-s157-e3e728042303/",
       "chapters": [
         {
           "title": "A robot inspects the sleepers",
@@ -1074,7 +1074,7 @@
     "S158": {
       "title": "The parcel counterweight puzzle",
       "seconds": 153.433333,
-      "sha256": "378ac2a8a1a3ccc9d9520d1fa1008c17ab9ba218472f930b3911232c90a6700f",
+      "sha256": "bb17927533f794f09b6d977ace8c330c04c4105c564377d19cb70ca77579078f",
       "bridge": "How many grams change when one small piece is replaced by one large piece?",
       "transcript": [
         "A dispatch desk seals parcels using two sizes of counterweight. The small pieces weigh four grams each and the large pieces weigh seven grams each. Identical pieces may be used repeatedly. Can a scale reading determine exactly which pieces are inside?",
@@ -1086,7 +1086,7 @@
         "Thirteen small pieces give fifty-two grams. Each replacement adds exactly three grams. Six replacements reach seventy and seven reach seventy-three. Five replacements give sixty-seven, below the window, and eight give seventy-six, above it. The odd reading selects seventy-three.",
         "There must be seven large pieces and six small pieces. Their masses add to forty-nine plus twenty-four, which is seventy-three. Their counts add to thirteen. Because the total increases at every replacement, no count outside the two tested inside the window can secretly return to it."
       ],
-      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s158-parcel-weights-0763ac0386da/",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-film-s158-bb17927533f7/",
       "chapters": [
         {
           "title": "Rebuild a parcel from its mass",
@@ -1227,7 +1227,7 @@
     "S181": {
       "title": "The triangular skylight",
       "seconds": 137.766667,
-      "sha256": "5babea613b19e2c5fdeca91c05b26c3b37a6f06e0b4860c6850ea9d0ea8f2741",
+      "sha256": "190161c214b098a77dca16959bc824f459d0375c28a4168f43f1c195e81a5558",
       "bridge": "Raise the edge mark two units. Which offcut gains more area than the other loses?",
       "transcript": [
         "A rectangular pane is twelve units wide and eight units high. The glazier marks one point on each of three edges and joins the marks. To price the bright triangular centre, the glazier measures the plain glass around it. Why might the outside be easier to measure?",
@@ -1239,7 +1239,7 @@
         "At the top right, losing two units of height on a base of nine removes nine square units from that offcut. At the bottom right, gaining two units on a base of twelve adds twelve square units. The plain glass gains three overall, so the bright glass loses three.",
         "With the raised mark, the offcut areas are twelve, eighteen and twenty-four. They use fifty-four of the ninety-six square units, leaving forty-two. That agrees with the original forty-five minus three. Only perpendicular base and height measurements entered either calculation."
       ],
-      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/s181-triangular-skylight-c509f20e9dd6/",
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-film-s181-190161c214b0/",
       "chapters": [
         {
           "title": "A glazier cuts a bright triangle",
@@ -1272,6 +1272,57 @@
         {
           "title": "Recalculate the new pane",
           "start": 115.96
+        }
+      ]
+    },
+    "S183": {
+      "title": "Three pigment jars",
+      "seconds": 135.2,
+      "sha256": "b1d9f2a361e76767bc393e44a4a997000521f63bcf0b5ac2272ec1914deb6cd2",
+      "bridge": "Trace the blue scoops on both cards. Why are they counted once in the final batch?",
+      "transcript": [
+        "An artist records a violet batch with two mixing cards. One card compares red scoops with blue scoops. Another compares blue scoops with white scoops. We can reconstruct the batch because blue appears on both cards. Every scoop has the same volume.",
+        "The first card shows two red scoops for every three blue scoops. The other card shows two blue scoops for every five white scoops. If we put both cards on the table just as printed, one wants three blue scoops and the other wants two.",
+        "Copy the first card twice. It now shows four red and six blue. Copy the second card three times. It now shows six blue and fifteen white. The six blue scoops belong to the same batch, so count them once. The complete batch has twenty-five scoops.",
+        "A customer needs seventy-five scoops with the same colour. Divide seventy-five by twenty-five. Three complete batches fit. The amounts are twelve red, eighteen blue and forty-five white. Check that the red and blue still simplify to two for every three.",
+        "The artist tips ten red scoops and fifteen blue scoops into a clean bowl. These already obey the first card. The white jar must supply a whole number of full scoops. Can this bowl exactly obey the second card without adding any more blue?",
+        "For each two blue scoops we need five white. Fifteen blue would need thirty-seven and a half white. Since partial scoops are forbidden, the answer is no. Red and blue matching one rule does not guarantee that all three colours can match both rules.",
+        "For a new mural, white exceeds red by forty-four scoops. Each twenty-five-scoop batch has fifteen white and four red, a difference of eleven. Four batches give the required difference. The mural needs sixteen red, twenty-four blue and sixty white scoops.",
+        "The white jar has forty-four more scoops than the red jar. Sixteen to twenty-four reduces to two to three. Twenty-four to sixty reduces to two to five. Both cards and the extra clue agree. The shared blue jar made one scale factor work everywhere."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-film-s183-b1d9f2a361e7/",
+      "chapters": [
+        {
+          "title": "Two mixing cards",
+          "start": 0.0
+        },
+        {
+          "title": "Match a shared colour",
+          "start": 16.12
+        },
+        {
+          "title": "Make the blues agree",
+          "start": 31.16
+        },
+        {
+          "title": "Mix a larger order",
+          "start": 49.08
+        },
+        {
+          "title": "Only one jar can be topped up",
+          "start": 65.56
+        },
+        {
+          "title": "A fractional scoop exposes the problem",
+          "start": 80.92
+        },
+        {
+          "title": "Recover a complete batch from a difference",
+          "start": 96.76
+        },
+        {
+          "title": "Check all the clues",
+          "start": 113.88
         }
       ]
     },
@@ -2547,6 +2598,57 @@
         {
           "title": "Test a changed instruction",
           "start": 107.16
+        }
+      ]
+    },
+    "S228": {
+      "title": "The three identical till slips",
+      "seconds": 136.333333,
+      "sha256": "0377bb15bd857ab0276fd5364e8273436be5bc075e1ee800348138655c487b5d",
+      "bridge": "If three units digits produce the same units digit again, which two digits could they be?",
+      "transcript": [
+        "Three identical items each cost a two-digit number of cents written A B. The total has three digits written C B B. Each letter always represents one digit and different letters mean different digits. A and C cannot be zero. What is the price of one item?",
+        "Three copies of digit B must finish with B again. Subtract one B in your head. Twice B has to end in zero. Among digits zero through nine that happens only for zero and five. Put both candidates on separate slips.",
+        "With B equal to zero, the units column sends no carry. The tens column adds three copies of A and must also end in zero. The only digit whose triple ends in zero is zero itself. That cannot start a two-digit price. Discard this slip.",
+        "B must be five. Three fives total fifteen, so write five in the units column and send one ten across. The tens column now contains three copies of A plus the carried one. Its result must end in the other printed five.",
+        "Even if A were nine, three times nine plus one is twenty-eight. The only possible column totals ending in five below twenty-nine are five, fifteen and twenty-five. Remove the carry from each to get four, fourteen and twenty-four.",
+        "Three copies of A must make one of those three values. Four and fourteen do not divide evenly by three. Twenty-four does, giving A equal to eight. The tens total was twenty-five, so the hundreds carry is two. This gives C equal to two.",
+        "One item costs eighty-five cents. Two cost one hundred and seventy, and three cost two hundred and fifty-five. The last two digits really are both five. The leading digit two differs from both eight and five.",
+        "A lucky guess of eighty-five would verify one receipt. The two units candidates and the bounded list of tens totals also explain uniqueness. If a digit puzzle asks for all possible prices, keep the crossed-out choices until you can explain why each one failed."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-film-s228-0377bb15bd85/",
+      "chapters": [
+        {
+          "title": "A price written in letters",
+          "start": 0.0
+        },
+        {
+          "title": "Read the last column first",
+          "start": 18.52
+        },
+        {
+          "title": "Try a zero in the units",
+          "start": 34.52
+        },
+        {
+          "title": "Carry from three fives",
+          "start": 51.16
+        },
+        {
+          "title": "Bound the tens column",
+          "start": 67.16
+        },
+        {
+          "title": "Divide the candidates",
+          "start": 83.16
+        },
+        {
+          "title": "Rebuild the receipt",
+          "start": 100.44
+        },
+        {
+          "title": "Why guessing is not enough",
+          "start": 115.32
         }
       ]
     },
