@@ -1,0 +1,36 @@
+name: Record and review seed trays and reversible tickets
+on:
+  push:
+    branches: [codex/seed-tray-ticket-counter-dec08]
+    paths:
+      - .github/workflows/seed-tray-and-ticket.yml
+      - production/scripts/S186.json
+      - production/scripts/S187.json
+      - production/lesson-films/seed_tray_net.py
+      - production/lesson-films/reversible_ticket.py
+  workflow_dispatch:
+jobs:
+  study:
+    permissions:
+      contents: write
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lesson: S186
+            slug: s186-seed-tray
+            title: The seed-tray cutting table
+            notes: Unfold an open tray and verify its area by two independent measurements.
+          - lesson: S187
+            slug: s187-reversible-tickets
+            title: The reversible ticket counter
+            notes: Link mirror wheels and count the permitted pairs.
+    uses: ./.github/workflows/produce-original-study.yml
+    with:
+      lesson: ${{ matrix.lesson }}
+      release_slug: ${{ matrix.slug }}
+      release_title: ${{ matrix.title }}
+      release_notes: ${{ matrix.notes }}
+
+
