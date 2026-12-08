@@ -252,6 +252,57 @@
         }
       ]
     },
+    "S069": {
+      "title": "Crossed signal flags",
+      "seconds": 136.5,
+      "sha256": "80d60cfb8166b171808b6f197698660e5447b8087e66216a28b26d5d13f5dd11",
+      "bridge": "Choose the restricted clip first. How many choices are still legal for the other clips?",
+      "transcript": [
+        "A camp has four different signal flags: a sun, a moon, a leaf and a wave. One of each hangs on a hook. A signal uses two different flags, one at the top of a mast and one below it. The order is part of the signal.",
+        "Fly the sun at the top. There are three flags left for the lower clip. The same three-choice count follows any of the four first choices. Four groups of three give twelve possible signals. There is no sun above sun because there is only one sun flag.",
+        "For packing, the quartermaster cares only which two flags travel together. Sun above moon and moon above sun use the same packed pair. Every packed pair has exactly two possible mast orders, so divide twelve by two. Six pairs are available to pack.",
+        "A red cord breaks the lower clip on the sun flag. Sun may now fly only at the top. Of the twelve previous signals, exactly three had sun below: one under each of moon, leaf and wave. Nine signals still work.",
+        "Stand below the mast instead. Choose the lower flag first. It must be moon, leaf or wave. For each lower choice any of the other three flags can go above. Three groups of three confirm nine signals. Starting with the restricted position gives equal-sized groups.",
+        "Use three clips now, with an upper, middle and lower position. The sun still cannot go on the lower clip. Choose a lower flag in three ways, an upper flag from the three unused flags, then a middle flag in two ways. Eighteen signals fit.",
+        "Suppose the new camp rule requires sun somewhere in the three-flag signal. Of the eighteen signals, how many omit it? Without sun the three other flags must fill all three places. They have six orders. Removing those six leaves twelve signals with sun.",
+        "Sun can occupy either the upper position or the middle. Once it is placed, choose the lower flag from three others, then the final flag from two. Twice three times two gives twelve. This count agrees because every legal signal has one definite position for the sun."
+      ],
+      "release": "https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-film-s069-80d60cfb8166/",
+      "chapters": [
+        {
+          "title": "Choose a pair of flags",
+          "start": 0.0
+        },
+        {
+          "title": "Fill one position first",
+          "start": 15.8
+        },
+        {
+          "title": "An order or an inventory?",
+          "start": 32.28
+        },
+        {
+          "title": "An unequal choice",
+          "start": 49.56
+        },
+        {
+          "title": "Count without subtracting",
+          "start": 64.76
+        },
+        {
+          "title": "Hoist a third flag",
+          "start": 82.2
+        },
+        {
+          "title": "A compulsory emblem",
+          "start": 98.36
+        },
+        {
+          "title": "Check by placing the sun",
+          "start": 114.84
+        }
+      ]
+    },
     "S074": {
       "title": "The rectangle that fits 135 tiles",
       "seconds": 186.633333,
