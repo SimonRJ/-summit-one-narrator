@@ -1,0 +1,36 @@
+name: Record and review the ribbon printer and three cube tunnels
+on:
+  push:
+    branches: [codex/ribbon-and-tunnels-dec08]
+    paths:
+      - .github/workflows/ribbon-and-tunnels.yml
+      - production/scripts/S188.json
+      - production/scripts/S195.json
+      - production/lesson-films/ribbon_clock.py
+      - production/lesson-films/drill_slices.py
+  workflow_dispatch:
+jobs:
+  study:
+    permissions:
+      contents: write
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lesson: S188
+            slug: s188-ribbon-clock
+            title: The ribbon printer and its clock
+            notes: Match seconds to centimetres and infer a speed change from strip length.
+          - lesson: S195
+            slug: s195-cube-tunnels
+            title: Three tunnels in a cube
+            notes: Count drilled voxels using five horizontal slices and distinguish pairwise and triple intersections.
+    uses: ./.github/workflows/produce-original-study.yml
+    with:
+      lesson: ${{ matrix.lesson }}
+      release_slug: ${{ matrix.slug }}
+      release_title: ${{ matrix.title }}
+      release_notes: ${{ matrix.notes }}
+
+

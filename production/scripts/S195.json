@@ -1,0 +1,63 @@
+{
+  "id": "S195",
+  "course_slot": 195,
+  "title": "Three tunnels in a cube",
+  "scenes": [
+    {
+      "n": 1,
+      "heading": "Look through a cube of cubes",
+      "title": "Look through a cube of cubes",
+      "stage": "INTRO",
+      "narration": "Build a solid cube five small cubes wide, five high and five deep. A drill the width of one small cube cuts straight from front to back through the central position. Exactly five cubes are removed. Keep a separate drawing for each horizontal layer so an empty space stays empty."
+    },
+    {
+      "n": 2,
+      "heading": "A crossing tunnel",
+      "title": "A crossing tunnel",
+      "stage": "BASIC",
+      "narration": "At the same middle height, drill from left to right through the centre. There are five positions on that line, but one position is already air. The second drill removes only four fresh cubes. The union of the two tunnels has nine positions."
+    },
+    {
+      "n": 3,
+      "heading": "Send a shaft through the roof",
+      "title": "Send a shaft through the roof",
+      "stage": "BASIC",
+      "narration": "Now drill vertically through the common centre. This shaft has one position in each of the five layers. Its central position is empty already. Four more cubes come away. Altogether thirteen cubes are missing, leaving one hundred and twelve out of one hundred and twenty-five."
+    },
+    {
+      "n": 4,
+      "heading": "Audit by horizontal slices",
+      "title": "Audit by horizontal slices",
+      "stage": "MEDIUM",
+      "narration": "In the middle layer, five positions across and five along form a plus sign of nine holes. In each of the four other layers there is only the roof shaft, one hole. Nine plus four gives thirteen from the slices as well. The centre has never been removed twice."
+    },
+    {
+      "n": 5,
+      "heading": "Count overlapping pairs carefully",
+      "title": "Count overlapping pairs carefully",
+      "stage": "MEDIUM",
+      "narration": "Add the three tunnel lengths to get fifteen. Each pair of tunnels meets at one cube, so subtract three pair crossings. That leaves twelve. But the common centre appeared three times and was then subtracted three times. Put it back once to count it once. The answer is thirteen."
+    },
+    {
+      "n": 6,
+      "heading": "Move the roof shaft",
+      "title": "Move the roof shaft",
+      "stage": "CHALLENGE",
+      "narration": "Keep the horizontal tunnels fixed. This time drill the roof shaft over the leftmost position of the left-to-right tunnel, away from the front-to-back tunnel. The horizontal tunnels still remove nine. The vertical drill still meets one empty position. Again it removes four more."
+    },
+    {
+      "n": 7,
+      "heading": "Miss both tunnels",
+      "title": "Miss both tunnels",
+      "stage": "PROOF",
+      "narration": "Start from the same two horizontal tunnels again. Move the proposed shaft to a corner of the roof. In the middle layer the corner lies on neither arm. All five shaft positions still contain cubes. The total removed becomes fourteen, leaving one hundred and eleven."
+    },
+    {
+      "n": 8,
+      "heading": "Rebuild a smaller solid",
+      "title": "Rebuild a smaller solid",
+      "stage": "RECAP",
+      "narration": "Try a three-by-three-by-three solid with all three tunnels passing through its centre. The middle layer loses a plus sign of five cubes. Each outer layer loses one. Seven are missing, so twenty survive. A different side length changes the arm lengths but keeps one common centre."
+    }
+  ]
+}
