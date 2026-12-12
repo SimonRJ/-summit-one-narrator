@@ -1,4 +1,4 @@
-import {supabase} from './supabase-client.js?v=auth-20261112';
+import {supabase} from './supabase-client.js?v=study-20261212';
 import {profiles} from './recognition.js?v=recognition-20261113';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const causes={

@@ -7,7 +7,7 @@ Open [Summit One](https://simonrj.github.io/-summit-one-narrator/) on your iPhon
 1. **Read.** Try the small example on paper. Then read its short solution and the question to keep in mind as you watch.
 2. **Watch.** Open the assigned video. If it comes from an earlier lesson, the Watch screen gives its lesson number. Pause when the film poses a problem and decide what you would try first.
 3. **Practise.** Work through one problem at a time. Use a hint if you need a first step. After checking your answer, open the worked solution and compare it with your reasoning. The last problem asks you to recognise the method in a different setting.
-4. Read the recap and tap **Finish lesson**. In **Completed sessions**, choose **Read the lesson and revisit practice** to return to this material.
+4. Read the recap. When **From memory** appears, try one or two problems from earlier lessons. Use **I need a hint** if you get stuck. Tap **Finish lesson** to save your session. In **Completed sessions**, choose **Read the lesson and revisit practice** to return to this material.
 
 In the [teaching film library](../teaching-videos.html), search for a topic such as “symmetry”. On the watch page, tap the chapter you need. Try the question under the player before opening its explanation.
 

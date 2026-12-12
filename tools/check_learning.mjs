@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import {numericResponse} from '../supabase/functions/submit-problem-attempt/answer-value.js';
 import {stripTypeScriptTypes} from 'node:module';
-import {methods,exercise,checkAnswer,recallState,skillFor} from '../curriculum.js';
+import {methods,exercise,checkAnswer,recallState,recallSeed,dueSkills,skillFor} from '../curriculum.js';
 const taxonomy=JSON.parse(fs.readFileSync(new URL('../data/taxonomy-52.json',import.meta.url)));
 const sessions=JSON.parse(fs.readFileSync(new URL('../data/sessions-372.json',import.meta.url))).sessions;
 assert.equal(Object.keys(methods).length,52);
@@ -19,6 +19,28 @@ assert(!recallState([rec(1,2),rec(5,3,false)],'ALG-01').retained);
 assert(!recallState([rec(1,2,true,true,'5'),rec(5,3,true,true,'5')],'ALG-01').retained);
 assert(recallState([rec(1,2),rec(5,3)],'ALG-01').retained);
 assert(!recallState([rec(1,2),rec(5,3),rec(8,4,true,false)],'ALG-01').retained);
+// Follow every teaching session as a learner who answers the delayed checks unaided.
+const recallCourse=[];
+for(const session of sessions){
+ const skill=skillFor(session,taxonomy),evidence={};
+ if(session.type==='LESSON')for(const id of dueSkills(recallCourse,session.slot,skill)){
+  const lastLesson=recallCourse.findLast(r=>r.summary.skill_id===id);
+  assert.notEqual(id,skill);
+  assert(session.slot-lastLesson.session_number>=4);
+  const seed=recallSeed(recallCourse,id,session.slot),q=exercise(id,seed);
+  const last=recallState(recallCourse,id).last;
+  if(last){
+   assert.notEqual(q.prompt,last.question_id);
+   assert(!checkAnswer(q.value,last.expected));
+  }
+  evidence['retrieval:'+id]={kind:'retrieval',skill_id:id,seed,question_id:q.prompt,expected:String(q.value),correct:true,independent:true};
+ }
+ recallCourse.push({session_number:session.slot,summary:{skill_id:session.type==='LESSON'?skill:null},evidence});
+}
+assert(Object.keys(methods).every(id=>recallState(recallCourse,id).retained));
+assert(!recallState([rec(1,2,true,true,'1/2'),rec(5,3,true,true,'0.5')],'ALG-01').retained);
+assert(!recallState([rec(1,2),rec(5,3),rec(12,4,false)],'ALG-01').retained);
+console.log('PASS: active lesson schedule offers spaced, changed retrieval problems across all 52 techniques.');
 for(let seed=0;seed<7;seed++){
  const n=2+seed;
  const digits=Array.from({length:n+1},(_,i)=>i);

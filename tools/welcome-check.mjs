@@ -1,7 +1,7 @@
 import {chromium} from 'playwright';
 import fs from 'node:fs';import path from 'node:path';import http from 'node:http';import assert from 'node:assert/strict';
 const root=process.cwd();fs.mkdirSync('qa-screenshots',{recursive:true});
-const mime={'.js':'application/javascript','.css':'text/css','.json':'application/json','.mp4':'video/mp4','.jpg':'image/jpeg','.html':'text/html','.svg':'image/svg+xml','.vtt':'text/vtt','.mp3':'audio/mpeg'};
+const mime={'.mjs':'application/javascript','.js':'application/javascript','.css':'text/css','.json':'application/json','.mp4':'video/mp4','.jpg':'image/jpeg','.html':'text/html','.svg':'image/svg+xml','.vtt':'text/vtt','.mp3':'audio/mpeg'};
 const server=http.createServer((req,res)=>{
  const url=new URL(req.url,'http://localhost');const file=path.resolve(root,'.'+(url.pathname==='/'?'/index.html':url.pathname));
  if(!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return}
@@ -17,7 +17,7 @@ const sdk=`export function createClient(){return {auth:{getUser:async()=>({data:
 try{
  for(const mobile of [false,true]){
   const context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1440,height:1000},serviceWorkers:'block'}),page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.route('https://esm.sh/**',r=>r.fulfill({contentType:'application/javascript',body:sdk}));
+  await page.route('**/vendor/supabase-2.78.0.mjs',r=>r.fulfill({contentType:'application/javascript',body:sdk}));
   await page.route('http://127.0.0.1:4181/',r=>r.fulfill({contentType:'text/html',body:'<h1>Learning destination fixture</h1>'}));
   await page.route('**/tests.html?**',r=>r.fulfill({contentType:'text/html',body:'<h1>Exam destination fixture</h1>'}));
   let videoRequests=0;page.on('request',r=>{if(r.url().includes('AMCIntroduction.mp4'))videoRequests++});
@@ -61,6 +61,16 @@ try{
   await page.goto('http://127.0.0.1:4181/login.html');await page.locator('#loginName').fill('fixture');await page.locator('#password').fill('fixture-only');await page.locator('#password').press('Enter');await page.waitForURL('**/welcome.html?from=login');
   await page.locator('#skipWelcome').click();await page.waitForURL('http://127.0.0.1:4181/');
   await page.goto('http://127.0.0.1:4181/login.html');await page.waitForURL('http://127.0.0.1:4181/');
+  const rejectedWrites=await page.evaluate(async()=>{
+    const {saveProgress,upsertSession}=await import('./supabase-client.js');
+    const checks=await Promise.allSettled([
+      saveProgress({user_id:'previous-learner',completed_sessions:1}),
+      upsertSession({user_id:'previous-learner',session_number:1})
+    ]);
+    return checks.map(result=>result.status==='rejected'?result.reason.message:'Write accepted');
+  });
+  for(const result of rejectedWrites)assert.match(result,/signed-in learner changed/);
+
   await page.evaluate(()=>sessionStorage.clear());await page.goto('http://127.0.0.1:4181/login.html?next=tests.html%3Fsection%3Drossmoyne');await page.locator('#loginName').fill('fixture');await page.locator('#password').fill('fixture-only');await page.locator('#signIn').click();await page.waitForURL('**/tests.html?section=rossmoyne');
   await page.goto('http://127.0.0.1:4181/welcome.html?from=dashboard');assert.equal(await page.locator('#skipWelcome').innerText(),'Back to my learning');
   const broken=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1440,height:1000},serviceWorkers:'block'}),bp=await broken.newPage();

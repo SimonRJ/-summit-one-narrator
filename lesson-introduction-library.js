@@ -10,39 +10,112 @@ function element(tag, text, classes) {
   return node;
 }
 
+let courseLessons;
+function loadCourseLessons() {
+  courseLessons ??= fetch("./data/sessions-372.json")
+    .then(response => {
+      if (!response.ok) throw Error("Session list unavailable");
+      return response.json();
+    })
+    .then(course => course.sessions.filter(session => session.type === "LESSON"))
+    .catch(() => { courseLessons = undefined; return []; });
+  return courseLessons;
+}
+
 async function addToGallery(gallery) {
-  const remote = (await loadIntroductionCatalogue()).filter(entry => entry.status === "verified");
-  const status = document.getElementById("introProgress");
-  const present = new Map([...gallery.querySelectorAll("li[data-intro-slot]")]
-    .map(row => [Number(row.dataset.introSlot), row]));
-  const slots = new Set(remote.map(entry => entry.slot));
-  for (const [slot, row] of present) {
-    if (!slots.has(slot)) row.remove();
-  }
-  for (const entry of remote) {
-    const existing = present.get(entry.slot);
+  const [catalogue, sessions] = await Promise.all([loadIntroductionCatalogue(), loadCourseLessons()]);
+  const films = new Map(catalogue.filter(entry => entry.status === "verified").map(entry => [entry.slot, entry]));
+  const rows = new Map([...gallery.querySelectorAll("li[data-intro-slot]")].map(row => [Number(row.dataset.introSlot), row]));
+  // The first six films have standalone players and stay usable without the catalogue.
+  const lessons = sessions.length ? sessions : [...films.values()].sort((a, b) => a.slot - b.slot);
+  for (const session of lessons) {
+    if (session.slot <= 6) continue;
+    const film = films.get(session.slot);
+    const title = film?.title || session.focus;
+    const label = film ? formatTime(film.seconds) : "Technique guide";
+    const existing = rows.get(session.slot);
     if (existing) {
-      const title = existing.querySelector("strong");
-      const time = existing.querySelector("small");
-      if (title.textContent !== entry.title) title.textContent = entry.title;
-      if (time.textContent !== formatTime(entry.seconds)) time.textContent = formatTime(entry.seconds);
+      const strong = existing.querySelector("strong");
+      const small = existing.querySelector("small");
+      if (strong.textContent !== title) strong.textContent = title;
+      if (small.textContent !== label) small.textContent = label;
       continue;
     }
     const li = element("li");
-    li.dataset.introSlot = String(entry.slot);
+    li.dataset.introSlot = String(session.slot);
     const link = element("a");
-    link.href = watchHref(entry.slot);
-    link.append(element("span", String(entry.slot).padStart(2,"0"), "number"),
-      element("strong", entry.title), element("small", formatTime(entry.seconds)));
+    link.href = watchHref(session.slot);
+    link.append(element("span", String(session.slot).padStart(2,"0"), "number"),
+      element("strong", title), element("small", label));
     li.append(link);
     const following = [...gallery.querySelectorAll("li[data-intro-slot]")]
-      .find(row => Number(row.dataset.introSlot) > entry.slot);
+      .find(row => Number(row.dataset.introSlot) > session.slot);
     gallery.insertBefore(li, following ?? null);
   }
-  const count = introductionCatalogueComplete()
-    ? gallery.children.length + " of 283 lesson introductions available"
-    : "Showing " + gallery.children.length + " lesson introductions. The full catalogue could not be loaded.";
-  if (status && status.textContent !== count) status.textContent = count;
+  const count = 6 + [...films.keys()].filter(slot => slot > 6).length;
+  const status = document.getElementById("introProgress");
+  const message = introductionCatalogueComplete()
+    ? count + " of 283 lesson introductions available"
+    : "Showing " + count + " lesson introductions. The full catalogue could not be loaded.";
+  if (status && status.textContent !== message) status.textContent = message;
+}
+
+async function showStudyAlternative(slot, catalogueReady) {
+  const host = document.getElementById("introStudyGuide");
+  if (!host || host.dataset.requested) return;
+  host.dataset.requested = "true";
+  try {
+    const volume = slot <= 68 ? "read-watch-practise.json?v=lesson-films-20261203l" : "read-watch-practise-later.json?v=study-20261212";
+    const [data, {methods}, {readingAvailable}, catalogue] = await Promise.all([
+      fetch("./data/" + volume).then(response => {
+        if (!response.ok) throw Error("Lesson text unavailable");
+        return response.json();
+      }),
+      import("./curriculum.js?v=study-20261212"),
+      import("./reviewed-lesson.js?v=study-20261212"),
+      catalogueReady
+    ]);
+    const lesson = data.lessons.find(item => item.slot === slot);
+    if (!lesson) return;
+    const method = methods[lesson.skill];
+    const heading = element("h2", "Session " + slot + " · " + lesson.headline);
+    host.append(heading, element("p", lesson.intro));
+    const example = lesson.example;
+    host.append(element("h3", "Try it on paper"), element("p", example.prompt));
+    if (example.figure) {
+      const diagram = element("img");
+      diagram.src = example.figure.src;
+      diagram.alt = example.figure.alt;
+      diagram.style.maxWidth = "100%";
+      host.append(diagram);
+    }
+    if (example.prediction) host.append(element("p", example.prediction));
+    const working = element("details");
+    const steps = element("ol");
+    for (const step of example.steps) steps.append(element("li", step));
+    working.append(element("summary", "Show the working"), steps);
+    host.append(working);
+    if (readingAvailable(slot)) {
+      const link = element("a", "Read this session’s worked example");
+      link.href = "offline-reader.html?slot=" + slot;
+      host.append(link);
+    }
+    const assigned = Number(lesson.videoId.slice(1));
+    const published = catalogue.find(item => item.slot === assigned && item.status === "verified");
+    const related = assigned !== slot && (assigned <= 6 || published);
+    if (related || method) {
+      const link = element("a", related ? "Watch the related film · " + (published?.title || lesson.videoTitle)
+        : "Study this technique with a worked example");
+      link.href = related ? watchHref(assigned) : "watch-" + method.video.toLowerCase().replace(".", "-") + ".html";
+      const line = element("p");
+      line.append(link);
+      host.append(line);
+    }
+    host.hidden = false;
+  } catch {
+    // The app and video library remain reachable if the local teaching data cannot load.
+    delete host.dataset.requested;
+  }
 }
 
 async function showGuide(entry, correction, retry) {
@@ -100,6 +173,7 @@ async function showVideo(route) {
       ? "No lesson introduction is published for session " + slot + "."
       : "The full catalogue could not be loaded. Reconnect and try again.";
     retry.hidden = complete;
+    await showStudyAlternative(slot, catalogueReady);
     return;
   }
   const title = document.getElementById("introTitle");
@@ -143,6 +217,7 @@ async function showVideo(route) {
     status.textContent = "The video could not load. Check your connection and try again.";
     status.hidden = false;
     retry.hidden = false;
+    showStudyAlternative(slot, catalogueReady);
   }
   player.addEventListener("error", playbackUnavailable, {once: true});
   source.addEventListener("error", playbackUnavailable, {once: true});

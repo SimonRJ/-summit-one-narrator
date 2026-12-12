@@ -1,4 +1,4 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.78.0";
+import { createClient } from "./vendor/supabase-2.78.0.mjs";
 
 export const SUPABASE_URL = "https://dyidjdagwdvsczudkryt.supabase.co";
 export const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_rz3w3N3QxfgLZjTa6xb-hg_mTv9YM-y";
@@ -54,21 +54,24 @@ export async function loadProgress() {
   return data;
 }
 
-export async function saveProgress(patch) {
+export async function saveProgress(patch, {initialize=false}={}) {
   const user = await currentUser();
   if (!user) throw new Error("Not signed in.");
-  const row = {
-    user_id: user.id,
-    ...patch,
-    updated_at: new Date().toISOString(),
-  };
-  const { data, error } = await supabase
-    .from("progress_state")
-    .upsert(row, { onConflict: "user_id" })
-    .select()
-    .single();
-  if (error) throw error;
-  return data;
+  if(patch.user_id && patch.user_id!==user.id)throw new Error("The signed-in learner changed. Reopen the app to continue.");
+  const row = {...patch,user_id:user.id,updated_at:new Date().toISOString()};
+  const table=supabase.from("progress_state");
+  // A device finishing an older session must not move the learner backwards.
+  const advance=!initialize && Number.isInteger(patch.completed_sessions);
+  const write=advance
+    ? table.update(row).eq("user_id",user.id).or(`completed_sessions.is.null,completed_sessions.lte.${patch.completed_sessions}`)
+    : table.upsert(row,{onConflict:"user_id",ignoreDuplicates:initialize});
+  const {data,error}=await write.select().maybeSingle();
+  if(error)throw error;
+  if(data)return data;
+  // Another device may already have created or advanced the record.
+  const latest=await loadProgress();
+  if(!latest)throw new Error("Your progress could not be loaded. Reopen the app to retry.");
+  return latest;
 }
 
 let sessionQueue=Promise.resolve();
@@ -82,13 +85,14 @@ async function writeSession(session) {
  window.dispatchEvent(new CustomEvent("summit-save",{detail:"Saving…"}));
   const user = await currentUser();
   if (!user) throw new Error("Not signed in.");
-  const row = { user_id: user.id, ...session };
+  if(session.user_id && session.user_id!==user.id)throw new Error("The signed-in learner changed. Reopen the app to continue.");
+  const row = { ...session, user_id: user.id };
   const { data, error } = await supabase
     .from("session_records")
     .upsert(row, { onConflict: "user_id,session_number" })
     .select()
     .single();
-  if (error) {window.dispatchEvent(new CustomEvent("summit-save",{detail:"Not saved — reconnect and retry"}));throw error;}
+  if (error) throw error;
   window.dispatchEvent(new CustomEvent("summit-save",{detail:"Saved to cloud"}));
   return data;
  }catch(error){window.dispatchEvent(new CustomEvent("summit-save",{detail:"Not saved — reconnect and retry"}));throw error;}

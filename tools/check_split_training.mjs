@@ -7,7 +7,10 @@ function planAt(time, completed=0, second={status:'not_yet_verified'}){
  return readinessHTML({now:Date.parse(time),records:[],taxonomy:{categories:[]},
   progress:{completed_sessions:completed},milestones:{amc_2028:second}});
 }
-assert.match(planAt('2027-08-02T15:59:59Z'),/Your 2027 AMC study plan/);
+const beforeFirstAMC=planAt('2027-08-02T15:59:59Z');
+assert.match(beforeFirstAMC,/Your 2027 AMC study plan/);
+assert.match(beforeFirstAMC,/entrance practice during 2027, ahead of Year 7 entry in 2028/);
+assert.match(beforeFirstAMC,/href="tests.html\?section=rossmoyne"/);
 assert.match(planAt('2027-08-02T16:00:00Z'),/2027 AMC window is open/);
 assert.match(planAt('2027-08-05T15:59:59Z'),/2027 AMC window is open/);
 assert.match(planAt('2027-08-05T16:00:00Z'),/Your 2028 AMC study plan/);

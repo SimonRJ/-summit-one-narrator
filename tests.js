@@ -1,13 +1,15 @@
 import {enableFigureViewing} from './figure-viewer.js?v=deeper-20261121';
 import {createExamFlags} from './exam-flags.js?v=deeper-20261121';
-import {mountExamDiagnostics} from './exam-diagnostics.js?v=recognition-20261113';
+import {mountExamDiagnostics} from './exam-diagnostics.js?v=study-20261212';
 import {examClock,elapsedClock,answerGaps} from './exam-rules.js?v=split-20261113';
 
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
-import { supabase, currentUser } from "./supabase-client.js?v=auth-20261112";
+import { supabase, currentUser } from "./supabase-client.js?v=study-20261212";
 
 const app=document.getElementById("examApp");
-let user, catalog=[], awards, activeExam=null, questions=[], sitting=null, qIndex=0, responses={}, typedInteger={}, timerHandle=null, saveQueue=Promise.resolve(), finishing=false, saving=false, starting=false;
+let user, catalog=[], awards, activeExam=null, questions=[], sitting=null, qIndex=0, responses={}, typedInteger={}, timerHandle=null, saveQueue=Promise.resolve(), finishing=false, starting=false;
+const pendingAnswers = new Map();
+const failedAnswers = new Set();
 let examFlags;
 function openQuestionFlags() {
   examFlags=createExamFlags(user.id,sitting.id,questions.map(q=>q.question_number));
@@ -50,8 +52,9 @@ async function boot(){
   renderLibrary();
 }
 async function loadSittings(){
-  allSittings=[];
-  for(let start=0;;start+=500){const {data,error}=await supabase.from('exam_sittings').select('*').eq('user_id',user.id).order('started_at',{ascending:false}).order('id').range(start,start+499);if(error)throw error;allSittings.push(...data);if(data.length<500)break;}
+  const rows=[];
+  for(let start=0;;start+=500){const {data,error}=await supabase.from('exam_sittings').select('*').eq('user_id',user.id).order('started_at',{ascending:false}).order('id').range(start,start+499);if(error)throw error;rows.push(...data);if(data.length<500)break;}
+  allSittings=rows;
   sittingsByExam=new Map();
   for(const row of allSittings)if(!sittingsByExam.has(row.exam_id))sittingsByExam.set(row.exam_id,row);
 }
@@ -148,10 +151,9 @@ function partReport(rows,timeSeconds){
 }
 function renderExamHub(){
  const count=id=>catalog.filter(e=>belongs(e,id)).length;
- const last=allSittings.filter(r=>r.completed).slice(0,5);
  const cards=[
   {id:"speed",num:"01",title:"AMC practice · Part A",tag:"Q1–20",time:"20-minute limit",summary:"Twenty multiple-choice questions. Aim for 20 correct, then improve the time. Clock counts up from zero.",count:count("speed"),target:"20 / 20 · 70 marks",featured:true},
-  {id:"depth",num:"02",title:"AMC practice · Part B",tag:"Q21–30",time:"40-minute limit",summary:"Five multiple-choice and five integer-answer problems. Aim to solve all ten within 40 minutes.",count:count("depth"),target:"10 / 10 · 65 marks",featured:true},
+  {id:"depth",num:"02",title:"AMC practice · Part B",tag:"Q21–30",time:"40-minute limit",summary:"Five multiple-choice and five integer-answer problems. Aim for six correct first, then work towards ten within 40 minutes.",count:count("depth"),target:"10 / 10 · 65 marks",featured:true},
   {id:"amc",num:"03",title:"Real AMC papers",tag:"Upper Primary",time:"60 minutes",summary:"Authentic historical papers. One sitting per paper; reserve some for unseen progress checks.",count:count("amc"),target:"Official-format questions"},
   {id:"rossmoyne",num:"04",title:"Rossmoyne Honours",tag:"School entry",time:"Practice setting",summary:"Four-section specialist mathematics practice papers with written solutions and a permanent record.",count:count("rossmoyne"),target:"100 marks"},
   {id:"mawa",num:"05",title:"MAWA investigations",tag:"Mathematical reasoning",time:"Work at your own pace",summary:"Every seventh session gives you an untimed investigation. Explore a pattern, find a counterexample or write a proof.",count:null,target:"53 scheduled investigations"}
@@ -174,7 +176,7 @@ async function prepareExam(id){
   const exam=catalog.find(x=>x.id===id);if(!exam)return;
   const existing=await existingSitting(id);if(existing){await openSavedSitting(existing);return}
   document.body.classList.remove('exam-mode');theme(exam);
-  const startLabel="Start my only attempt";
+  const startLabel=exam.repeatable?"Start this practice attempt":"Start my only attempt";
   app.innerHTML=`<section class="panel test-hero exam-start-warning"><div class="eyebrow">${exam.max_score===100?'ROSSMOYNE HONOURS · ':''}BEFORE YOU START · ${exam.repeatable?'REPEATABLE PRACTICE':'ONE ATTEMPT ONLY'}</div><h1>${esc(exam.title)}</h1><p class="muted">${exam.question_count} questions · ${exam.duration_minutes} minutes · ${exam.max_score} marks</p>
   <div class="notice-box"><h2>${exam.repeatable?'A fresh attempt, with its own saved result':'This is your only attempt at this paper'}</h2><p>When you click <b>${startLabel}</b>, the timer begins and keeps running if you close the page. You can return to the same attempt while time remains.</p><p>Final submission permanently locks <b>this attempt</b>. At zero, saved answers are locked and submitted when connected. ${exam.repeatable?'You may start another attempt afterwards. All attempts, scores and reviews remain in your history.':'You cannot restart or redo this paper. Your completed review remains available afterwards.'}</p></div>
   <div class="exam-section-key">${esc(examMarkGuide(exam))}</div>
@@ -208,19 +210,19 @@ function renderLibrary(){
  const titles={speed:"AMC Practice · Part A (Q1–20)",depth:"AMC Practice · Part B (Q21–30)",amc:"Real AMC past papers",rossmoyne:"Rossmoyne Honours Mathematics"};
  const introductions={
    speed:"Part A: 20 multiple-choice questions, 70 marks, 20-minute count-up. Aim for 20/20 on new problems. Each set allows one scored attempt, then locks permanently for study.",
-   depth:"Q21–25 are multiple choice. For Q26–30, enter a whole number from 0 to 999. Aim for ten correct within 40 minutes. Each set allows one scored attempt.",
+   depth:"Q21–25 are multiple choice. For Q26–30, enter a whole number from 0 to 999. Aim for six correct first, then build towards ten within 40 minutes. Each set allows one scored attempt.",
    amc:"Authentic Upper Primary papers from 2007–2025, where available. Keep some unopened for later independent checks. Each authentic paper has one attempt and permanent written-solution review.",
    rossmoyne:"Start with an original practice paper, or choose the school’s sample when you want to measure your independent score. Each of the ten papers has four sections, 100 marks and a saved review."
  };
  const isPart=centre==="speed"||centre==="depth";
  const plannedSets=isPart?Array.from({length:30},(_,i)=>i+1):[];
- const availableIndices=new Set(papers.map(x=>Number(x.metadata?.plan_index)).filter(Number.isInteger));
+ const availableIndices=new Set(papers.filter(paper=>paper.source_type==="summit_amc_split_original").map(x=>Number(x.metadata?.plan_index)).filter(Number.isInteger));
  const pendingSets=plannedSets.filter(i=>!availableIndices.has(i));
  app.innerHTML=`<section class="panel test-hero"><div class="eyebrow">${centre==="rossmoyne"?"HONOURS MATHEMATICS":"SUMMIT ONE · EXAMS"}</div><h1>${titles[centre]}</h1><p class="muted">${introductions[centre]}</p><nav class="exam-centre-tabs" aria-label="Exam sections">${EXAM_SECTIONS.map(([id,label])=>`<a href="tests.html${id==="hub"?"":`?section=${id}`}" ${centre===id?'aria-current="page"':""}>${label}</a>`).join("")}</nav>${centre==="amc"?`<label class="year-select">School year for estimated award bands <select id="awardYear"><option value="5" ${awardYear===5?"selected":""}>Year 5</option><option value="6" ${awardYear===6?"selected":""}>Year 6</option></select></label>`:""}</section>
  ${centre==="rossmoyne"?`<details class="panel"><summary>How should I interpret my sample score?</summary><p>Rossmoyne advises Year 6 applicants that an independent score of at least 50 on its published sample is competitive. This guidance applies to the school’s sample. Use the nine Summit One papers to find methods to practise.</p><a href="https://www.rossmoyne.wa.edu.au/enrolment/specialist-programs/specialist-mathematics-program/" target="_blank" rel="noopener">Rossmoyne Specialist Mathematics entry information</a></details>`:""}
  ${isPart?`<section class="exam-benchmark-row"><div><span class="eyebrow">BENCHMARK</span><strong>${centre==="speed"?"20 / 20 correct":"10 / 10 correct"}</strong></div><div><span class="eyebrow">TIME LIMIT</span><strong>${centre==="speed"?"20:00":"40:00"} · counting up</strong></div><div><span class="eyebrow">SCORING</span><strong>${centre==="speed"?"70 available marks":"65 available marks"}</strong></div></section>`:""}
  ${isPart?practicePerformanceHTML(centre):""}
- ${isPart?`<section class="amc-set-summary"><h2>${papers.length} of 30 reviewed sets available</h2><p class="muted">Only original AMC-style papers with independently checked answers and worked explanations become available. The remaining ${pendingSets.length} sets are still being authored and reviewed; they cannot be started.</p></section>`:""}
+ ${isPart?`<section class="amc-set-summary"><h2>${plannedSets.length-pendingSets.length} of 30 original sets available</h2><p class="muted">Each original set has checked answers and worked explanations to read after submission.${pendingSets.length?' Further sets will appear here when their reviews are complete.':''}</p></section>`:""}
  <div class="test-grid">${papers.map(exam=>`<article class="panel test-card"><div class="eyebrow">${exam.metadata?.originality==="reused_from_existing_full_mock"?"EXISTING MOCK · SPLIT FAMILIARISATION":exam.source_type==="authentic_amc_past_paper"?"AUTHENTIC AMC PAST PAPER":exam.source_type==="summit_amc_split_original"?"NEW ORIGINAL · INDEPENDENTLY CHECKED":exam.metadata?.original_sample?"UPLOADED ORIGINAL SAMPLE · TRANSCRIBED":"SUMMIT ONE AUTHORED PRACTICE"}</div><h2>${esc(exam.title)}</h2><div class="test-meta"><span class="phase-chip">${exam.question_count} questions</span><span class="phase-chip">${exam.duration_minutes} min</span><span class="phase-chip">${exam.max_score} marks</span></div><p class="muted">${esc(exam.metadata?.card_summary||"Full written solutions available after submission.")}</p>${paperAction(exam)}</article>`).join("")}</div>
  ${isPart&&pendingSets.length?`<details class="amc-pending-sets"><summary>${pendingSets.length} original sets still in question review</summary><div class="pending-set-grid">${pendingSets.map(n=>`<div class="pending-set"><span>Set ${String(n).padStart(2,"0")}</span><small>Not yet released</small></div>`).join("")}</div></details>`:""}
  <section class="panel result-card"><h2>Your ${isPart?centre==="speed"?"fluency":"challenge":"exam"} history</h2><p class="muted">Every completed attempt and elapsed time remains recorded. A review cannot change a submitted result.</p><div id="savedSittings" class="history-list"></div></section><p class="footer-note">Summit One is an independent study app. Authored mocks are not official AMT or Rossmoyne papers.</p>`;
@@ -245,13 +247,13 @@ async function startExam(id){
       user_id:user.id,exam_id:id,exam_year:activeExam.year,started_at:start.toISOString(),expires_at:expires.toISOString(),completed:false,max_score:activeExam.max_score,responses:{},integer_save_times:{},metadata:{title:activeExam.title,student_year:activeExam.source_type==="authentic_amc_past_paper"?awardYear:(activeExam.student_year||awardYear),centre,course_mode:false}
     }).select().single();
     if(e){const concurrent=await existingSitting(id);if(concurrent){await openSavedSitting(concurrent);return}throw e}
-    sitting=s;sittingsByExam.set(id,s);openQuestionFlags();renderOverview();startTimer();
+    sitting=s;failedAnswers.clear();sittingsByExam.set(id,s);openQuestionFlags();renderOverview();startTimer();
   }catch(e){showExamError(e)}finally{starting=false;window.SummitLoader?.endSmall(loadToken);if(button?.isConnected){button.disabled=false;button.textContent=activeExam?.repeatable?"Start this practice attempt":"Start my only attempt"}}
 }
 async function resumeSitting(s){
   const {data:exam,error:examError}=await supabase.from("exam_catalog").select("*").eq("id",s.exam_id).single();if(examError)throw examError;activeExam=exam;
   const {data:q,error:questionError}=await supabase.from("exam_questions_student").select("*").eq("exam_id",s.exam_id).order("question_number");if(questionError)throw questionError;questions=q||[];
-  sitting=s;sittingsByExam.set(s.exam_id,s);responses=s.responses||{};typedInteger={};qIndex=0;openQuestionFlags();
+  sitting=s;failedAnswers.clear();sittingsByExam.set(s.exam_id,s);responses=s.responses||{};typedInteger={};qIndex=0;openQuestionFlags();
   if(new Date(s.expires_at)<=new Date()){await finishExam(true);return}
   renderOverview();startTimer();
 }
@@ -317,7 +319,9 @@ function renderOverview(ending=false){
   ${ending?`<section class="end-confirm" aria-labelledby="endPrompt"><h2 id="endPrompt">Ready to submit and lock your exam?</h2><p class="submission-countdown">You have ${countdownHTML("submitCountdown","submit-time","remaining")} left.</p><p>Have you given a response for every question and checked all your answers?</p>
   ${missing.length?`<div id="missingAnswers" class="missing-answers"><b>${missing.length} unanswered ${missing.length===1?"question":"questions"}:</b> ${questionLinks(missing)}<p>These questions have no saved response and will receive no marks. Select a question above to return to it.</p></div>`:'<p id="allAnswered"><b>Every question has a saved response.</b></p>'}
   ${unsaved.length?`<div id="unsavedAnswers" class="missing-answers"><b>Unsaved integer answers: ${unsaved.map(esc).join(", ")}.</b> ${questionLinks(unsaved)}<p>Return and press <b>Save</b> if you want the changed answer marked. Otherwise, only the previously saved answer counts.</p></div>`:""}
-  ${flagSummary}<p>Submitting now permanently locks this attempt. ${activeExam.repeatable?"You may start a new practice attempt afterwards; this result remains saved.":"You can review it at any time, but cannot change answers or attempt this paper again."}</p><div class="confirm-actions"><button id="cancelFinish">Go back and check</button><button id="confirmFinish">Submit and lock exam</button></div></section>`:`<p class="overview-help">The table lists all questions, their value and whether you have answered them. It does not show whether answers are correct.</p><button id="firstQuestion" class="exam-text-link">CLICK HERE TO GO TO FIRST QUESTION</button>`}
+  ${pendingAnswers.size?'<p role="status">Waiting for your answers to save before you submit…</p>':''}
+  ${failedAnswers.size?`<div class="missing-answers" role="alert"><b>Changes could not be saved for ${questionLinks([...failedAnswers])}.</b><p>Your previous saved answers are shown below. Open a question to try saving again.</p></div>`:""}
+  ${flagSummary}<p>Submitting now permanently locks this attempt. ${activeExam.repeatable?"You may start a new practice attempt afterwards; this result remains saved.":"You can review it at any time, but cannot change answers or attempt this paper again."}</p><div class="confirm-actions"><button id="cancelFinish">Go back and check</button><button id="confirmFinish" ${pendingAnswers.size?"disabled":""}>Submit and lock exam</button></div></section>`:`<p class="overview-help">The table lists all questions, their value and whether you have answered them. It does not show whether answers are correct.</p><button id="firstQuestion" class="exam-text-link">CLICK HERE TO GO TO FIRST QUESTION</button>`}
   ${ending?"":flagSummary}
   <p class="answer-count">${questions.filter(q=>isAnswered(q.question_number)).length} answered · ${questions.filter(q=>!isAnswered(q.question_number)).length} not answered</p>
   <table class="exam-summary"><thead><tr><th>Question</th><th>Value</th><th>Status</th></tr></thead><tbody>${questions.map((q,i)=>`<tr><td><button data-q="${i}" class="exam-text-link">Question ${q.question_number}</button></td><td>${q.marks}</td><td>${isAnswered(q.question_number)?"Answered":"Not answered"}<small data-flag-number="${q.question_number}" class="flag-tag" hidden>Marked</small></td></tr>`).join("")}</tbody></table>
@@ -339,46 +343,93 @@ function renderExam(){
   document.getElementById("prev").onclick=()=>{if(!finishing&&qIndex>0){qIndex--;renderExam()}};
   document.getElementById("next").onclick=()=>{if(finishing)return;if(qIndex<questions.length-1){qIndex++;renderExam()}else renderOverview()};
 }
-function canAnswer(){return !finishing&&!saving&&!sitting?.completed&&Date.now()<new Date(sitting.expires_at).getTime()}
+function refreshAnswerState(number){
+  if(finishing || !document.body.classList.contains("exam-mode"))return;
+  if(document.querySelector(".exam-summary")){
+    renderOverview(Boolean(document.getElementById("confirmFinish")));
+    return;
+  }
+  const button=app.querySelector(`#questionMenu [data-q="${questions.findIndex(q=>q.question_number===number)}"]`);
+  button?.classList.toggle("answered",isAnswered(number));
+  button?.querySelector(".answer-marker")?.setAttribute("aria-label",isAnswered(number)?"Answered":"Not answered");
+  if(questions[qIndex]?.question_number===number && document.getElementById("answerArea"))renderAnswer(questions[qIndex]);
+}
+
+async function saveResponse(number,value){
+  if(finishing || sitting.completed || pendingAnswers.has(number) || Date.now()>=Date.parse(sitting.expires_at))return;
+  const id=sitting.id;
+  pendingAnswers.set(number,value);
+  failedAnswers.delete(number);
+  const task=saveQueue.then(async()=>{
+    const {data,error}=await supabase.rpc("save_exam_response",{p_sitting_id:id,p_question:number,p_response:value});
+    if(error)throw error;
+    const row=Array.isArray(data)?data[0]:data;
+    if(row?.id!==id)throw new Error("The saved answer could not be confirmed.");
+    if(sitting.id===id){
+      sitting=row;
+      responses={...row.responses};
+      if(value===null)delete typedInteger[number];
+    }
+  });
+  // Settle each write before starting the next one, including after a connection failure.
+  saveQueue=task.catch(()=>{});
+  refreshAnswerState(number);
+  try{await task}
+  catch{failedAnswers.add(number)}
+  finally{pendingAnswers.delete(number);refreshAnswerState(number)}
+}
+
 function renderAnswer(q){
-  const area=document.getElementById("answerArea"),saved=responses[q.question_number];
+  const number=q.question_number, area=document.getElementById("answerArea"), saved=responses[number];
+  const pending=pendingAnswers.has(number);
   if(q.question_type==="multiple_choice"){
     const choices=Array.isArray(q.choices)?q.choices:[];
-    // Official source scans already show the five options. Render an accessible
-    // answer-letter strip rather than duplicating generic "Option A" labels.
+    // Official source scans already show the five options.
     const sourceScan=activeExam?.source_type==="authentic_amc_past_paper"
       && typeof q.image_ref==="string" && q.image_ref.includes("source-question")
       && choices.length===5 && choices.every((v,i)=>v===`Option ${String.fromCharCode(65+i)}`);
-
-    area.innerHTML='<div class="choices ${sourceScan?"source-choice-strip":""}">'+choices.map((c,i)=>`<button class="choice ${saved===String.fromCharCode(65+i)?"selected":""}" data-choice="${String.fromCharCode(65+i)}" ${sourceScan?`aria-label="Choose option ${String.fromCharCode(65+i)}"`:""} aria-pressed="${saved===String.fromCharCode(65+i)}"><span class="choice-letter">${String.fromCharCode(65+i)}</span>${sourceScan?"":`<span class="choice-content">${typeof c==="string"?esc(c):`${c.visual_html||""}${c.text?`<span>${esc(c.text)}</span>`:""}`}</span>`}</button>`).join("")+'</div>';
-    area.querySelectorAll("[data-choice]").forEach(b=>b.onclick=async()=>{if(!canAnswer())return;saving=true;const previous=responses[q.question_number];responses[q.question_number]=b.dataset.choice;area.querySelectorAll("button").forEach(x=>x.disabled=true);try{await persistResponses(false,q.question_number);renderExam()}catch(e){if(previous===undefined)delete responses[q.question_number];else responses[q.question_number]=previous;renderExam();alert("Answer not saved: "+e.message)}finally{saving=false}});
+    const selected=pending?pendingAnswers.get(number):saved;
+    area.innerHTML=`<div class="choices ${sourceScan?"source-choice-strip":""}">`+choices.map((c,i)=>{
+      const letter=String.fromCharCode(65+i);
+      return `<button class="choice ${selected===letter?"selected":""}" data-choice="${letter}" ${sourceScan?`aria-label="Choose option ${letter}"`:""} aria-pressed="${selected===letter}"><span class="choice-letter">${letter}</span>${sourceScan?"":`<span class="choice-content">${typeof c==="string"?esc(c):`${c.visual_html||""}${c.text?`<span>${esc(c.text)}</span>`:""}`}</span>`}</button>`;
+    }).join("")+'</div>';
+    area.querySelectorAll("[data-choice]").forEach(button=>button.onclick=()=>saveResponse(number,button.dataset.choice));
   }else{
-    const typed=typedInteger[q.question_number]??(saved??"");
-    area.innerHTML=`<div class="integer-row"><label>Your integer answer<br><input id="integerInput" inputmode="numeric" pattern="[0-9]*" value="${esc(typed)}"></label><div class="integer-controls"><button id="saveInteger" class="primary">Save</button><span id="saveState" class="${saved!==undefined&&String(typed)===String(saved)?"saved":"unsaved"}">${saved!==undefined&&String(typed)===String(saved)?"Saved":"Not saved"}</span></div></div><p class="muted" style="margin-top:10px">Typing is not enough. Press <b>Save</b> before leaving the question.</p>`;
-    const inp=document.getElementById("integerInput");inp.oninput=()=>{typedInteger[q.question_number]=inp.value;document.getElementById("saveState").className="unsaved";document.getElementById("saveState").textContent="Not saved"};
-    document.getElementById("saveInteger").onclick=async()=>{if(!canAnswer())return;const v=inp.value.trim();if(!((activeExam.max_score===135||activeExam.metadata?.amc_part)?/^\d{1,3}$/:/^\d{1,6}$/).test(v)){alert((activeExam.max_score===135||activeExam.metadata?.amc_part)?"Enter a whole-number answer from 0 to 999.":"Enter a whole-number answer from 0 to 999999.");return}saving=true;const previous=responses[q.question_number];responses[q.question_number]=v;typedInteger[q.question_number]=v;try{await persistResponses(true,q.question_number);renderExam()}catch(e){if(previous===undefined)delete responses[q.question_number];else responses[q.question_number]=previous;document.getElementById("saveState").textContent="Not saved — retry";alert(e.message)}finally{saving=false}};
+    const typed=typedInteger[number]??(saved??"");
+    const matches=saved!=null&&String(typed)===String(saved);
+    area.innerHTML=`<div class="integer-row"><label>Your integer answer<br><input id="integerInput" inputmode="numeric" pattern="[0-9]*" value="${esc(typed)}"></label><div class="integer-controls"><button id="saveInteger" class="primary">Save</button><span id="saveState" class="${matches?"saved":"unsaved"}">${pending?"Saving…":matches?"Saved":"Not saved"}</span></div></div><p class="muted" style="margin-top:10px">Press <b>Save</b> for your answer to count.</p>`;
+    const input=document.getElementById("integerInput");
+    input.oninput=()=>{
+      typedInteger[number]=input.value;
+      const state=document.getElementById("saveState"), matches=saved!=null&&String(saved)===input.value;
+      state.className=matches?"saved":"unsaved";state.textContent=matches?"Saved":"Not saved";
+    };
+    document.getElementById("saveInteger").onclick=()=>{
+      const value=input.value.trim();
+      const amc=activeExam.max_score===135||activeExam.metadata?.amc_part;
+      if(!(amc?/^\d{1,3}$/:/^\d{1,6}$/).test(value)){
+        alert(amc?"Enter a whole-number answer from 0 to 999.":"Enter a whole-number answer from 0 to 999999.");return;
+      }
+      typedInteger[number]=value;
+      saveResponse(number,value);
+    };
   }
   const erase=document.createElement("button");erase.id="eraseAnswer";erase.className="erase-answer";erase.textContent="Erase";
   const integerControls=area.querySelector(".integer-controls");
   if(integerControls)integerControls.insertBefore(erase,document.getElementById("saveState"));else area.append(erase);
-  erase.onclick=async()=>{
-    if(!canAnswer())return;saving=true;const previous=responses[q.question_number],previousTyped=typedInteger[q.question_number];
-    delete responses[q.question_number];delete typedInteger[q.question_number];erase.disabled=true;
-    try{await persistResponses(false,q.question_number);renderExam()}catch(e){if(previous!==undefined)responses[q.question_number]=previous;if(previousTyped!==undefined)typedInteger[q.question_number]=previousTyped;renderExam();alert("Answer could not be erased: "+e.message)}finally{saving=false}
-  };
-}
-async function persistResponses(integerSave=false,qnum=null){
-  if(qnum===null)return saveQueue;
-  const id=sitting.id,value=responses[qnum]??null;
-  const task=saveQueue.catch(()=>{}).then(async()=>{const {data,error}=await supabase.rpc('save_exam_response',{p_sitting_id:id,p_question:qnum,p_response:value===null?null:String(value)});if(error)throw error;sitting=Array.isArray(data)?data[0]:data;responses={...sitting.responses};});
-  saveQueue=task;return task;
+  erase.onclick=()=>saveResponse(number,null);
+  if(pending)area.querySelectorAll("input,button").forEach(control=>control.disabled=true);
+  if((pending && !integerControls) || failedAnswers.has(number)){
+    const status=document.createElement("p");status.setAttribute("role","status");
+    status.textContent=pending?"Saving your answer…":"This change could not be saved. Check your connection and try again.";
+    area.append(status);
+  }
 }
 async function finishExam(auto){
   if(finishing)return;finishing=true;clearInterval(timerHandle);
   if(auto)app.querySelector('dialog.figure-viewer[open]')?.close();
-  await saveQueue.catch(()=>{});
+  await saveQueue;
   try{
-    if(!sitting.completed&&Date.now()<new Date(sitting.expires_at).getTime())await persistResponses();
     const {data:session,error:sessionError}=await supabase.auth.getSession();
     if(sessionError) throw sessionError;
     const token=session?.session?.access_token;
@@ -398,16 +449,14 @@ async function finishExam(auto){
     createExamFlags(user.id,sitting.id,result.rows.map(row=>row.question_number)).clear();
     examFlags=null;
     resultMeta=result;sitting={...sitting,completed:true,score:result.original_score??result.score,submitted_at:result.submitted_at||sitting.submitted_at||new Date().toISOString()};
-    await loadSittings();
+    sitting.metadata={...sitting.metadata,time_used_seconds:result.time_used_seconds??sittingElapsed(sitting)};
+    allSittings=[sitting,...allSittings.filter(row=>row.id!==sitting.id)];
+    try{await loadSittings()}catch{/* The confirmed result can still be reviewed during a connection drop. */}
     sittingsByExam.set(sitting.exam_id,sitting);
     renderResults(result.score,result.rows,result.award,auto,result.max_score||135);
   }catch(e){
-    alert(e.message||"Could not finish the paper.");
-    const host=document.querySelector(".exam-main")||app;
-    const retry=document.createElement("div");retry.className="end-confirm";retry.setAttribute("role","alert");retry.innerHTML='<p>Your result could not be confirmed on this device. Your saved answers are retained.</p><button id="retrySubmission">Retry submission</button>';host.prepend(retry);
-    document.getElementById("retrySubmission").onclick=()=>finishExam(auto);
-    const yes=document.getElementById("confirmFinish");if(yes)yes.disabled=false;
-    if(Date.now()<new Date(sitting.expires_at).getTime())startTimer();
+    app.innerHTML=`<section class="panel end-confirm" role="alert"><h1>Waiting for your result</h1><p>Your saved answers are retained. Reconnect and try again to retrieve the result for this attempt.</p><p>${esc(e.message||"The grading service could not be reached.")}</p><button id="retrySubmission">Retry submission</button></section>`;
+    document.getElementById("retrySubmission").onclick=event=>{event.currentTarget.disabled=true;finishExam(auto)};
   }finally{finishing=false}
 }
 async function loadResultHistory(){
@@ -444,7 +493,7 @@ function renderResults(score,rows,award,auto,maxScore=135){
   const finalFiveMax=finalFive.reduce((s,r)=>s+r.marks,0);
 
   const awardNote=maxScore===135
-    ? (award.estimated
+    ? (award?.estimated
         ? esc(awards.practice_estimate_wa.label)+". Official AMT cut-offs vary by year and WA cohort; a verified paper-year WA cutoff will replace this estimate whenever available."
         : "This paper uses a verified award-cutoff table stored with the exam.")
     : activeExam?.metadata?.amc_part?"Split AMC practice results are scores and times, not official AMC award bands. A full sitting is needed to estimate an award.":"This selective-maths practice paper is reported as a raw score only; no official Rossmoyne award bands are invented.";
@@ -453,7 +502,7 @@ function renderResults(score,rows,award,auto,maxScore=135){
   <section class="profile-grid" style="margin-top:18px"><div class="panel profile-stat"><b>${correctCount}</b><span>questions correct</span></div><div class="panel profile-stat"><b>${unanswered}</b><span>unanswered</span></div><div class="panel profile-stat"><b>${timeUsed}</b><span>time used</span></div><div class="panel profile-stat"><b>${Math.round(score/maxScore*100)}%</b><span>raw mark percentage</span></div></section>
   <section class="panel result-card"><h2>Paper sections</h2>${(maxScore===135||activeExam?.metadata?.amc_part==="depth")?`<div class="final-five-result"><div><span class="eyebrow">AMC FINAL FIVE</span><b>${finalFiveCorrect} / 5 correct</b></div><div><span class="muted">Q26–Q30 marks</span><b>${finalFiveEarned} / ${finalFiveMax}</b></div></div>`:""}<table class="result-table"><thead><tr><th>Section</th><th>Correct</th><th>Marks</th></tr></thead><tbody>${sectionStats.map((s,i)=>`<tr><td>${esc(s.label)}</td><td>${s.correct} / ${s.count}</td><td>${s.earned} / ${s.max}</td></tr>${activeExam?.max_score===100?rossmoyneReviewLinks(sectionDefs[i],rows):""}`).join("")}</tbody></table></section>
   <section class="panel result-card" id="examDiagnostics"></section><section class="panel result-card"><h2>Question-by-question results</h2><table class="result-table"><thead><tr><th>Q</th><th>Your answer</th><th>Result</th><th>Marks</th><th>Learn</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.question_number}</td><td>${esc(r.response??"—")}</td><td class="${r.correct?"ok":"bad"}">${resultLabel(r)}</td><td>${r.earned} / ${r.marks}</td><td><button class="solution-link" data-solution="${r.question_number}">Show solution</button>${solutionVideo(r)?`<a class="solution-link" href="${solutionVideo(r).url}" target="_blank" rel="noopener">Watch video ↗</a>`:""}</td></tr>`).join("")}</tbody></table></section>
-  <section class="panel result-card"><h2>Turn the result into learning</h2><p>Your missed skills are saved to your repair queue. Identify what went wrong, work through a supported correction, then solve a fresh problem independently. A changed example returns after three more completed sessions.</p><a class="primary" href="index.html?view=repairs">Open my repair queue</a><h2>Review every problem and its linked lessons</h2>${rows.map(r=>`<details id="solution-${r.question_number}" class="question-review"><summary>Question ${r.question_number} · ${resultLabel(r)} · ${r.earned}/${r.marks}</summary><p><b>Problem</b><br>${esc(r.stem)}</p>${r.image_ref||r.figure_svg?`<div class="exam-visual">${r.image_ref||r.figure_svg}</div>`:""}${!r.image_ref&&r.choices?.length?`<ol class="review-choices" type="A">${r.choices.map(c=>`<li>${typeof c==='string'?esc(c):`${c.visual_html||''}${esc(c.text||'')}`}</li>`).join('')}</ol>`:""}<p><b>Your answer:</b> ${activeExam?.max_score===100?reviewAnswer(r,r.response):esc(r.response??"—")}<br><b>Correct answer:</b> ${activeExam?.max_score===100?reviewAnswer(r,r.correct_answer):esc(typeof r.correct_answer==="object"?JSON.stringify(r.correct_answer):r.correct_answer)}</p>${r.explanation?`<p class="math-copy"><b>Worked explanation</b><br>${esc(r.explanation)}</p>`:`<p class="muted">The source answer key is verified. A worked explanation for this question has not yet been added.</p>`}${lessonLinksHTML(r)}${solutionVideo(r)?`<a class="solution-video-link" href="${solutionVideo(r).url}" target="_blank" rel="noopener">▶ ${solutionVideo(r).title}</a>`:""}</details>`).join("")}
+  <section class="panel result-card"><h2>Turn the result into learning</h2><p>Your missed skills are saved to your repair queue. Identify what went wrong, work through a supported correction, then solve a fresh problem independently. A changed example returns after three more completed sessions.</p><a class="primary" href="index.html?view=repairs">Open my repair queue</a><h2>Review every problem and its linked lessons</h2>${rows.map(r=>`<details id="solution-${r.question_number}" class="question-review"><summary>Question ${r.question_number} · ${resultLabel(r)} · ${r.earned}/${r.marks}</summary><p><b>Problem</b><br>${esc(r.stem)}</p>${r.image_ref||r.figure_svg?`<div class="exam-visual">${r.image_ref||r.figure_svg}</div>`:""}${!r.image_ref&&r.choices?.length?`<ol class="review-choices" type="A">${r.choices.map(c=>`<li>${typeof c==='string'?esc(c):`${c.visual_html||''}${esc(c.text||'')}`}</li>`).join('')}</ol>`:""}<p><b>Your answer:</b> ${reviewAnswer(r,r.response)}<br><b>Correct answer:</b> ${reviewAnswer(r,r.correct_answer)}</p>${r.explanation?`<p class="math-copy"><b>Worked explanation</b><br>${esc(r.explanation)}</p>`:`<p class="muted">The source answer key is verified. A worked explanation for this question has not yet been added.</p>`}${lessonLinksHTML(r)}${solutionVideo(r)?`<a class="solution-video-link" href="${solutionVideo(r).url}" target="_blank" rel="noopener">▶ ${solutionVideo(r).title}</a>`:""}</details>`).join("")}
   <div class="complete-row"><a class="secondary" href="./">Return to Summit One</a><button id="backTests" class="primary">Back to exam section</button></div></section>`;
   const diagnosticsEl=document.getElementById("examDiagnostics");
   mountExamDiagnostics(diagnosticsEl,{rows,user,sitting,exam:activeExam}).catch(e=>{diagnosticsEl.textContent="Learning report unavailable: "+e.message});

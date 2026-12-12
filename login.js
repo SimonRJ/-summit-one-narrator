@@ -1,4 +1,4 @@
-import { supabase, usernameToEmail, currentUser } from "./supabase-client.js?v=auth-20261112";
+import { supabase, usernameToEmail, currentUser } from "./supabase-client.js?v=study-20261212";
 
 const $ = id => document.getElementById(id);
 const msg = (text, kind="") => {
@@ -8,7 +8,7 @@ const msg = (text, kind="") => {
 
 // Only allow known local destinations, never arbitrary redirect URLs.
 const requestedNext = new URLSearchParams(location.search).get("next") || "";
-const destination = /^tests\.html(?:\?[^#]*)?$/.test(requestedNext) ? "./"+requestedNext : "./";
+const destination = /^(?:tests|index)\.html(?:\?[^#]*)?$/.test(requestedNext) ? "./"+requestedNext : "./";
 if(destination.startsWith("./tests.html")) $("subtitle").textContent="Sign in to open the Test Centre.";
 async function redirectIfSignedIn(){
   try { if(await currentUser()) location.replace(destination); }

@@ -1,6 +1,6 @@
 import {recognitionHTML,wordingHTML} from './recognition.js?v=recognition-20261113';
 import {journeys,investigationOpeners} from './lesson-journeys.js?v=recognition-20261113';
-import {skillFor,methods,exercise,capstoneSkills} from './curriculum.js?v=recognition-20261113';
+import {skillFor,methods,exercise,capstoneSkills} from './curriculum.js?v=study-20261212';
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 export function lessonPlan(s,course,taxonomy){
  const id=skillFor(s,taxonomy),j=journeys[id];

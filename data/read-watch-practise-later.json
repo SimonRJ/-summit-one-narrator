@@ -694,7 +694,7 @@
           "id": "RWL2-085-D",
           "family": "GEO-05:continuation:D",
           "title": "Space for a sign",
-          "prompt": "A frame has perimeter 20 cm and whole-centimetre sides. Its length must exceed its width by at least 4 cm. What is the largest permitted area in square centimetres?",
+          "prompt": "A rectangular sign has a perimeter of 20 cm. Each side measures a whole number of centimetres, and the length is at least 4 cm greater than the width. What is the greatest possible area of the sign in square centimetres?",
           "hint": "Find the closest allowable pair with the required side sum."
         }
       ]
@@ -6794,7 +6794,7 @@
           "id": "RWL2-230-D",
           "family": "SEQ-04:continuation:D",
           "title": "A coloured exception",
-          "prompt": "Eight seats form a ring. Starting at seat 1 the colours around the ring are red, blue, red, green, red, blue, red, green. All counters move one seat clockwise together. What is the least positive number of moves that restores the colour pattern?",
+          "prompt": "A coloured counter sits on each of eight seats in a ring. Starting at seat 1 and reading clockwise, the counters are red, blue, red, green, red, blue, red, green. On each move, every counter shifts one seat clockwise. After how many moves will every seat first have its starting colour again?",
           "hint": "Equal colours may exchange seats without changing the pattern."
         }
       ]

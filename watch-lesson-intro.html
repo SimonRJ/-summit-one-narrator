@@ -8,7 +8,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="lesson-introduction-videos.css?v=public-catalogue-20261122">
 <script defer src="lesson-introduction-watch.js?v=lesson-intros-v7"></script>
-<script type="module" src="lesson-introduction-library.js?v=lesson-films-20261209-revised-player"></script>
+<script type="module" src="lesson-introduction-library.js?v=study-20261212"></script>
 <link rel="stylesheet" href="lesson-models.css?v=deeper-20261121">
 <script type="module">
 import {mountLessonModel} from './lesson-models.js?v=powers-20261122';
@@ -24,6 +24,7 @@ mountLessonModel(document.getElementById('lessonModel'), {slot: Number(new URLSe
 <h1 id="introTitle">Lesson introduction</h1>
 <video id="introFilm" controls playsinline preload="metadata" aria-label="Lesson introduction"></video>
 </div>
+<section id="introStudyGuide" hidden></section>
 <div id="lessonModel"></div>
 <p id="introGuideStatus" role="status" hidden></p>
 <button id="introRetry" type="button" hidden>Reload lesson</button>

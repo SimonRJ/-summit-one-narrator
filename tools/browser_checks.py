@@ -244,11 +244,11 @@ async def main():
     getUser:async()=>sessionStorage.getItem('auth-fixture')?{data:{user:{id:'fixture'}}}:{data:{user:null},error:{name:'AuthSessionMissingError',message:'Auth session missing!'}},
     signInWithPassword:async()=>{sessionStorage.setItem('auth-fixture','1');return {error:null}}
   },from:()=>{throw Error('End of authenticated fixture')}}}"""
-  await auth_context.route('https://esm.sh/**',lambda r:r.fulfill(content_type='application/javascript',body=sdk))
+  await auth_context.route('**/vendor/supabase-2.78.0.mjs',lambda r:r.fulfill(content_type='application/javascript',body=sdk))
   auth_page=await auth_context.new_page()
   await auth_page.goto('http://127.0.0.1:8765/tests.html?course=1&slot=7')
   await auth_page.wait_for_url('**/login.html?next=*')
-  assert await auth_page.locator('#subtitle').inner_text()=='Sign in to open the AMC Test Centre.'
+  assert await auth_page.locator('#subtitle').inner_text()=='Sign in to open the Test Centre.'
   await auth_page.locator('#loginName').fill('fixture')
   await auth_page.locator('#password').fill('fixture')
   await auth_page.locator('#signIn').click()
