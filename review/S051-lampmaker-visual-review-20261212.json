@@ -2,19 +2,20 @@
   "id": "S051",
   "title": "The night-shift lampmaker",
   "date": "2026-12-12",
-  "movie": "https://simonrj.github.io/-summit-one-narrator/media/lesson-films/s051-c7b2dc4d293e/S051.mp4",
-  "sha256": "c7b2dc4d293e9f2d07eee710abb1969613e16bebc2492a90fd0b507e084179a5",
-  "bytes": 4584817,
+  "movie": "https://simonrj.github.io/-summit-one-narrator/media/lesson-films/s051-a5f6ae9f72d4/S051.mp4",
+  "sha256": "a5f6ae9f72d4196744ffdc62d4eccc1ab0d9fdf706e24036e7aaf8ef142521ea",
+  "bytes": 5370735,
   "picture": {
-    "width": 1280,
-    "height": 720,
+    "width": 1920,
+    "height": 1080,
     "fps": 30,
     "frames": 4565,
     "duration_seconds": 152.166667,
     "full_decode": "Passed with ffmpeg -xerror",
     "reference_comparisons": 153,
-    "maximum_mean_absolute_channel_error_8bit": 2.264,
-    "review": "Inspected early, middle and late pictures from each of the eight illustrated chapters. Checked the lantern counts, proportional ribbon joins, boundary marker at 100, the empty fourth shelf, the fifth-shelf deduction and all six equal-group arrays. The last chapter builds 1, 2, 4, 8, 16 and 32 visible groups as they are named."
+    "maximum_mean_absolute_channel_error_8bit": 2.257,
+    "review": "Inspected early, middle and late pictures from each of the eight illustrated chapters. Checked the lantern counts, proportional ribbon joins, boundary marker at 100, the empty fourth shelf, the fifth-shelf deduction and all six equal-group arrays. The last chapter builds 1, 2, 4, 8, 16 and 32 visible groups as they are named.",
+    "native_master": "Rasterised the text, lanterns, shelf diagrams, scale marks and subtitles directly at 1920 × 1080. Full-stream decode, 153 source-frame comparisons and one decoded sample from each chapter checked."
   },
   "audio": {
     "source_sha256": "c8fc428e46b435dc69c4e5aab0b28b998a0b4ca43f25933df6c5a11bcc434e82",
@@ -56,7 +57,7 @@
   "learner_release": "Playback and live file delivery are verified separately from this content review.",
   "editorial_status": "Picture and mathematics checked against the final encode; final documented listening review remains open.",
   "player_checks": {
-    "scope": "Local release candidate, phone viewport and isolated learner profile",
+    "scope": "Native 1080p release candidate, portrait phone viewport and isolated learner profile",
     "engines": [
       "Chromium",
       "WebKit"
@@ -64,9 +65,11 @@
     "routes": [
       "public player",
       "signed-in lesson",
-      "signed-in menu replay"
+      "signed-in menu replay",
+      "completed-session notebook replay"
     ],
+    "middle_chapter_seconds": 51.0,
     "final_chapter_seconds": 124.28,
-    "passed": "Decoded 1280 × 720 and played past the final chapter in all six combinations. No page errors, failed responses or change in completed sessions."
+    "passed": "Both engines passed the recorded-study gate for this edition, including 1920 × 1080 metadata, duration, middle chapter seek, active lesson playback and immutable notebook replay. The public page, signed-in lesson and menu replays also played past 124.28 seconds on both engines, with no page or HTTP errors or change in completed sessions."
   }
 }
