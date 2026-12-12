@@ -23,7 +23,7 @@ def verify(source,output):
     probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(movie)]))
     video=next(s for s in probe['streams'] if s['codec_type']=='video')
     audio=next(s for s in probe['streams'] if s['codec_type']=='audio')
-    assert video['codec_name']=='h264' and (video['width'],video['height'])==(1280,720)
+    assert video['codec_name']=='h264' and (video['width'],video['height'])==(1920,1080)
     assert video['avg_frame_rate']=='30/1' and int(video['nb_frames'])==math.ceil(timeline['duration']*30)
     assert abs(float(video['duration'])-float(audio['duration']))<.12
     # Select the exact frame at every whole second. Both the full picture and
@@ -47,7 +47,7 @@ def verify(source,output):
     rows=audit()
     counts=[sum(side is None for s,side in rows.items() if s[2]==k) for k in range(1,5)]
     assert counts==[14,5,4,1]
-    qa={'lesson':'S209','movie_sha256':digest,'dimensions':[1280,720],'duration':float(video['duration']),
+    qa={'lesson':'S209','movie_sha256':digest,'dimensions':[1920,1080],'duration':float(video['duration']),
         'full_frame_decode':int(video['nb_frames']),'reference_frames':i,
         'max_mean_rgb_error':round(float(max(errors)),3),'max_mean_caption_error':round(float(max(caperr)),3),
         'audio_reference':timeline['narration_reference'],'source_audio_correlation_by_chapter':[round(a,6) for a in correlations],

@@ -26,5 +26,5 @@ sheet.save('storyboard.jpg')
 x,y=120+1.5*79,481-2*79
 for w in timeline['scenes'][5]['words']:
  c=r.frame(w['start']+.08,film)
- assert c.getpixel((round(x),round(y)))==tuple(bytes.fromhex(r.PAPER[1:])),w
+ assert c.getpixel(r.pixels(c,(x,y)))==tuple(bytes.fromhex(r.PAPER[1:])),w
 print('7 scenes, every script cue, 3x2 / 5x3 / 4x4 coordinate geometry and missing segment verified.')

@@ -18,7 +18,19 @@ from PIL import Image, ImageDraw, ImageFont
 
 from grid_geometry import MISSING_EDGE, audit, boundary, placements
 
-WIDTH, HEIGHT, FPS = 1280, 720, 30
+# The drafting board uses a 1280×720 logical coordinate system. Paint the
+# vector strokes and text directly into the native 1920×1080 master.
+WIDTH, HEIGHT, FPS = 1920, 1080, 30
+DESIGN_WIDTH = 1280
+
+
+def scale(c):
+    return c.width / DESIGN_WIDTH
+
+
+def pixels(c, xy):
+    factor=scale(c)
+    return tuple(round(n*factor) for n in xy)
 PAPER, INK, MUTED, GRID = '#f4f0e4', '#173a42', '#4b6268', '#7d9691'
 GREEN, TEAL, BLUE, CORAL, GOLD = '#176253', '#007c77', '#325d99', '#a83e32', '#a45f03'
 PALE, WASH, ROSE, RULE = '#e1ebdf', '#dfebe9', '#f4dbce', '#b7c5bc'
@@ -41,22 +53,23 @@ def lettering(txt,size,colour,bold,serif):
 
 
 def label(c,x,y,txt,size=26,colour=INK,bold=False,align='left',serif=False):
-    tile=lettering(str(txt),size,colour,bold,serif)
+    tile=lettering(str(txt),round(size*scale(c)),colour,bold,serif)
+    x,y=pixels(c,(x,y))
     xpos=x-{'left':0,'center':tile.width/2,'right':tile.width}[align]
     c.paste(tile,(round(xpos),round(y-tile.height/2)),tile)
 
 
 def line(c,a,b,colour=GRID,width=3):
-    ImageDraw.Draw(c).line([a,b],fill=colour,width=width)
+    ImageDraw.Draw(c).line([pixels(c,a),pixels(c,b)],fill=colour,width=max(1,round(width*scale(c))))
 
 
 def circle(c,x,y,r,colour):
     if r>0:
-        ImageDraw.Draw(c).ellipse((x-r,y-r,x+r,y+r),fill=colour)
+        ImageDraw.Draw(c).ellipse(pixels(c,(x-r,y-r,x+r,y+r)),fill=colour)
 
 
 def panel(c,x,y,w,h,colour=PALE):
-    ImageDraw.Draw(c).rounded_rectangle((x,y,x+w,y+h),radius=16,fill=colour)
+    ImageDraw.Draw(c).rounded_rectangle(pixels(c,(x,y,x+w,y+h)),radius=round(16*scale(c)),fill=colour)
 
 
 def ease(u):
@@ -154,7 +167,8 @@ def dot_array(c,x,y,cols,rows,visible,step=35,colour=TEAL):
 def arrow(c,x1,y1,x2,y2,colour):
     line(c,(x1,y1),(x2,y2),colour,4)
     dx,dy=x2-x1,y2-y1;l=math.hypot(dx,dy);ux,uy=dx/l,dy/l
-    ImageDraw.Draw(c).polygon([(x2,y2),(x2-15*ux-7*uy,y2-15*uy+7*ux),(x2-15*ux+7*uy,y2-15*uy-7*ux)],fill=colour)
+    points=[(x2,y2),(x2-15*ux-7*uy,y2-15*uy+7*ux),(x2-15*ux+7*uy,y2-15*uy-7*ux)]
+    ImageDraw.Draw(c).polygon([pixels(c,p) for p in points],fill=colour)
 
 
 def smalls(c,t,k):
@@ -352,7 +366,7 @@ def frame(t,film):
     label(c,63,104,script['scenes'][i]['heading'],43,INK,True,'left',True)
     line(c,(64,147),(1216,147),RULE,2)
     ART[i](c,t,scenes[i])
-    ImageDraw.Draw(c).rectangle((0,603,1280,720),fill=INK)
+    ImageDraw.Draw(c).rectangle(pixels(c,(0,603,1280,720)),fill=INK)
     message=captions_at(t,timeline['captions'],caption_starts)
     if message:
         rows=['']
@@ -384,7 +398,7 @@ def render(recording,output):
     for scene in timeline['scenes']:frame(scene['speech_end'],film)
     output.mkdir(parents=True,exist_ok=True)
     path=output/'S209.mp4'
-    args=['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1280x720','-framerate','30','-i','-',
+    args=['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{WIDTH}x{HEIGHT}','-framerate','30','-i','-',
           '-i',str(recording/'narration.flac'),'-map','0:v','-map','1:a','-c:v','libx264','-preset','veryfast',
           '-crf','18','-threads','3','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-movflags','+faststart',str(path)]
     with subprocess.Popen(args,stdin=subprocess.PIPE) as enc:
