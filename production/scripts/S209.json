@@ -1,0 +1,56 @@
+{
+  "id": "S209",
+  "course_slot": 209,
+  "title": "The square frame and the missing edge",
+  "scenes": [
+    {
+      "n": 1,
+      "heading": "A square’s travelling corner",
+      "title": "A square’s travelling corner",
+      "stage": "PUZZLE",
+      "narration": "How many squares can you trace on this board? It is three cells wide and two cells tall. The sides of each square must follow the grid lines. The six little cells are easy to spot. Can you find a square that covers more than one cell?"
+    },
+    {
+      "n": 2,
+      "heading": "Slide a frame across the board",
+      "title": "Slide a frame across the board",
+      "stage": "BASIC",
+      "narration": "Trace a square two cells wide. It fills the height of the board. Slide it one cell to the right. Now its lower left corner is in a new place, so this is a different square. Another slide would take it off the board. Six small squares and two larger squares make eight."
+    },
+    {
+      "n": 3,
+      "heading": "Count possible corner positions",
+      "title": "Count possible corner positions",
+      "stage": "MEDIUM",
+      "narration": "Move to a board five cells wide and three cells tall. How many squares of all sizes can you trace? Keep one dot on the lower left corner of your frame. For a unit square, the dot has five positions across and three up. That gives fifteen."
+    },
+    {
+      "n": 4,
+      "heading": "Grow the frame, shrink the choices",
+      "title": "Grow the frame, shrink the choices",
+      "stage": "MEDIUM",
+      "narration": "For a frame two cells wide, the corner has four choices across and two up. That makes eight more squares. A frame three cells wide can start in three places across, but only one row. That adds three. The total is fifteen plus eight plus three, or twenty-six. Every frame had exactly one size and one starting corner."
+    },
+    {
+      "n": 5,
+      "heading": "One missing piece of chalk",
+      "title": "One missing piece of chalk",
+      "stage": "PUZZLE",
+      "narration": "Here is the challenge. On a four by four board, erase one short horizontal segment on the middle line, from one step across to two steps across. How many complete squares remain? Before the chalk was rubbed away there were sixteen small squares, nine of side two, four of side three, and one of side four. Thirty altogether."
+    },
+    {
+      "n": 6,
+      "heading": "Which boundaries break?",
+      "title": "Which boundaries break?",
+      "stage": "CHALLENGE",
+      "narration": "Follow the gap with your finger. It breaks a unit square just above it and another just below. For a side of length two, draw a horizontal side through the gap. It can begin at the left edge or one step across. For each start the square can extend up or down. That breaks four more outlines."
+    },
+    {
+      "n": 7,
+      "heading": "Check the big frames",
+      "title": "Check the big frames",
+      "stage": "RECAP",
+      "narration": "Could the gap break a square of side three? A square with a horizontal side on the middle line can reach only two cells up or down. The large squares still have complete boundaries, even when the gap is inside. So twenty-four squares survive. When the grid changes, count by side length and test the boundary of each frame."
+    }
+  ]
+}
