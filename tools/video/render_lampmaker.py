@@ -13,7 +13,9 @@ import subprocess
 
 from PIL import Image, ImageDraw, ImageFont
 
-SIZE = (1280, 720)
+# Scene positions use a 1280 × 720 design grid. Rasterise shapes and type at master resolution.
+SIZE = (1920, 1080)
+SCALE = SIZE[0] / 1280
 FPS = 30
 FRAMES = 4565
 SOURCE_SHA = 'c8fc428e46b435dc69c4e5aab0b28b998a0b4ca43f25933df6c5a11bcc434e82'
@@ -26,10 +28,18 @@ TITLES = ['How many lanterns are in the shop?', 'One night or every night?',
           'Which shelf is missing?', 'How big was the first shelf?']
 
 
+def px(value):
+    return round(value * SCALE)
+
+
+def bounds(*coordinates):
+    return tuple(px(value) for value in coordinates)
+
+
 @lru_cache(maxsize=80)
 def font(size, bold=False, serif=False):
     face = 'DejaVuSerif' if serif else 'DejaVuSans'
-    return ImageFont.truetype(face + ('-Bold' if bold else '') + '.ttf', size)
+    return ImageFont.truetype(face + ('-Bold' if bold else '') + '.ttf', px(size))
 
 
 @lru_cache(maxsize=900)
@@ -44,8 +54,8 @@ def lettering(value, size, colour, bold, serif):
 
 def ink(canvas, x, y, value, size=30, colour=WHITE, bold=False, align='left', serif=False):
     tile = lettering(str(value), size, colour, bold, serif)
-    x -= {'left': 0, 'center': tile.width/2, 'right': tile.width}[align]
-    canvas.paste(tile, (round(x),round(y-tile.height/2)), tile)
+    x = px(x) - {'left': 0, 'center': tile.width/2, 'right': tile.width}[align]
+    canvas.paste(tile, (round(x),round(px(y)-tile.height/2)), tile)
 
 
 def ease(t, start, duration=.55):
@@ -55,21 +65,21 @@ def ease(t, start, duration=.55):
 
 def rect(c, x, y, w, h, fill, radius=12, outline=None):
     if w>0 and h>0:
-        ImageDraw.Draw(c).rounded_rectangle((round(x),round(y),round(x+w),round(y+h)),
-                                             radius=min(radius,round(w/2),round(h/2)), fill=fill,
-                                             outline=outline,width=2 if outline else 1)
+        ImageDraw.Draw(c).rounded_rectangle(bounds(x,y,x+w,y+h),
+                                             radius=max(0,px(min(radius,w/2,h/2))), fill=fill,
+                                             outline=outline,width=px(2) if outline else 1)
 
 
 def line(c, coords, colour=LINE, width=3):
-    ImageDraw.Draw(c).line(coords, fill=colour, width=width)
+    ImageDraw.Draw(c).line([bounds(x,y) for x,y in coords], fill=colour, width=px(width))
 
 
 def lantern(c, x, y, scale, colour=GOLD):
     if scale<.06: return
     d=ImageDraw.Draw(c)
-    def xy(a,b): return (round(x+a*scale), round(y+b*scale))
+    def xy(a,b): return bounds(x+a*scale, y+b*scale)
     def poly(points, fill): d.polygon([xy(*p) for p in points], fill)
-    d.arc([xy(-12,-29),xy(12,-6)],180,360,fill=colour,width=max(1,round(3*scale)))
+    d.arc([xy(-12,-29),xy(12,-6)],180,360,fill=colour,width=max(1,px(3*scale)))
     poly([(-18,-14),(18,-14),(13,15),(-13,15)],colour)
     poly([(-12,-9),(12,-9),(8,11),(-8,11)],ROOF)
     poly([(-6,8),(-1,-5),(5,4),(4,10),(-4,10)],colour)
@@ -83,12 +93,13 @@ def note(c, value):
 def shop(c,t):
     # Each shelf represents new work from one night; finished shelves stay in the shop.
     d=ImageDraw.Draw(c)
-    d.arc((738,155,1186,585),180,360,fill=LINE,width=5)
+    d.arc(bounds(738,155,1186,585),180,360,fill=LINE,width=px(5))
     line(c,[(738,370),(738,468),(1186,468),(1186,370)],LINE,5)
-    d.ellipse((913,199,981,267), fill=GOLD)
-    d.ellipse((933,186,1001,254), fill=NAVY)
+    d.ellipse(bounds(913,199,981,267), fill=GOLD)
+    d.ellipse(bounds(933,186,1001,254), fill=NAVY)
     for x,y in [(834,254),(1030,241),(1080,302)]:
-        d.line((x-5,y,x+5,y),fill=MIST,width=2);d.line((x,y-5,x,y+5),fill=MIST,width=2)
+        line(c,[(x-5,y),(x+5,y)],MIST,2)
+        line(c,[(x,y-5),(x,y+5)],MIST,2)
     for n,qty,start,y in [(1,3,.7,279),(2,6,4.3,414)]:
         if t<start: continue
         ink(c,78,y-48,'Night '+str(n),26,MIST,True)
@@ -264,7 +275,7 @@ def frame(t,captions):
             words=message.split();lines=['']
             for word in words:
                 segment=(lines[-1]+' '+word).strip()
-                if font(31).getlength(segment)>1140 and lines[-1]:
+                if font(31).getlength(segment)>px(1140) and lines[-1]:
                     lines.append(word)
                 else: lines[-1]=segment
             for i,row in enumerate(lines):
@@ -285,7 +296,7 @@ def main():
     assert len(captions)==55 and captions[-1][1]==147.07, 'Unexpected caption edition'
     args.output.mkdir(parents=True,exist_ok=True)
     destination=args.output/'S051.mp4'
-    command=['ffmpeg','-y','-nostdin','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s','1280x720',
+    command=['ffmpeg','-y','-nostdin','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{SIZE[0]}x{SIZE[1]}',
              '-framerate',str(FPS),'-i','-','-i',str(args.source),'-map','0:v:0','-map','1:a:0',
              '-c:v','libx264','-threads','3','-preset','veryfast','-crf','18','-pix_fmt','yuv420p',
              '-c:a','copy','-movflags','+faststart',str(destination)]

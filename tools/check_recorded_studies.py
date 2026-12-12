@@ -97,11 +97,12 @@ async def run(site, engine, shard=None):
                 await expect(film.locator('source')).to_have_attribute('src', release + stem + '.mp4')
                 await expect(film).to_have_attribute('poster', release + stem + '-poster.jpg')
                 await film.evaluate('v => { v.muted = true; }')
+                print(lesson, engine, 'loading', release + stem + '.mp4', flush=True)
                 for attempt in range(2):
                     try:
                         await page.wait_for_function("""() => {
                             const v = document.getElementById('introFilm');
-                            return v.videoWidth === 1920 && v.videoHeight === 1080 && v.readyState >= 1;
+                            return v.videoWidth > 0 && v.readyState >= 1;
                         }""", timeout=50000)
                         break
                     except PlaywrightTimeoutError:
@@ -115,6 +116,8 @@ async def run(site, engine, shard=None):
                         film = page.locator('#introFilm')
                         buttons = page.locator('#introChapters button')
                         await film.evaluate('v => { v.muted = true; v.load(); }')
+                dimensions = await film.evaluate('v => [v.videoWidth, v.videoHeight]')
+                assert dimensions == [1920, 1080], (lesson, engine, 'native movie dimensions', dimensions)
                 duration = await film.evaluate('v => v.duration')
                 assert abs(duration - guide['seconds']) < 0.15, (lesson, duration, guide['seconds'])
                 chapter = max(1, (len(guide['chapters']) - 1) // 2)
