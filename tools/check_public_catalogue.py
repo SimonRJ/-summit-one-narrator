@@ -88,7 +88,7 @@ async def exercise(page, base):
     await page.route('**/*',fixture)
     await visit('lesson-introduction-videos.html')
     await expect(gallery.locator(f'li[data-intro-slot="{VERIFIED_SLOT}"]')).to_contain_text('Verified example')
-    await expect(gallery.locator(f'li[data-intro-slot="{PENDING_SLOT}"]')).to_have_count(0)
+    await expect(gallery.locator(f'li[data-intro-slot="{PENDING_SLOT}"]')).to_contain_text("Technique guide")
     recorded_row = gallery.locator(f'li[data-intro-slot="{int(RECORDED_ID[1:])}"]')
     await expect(recorded_row).to_contain_text(GUIDES[RECORDED_ID]['title'])
     await expect(recorded_row).not_to_contain_text('Older external edition')
@@ -99,7 +99,34 @@ async def exercise(page, base):
     await expect(status).to_contain_text('No lesson introduction is published')
     await expect(film).to_be_hidden()
     await expect(retry).to_be_hidden()
+    alternative = page.locator('#introStudyGuide')
+    await expect(alternative).to_contain_text('A route keeps some history')
+    openings = {item['slot']: item['example'] for filename in ('read-watch-practise', 'read-watch-practise-later')
+                for item in json.loads((ROOT / 'data' / (filename + '.json')).read_text())['lessons']}
+    opening = openings[PENDING_SLOT]
+    await expect(alternative).to_contain_text(opening['prompt'])
+    await alternative.get_by_text('Show the working', exact=True).click()
+    await expect(alternative.locator('details[open] li')).to_have_text(opening['steps'])
+    await expect(alternative.locator('a[href^="offline-reader"]')).to_have_count(0)
+    await expect(alternative.locator('a')).to_have_attribute('href', 'watch-t14-2.html')
+    await alternative.locator('a').click()
+    await expect(page.locator('h1')).to_be_visible()
+    await page.evaluate('slot => localStorage.setItem("summit-one-reading:" + slot, "1")', PENDING_SLOT)
+    await visit(f'watch-lesson-intro.html?slot={PENDING_SLOT}')
+    reading = alternative.get_by_role('link', name='Read this session’s worked example')
+    await expect(reading).to_have_attribute('href', f'offline-reader.html?slot={PENDING_SLOT}')
+    await reading.click()
+    await expect(page.locator('#readerLesson')).to_have_value(str(PENDING_SLOT))
+    await expect(page.locator('#reading')).to_contain_text('A route keeps some history')
     assert not any(PENDING_ID in url for url in loads)
+    # S209 reuses the published geometry film from S094. It must never present
+    # the earlier film as S209's own, or unlock the S209 offline reading.
+    await visit('watch-lesson-intro.html?slot=209')
+    figure = openings[209]['figure']
+    await expect(alternative.locator('img')).to_have_attribute('src', figure['src'])
+    await expect(alternative.locator('img')).to_have_attribute('alt', figure['alt'])
+    await expect(alternative.locator('a[href*="slot=94"]')).to_contain_text('related film')
+    await expect(alternative.locator('a[href^="offline-reader"]')).to_have_count(0)
     # The recorded film and transcript must be usable while the secondary
     # catalogue request is still outstanding. Navigation can finish afterwards.
     mode = 'slow-external'
@@ -116,11 +143,12 @@ async def exercise(page, base):
     await visit(f'watch-lesson-intro.html?slot={VERIFIED_SLOT}')
     await expect(page.locator('#introTitle')).to_have_text('Verified example')
     await expect(page.locator('#introGuideStatus')).to_be_visible()
+    await expect(alternative).to_be_visible()
     await expect(retry).to_be_visible()
     mode='offline'
     await visit('lesson-introduction-videos.html')
     await expect(page.locator('#introProgress')).to_contain_text('The full catalogue could not be loaded.')
-    await expect(gallery.locator('li')).to_have_count(local_count)
+    await expect(gallery.locator('li')).to_have_count(len(LESSON_SLOTS))
     await visit(f'watch-lesson-intro.html?slot={VERIFIED_SLOT}')
     await expect(status).to_contain_text('Reconnect')
     await expect(film).to_be_hidden()
@@ -148,6 +176,7 @@ async def exercise(page, base):
     await fits()
     await visit('watch-lesson-intro.html?slot=0')
     await expect(status).to_contain_text('Choose a lesson')
+    await expect(alternative).to_be_hidden()
     for slot in range(1,7):
         # Allow the module to replace this entry before the initial DOM has loaded.
         await page.goto(base+f'watch-lesson-intro.html?slot={slot:03}', wait_until='commit')
@@ -166,7 +195,7 @@ async def main(engine):
             browser=await (playwright.chromium.launch(channel='chrome') if engine=='chromium' else playwright.webkit.launch())
             try:
                 for width,height in ((320,720),(390,844),(1024,768)):
-                    page=await browser.new_page(viewport={'width':width,'height':height},has_touch=True)
+                    page=await browser.new_page(viewport={'width':width,'height':height},has_touch=True,service_workers='block')
                     await exercise(page,f'http://127.0.0.1:{server.server_port}/')
                     await page.close()
                     print(engine,width,'catalogue and player recovery passed',flush=True)

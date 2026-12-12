@@ -8,13 +8,13 @@ At three 30–60 minute sessions a week, 32 weeks provides about 96 study sessio
 
 ## Prepare for the 2027 and 2028 AMC
 
-The 2027 AMC runs from 3 to 5 August. The school confirms the learner’s sitting. Use August 2028 as a planning target and check the Australian Maths Trust calendar for the confirmed dates. [Australian Maths Trust competition dates and format](https://amt.edu.au/amc)
+The 2027 AMC runs from 3 to 5 August. The school confirms the learner’s sitting. Use August 2028 as a planning target and check the Australian Maths Trust calendar for the confirmed dates. Upper Primary covers Years 5–6. If the learner enters Year 7 in 2028, the usual division is Junior (Years 7–8). Confirm the entry with the school and use a Junior paper for a full rehearsal in that case. [Australian Maths Trust competition dates and format](https://amt.edu.au/amc)
 
 - In the lead-up to 2027, use one study session for a lesson, one for revisiting missed problems and one for an investigation or timed practice. Work towards 20 correct answers in 20 minutes on Part A and 10 in 40 minutes on Part B. After each paper, choose a missed method to practise without help before trying a new set.
 - In the weeks before each competition, alternate timed original practice with full 60-minute Upper Primary rehearsals. Keep some authentic papers unopened for 2028. Track first-attempt accuracy and time on separate papers.
 - After the 2027 sitting, note which topics, diagrams and question types slowed the learner down. Use those notes to choose the next lessons and to plan 2028 practice.
 
-For MAWA’s Problem Solving Program, use the investigations to practise systematic casework and clear written reasoning. Check the program’s current entry process for the learner’s year level. For Rossmoyne, use the separate practice papers and the school’s sample entrance test to rehearse independent work under the published instructions. [MAWA Problem Solving Program](https://mawainc.org.au/mawapsp/) · [Rossmoyne Specialist Mathematics](https://www.rossmoyne.wa.edu.au/enrolment/specialist-programs/specialist-mathematics-program/)
+For MAWA’s Problem Solving Program, use the investigations to practise systematic casework and clear written reasoning. Check the program’s current entry process for the learner’s year level. For Year 7 entry in 2028, schedule Rossmoyne practice during 2027. The separate practice papers are accessible from the beginning of the course. Use the school’s sample to rehearse the format and check its notice for the exact application and test dates. [MAWA Problem Solving Program](https://mawainc.org.au/mawapsp/) · [Rossmoyne Specialist Mathematics](https://www.rossmoyne.wa.edu.au/enrolment/specialist-programs/specialist-mathematics-program/)
 
 ## Review the learner’s work
 

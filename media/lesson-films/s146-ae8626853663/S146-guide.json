@@ -1,0 +1,51 @@
+{
+  "title": "Count printed digits in a ticket bundle",
+  "seconds": 135.833333,
+  "sha256": "ae86268536637b162170907ba657029e04af94d44cd69a3606ba86680e20ca9a",
+  "bridge": "Ticket 44 uses two fours on one ticket. As you watch, keep a tally of printed fours and a separate tally of tickets that have a four.",
+  "release": "https://simonrj.github.io/-summit-one-narrator/media/lesson-films/s146-ae8626853663/",
+  "chapters": [
+    {
+      "title": "Keep both ends of the bundle",
+      "start": 0.0
+    },
+    {
+      "title": "Separate the forties",
+      "start": 15.967
+    },
+    {
+      "title": "Read just the units",
+      "start": 34.367
+    },
+    {
+      "title": "Count tickets instead of marks",
+      "start": 50.2
+    },
+    {
+      "title": "Trim the unfinished end",
+      "start": 66.2
+    },
+    {
+      "title": "A bundle of ten can straddle rows",
+      "start": 82.7
+    },
+    {
+      "title": "Turn into a new column",
+      "start": 101.1
+    },
+    {
+      "title": "Move one boundary only",
+      "start": 117.1
+    }
+  ],
+  "transcript": [
+    "A ticket printer numbers each ticket in the usual way, without extra zeroes in front. A narrow bundle may start halfway through one group of ten and finish partway through another. Lay out both endpoints before deciding which digits repeat.",
+    "Count printed fours from ticket thirty-six through ticket sixty-five, including both. Tickets forty through forty-nine each use a four in the tens position. That supplies ten printed fours. Tickets in the partial thirties and sixties do not add any tens fours.",
+    "In that bundle the units position is four on tickets forty-four, fifty-four and sixty-four. Thirty-four lies below the first ticket. Add these three occurrences to the ten already counted in the tens position. The printer made thirteen fours.",
+    "How many different tickets in the bundle contain a four? All ten tickets in the forties do. Outside the forties, fifty-four and sixty-four also do. That gives twelve tickets. Forty-four used two ink marks but remains a single ticket.",
+    "Stop the same run at sixty-three. Tickets sixty-four and sixty-five disappear. Only sixty-four was using a four, and it used one. The total drops from thirteen printed fours to twelve. The number of removed tickets and the number of removed marks differ.",
+    "Start a new bundle at forty-four and finish at fifty-three. It contains ten tickets, but only six begin with four: forty-four through forty-nine. The units position adds one four, on forty-four. Seven printed fours appear, despite the neat bundle size.",
+    "Now count zeroes on tickets ninety-eight through one hundred and four. Ninety-eight and ninety-nine contribute none. One hundred contributes two. Each of the next four tickets contributes one zero in the tens place. The total is six.",
+    "If the earlier bundle from forty-four through fifty-three is extended by exactly one ticket, which printed digit changes your four count? Compare the new ticket with the old final ticket. Do you need to recount the entire bundle?"
+  ]
+}
