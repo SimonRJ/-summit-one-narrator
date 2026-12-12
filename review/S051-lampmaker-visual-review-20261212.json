@@ -57,7 +57,7 @@
   "learner_release": "Playback and live file delivery are verified separately from this content review.",
   "editorial_status": "Picture and mathematics checked against the final encode; final documented listening review remains open.",
   "player_checks": {
-    "scope": "Earlier 720p release candidate, phone viewport and isolated learner profile",
+    "scope": "Native 1080p release candidate, portrait phone viewport and isolated learner profile",
     "engines": [
       "Chromium",
       "WebKit"
@@ -65,10 +65,11 @@
     "routes": [
       "public player",
       "signed-in lesson",
-      "signed-in menu replay"
+      "signed-in menu replay",
+      "completed-session notebook replay"
     ],
+    "middle_chapter_seconds": 51.0,
     "final_chapter_seconds": 124.28,
-    "passed": "Decoded 1280 × 720 and played past the final chapter in all six combinations. No page errors, failed responses or change in completed sessions.",
-    "previous_edition_sha256": "c7b2dc4d293e9f2d07eee710abb1969613e16bebc2492a90fd0b507e084179a5"
+    "passed": "Both engines passed the recorded-study gate for this edition, including 1920 × 1080 metadata, duration, middle chapter seek, active lesson playback and immutable notebook replay. The public page, signed-in lesson and menu replays also played past 124.28 seconds on both engines, with no page or HTTP errors or change in completed sessions."
   }
 }
