@@ -1,9 +1,13 @@
 """Inspect every word cue before recording, using explicit placeholder times only for layout."""
 from pathlib import Path
-import json
+import argparse,json
 from PIL import Image
 import render_s209 as r
-script=json.loads(Path('../s209-stage/production/scripts/S209.json').read_text())
+parser=argparse.ArgumentParser(description=__doc__)
+here=Path(__file__).resolve().parent
+parser.add_argument('--script',type=Path,default=here.parents[1]/'scripts/S209.json')
+parser.add_argument('--storyboard',type=Path)
+args=parser.parse_args();script=json.loads(args.script.read_text())
 timeline={'scenes':[],'captions':[]};start=.5
 for s in script['scenes']:
  words=[]
@@ -21,7 +25,7 @@ for idx,sc in enumerate(timeline['scenes']):
  for j,f in enumerate((.2,.62,.93)):
   t=sc['start']+f*(sc['end']-sc['start'])
   sheet.paste(r.frame(t,film).resize((384,216)),(384*j,216*idx))
-sheet.save('storyboard.jpg')
+if args.storyboard:sheet.save(args.storyboard)
 # Central chalk gap must persist when animated boundaries sweep across it.
 x,y=120+1.5*79,481-2*79
 for w in timeline['scenes'][5]['words']:
