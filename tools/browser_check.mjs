@@ -59,7 +59,7 @@ try{
  for(const mobile of [false,true]){
  const context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1440,height:1000},serviceWorkers:'block'});const page=await context.newPage();page.on('pageerror',e=>failures.push(e.message));
  await page.addInitScript(db=>{globalThis.__fixture=JSON.parse(sessionStorage.getItem('qa-repair-state')||'null')||db},fixtures());
- await page.route('**/supabase-client.js*',route=>route.fulfill({contentType:'application/javascript',body:fs.readFileSync('tools/browser_fixture.js','utf8')}));
+ await page.route('**/supabase-client.js*',route=>route.fulfill({contentType:'application/javascript',body:fs.readFileSync('tools/browser_fixture.js','utf8')+'\nglobalThis.examFixtureClient = supabase;'}));
  await page.route('**/functions/v1/grade-exam',async route=>{
  const input=route.request().postDataJSON();const result=await page.evaluate(id=>{const d=globalThis.__fixture,s=d.exam_sittings.find(x=>x.id===id),e=d.exam_catalog.find(x=>x.id===s.exam_id);const rows=d.exam_questions_student.filter(q=>q.exam_id===e.id).map(q=>{const correct_answer=q.question_type==='integer'?'12':'B',response=s.responses[q.question_number]??null,correct=response===correct_answer||q.question_type==='integer'&&Number(response)===12;return {...q,response,correct,correct_answer,earned:correct?q.marks:0,explanation:'First identify the total and the missing part. Subtract the known amount. Finally substitute the result to check the relationship.'}});s.completed=true;s.score=rows.reduce((n,q)=>n+q.earned,0);s.submitted_at=new Date().toISOString();return {exam:e,rows,score:s.score,original_score:s.score,max_score:e.max_score,submitted_at:s.submitted_at,award:{label:e.max_score===135?'Participation':null,estimated:true},time_used_seconds:90}},input.sitting_id);await route.fulfill({contentType:'application/json',body:JSON.stringify(result)});
  });
@@ -68,7 +68,7 @@ try{
   await page.getByRole('button',{name:'Prepare to start',exact:true}).click();await page.getByRole('button',{name:'Start my only attempt',exact:true}).click();await page.getByRole('button',{name:'CLICK HERE TO GO TO FIRST QUESTION'}).click();await page.locator('[data-choice="B"]').click();
  // Keep a save in flight while the student moves on and changes a second answer.
  await page.evaluate(async()=>{
-   const {supabase}=await import('./supabase-client.js?v=auth-20261112');
+   const supabase=globalThis.examFixtureClient;
    const original=supabase.rpc.bind(supabase);
    const gate=new Promise(resolve=>{globalThis.releaseExamSave=resolve});
    supabase.rpc=async(name,parameters)=>{
@@ -122,7 +122,7 @@ try{
  // A refused edit retains the earlier saved answer and still permits final submission.
  await markedList.getByRole('button',{name:'Return to marked question 21'}).click();
  await page.evaluate(async()=>{
-   const {supabase}=await import('./supabase-client.js?v=auth-20261112');
+   const supabase=globalThis.examFixtureClient;
    const original=supabase.rpc.bind(supabase);
    supabase.rpc=async(name,parameters)=>{
      if(name==='save_exam_response')return {data:null,error:{message:'Temporary write failure'}};
