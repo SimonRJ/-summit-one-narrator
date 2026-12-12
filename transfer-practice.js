@@ -1,4 +1,4 @@
-import {methods,checkAnswer} from './curriculum.js?v=recognition-20261113';
+import {methods,checkAnswer} from './curriculum.js?v=study-20261212';
 export const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const choose=(n,k)=>{let v=1;for(let i=1;i<=k;i++)v=v*(n-i+1)/i;return Math.round(v)};
 const fact=n=>n<2?1:n*fact(n-1);

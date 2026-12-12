@@ -1,20 +1,20 @@
 import {mountNotebookChallenges} from './notebook-challenges.js';
 import {enableFigureViewing} from './figure-viewer.js?v=deeper-20261121';
-import {edition as readEdition, questionOrder, renderReviewedLesson, restoreGradedAnswers, lessonFigureImage, enableLessonFilmRetry} from './reviewed-lesson.js?v=lesson-replay-20261130h';
+import {edition as readEdition, questionOrder, renderReviewedLesson, restoreGradedAnswers, lessonFigureImage, enableLessonFilmRetry} from './reviewed-lesson.js?v=study-20261212';
 import {mixedFlashDeck} from './flash-cards.js?v=standalone-cards-20261122';
 import {wordingHTML} from './recognition.js?v=recognition-20261113';
 import {workshopEdition,workshopStudies} from './workshop-studies.js?v=workshops-20261122';
-import {bridgeHTML,mountPractice,practice} from './transfer-practice.js?v=github-20261121';
-import {allRows,queueLessonRepairs,renderRepairs,mountInvestigationReview,rubricHTML} from './learning-support.js?v=github-20261121';
+import {bridgeHTML,mountPractice,practice} from './transfer-practice.js?v=study-20261212';
+import {allRows,queueLessonRepairs,renderRepairs,mountInvestigationReview,rubricHTML} from './learning-support.js?v=study-20261212';
 import {mountFlashCards,flashReviewed} from './flash-ui.js?v=standalone-cards-20261122';
 import {selectOriginalProblems,familySeen,reasoningReady,applicationStatus,mountReasoning,originalFigure,LEARNING_VERSION} from './original-learning.js?v=upper-primary-audit-20261114';
-import {introductionHTML,lessonPlan,investigationIntroHTML,investigationWarmupHTML,investigationForSession,investigationRecordHTML,currentInvestigationEdition,firstInvestigationEdition} from './session-intros.js?v=mawa-visits-20261121';
+import {introductionHTML,lessonPlan,investigationIntroHTML,investigationWarmupHTML,investigationForSession,investigationRecordHTML,currentInvestigationEdition,firstInvestigationEdition} from './session-intros.js?v=study-20261212';
 
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
-import { supabase, loadProgress, saveProgress, signOut, currentUser, upsertSession } from "./supabase-client.js?v=auth-20261112";
+import { supabase, loadProgress, saveProgress, signOut, currentUser, upsertSession } from "./supabase-client.js?v=study-20261212";
 import { mountNarratedPlayer } from "./lesson-player.js";
-import {methods,skillFor,recallState} from "./curriculum.js?v=recognition-20261113";
-import {lessonCard,mountCheck,mountRetrieval,readinessHTML} from "./learning-ui.js?v=amc-two-years-20261209";
+import {methods,skillFor,recallState} from "./curriculum.js?v=study-20261212";
+import {lessonCard,mountCheck,mountRetrieval,readinessHTML} from "./learning-ui.js?v=study-20261212";
 import {advancedConnectionHTML} from "./advanced-connections.js?v=technique-transfers-20261121";
 import { problemFigure } from "./problem-figures.js";
 import {mountLessonPager} from "./lesson-pager.js?v=responsive-20261113";
@@ -34,6 +34,43 @@ let currentProblems=[], currentMawa=null, sessionDraft={answers:{},working:{},ev
 let attemptedProblemIds=new Set();
 let completedRecords=[],attemptHistory=[],recentExams=[];
 let editingSession=null,autosaveTimer=null,draftDirty=false;
+let lastCloudDraft=null;
+const draftSections=["answers","working","evidence","summary"];
+function lessonDraft(row){
+ return Object.fromEntries(draftSections.map(section=>[section,structuredClone(row?.[section]||{})]));
+}
+function pendingDraft(s){
+ try{return JSON.parse(localStorage.getItem(draftKey(s)))}catch{return null}
+}
+function recoverDraft(existing,local){
+ const recovered=lessonDraft(existing);
+ if(!local?.draft)return recovered;
+ if(!existing)return lessonDraft(local.draft);
+ // Older saved copies only carry a timestamp. New copies identify exactly which
+ // fields changed, even when a previous request arrived at the server later.
+ if(!local.base){
+  return !existing?.updated_at||Date.parse(local.updated_at)>Date.parse(existing.updated_at)
+   ?lessonDraft(local.draft):recovered;
+ }
+ for(const section of draftSections){
+  const before=local.base[section]||{},after=local.draft[section]||{};
+  for(const key of new Set([...Object.keys(before),...Object.keys(after)])){
+   if(JSON.stringify(before[key])===JSON.stringify(after[key]))continue;
+   if(section==="answers"&&Object.hasOwn(recovered.answers,key))continue;
+   if(Object.hasOwn(after,key))recovered[section][key]=after[key];
+   else delete recovered[section][key];
+  }
+ }
+ return recovered;
+}
+function checkpointDraft(s){
+ draftDirty=true;
+ const saved=JSON.stringify({updated_at:new Date().toISOString(),base:lastCloudDraft,draft:sessionDraft});
+ try{localStorage.setItem(draftKey(s),saved);return saved}catch{return null}
+}
+function clearLocalDraft(key){
+ try{localStorage.removeItem(key)}catch{/* Cloud saving also works with local storage disabled. */}
+}
 function courseStorageOwner(){
  const run=progress?.state?.course_run_id;
  return run ? `${user.id}:run:${run}` : user.id;
@@ -42,8 +79,8 @@ const draftKey=s=>`summit-draft:${courseStorageOwner()}:${s.slot}`;
 const revisionKey=slot=>`summit-revision:${courseStorageOwner()}:${slot}:${readEdition}`;
 function rememberDraft(){
  if(!editingSession)return;
- draftDirty=true;saveStatus="Changes saved on this device; syncing…";refreshSyncIndicator();
- localStorage.setItem(draftKey(editingSession),JSON.stringify({updated_at:new Date().toISOString(),draft:sessionDraft}));
+ const checkpoint=checkpointDraft(editingSession);
+ saveStatus=checkpoint?"Saved on this device. Syncing…":"Saving to your account…";refreshSyncIndicator();
  clearTimeout(autosaveTimer);const session=editingSession;
  autosaveTimer=setTimeout(()=>saveDraft(session).catch(()=>{}),700);
 }
@@ -134,19 +171,21 @@ function showWorkedSolution(target,solution,problemId){
 }
 
 async function recordVideoEvidence(sessionNumber,videoId,kind,detail={}){
-  if(!sessionNumber||!videoId)return;
+  if(editingSession?.slot!==sessionNumber||!videoId)return;
   const key=`video:${videoId}`;
   const prev=sessionDraft.evidence?.[key]||{};
   sessionDraft.evidence={...(sessionDraft.evidence||{}),[key]:{...prev,kind,status:"viewed",independent_credit:false,last_viewed_at:new Date().toISOString(),...detail}};
-  try{
-    await upsertSession({session_number:sessionNumber,session_key:`S${String(sessionNumber).padStart(3,"0")}`,answers:sessionDraft.answers,working:sessionDraft.working,evidence:sessionDraft.evidence,summary:sessionDraft.summary});
-  }catch(e){console.warn("Video evidence save failed",e)}
+  try{await saveDraft(editingSession)}catch(e){console.warn("Video evidence save failed",e)}
 }
 let saveStatus="Loaded from cloud";
 window.addEventListener("summit-save",e=>{saveStatus=e.detail;refreshSyncIndicator()});
 function syncStatusText(){return navigator.onLine?saveStatus:"Offline — changes are not yet saved"}
 function refreshSyncIndicator(){const el=document.getElementById("syncStatus");if(el){el.textContent=syncStatusText();el.parentElement.style.color=navigator.onLine?"var(--green)":"var(--gold)"}}
-window.addEventListener("online",refreshSyncIndicator);window.addEventListener("offline",refreshSyncIndicator);
+window.addEventListener("online",()=>{
+ if(draftDirty&&editingSession)saveDraft(editingSession).catch(()=>{});
+ refreshSyncIndicator();
+});
+window.addEventListener("offline",refreshSyncIndicator);
 
 const chapterRules=[
   [/digit|place-value|cryptarithm|palindrome|repunits?/i,"T11"],
@@ -203,10 +242,17 @@ function teachingFor(session){
  return m?teaching.filter(t=>t.id===m.video):[];
 }
 async function saveDraft(s){
- clearTimeout(autosaveTimer);const snapshot=JSON.stringify(sessionDraft);
- localStorage.setItem(draftKey(s),JSON.stringify({updated_at:new Date().toISOString(),draft:sessionDraft}));
- await upsertSession({session_number:s.slot,session_key:`S${String(s.slot).padStart(3,"0")}`,answers:sessionDraft.answers,working:sessionDraft.working,evidence:sessionDraft.evidence,summary:sessionDraft.summary});
- if(JSON.stringify(sessionDraft)===snapshot){draftDirty=false;localStorage.removeItem(draftKey(s));}
+ if(editingSession?.slot!==s.slot)return;
+ clearTimeout(autosaveTimer);
+ const draft=sessionDraft,snapshot=structuredClone(draft),key=draftKey(s);
+ const checkpoint=checkpointDraft(s);
+ await upsertSession({user_id:user.id,session_number:s.slot,session_key:`S${String(s.slot).padStart(3,"0")}`,...snapshot});
+ if(sessionDraft!==draft||editingSession?.slot!==s.slot)return;
+ lastCloudDraft=snapshot;
+ if(JSON.stringify(draft)===JSON.stringify(snapshot)){
+  draftDirty=false;
+  try{if(checkpoint&&localStorage.getItem(key)===checkpoint)clearLocalDraft(key)}catch{}
+ }
 }
 async function refreshEvidence(){
  const [records,exams]=await Promise.all([
@@ -219,10 +265,22 @@ async function renderRoadmap(){document.body.classList.remove("home-focus");awai
 async function boot(){
   try{
     user=await currentUser();
-    if(!user){location.href="login.html";return}
+    if(!user){
+     const next=location.hash==="#repairs"?"index.html?view=repairs":"index.html"+location.search;
+     location.replace(location.search||location.hash==="#repairs"?"login.html?next="+encodeURIComponent(next):"login.html");
+     return;
+    }
+    supabase.auth.onAuthStateChange?.((event,session)=>{
+      if(event==="SIGNED_OUT"||(event==="SIGNED_IN"&&session?.user.id!==user.id)){
+        clearTimeout(autosaveTimer);
+        editingSession=null;
+        draftDirty=false;
+        location.reload();
+      }
+    });
     const introCatalogue=loadIntroductionCatalogue();
     const [c,t,m,h,tax,ms,lm,rl,later]=await Promise.all([fetch("data/sessions-372.json").then(r=>r.json()),fetch("data/teaching-72.json?v=lesson-films-20261203l").then(r=>r.json()),fetch("data/mawa-investigations-20.json?v=mawa-visits-20261121").then(r=>r.json()),fetch("data/rossmoyne-h23.json").then(r=>r.json()),fetch("data/taxonomy-52.json").then(r=>r.json()),fetch("data/milestones.json").then(r=>r.json()),fetch("data/lesson-challenges.json?v=upper-primary-audit-20261114").then(r=>r.json()),fetch("data/read-watch-practise.json?v=lesson-films-20261203l").then(r=>{if(!r.ok)throw Error("Lesson text could not be loaded");return r.json()}),
-      fetch("data/read-watch-practise-later.json?v=lesson-films-20261203l").then(r=>{
+      fetch("data/read-watch-practise-later.json?v=study-20261212").then(r=>{
         if(!r.ok)throw Error("The later lesson text could not be loaded");
         return r.json();
       })]);
@@ -230,19 +288,21 @@ async function boot(){
     reviewedLessons=new Map(lessons.map(l=>[l.slot,l]));
     reviewedQuestions=new Map(lessons.flatMap(l=>l.questions.map(q=>[q.id,q])));
     course=c.sessions; teaching=t.items; mawa=m.items; rossMap=h.items; taxonomy=tax; milestones=ms;lessonManifest=lm.items;courseNavigation=buildCourseNavigation(course,taxonomy);
-    const {data:problems,error}=await supabase.from("content_problems_student").select("id,source_type,title,source_label,category,difficulty,prompt,unit").eq("source_type","original_authored").order("id");
-    if(error)throw error; problemIndex=problems||[];
+    problemIndex=await allRows(()=>supabase.from("content_problems_student").select("id,source_type,title,source_label,category,difficulty,prompt,unit").eq("source_type","original_authored").order("id"));
     attemptHistory=await allRows(()=>supabase.from('problem_attempts').select('problem_id,session_number,answer_text,evidence_level,independent_credit,is_correct,created_at').eq('user_id',user.id).not('answer_text','is',null).order('created_at').order('id'));
     attemptedProblemIds=new Set(attemptHistory.map(x=>x.problem_id));
     progress=await loadProgress();
-    if(!progress)progress=await saveProgress({current_session:0,completed_sessions:0,xp:0,rank:0,overall_percent:0,state:{}});
+    if(!progress)progress=await saveProgress({user_id:user.id,current_session:1,completed_sessions:0,xp:0,rank:0,overall_percent:0,state:{}},{initialize:true});
     await refreshEvidence();
     // Recover a completed session if the separate progress write lost its connection.
     let contiguous=0;while(completedRecords.some(r=>r.session_number===contiguous+1))contiguous++;
-    if(contiguous>(progress.completed_sessions||0))progress=await saveProgress({completed_sessions:contiguous,current_session:Math.min(372,contiguous+1),xp:contiguous*100,rank:earnedRankBySessions(contiguous),overall_percent:contiguous/372*100});
+    if(contiguous>(progress.completed_sessions||0))progress=await saveProgress({user_id:user.id,completed_sessions:contiguous,current_session:Math.min(372,contiguous+1),xp:contiguous*100,rank:earnedRankBySessions(contiguous),overall_percent:contiguous/372*100});
     assignPublishedLessonFilms(reviewedLessons, await introCatalogue);
     wireNav();updateNavProgress(); const requestedView=new URLSearchParams(location.search).get("view");if(location.hash==="#repairs"||requestedView==="repairs")await openRepairs();else if(requestedView==="roadmap")await renderRoadmap();else if(requestedView==="review")await renderReview();else if(requestedView==="profile")await renderProfile();else if(requestedView==="technique")renderTechniqueRefresher();else renderHome();
-  }catch(e){app.innerHTML='<section class="panel hero-panel"><h1>Unable to load Summit One</h1><p class="muted">'+esc(e.message)+'</p></section>'}
+  }catch(e){
+    app.innerHTML='<section class="panel hero-panel"><h1>Your learning could not load</h1><p role="status">Check your connection and try again.</p><div class="complete-row"><button type="button" class="primary" id="retryLearning">Try again</button><a class="secondary" href="./offline-reader.html">Read a saved lesson</a></div><details><summary>Technical details</summary><p>'+esc(e.message)+'</p></details></section>';
+    document.getElementById("retryLearning").onclick=()=>location.reload();
+  }
 }
 
 function updateNavProgress(){mainMenu?.refreshProgress()}
@@ -427,9 +487,9 @@ async function startSession(s){
   activeStage=0;currentMawa=null;
   const {data:existing,error}=await supabase.from("session_records").select("*").eq("user_id",user.id).eq("session_number",s.slot).maybeSingle();if(error)throw error;
   if(existing?.immutable){await refreshEvidence();renderReview();return}
-  sessionDraft={answers:existing?.answers||{},working:existing?.working||{},evidence:existing?.evidence||{},summary:existing?.summary||{}};
-  const local=JSON.parse(localStorage.getItem(draftKey(s))||'null');
-  if(local?.draft&&(!existing?.updated_at||local.updated_at>existing.updated_at))sessionDraft=local.draft;
+  const local=pendingDraft(s);
+  lastCloudDraft=lessonDraft(existing);
+  sessionDraft=recoverDraft(existing,local);
   if(s.type==="MIXED" && !existing && !local?.draft){
     const study=workshopStudies.get(s.slot);
     sessionDraft.summary.workshop_edition=workshopEdition;
@@ -482,6 +542,7 @@ function showReadPractice(s,l,questions,draft,locked=false){
  const invoke=async(name,body,kind)=>{const {data,error}=await supabase.functions.invoke(name,{body});if(error)throw Error(await learningFunctionError(error,kind));if(data?.error||!data)throw Error(data?.error||'No response. Please retry.');return data};
  renderReviewedLesson({app,s,l,questions,draft,locked,figure:q=>originalFigure(q)||problemFigure(q.id),
   extension:()=>advancedConnectionHTML(skillFor(s,taxonomy),{visit:lessonPlan(s,course,taxonomy).visit}),
+  mountRecall:locked?null:el=>mountRetrieval(el,{records:completedRecords,slot:s.slot,currentId:l.skill,draft,save:rememberDraft,optional:true}),
   filmGuide:assignedFilmGuide(l),
   video:()=>l.filmUse?assignedLessonFilm(l,"openingVideo"):lessonIntroId(s.slot)?lessonIntroPlayer(lessonIntroId(s.slot),l.videoTitle,'openingVideo'):`<video id="openingVideo" controls playsinline preload="metadata" src="${esc(l.movie)}" aria-label="${esc(l.videoTitle)}"></video>`,
   recordWatch:locked?()=>{}:detail=>recordVideoEvidence(s.slot,l.videoId+'-Intro','lesson_intro',detail).catch(()=>{}),
@@ -562,10 +623,10 @@ function renderMawaSession(s){
 }
 async function completeSpecialSession(s){
  clearTimeout(autosaveTimer);await queueLessonRepairs(user.id,s.slot,sessionDraft,progress.completed_sessions||0);
-  await upsertSession({session_number:s.slot,session_key:`S${String(s.slot).padStart(3,"0")}`,completed_at:new Date().toISOString(),immutable:true,answers:sessionDraft.answers,working:sessionDraft.working,evidence:sessionDraft.evidence,summary:sessionDraft.summary});
+  await upsertSession({user_id:user.id,session_number:s.slot,session_key:`S${String(s.slot).padStart(3,"0")}`,completed_at:new Date().toISOString(),immutable:true,answers:sessionDraft.answers,working:sessionDraft.working,evidence:sessionDraft.evidence,summary:sessionDraft.summary});
   const done=Math.max(progress.completed_sessions||0,s.slot),p=done/372*100,r=Math.max(Number(progress.rank||0),Math.max(0,Math.min(20,Math.floor(done*20/372))));
-  progress=await saveProgress({completed_sessions:done,current_session:Math.min(372,done+1),xp:done*100,rank:r,overall_percent:Number(p.toFixed(2)),next_practice_exam_in:(course.find(x=>x.slot>done&&(x.type==="MIXED"))?.slot??done)-done});
-  localStorage.removeItem(draftKey(s));editingSession=null;draftDirty=false;await refreshEvidence();renderHome();
+  progress=await saveProgress({user_id:user.id,completed_sessions:done,current_session:Math.min(372,done+1),xp:done*100,rank:r,overall_percent:Number(p.toFixed(2)),next_practice_exam_in:(course.find(x=>x.slot>done&&(x.type==="MIXED"))?.slot??done)-done});
+  clearLocalDraft(draftKey(s));editingSession=null;draftDirty=false;await refreshEvidence();renderHome();
 }
 
 function renderLessonOpening(el,s){
@@ -702,7 +763,7 @@ function renderChallenge(el,s,p,mode){
       attemptedProblemIds.add(p.id);
       attemptHistory.push({problem_id:p.id,is_correct:correct,independent_credit:graded?.independent_credit===true,created_at:new Date().toISOString()});
       sessionDraft.answers[p.id]={response,correct,independent_credit:graded?.independent_credit===true,attempted_at:new Date().toISOString()};
-      await upsertSession({session_number:s.slot,session_key:`S${String(s.slot).padStart(3,"0")}`,answers:sessionDraft.answers,working:sessionDraft.working,evidence:sessionDraft.evidence,summary:sessionDraft.summary});
+      await upsertSession({user_id:user.id,session_number:s.slot,session_key:`S${String(s.slot).padStart(3,"0")}`,answers:sessionDraft.answers,working:sessionDraft.working,evidence:sessionDraft.evidence,summary:sessionDraft.summary});
       box.disabled=true;submit.hidden=true;reveal.hidden=false;feedback.textContent=applicationStatus(sessionDraft.evidence["application:"+p.id])+". Open the worked solution to learn the method.";
     }catch(e){feedback.textContent=await learningFunctionError(e,"attempt");submit.disabled=false}
   };
@@ -792,10 +853,10 @@ function renderCheck(el,s){
     try{
       await queueLessonRepairs(user.id,s.slot,sessionDraft,progress.completed_sessions||0);
       sessionDraft.summary={...sessionDraft.summary,focus:s.focus,type:s.type,phase:s.phase,problems:currentProblems.map(x=>x.id)};
-      await upsertSession({session_number:s.slot,session_key:`S${String(s.slot).padStart(3,"0")}`,completed_at:new Date().toISOString(),immutable:true,answers:sessionDraft.answers,working:sessionDraft.working,evidence:sessionDraft.evidence,summary:sessionDraft.summary});
+      await upsertSession({user_id:user.id,session_number:s.slot,session_key:`S${String(s.slot).padStart(3,"0")}`,completed_at:new Date().toISOString(),immutable:true,answers:sessionDraft.answers,working:sessionDraft.working,evidence:sessionDraft.evidence,summary:sessionDraft.summary});
       const done=Math.max(progress.completed_sessions||0,s.slot),p=done/372*100,r=Math.max(Number(progress.rank||0),Math.max(0,Math.min(20,Math.floor(done*20/372))));
-      progress=await saveProgress({completed_sessions:done,current_session:Math.min(372,done+1),xp:done*100,rank:r,overall_percent:Number(p.toFixed(2)),next_practice_exam_in:(course.find(x=>x.slot>done&&x.type==="MIXED")?.slot??done)-done});
-      localStorage.removeItem(draftKey(s));editingSession=null;draftDirty=false;await refreshEvidence();renderHome();
+      progress=await saveProgress({user_id:user.id,completed_sessions:done,current_session:Math.min(372,done+1),xp:done*100,rank:r,overall_percent:Number(p.toFixed(2)),next_practice_exam_in:(course.find(x=>x.slot>done&&x.type==="MIXED")?.slot??done)-done});
+      clearLocalDraft(draftKey(s));editingSession=null;draftDirty=false;await refreshEvidence();renderHome();
     }catch(e){alert(e.message);btn.disabled=false;btn.textContent=`Complete and lock Session ${s.slot}`}
 
   };

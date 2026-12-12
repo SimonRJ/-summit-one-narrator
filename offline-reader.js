@@ -1,5 +1,5 @@
 import {enableFigureViewing} from './figure-viewer.js?v=deeper-20261121';
-import {readCard, readingAvailable} from './reviewed-lesson.js?v=lesson-replay-20261130h';
+import {readCard, readingAvailable} from './reviewed-lesson.js?v=study-20261212';
 import {mountLessonModel} from './lesson-models.js?v=powers-20261122';
 
 const status = document.querySelector('#readerStatus');
@@ -7,7 +7,7 @@ const picker = document.querySelector('#readerLesson');
 const reading = document.querySelector('#reading');
 const editions = [
   './data/read-watch-practise.json?v=lesson-films-20261203l',
-  './data/read-watch-practise-later.json?v=lesson-films-20261203l',
+  './data/read-watch-practise-later.json?v=study-20261212',
 ];
 
 async function prepareOffline() {

@@ -66,6 +66,28 @@ try{
  const prefix=mobile?'mobile':'desktop';
   await page.goto('http://127.0.0.1:4173/tests.html?section=depth');await page.getByRole('heading',{name:'AMC Practice · Part B (Q21–30)',exact:true}).waitFor();
   await page.getByRole('button',{name:'Prepare to start',exact:true}).click();await page.getByRole('button',{name:'Start my only attempt',exact:true}).click();await page.getByRole('button',{name:'CLICK HERE TO GO TO FIRST QUESTION'}).click();await page.locator('[data-choice="B"]').click();
+ // Keep a save in flight while the student moves on and changes a second answer.
+ await page.evaluate(async()=>{
+   const {supabase}=await import('./supabase-client.js?v=auth-20261112');
+   const original=supabase.rpc.bind(supabase);
+   const gate=new Promise(resolve=>{globalThis.releaseExamSave=resolve});
+   supabase.rpc=async(name,parameters)=>{
+     if(name==='save_exam_response')await gate;
+     return original(name,parameters);
+   };
+ });
+ await page.locator('[data-choice="A"]').click();
+ await page.locator('#next').click();
+ await page.locator('[data-choice="C"]').click();
+ if(mobile)await page.locator('#menuToggle').click();
+ await page.locator('#finish').click();
+ assert(await page.locator('#confirmFinish').isDisabled());
+ await page.evaluate(()=>globalThis.releaseExamSave());
+ await page.waitForFunction(()=>document.querySelector('#confirmFinish')?.disabled===false);
+ assert.deepEqual(await page.evaluate(()=>globalThis.__fixture.exam_sittings[0].responses),{21:'A',22:'C'});
+ await page.locator('#cancelFinish').click();
+ await page.locator('.exam-summary [data-q="1"]').click();await page.locator('#eraseAnswer').click();
+ await page.locator('#prev').click();await page.locator('[data-choice="B"]').click();
  const mark=page.getByRole('button',{name:'Mark for review',exact:true});
  const storedMarks=()=>page.evaluate(()=>Object.keys(localStorage).filter(key=>key.startsWith('summit-one:exam-flag:')));
  const examState=()=>page.evaluate(()=>structuredClone(globalThis.__fixture.exam_sittings[0]));
@@ -97,6 +119,19 @@ try{
  assert.deepEqual(await examState(),savedBeforeReload);
  assert.equal((await storedMarks()).length,2);
  await page.evaluate(()=>sessionStorage.removeItem('qa-repair-state'));
+ // A refused edit retains the earlier saved answer and still permits final submission.
+ await markedList.getByRole('button',{name:'Return to marked question 21'}).click();
+ await page.evaluate(async()=>{
+   const {supabase}=await import('./supabase-client.js?v=auth-20261112');
+   const original=supabase.rpc.bind(supabase);
+   supabase.rpc=async(name,parameters)=>{
+     if(name==='save_exam_response')return {data:null,error:{message:'Temporary write failure'}};
+     return original(name,parameters);
+   };
+ });
+ await page.locator('[data-choice="D"]').click();
+ await page.getByText('This change could not be saved.',{exact:false}).waitFor();
+ assert.equal(await page.locator('[data-choice="B"]').getAttribute('aria-pressed'),'true');
   if(mobile)await page.locator('#menuToggle').click();await page.locator('#finish').click();await page.locator('#missingAnswers').waitFor();assert.match(await page.locator('#missingAnswers').innerText(),/8 unanswered/);
  await page.screenshot({path:`qa-screenshots/${prefix}-submit-warning.png`,fullPage:true});await page.route('**/functions/v1/grade-exam',route=>route.fulfill({status:200,contentType:'application/json',body:'{}'}),{times:1});
  await page.locator('#confirmFinish').click();

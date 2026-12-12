@@ -1,7 +1,7 @@
-import {causes} from './exam-diagnostics.js?v=recognition-20261113';
-import {supabase} from './supabase-client.js?v=auth-20261112';
-import {methods,exercise,checkAnswer} from './curriculum.js?v=recognition-20261113';
-import {practice,mountPractice,escapeHTML as esc} from './transfer-practice.js?v=github-20261121';
+import {causes} from './exam-diagnostics.js?v=study-20261212';
+import {supabase} from './supabase-client.js?v=study-20261212';
+import {methods,exercise,checkAnswer} from './curriculum.js?v=study-20261212';
+import {practice,mountPractice,escapeHTML as esc} from './transfer-practice.js?v=study-20261212';
 export async function allRows(makeQuery){const all=[];for(let start=0;;start+=500){const {data,error}=await makeQuery().range(start,start+499);if(error)throw error;all.push(...data);if(data.length<500)return all;}}
 export async function queueRepair({userId,sourceType,sourceRef,sourceLabel,skillId,done=0}){
  if(!methods[skillId])return;

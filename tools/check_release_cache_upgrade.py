@@ -38,11 +38,13 @@ async def verify(args):
     previous_revision = re.search(r'const CACHE="([^"]+)"', previous_worker).group(1)
     current_revision = re.search(r'const CACHE="([^"]+)"', current_worker).group(1)
     assert previous_revision != current_revision
-    paths = cached_paths(previous_worker) | cached_paths(current_worker) | {'sw.js', 'lesson-introduction-videos.css'}
-    previous = {p: git_bytes(root, args.previous_ref, p) for p in paths}
+    extra_paths = {'sw.js', 'lesson-introduction-videos.css'}
+    previous_paths = cached_paths(previous_worker) | extra_paths
+    current_paths = cached_paths(current_worker) | extra_paths
+    previous = {p: git_bytes(root, args.previous_ref, p) for p in previous_paths}
     current = {p: (root / p).read_bytes() if (root / p).is_file()
-               else git_bytes(root, 'HEAD', p) for p in paths}
-    print(f'Snapshotted {len(paths)} real public files from baseline and current release.', flush=True)
+               else git_bytes(root, 'HEAD', p) for p in current_paths}
+    print(f'Snapshotted {len(previous)} baseline and {len(current)} current public files.', flush=True)
     fixture_tree = ast.parse((root / 'tools/browser_checks.py').read_text())
     fixture = next(n.value.value for n in fixture_tree.body if isinstance(n, ast.Assign)
                    and any(isinstance(t, ast.Name) and t.id == 'MOCK' for t in n.targets))
@@ -70,7 +72,7 @@ async def verify(args):
         content = fixture.encode() if path == 'supabase-client.js' else (current if state['current'] else previous).get(path)
         if content is None:
             raise web.HTTPNotFound()
-        mime = {'.js': 'application/javascript', '.json': 'application/json',
+        mime = {'.js': 'application/javascript', '.mjs': 'application/javascript', '.json': 'application/json',
                 '.html': 'text/html', '.css': 'text/css', '.svg': 'image/svg+xml',
                 '.webmanifest': 'application/manifest+json'}.get(Path(path).suffix)
         response = web.Response(body=content, content_type=mime)

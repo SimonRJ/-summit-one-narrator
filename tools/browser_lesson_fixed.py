@@ -52,6 +52,48 @@ async def verify_course_restart(browser):
  print('PASS: legacy and current-run lesson drafts and revision copies resume; successive resets start blank.',flush=True)
 
 
+async def verify_interrupted_draft(browser,site='http://127.0.0.1:8765/'):
+ """Recover newer typing while retaining work added on another device."""
+ async with await browser.new_context(service_workers='block') as ctx:
+  await ctx.route('**/supabase-client.js*',lambda r:r.fulfill(content_type='application/javascript',body=MOCK))
+  await ctx.add_init_script("""
+    window.fixture={records:JSON.parse(sessionStorage.getItem('remote-records')||'[]'),
+      attempts:[],exams:[],writes:[],fail:false,
+      progress:{completed_sessions:0,current_session:1,state:{}}};
+  """)
+  page=await ctx.new_page()
+  page.on('dialog',lambda d:d.accept())
+  await page.goto(site,wait_until='domcontentloaded')
+  await page.locator('#continue').click()
+  await page.get_by_role('button',name='Watch video',exact=True).click()
+  await page.get_by_role('button',name='Start practice',exact=True).click()
+  field=page.locator('.rwl-form input')
+  await field.fill('1')
+  await page.wait_for_function("Object.values(fixture.records[0]?.working||{}).includes('1')")
+  await page.evaluate('fixture.fail=true')
+  await field.fill('123')
+  # A delayed earlier write arrives after the later edit has been left on this device.
+  # A separate edit to another question must survive recovery as well.
+  await page.evaluate("""() => {
+    const cloud=structuredClone(fixture.records);
+    cloud[0].updated_at=new Date(Date.now()+60000).toISOString();
+    cloud[0].working.another_question='separate working';
+    sessionStorage.setItem('remote-records',JSON.stringify(cloud));
+  }""")
+  await page.reload(wait_until='domcontentloaded')
+  await page.locator('#continue').click()
+  assert await field.input_value()=='123'
+  assert await page.evaluate("fixture.records[0].working.another_question")== 'separate working'
+  await page.evaluate('fixture.fail=true')
+  await field.fill('124')
+  await page.wait_for_timeout(850)
+  assert await page.evaluate("Object.values(fixture.records[0].working).includes('123')")
+  await page.evaluate("fixture.fail=false;window.dispatchEvent(new Event('online'))")
+  await page.wait_for_function("Object.values(fixture.records[0].working).includes('124')")
+  assert await page.evaluate("localStorage.getItem('summit-draft:fixture-user:1')") is None
+ print('PASS: pending typing survives a later server timestamp, unrelated cloud edits and reconnection.',flush=True)
+
+
 async def verify_revised_lessons(browser):
  """Exercise the published S001/002 route using a synthetic learner and grading service."""
  ctx=await browser.new_context(viewport={'width':390,'height':844}, service_workers='block')
@@ -378,11 +420,68 @@ async def verify_mawa_visits(browser):
  await ctx.close()
 
 
+async def verify_reviewed_recall(browser,site='http://127.0.0.1:8765/'):
+ """The normal Read → Watch → Practise route can record delayed recall on earlier skills."""
+ async with await browser.new_context(viewport={'width':390,'height':844},service_workers='block') as ctx:
+  await ctx.route('**/supabase-client.js*',lambda r:r.fulfill(content_type='application/javascript',body=MOCK))
+  await ctx.add_init_script("""
+   const records=Array.from({length:7},(_,i)=>({session_number:i+1,completed_at:'2026-01-01',
+    immutable:true,answers:{},working:{},evidence:{},summary:{}}));
+   window.fixture={records,attempts:[],exams:[],writes:[],fail:false,
+    progress:{current_session:8,completed_sessions:7,state:{}}};
+  """)
+  page=await ctx.new_page()
+  errors=[]
+  page.on('pageerror',lambda error:errors.append(str(error)))
+  await page.goto(site,wait_until='domcontentloaded')
+  await page.locator('#continue').click()
+  advance=page.locator('[data-screen-next]')
+  await advance.click()
+  await advance.click()
+  while await page.locator('.rwl-form').count():
+   await page.locator('.rwl-form input').fill('12')
+   await page.locator('.rwl-form button').click()
+   await advance.click()
+  recall=page.locator('[data-lesson-recall]')
+  await recall.locator('summary').click()
+  checks=recall.locator('.mini-check')
+  assert await checks.count()==2
+  for i,card in enumerate(await checks.all()):
+   if i:
+    await card.get_by_role('button',name='I need a hint').click()
+    assert await card.locator('.recall-help').is_checked()
+   else:
+    await card.locator('.recall-help').check()
+    await card.locator('.recall-help').uncheck()
+   await card.locator('.short-answer').fill('12')
+   await card.get_by_role('button',name='Check my answer').click()
+   assert await card.locator('.short-answer').is_disabled()
+  # Revisiting must preserve both responses and how much help was used.
+  await page.locator('[data-screen-back]').click()
+  await advance.click()
+  await recall.locator('summary').click()
+  assert await checks.nth(0).locator('.short-answer').input_value()=='12'
+  assert await checks.nth(1).locator('.recall-help').is_checked()
+  await advance.click()
+  await page.locator('#continue').wait_for()
+  results=await page.evaluate("""()=>{
+   const row=fixture.records.find(r=>r.session_number===8);
+   return {done:row.immutable,checks:Object.values(row.evidence).filter(e=>e.kind==='retrieval')};
+  }""")
+  assert results['done'] and len(results['checks'])==2,results
+  assert [check['independent'] for check in results['checks']]==[True,False],results
+  assert all(check['question_id'] and check['expected'] for check in results['checks'])
+  assert not errors,errors
+  print('PASS: delayed checks available in reviewed lesson, self-declared help and hints, saved answers, completion.',flush=True)
+
+
 async def main():
  async with async_playwright() as p:
   browser=await p.chromium.launch(headless=True,executable_path=shutil.which('google-chrome') or shutil.which('chromium'),args=['--no-sandbox'])
+  await verify_reviewed_recall(browser)
   await verify_mawa_visits(browser)
   await verify_course_restart(browser)
+  await verify_interrupted_draft(browser)
   await verify_revised_lessons(browser)
   await verify_later_lessons(browser)
   ctx=await browser.new_context(viewport={'width':390,'height':844},service_workers='block')

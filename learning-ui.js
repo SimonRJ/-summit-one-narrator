@@ -1,6 +1,6 @@
 import {transferEvidenceHTML} from './original-learning.js?v=geometry-r2-20261114';
-import {workedSteps} from './session-intros.js?v=recognition-20261113';
-import {methods,exercise,checkAnswer,recallState,dueSkills} from './curriculum.js?v=recognition-20261113';
+import {workedSteps} from './session-intros.js?v=study-20261212';
+import {methods,exercise,checkAnswer,recallState,dueSkills,recallSeed} from './curriculum.js?v=study-20261212';
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 export function lessonCard(id,plan){
  const m=methods[id];if(!m||!plan)return '';
@@ -9,27 +9,54 @@ export function lessonCard(id,plan){
  return `${workedSteps(plan)}${plan.secondary?workedSteps(plan.secondary,"Second tool · recall before combining"):""}<article class="method-card"><div class="eyebrow">NAME THE IDEA · ${esc(id)}</div><h3>What made that work?</h3><p>${esc(m.idea)}</p><div class="worked-example"><div class="eyebrow">BUILD ON IT · A SECOND WORKED EXAMPLE</div><h3>${esc(q.prompt)}</h3><p><b>First move:</b> ${esc(plan.goal)}</p>${notation?`<p class="notation-note">${esc(notation)}</p>`:''}<p class="math-copy">${esc(q.reason)}</p><p><b>Connect the examples:</b> What stayed the same in the method, even though the numbers or setting changed?</p></div><p class="trap-note"><b>Watch for:</b> ${esc(m.trap)}</p></article>`;
 }
 export function mountCheck(el,{id,slot,records,draft,save,kind='retrieval',label='',seedOverride=null,onDone=()=>{}}){
- const key=`${kind}:${id}`;
- const old=draft.evidence[key];
- const seed=old?.seed??seedOverride??(kind==='guided'?1:2+((slot+id.charCodeAt(0))%5));
+ const key=`${kind}:${id}`, old=draft.evidence[key], isRecall=kind==='retrieval';
+ const seed=old?.seed??seedOverride??(isRecall?recallSeed(records,id,slot):1);
  const q=exercise(id,seed);
- el.innerHTML=`<article class="mini-check"><div class="eyebrow">${esc(label||(kind==='guided'?'YOUR TURN · SUPPORT AVAILABLE':'FROM MEMORY · '+id))}</div><p>${esc(q.prompt)}</p><form><label class="answer-label">${typeof q.value==='number'?'Your final answer':'Your answer'}<input class="answer-box short-answer" autocomplete="off" value="${esc(old?.response||'')}" ${old?'disabled':''}></label><div class="problem-actions"><button class="primary" ${old?'disabled':''}>Check my answer</button><button type="button" class="ghost hint" ${old?'disabled':''}>I need a hint</button></div></form><div class="check-feedback" role="status"></div></article>`;
- let helped=old?.independent===false||draft.evidence['hint:'+key]===true;
- const feedback=el.querySelector('.check-feedback');
- const explain=e=>{feedback.innerHTML=`<p><b>${e.correct?'Correct.':'Not quite yet — let’s repair the method.'}</b> ${e.independent?'First response recorded.':'Recorded with support.'}</p><p>${esc(q.reason)}</p>${!e.correct?'<p>Cover the explanation and solve it again in your notebook. This skill will return in revision.</p>':''}`;};
- if(old)explain(old);
- el.querySelector('.hint').onclick=async()=>{helped=true;draft.evidence['hint:'+key]=true;feedback.textContent=methods[id].idea;try{await save()}catch(err){feedback.textContent+=' Hint use is recorded locally; cloud save failed: '+err.message}};
- el.querySelector('form').onsubmit=async event=>{
-  event.preventDefault();const input=el.querySelector('input'),response=input.value.trim();if(!response)return;
-  const e={kind,skill_id:id,seed,question_id:q.prompt,expected:String(q.value),response,correct:checkAnswer(q.value,response),independent:kind==='retrieval'&&!helped,recorded_at:new Date().toISOString()};
-  const buttons=el.querySelectorAll('button');buttons.forEach(b=>b.disabled=true);draft.evidence[key]=e;
-  try{await save();input.disabled=true;explain(e);onDone(e);}catch(err){delete draft.evidence[key];buttons.forEach(b=>b.disabled=false);feedback.textContent='Not saved: '+err.message;}
+ const savedText=draft.working?.[key+':answer']||'';
+ el.innerHTML=`<article class="mini-check"><div class="eyebrow">${esc(label||(isRecall?'FROM MEMORY':'YOUR TURN · SUPPORT AVAILABLE'))}</div><p class="math-copy">${esc(q.prompt)}</p><form><label class="answer-label">${typeof q.value==='number'?'Your final answer':'Your answer'}<input class="answer-box short-answer" autocomplete="off" value="${esc(old?.response??savedText)}" required></label>${isRecall?'<label class="support-choice"><input class="recall-help" type="checkbox"> I used help with this question</label>':''}<div class="problem-actions"><button class="primary">Check my answer</button><button type="button" class="ghost hint">I need a hint</button></div></form><div class="check-feedback" role="status"></div></article>`;
+ const form=el.querySelector('form'),input=form.querySelector('.answer-box'),help=form.querySelector('.recall-help');
+ const hint=form.querySelector('.hint'),check=form.querySelector('.primary'),feedback=el.querySelector('.check-feedback');
+ const setHelp=()=>{
+  if(!help)return;
+  help.checked=old?old.independent===false:draft.evidence['hint:'+key]===true || draft.working?.[key+':help']===true;
+  help.disabled=Boolean(old)||draft.evidence['hint:'+key]===true;
+ };
+ const explain=e=>{
+  input.value=e.response;
+  for(const control of form.elements)control.disabled=true;
+  feedback.innerHTML=`<p><b>${e.correct?'Correct.':'Not quite yet. Compare your steps with the working below.'}</b> ${e.independent?'Answered from memory.':'Recorded with support.'}</p><p class="math-copy">${esc(q.reason)}</p>`;
+ };
+ setHelp();
+ if(old){explain(old);return;}
+ input.oninput=()=>{(draft.working||={})[key+':answer']=input.value};
+ if(help)help.oninput=()=>{(draft.working||={})[key+':help']=help.checked};
+ if(draft.evidence['hint:'+key])feedback.textContent=methods[id].idea;
+ hint.onclick=async()=>{
+  draft.evidence['hint:'+key]=true;setHelp();feedback.textContent=methods[id].idea;
+  try{await save()}catch(err){feedback.textContent+=' Cloud save pending. '+err.message;}
+ };
+ form.onsubmit=async event=>{
+  event.preventDefault();
+  const response=input.value.trim();
+  if(!response || draft.evidence[key])return;
+  const result={kind,skill_id:id,seed,question_id:q.prompt,expected:String(q.value),response,correct:checkAnswer(q.value,response),independent:isRecall&&!help.checked&&!draft.evidence['hint:'+key],recorded_at:new Date().toISOString()};
+  hint.disabled=true;check.disabled=true;draft.evidence[key]=result;
+  try{await save();explain(result);onDone(result);}
+  catch(err){delete draft.evidence[key];hint.disabled=false;check.disabled=false;feedback.textContent='Could not save the answer. Try again. '+err.message;}
  };
 }
 export function mountRetrieval(el,options){
- const {records,slot,currentId,draft}=options;
+ const {records,slot,currentId,draft,optional=false}=options;
  const ids=draft.summary.retrieval_ids||(draft.summary.retrieval_ids=dueSkills(records,slot,currentId));
- el.innerHTML=ids.length?`<h3>Bring back an older idea</h3><p class="muted">Two short checks at most. These return after completed sessions, so taking a day off never creates a penalty.</p>${ids.map((id,i)=>`<div id="recall-${i}"></div>`).join('')}`:'<p class="muted">No older checks are due. Sketch what you already know about today’s idea, then continue.</p>';
+ if(!ids.length){
+  el.innerHTML=optional?'':'<p class="muted">No older checks are due. Sketch what you already know about today’s idea, then continue.</p>';
+  return;
+ }
+ const cards=ids.map((_,i)=>`<div id="recall-${i}"></div>`).join('');
+ if(optional){
+  const label=ids.length===1?'one earlier problem':'two earlier problems';
+  el.innerHTML=`<details class="rwl-extension"><summary>From memory · try ${label}</summary><p>Start without your notes. If you get stuck, open a hint.</p>${cards}</details>`;
+ }else el.innerHTML='<h3>Bring back an older idea</h3>'+cards;
  ids.forEach((id,i)=>mountCheck(el.querySelector('#recall-'+i),{...options,id}));
 }
 export function readinessHTML({records,taxonomy,progress,milestones,exams=[],now=Date.now()}){

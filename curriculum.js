@@ -133,10 +133,30 @@ export function evidenceFor(records,id){
 }
 export function recallState(records,id){
  const ev=evidenceFor(records,id),last=ev.at(-1),wins=ev.filter(e=>e.correct&&e.independent);
- const retained=wins.some(a=>wins.some(b=>b.session-a.session>=4&&b.question_id&&a.question_id&&b.question_id!==a.question_id&&b.expected!==a.expected));
- return {last,retained:retained&&last?.correct===true,wins:wins.length,due:last?last.session+(last.correct?last.independent?7:3:2):null};
+ const retained=wins.some(a=>wins.some(b=>b.session-a.session>=4&&b.question_id&&a.question_id&&b.question_id!==a.question_id&&a.expected!=null&&b.expected!=null&&!checkAnswer(a.expected,b.expected)));
+ return {last,retained:retained&&last?.correct===true&&last.independent===true,wins:wins.length,due:last?last.session+(last.correct?last.independent?7:3:2):null};
+}
+// Pick a different problem and result from the most recent check. When possible,
+// use a question the learner has never seen, even after a sequence of missed checks.
+export function recallSeed(records,id,slot){
+ const history=evidenceFor(records,id),previous=history.at(-1);
+ const seen=new Set(history.map(e=>e.question_id));
+ const start=(slot+id.charCodeAt(0))%7;
+ const candidates=Array.from({length:7},(_,i)=>{
+  const seed=(start+i)%7;
+  return {seed,...exercise(id,seed)};
+ });
+ const changed=candidates.filter(q=>q.prompt!==previous?.question_id && !checkAnswer(q.value,previous?.expected??''));
+ return (changed.find(q=>!seen.has(q.prompt))||changed[0]||candidates[0]).seed;
 }
 export function dueSkills(records,slot,currentId){
- const taught=[...new Set(records.flatMap(r=>r.summary?.skill_id?[r.summary.skill_id]:[]))];
- return taught.filter(id=>methods[id]&&id!==currentId).map(id=>({id,...recallState(records,id)})).filter(x=>x.due===null||x.due<=slot).sort((a,b)=>(a.due??0)-(b.due??0)).slice(0,2).map(x=>x.id);
+ const lastTaught=new Map();
+ for(const record of records){
+  const id=record.summary?.skill_id;
+  if(methods[id] && id!==currentId && record.session_number<slot)
+   lastTaught.set(id,Math.max(lastTaught.get(id)||0,record.session_number));
+ }
+ return [...lastTaught].map(([id,taught])=>({
+  id, due:Math.max(taught+4,recallState(records,id).due||0)
+ })).filter(x=>x.due<=slot).sort((a,b)=>a.due-b.due || a.id.localeCompare(b.id)).slice(0,2).map(x=>x.id);
 }
