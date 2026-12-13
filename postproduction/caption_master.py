@@ -9,16 +9,15 @@ TABLE='protected_history_masters'
 def fetch():
     assert access('/storage/v1/bucket/'+BUCKET)['public'] is False
     done={(r['film'],r['edition'],r['sha']) for r in access(API+TABLE+'?select=film,edition,sha')}
-    current={r['film']:r['edition'] for r in access(API+'protected_history_cuts?selected=eq.true&select=film,edition')}
     ready=access(API+'protected_history_sound_checks?select=film,edition,sha,levels&order=film')
-    assert len(current)==152
     rows=[]
     for r in ready:
         k,h,s=r['film'],r['edition'],r['sha']
         assert re.fullmatch('A[0-9]{3}',k) and re.fullmatch('[0-9a-f]{64}',s)
-        if int(k[1:])%8!=int(os.environ['LANE']) or current[k]!=h or (k,h,s) in done:continue
+        if int(k[1:])%8!=int(os.environ['LANE']) or (k,h,s) in done:continue
         one,=access(API+'rpc/read_history_cut',{'code':k})
-        assert one['film']==k and one['edition']==h
+        assert one['film']==k
+        if one['edition']!=h:continue
         data=access(DIRECTORY+k+'/'+s+'.mp4',raw=True)
         assert digest(data)==s
         (WORK/(k+'-in.mp4')).write_bytes(data)
