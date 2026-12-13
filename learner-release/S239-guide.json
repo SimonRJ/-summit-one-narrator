@@ -1,0 +1,51 @@
+{
+  "id": "S239",
+  "title": "Three weights on a balance tray",
+  "seconds": 125.933333,
+  "chapters": [
+    {
+      "title": "Use order to shorten the list",
+      "start": 0.0
+    },
+    {
+      "title": "Test a proposed minimum",
+      "start": 15.8
+    },
+    {
+      "title": "Reach the bound",
+      "start": 31.32
+    },
+    {
+      "title": "Count the two-gram row",
+      "start": 47.32
+    },
+    {
+      "title": "Stop before the pairs turn over",
+      "start": 61.88
+    },
+    {
+      "title": "Open all four rows",
+      "start": 76.12
+    },
+    {
+      "title": "Check a changed total",
+      "start": 91.8
+    },
+    {
+      "title": "Weigh the new tray",
+      "start": 105.88
+    }
+  ],
+  "transcript": [
+    "Three different positive whole-number weights sit on a tray. Arrange them from lightest to heaviest before writing their masses. Every unordered collection now has one position on the list, and the lightest weight sets a lower bound for the next two.",
+    "The masses total fifteen grams. Could the lightest weigh five? The other two would weigh at least six and seven grams. Even those smallest partners give eighteen grams altogether. That rules out five and every heavier proposed minimum.",
+    "Try four grams instead. Four, five and six weigh exactly fifteen together. Because five was already too large, this construction proves that four is the greatest possible lightest mass. A bound needs an example that actually reaches it.",
+    "Fix the lightest at two grams. The partners must total thirteen. The smaller partner can weigh three, four, five or six, with the larger then ten, nine, eight or seven. Every one of those four pairs works.",
+    "Why stop the smaller partner at six? At seven its supposed larger partner would be six. That simply reads the last pair backwards. A strict order prevents both double counting and pairs of equal weights.",
+    "At minimum one, the next mass may run from two to six, giving five trays. At minimum two there are four. Minimum three allows four or five as its next mass, giving two. Minimum four gives one. Twelve unordered trays fit.",
+    "With sixteen grams available, four, five and seven now fit. A minimum of five still requires at least eighteen grams. So the greatest possible minimum stays at four even though the total has risen by one.",
+    "Now the scale reads twenty-two grams. In your notebook, find the greatest possible lightest mass. Give one tray that reaches your bound. Then test the next heavier minimum with the two smallest partners it could have. Why is that second tray impossible?"
+  ],
+  "bridge": "Can the proposed smallest weight leave enough grams for two heavier, different partners?",
+  "sha256": "3b49ed2f187ca8b052f2cef317c52be7b83b33ed5f51d2b212503d4fe181c757"
+}

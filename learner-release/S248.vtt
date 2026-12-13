@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.010
+A technician lays coloured lenses in a row.
+
+00:00:03.300 --> 00:00:06.780
+Each lens is amber or blue, and two blue lenses may
+
+00:00:06.780 --> 00:00:08.510
+never stand next to each other.
+
+00:00:09.020 --> 00:00:11.350
+We will build longer rows from shorter ones.
+
+00:00:11.740 --> 00:00:14.550
+The last colour tells us what can safely come next.
+
+00:00:15.320 --> 00:00:17.740
+A single lens gives one amber ending and
+
+00:00:17.740 --> 00:00:18.770
+one blue ending.
+
+00:00:19.240 --> 00:00:20.250
+Add a second lens.
+
+00:00:20.620 --> 00:00:22.290
+Either old row may take amber,
+
+00:00:22.400 --> 00:00:24.130
+producing two amber endings.
+
+00:00:24.580 --> 00:00:26.910
+Only the old amber row may take blue,
+
+00:00:27.000 --> 00:00:28.510
+giving one blue ending.
+
+00:00:28.820 --> 00:00:30.450
+All three arrangements are different.
+
+00:00:31.320 --> 00:00:34.780
+For three lenses, all three legal pairs can finish with
+
+00:00:34.780 --> 00:00:35.510
+a new amber.
+
+00:00:35.800 --> 00:00:39.190
+The two pairs that ended in amber can instead take blue.
+
+00:00:39.500 --> 00:00:42.790
+We now have three amber endings and two blue endings.
+
+00:00:43.180 --> 00:00:45.490
+The two piles together count five rows.
+
+00:00:46.360 --> 00:00:49.330
+For four lenses copy the old total, five,
+
+00:00:49.600 --> 00:00:50.910
+into the new amber counter.
+
+00:00:51.340 --> 00:00:53.510
+Copy the old amber count, three,
+
+00:00:53.880 --> 00:00:55.250
+into the new blue counter.
+
+00:00:55.620 --> 00:00:56.710
+The total is eight.
+
+00:00:57.240 --> 00:00:59.940
+Using the freshly updated amber counter to calculate
+
+00:00:59.940 --> 00:01:03.230
+blue would incorrectly allow some impossible endings.
+
+00:01:04.120 --> 00:01:06.810
+A five-lens row must finish in blue.
+
+00:01:07.260 --> 00:01:08.570
+Remove that last blue.
+
+00:01:08.860 --> 00:01:12.200
+The four-lens prefix must finish in amber, and we found
+
+00:01:12.200 --> 00:01:14.320
+exactly five such prefixes.
+
+00:01:14.320 --> 00:01:17.450
+Appending blue recovers all five possibilities.
+
+00:01:17.820 --> 00:01:20.080
+This time the question asks for one pile
+
+00:01:20.080 --> 00:01:20.950
+rather than both.
+
+00:01:21.720 --> 00:01:24.630
+Suppose both ends of a six-lens row must be blue.
+
+00:01:24.840 --> 00:01:27.010
+The second and fifth lenses must be amber.
+
+00:01:27.260 --> 00:01:29.610
+Only positions three and four remain free.
+
+00:01:29.980 --> 00:01:31.990
+Their legal pairs are amber amber,
+
+00:01:32.260 --> 00:01:34.010
+amber blue and blue amber.
+
+00:01:34.340 --> 00:01:36.630
+Exactly three finished rows fit the frame.
+
+00:01:37.400 --> 00:01:40.960
+Each two-lens rack has three legal rows, so there are
+
+00:01:40.960 --> 00:01:43.630
+nine ordered pairs of racks before joining them.
+
+00:01:44.100 --> 00:01:47.100
+Exactly one left rack ends blue and exactly one right
+
+00:01:47.100 --> 00:01:48.310
+rack starts blue.
+
+00:01:48.580 --> 00:01:50.450
+Their combination fails at the join.
+
+00:01:50.860 --> 00:01:52.690
+Eight legal four-lens rows remain.
+
+00:01:53.560 --> 00:01:56.690
+Join a three-lens rack to another three-lens rack.
+
+00:01:56.960 --> 00:01:58.510
+Each one has five arrangements.
+
+00:01:59.020 --> 00:02:01.520
+Use the two piles to count how many pairs meet
+
+00:02:01.520 --> 00:02:02.810
+blue against blue.
+
+00:02:03.400 --> 00:02:06.650
+Reversing a legal rack tells you how many start in blue.
+
+00:02:06.980 --> 00:02:08.030
+What is the new total?

@@ -1,0 +1,51 @@
+{
+  "id": "S247",
+  "title": "The greenhouse mist controller",
+  "seconds": 136.466667,
+  "chapters": [
+    {
+      "title": "Read the open and closed times",
+      "start": 0.0
+    },
+    {
+      "title": "Place an observer at the boundary",
+      "start": 15.8
+    },
+    {
+      "title": "Stop halfway through the schedule",
+      "start": 31.96
+    },
+    {
+      "title": "Turn a duration into a volume",
+      "start": 47.8
+    },
+    {
+      "title": "Restart the watch in a dry gap",
+      "start": 64.27
+    },
+    {
+      "title": "Look for a first arrival",
+      "start": 80.91
+    },
+    {
+      "title": "Test a full minute",
+      "start": 98.35
+    },
+    {
+      "title": "Change the stopping rule",
+      "start": 115.63
+    }
+  ],
+  "transcript": [
+    "A greenhouse valve opens for three seconds, then closes for five. Water flows only while it is open. A timer starts at the instant the valve first opens. Sketch one complete cycle before you count anything on a longer strip of time.",
+    "The first eight seconds contain three wet seconds and five dry seconds. At exactly eight seconds the next opening begins. That instant adds no time by itself. During the first sixteen seconds the water flows for six seconds altogether.",
+    "Read the first twenty seconds on the strip. Two full cycles take sixteen seconds and give six wet seconds. Four seconds remain. They cover three wet seconds and one dry second of the next cycle. The total time flowing is nine seconds.",
+    "The nozzle delivers forty millilitres during each wet second. In those first twenty seconds it ran for nine seconds, so the collecting cup holds three hundred and sixty millilitres. Multiplying all twenty seconds by the nozzle rate would include time when the valve was closed.",
+    "Keep the controller running but start a second watch at time five. Stop it at time thirteen. This eight-second window contains a dry tail, the whole opening from eight to eleven, and another dry stretch. Its total wet time is still three seconds.",
+    "An empty cup needs six hundred millilitres. At forty millilitres per wet second it requires fifteen wet seconds, exactly five openings. The fifth opening starts at time thirty-two. Three seconds later the target is reached. You do not wait for the final dry gap.",
+    "One minute contains seven full eight-second cycles and four seconds left over. The cycles give twenty-one wet seconds and the tail gives another three. Twenty-four wet seconds at forty millilitres per second produce nine hundred and sixty millilitres, just short of a litre.",
+    "Imagine the cup can hold only one litre. At sixty seconds it holds nine hundred and sixty millilitres. The valve is already closed then. Find the next opening and work out the very first instant when the cup fills. Mark both events on your strip."
+  ],
+  "bridge": "Mark the valve openings before calculating the water in the cup. What changes during each dry gap?",
+  "sha256": "a051434eaea2974fa23ba1a579e00df05aaca9f3285724d4dd3ad14007e5d81e"
+}

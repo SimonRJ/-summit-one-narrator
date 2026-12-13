@@ -1,0 +1,51 @@
+{
+  "id": "S244",
+  "title": "Two punches on the numbered badge strip",
+  "seconds": 126.4,
+  "chapters": [
+    {
+      "title": "One badge can have two holes",
+      "start": 0.0
+    },
+    {
+      "title": "Make the round marks",
+      "start": 15.8
+    },
+    {
+      "title": "Switch to the square punch",
+      "start": 30.36
+    },
+    {
+      "title": "Find the double punches",
+      "start": 46.2
+    },
+    {
+      "title": "Count the distinct badges",
+      "start": 61.24
+    },
+    {
+      "title": "Find the untouched strip",
+      "start": 74.68
+    },
+    {
+      "title": "Move the two end gates",
+      "start": 89.88
+    },
+    {
+      "title": "Design a boundary check",
+      "start": 108.44
+    }
+  ],
+  "transcript": [
+    "A strip holds every badge numbered forty-five through eighty-five, including both ends. A round punch marks multiples of four and a square punch marks multiples of six. A badge may collect two different holes. Count badges rather than holes.",
+    "The first multiple of four in the strip is forty-eight. The last is eighty-four. Starting at forty-eight, nine steps of four reach eighty-four, so ten badges receive a round hole. Both the starting badge and the ending badge count.",
+    "Multiples of six on the same strip also start at forty-eight and end at eighty-four. There are six gaps of length six between them. Seven badges therefore receive square holes. A gap count alone would miss the first badge.",
+    "Which badges received both marks? A common multiple of four and six is a multiple of twelve. The double-punched badges are forty-eight, sixty, seventy-two and eighty-four. They were each included once in each of our first two counts.",
+    "Ten round marks plus seven square marks count seventeen holes. Four of those belong to badges already counted by the other punch. Subtract four to get thirteen different badges with at least one hole.",
+    "From forty-five to eighty-five inclusive there are forty-one badges. Thirteen were punched, so twenty-eight still have no holes. Try pointing to a punched badge and an untouched badge to check which of the two groups your subtraction measures.",
+    "Now ask only about badges strictly between forty-eight and eighty-four. Both gates sit on double-punched badges. Our earlier group of thirteen loses two badges, one at each end. Eleven punched badges remain inside. Losing four holes does not mean losing four badges.",
+    "A new ticket says at least forty-eight but less than eighty-four. Which gate stays in the count this time? Decide from the words on the ticket, then use the existing punched strip to find the number of distinct marked badges."
+  ],
+  "bridge": "Trace the punched badges once by number. How will a closed or open gate change your answer?",
+  "sha256": "ecf3209c903d4a55cc404cd165b1b11c3a37c38255a457387c0c3233b04880b8"
+}

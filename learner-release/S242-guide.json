@@ -1,0 +1,51 @@
+{
+  "id": "S242",
+  "title": "The two jumps on the number track",
+  "seconds": 122.9,
+  "chapters": [
+    {
+      "title": "A colour the moves cannot change",
+      "start": 0.0
+    },
+    {
+      "title": "Put the frog at five",
+      "start": 15.96
+    },
+    {
+      "title": "Rule out a target",
+      "start": 30.68
+    },
+    {
+      "title": "Build a route that works",
+      "start": 44.28
+    },
+    {
+      "title": "Reach an awkward neighbour",
+      "start": 59.48
+    },
+    {
+      "title": "Describe every odd target",
+      "start": 72.92
+    },
+    {
+      "title": "Remove a legal move",
+      "start": 87.64
+    },
+    {
+      "title": "Check both directions of the claim",
+      "start": 103.32
+    }
+  ],
+  "transcript": [
+    "Paint the whole-number positions on a track alternately cream and blue. A jump of even length always lands on the same colour, whichever direction it goes. This simple observation can settle a question before you have tried a single long route.",
+    "The frog starts at five. It may jump four places right or two places left, without going below zero. Both moves cover an even number of places. From five it can land at nine or three. Both new positions are odd.",
+    "A visitor asks for a route to twelve. Twelve lies on the even colour. No legal jump changes the colour under the frog. However many jumps the visitor permits, a route from five to twelve cannot exist.",
+    "Thirteen is odd, so the colour test allows it. Now show that it can actually be reached. Two jumps of four take the frog from five to nine to thirteen. For one, two leftward jumps take it from five to three to one.",
+    "Can the frog reach seven? A single legal jump misses it. Jump right by four to nine, then left by two to seven. Together these moves have the same result as moving two places right.",
+    "Starting from one, the same right-then-left pair can be repeated for a net gain of two. The intermediate landing is always on the track. Since the frog can first reach one from five, every positive odd position can be reached.",
+    "Lock the leftward spring. The frog must now jump four places right each time. It visits five, nine, thirteen and seventeen. Seven still has the correct colour, but it lies between five and nine and the frog can never return to it.",
+    "Return the leftward spring. Why does the colour rule exclude every even target, while the construction includes every positive odd one? In your notebook, give the intermediate landings of a route to eleven using the original pair of springs."
+  ],
+  "bridge": "Does the target pass the colour test? If it does, show the landings or prove why they still fail.",
+  "sha256": "44e35b76e6784b22cfbfdffde7a6fc4fdbda0408b7b1ea7ec3b3b8e8d2144cab"
+}

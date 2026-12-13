@@ -1,0 +1,51 @@
+{
+  "id": "S241",
+  "title": "A coin, a die and a clue",
+  "seconds": 127.2,
+  "chapters": [
+    {
+      "title": "Outcomes behind a clue",
+      "start": 0.0
+    },
+    {
+      "title": "Keep the odd columns",
+      "start": 16.27
+    },
+    {
+      "title": "A different announcement",
+      "start": 31.63
+    },
+    {
+      "title": "Find the two sixes",
+      "start": 46.51
+    },
+    {
+      "title": "Listen to the joining word",
+      "start": 62.35
+    },
+    {
+      "title": "Change the coin",
+      "start": 75.95
+    },
+    {
+      "title": "Weigh the surviving squares",
+      "start": 91.95
+    },
+    {
+      "title": "Test your denominator",
+      "start": 107.47
+    }
+  ],
+  "transcript": [
+    "Flip a fair coin and roll an ordinary fair die independently. A row for each coin face and a column for each die face give twelve equally likely results. A truthful clue can remove some squares before any probability is counted.",
+    "The observer announces that the die showed an odd number. Keep columns one, three and five in both coin rows. Six squares remain. Only one of them shows both heads and five, so the chance of that particular result is one sixth.",
+    "Start the experiment again. This time the clue is heads OR a six, including the possibility of both. Keep every square in the heads row. The tails row keeps just its six. Seven equally likely squares survive this announcement.",
+    "Among those seven squares the die shows six in two places: heads with six and tails with six. The chance of a six given this clue is two sevenths. The heads-with-six square survived for two reasons but is still a single outcome.",
+    "Change the announcement to heads AND six. Now the heads row alone is too broad, and the six column alone is too broad. Only their intersection survives. Given this stronger clue the die must show six.",
+    "Return to the OR clue but use a coin that lands heads two thirds of the time. The die is still fair and independent. Draw two counters in every heads square and one in every tails square. The surviving squares no longer carry equal chances.",
+    "The six heads squares carry twelve counters. Tails with six adds one, making thirteen. The six column contains two heads counters and one tails counter. Its three counters out of thirteen give the new probability of a six.",
+    "With the weighted coin, suppose the clue is only that the die showed an odd number. Do the two coin rows keep the same relative weight as before? Shade the odd columns, then compare the number of heads counters with all counters still visible."
+  ],
+  "bridge": "Does a surviving square carry one counter or two? Count the weight inside the clue.",
+  "sha256": "116a76e8a33137e52c17a28c8621d257b0b41d371eae0fb817d440b069ded72e"
+}

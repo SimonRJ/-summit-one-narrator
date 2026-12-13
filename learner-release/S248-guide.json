@@ -1,0 +1,51 @@
+{
+  "id": "S248",
+  "title": "Two colours in a row of railway signals",
+  "seconds": 133.3,
+  "chapters": [
+    {
+      "title": "A rule at the signal box",
+      "start": 0.0
+    },
+    {
+      "title": "File the rows by their last colour",
+      "start": 15.32
+    },
+    {
+      "title": "Extend without writing every row",
+      "start": 31.32
+    },
+    {
+      "title": "Read two counters in order",
+      "start": 46.36
+    },
+    {
+      "title": "Fit a final blue lens",
+      "start": 64.12
+    },
+    {
+      "title": "Bolt down both end lenses",
+      "start": 81.72
+    },
+    {
+      "title": "Join two short racks",
+      "start": 97.4
+    },
+    {
+      "title": "A longer join",
+      "start": 113.56
+    }
+  ],
+  "transcript": [
+    "A technician lays coloured lenses in a row. Each lens is amber or blue, and two blue lenses may never stand next to each other. We will build longer rows from shorter ones. The last colour tells us what can safely come next.",
+    "A single lens gives one amber ending and one blue ending. Add a second lens. Either old row may take amber, producing two amber endings. Only the old amber row may take blue, giving one blue ending. All three arrangements are different.",
+    "For three lenses, all three legal pairs can finish with a new amber. The two pairs that ended in amber can instead take blue. We now have three amber endings and two blue endings. The two piles together count five rows.",
+    "For four lenses copy the old total, five, into the new amber counter. Copy the old amber count, three, into the new blue counter. The total is eight. Using the freshly updated amber counter to calculate blue would incorrectly allow some impossible endings.",
+    "A five-lens row must finish in blue. Remove that last blue. The four-lens prefix must finish in amber, and we found exactly five such prefixes. Appending blue recovers all five possibilities. This time the question asks for one pile rather than both.",
+    "Suppose both ends of a six-lens row must be blue. The second and fifth lenses must be amber. Only positions three and four remain free. Their legal pairs are amber amber, amber blue and blue amber. Exactly three finished rows fit the frame.",
+    "Each two-lens rack has three legal rows, so there are nine ordered pairs of racks before joining them. Exactly one left rack ends blue and exactly one right rack starts blue. Their combination fails at the join. Eight legal four-lens rows remain.",
+    "Join a three-lens rack to another three-lens rack. Each one has five arrangements. Use the two piles to count how many pairs meet blue against blue. Reversing a legal rack tells you how many start in blue. What is the new total?"
+  ],
+  "bridge": "Sort the short racks by their last lens. Which pile may receive a blue lens?",
+  "sha256": "3d97cc33730850969baefbe7d8bcb28fc83339b91d7b1f0223de9168f411577f"
+}

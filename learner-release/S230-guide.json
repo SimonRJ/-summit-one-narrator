@@ -1,0 +1,51 @@
+{
+  "id": "S230",
+  "title": "The two pointers on the tide clock",
+  "seconds": 128.466667,
+  "chapters": [
+    {
+      "title": "What counts as a return?",
+      "start": 0.0
+    },
+    {
+      "title": "One click on each ring",
+      "start": 13.08
+    },
+    {
+      "title": "One home and one away",
+      "start": 29.24
+    },
+    {
+      "title": "Find the first shared return",
+      "start": 43.0
+    },
+    {
+      "title": "Read a far-off click",
+      "start": 58.52
+    },
+    {
+      "title": "Replace one gear",
+      "start": 75.32
+    },
+    {
+      "title": "When a pattern hides movement",
+      "start": 90.52
+    },
+    {
+      "title": "Design a return test",
+      "start": 107.16
+    }
+  ],
+  "transcript": [
+    "A harbour clock has two pointers, each with its own ring of marks. A return means seeing the whole clock exactly as it began. Watching just one pointer can make you announce a return too early.",
+    "The brass pointer travels around four numbers. The green pointer travels around six letters. Each click advances both by one mark clockwise. Put the brass pointer at zero and the green pointer at A. Predict which pointer reaches its start first.",
+    "At click four the brass pointer is home, but the green pointer shows E. At click six the green pointer is back at A, but the brass pointer shows two. Neither reading restores the complete starting picture.",
+    "List positive home clicks for the brass pointer: four, eight, twelve. For green, list six and twelve. Twelve is the first click in both lists. A longer prediction can now skip twelve clicks at once without changing either reading.",
+    "What does the clock show after thirty-one clicks? Skip two whole twelve-click blocks. The remaining seven clicks leave brass at three and green at B. Check seven separately on each ring. The pointers need not show the same number of steps past home.",
+    "A replacement brass gear now advances two marks per click. The brass pointer visits zero, two and zero again, so its own period is two. Green still needs six clicks. The first return for this repaired clock is six.",
+    "Cover the brass digits with alternating pale and dark patches, and restore the original one-mark gear. Viewed only through the colour window, the brass display now repeats after two clicks. Underneath, its actual pointer has reached the opposite mark.",
+    "Suppose the engineer asks for the exact positions again. Which observation would prove a return: equal colours, a single pointer at home, or both marked positions at home together? Decide before the next click, then explain which smaller repeats you ruled out."
+  ],
+  "bridge": "Which has come home: one pointer, its colour, or the whole marked clock?",
+  "sha256": "06c95192812ed58920f04a9673f5facfe1f2ae777bd30e4ffad994eac39baefa"
+}

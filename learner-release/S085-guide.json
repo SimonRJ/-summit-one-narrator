@@ -1,0 +1,51 @@
+{
+  "id": "S085",
+  "title": "Fourteen metres of rope",
+  "seconds": 122.4,
+  "chapters": [
+    {
+      "title": "Hold one quantity fixed",
+      "start": 0.0
+    },
+    {
+      "title": "Remove the repeated sides",
+      "start": 14.36
+    },
+    {
+      "title": "Count the cells inside",
+      "start": 29.72
+    },
+    {
+      "title": "Move a strip",
+      "start": 44.92
+    },
+    {
+      "title": "Know when the search ends",
+      "start": 59.48
+    },
+    {
+      "title": "Let a wall replace a side",
+      "start": 73.88
+    },
+    {
+      "title": "A tie beside the wall",
+      "start": 87.16
+    },
+    {
+      "title": "Choose the right drawing",
+      "start": 102.68
+    }
+  ],
+  "transcript": [
+    "A gardener lays fourteen metres of rope around a rectangular bed. The area can change while the rope length stays fixed. Mark the two neighbouring sides in different colours. Opposite sides always use the same lengths.",
+    "Assume that each side measures a positive whole number of metres. A trip around the bed counts both colours twice. Half of fourteen is seven, so choosing the length of the short side also fixes the long side. Their sum must stay at seven.",
+    "The whole-metre pairs are one and six, two and five, and three and four. Turning a bed through a right angle gives the same pair. Count the unit squares inside each outline. Their areas are six, ten and twelve square metres.",
+    "Changing a two-by-five bed into a three-by-four bed removes one column of two cells and adds one row of four. That gains two cells while the sum of the side lengths stays at seven. The closer pair encloses the larger area.",
+    "Could four and five improve the result? Those sides need eighteen metres of rope. Among the allowed pairs the greatest possible short side is three, and its partner is four. Twelve is the largest area on the complete list.",
+    "Now put the bed against a long wall. Only the two end fences and the opposite rail use rope. Call the distance out from the wall the depth. At depth three the rail measures eight, giving twenty-four square metres.",
+    "At depth four the rail measures six, giving twenty-four again. Check depths one to six. Their areas are twelve, twenty, twenty-four, twenty-four, twenty and twelve. Two different whole-metre beds now share the maximum.",
+    "For a fresh enclosure, identify every boundary that actually consumes rope before comparing areas. Would a painted line along the wall use any of the fourteen metres? Sketch the rope route, then decide which side length occurs twice."
+  ],
+  "bridge": "Trace the rope around the bed. Which edges consume the fourteen metres?",
+  "sha256": "11d928ed6b9cf0b310e416228b96102bbbd0008217f90852c24ea983fc5a7f6c"
+}

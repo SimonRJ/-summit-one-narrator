@@ -1,0 +1,51 @@
+{
+  "id": "S214",
+  "title": "The switched digits on the docket",
+  "seconds": 140.8,
+  "chapters": [
+    {
+      "title": "A surprising total",
+      "start": 0.0
+    },
+    {
+      "title": "Exchange tens and ones",
+      "start": 16.12
+    },
+    {
+      "title": "Price a one-step exchange",
+      "start": 30.84
+    },
+    {
+      "title": "Move the exchange left",
+      "start": 48.12
+    },
+    {
+      "title": "Find the missing digits",
+      "start": 66.2
+    },
+    {
+      "title": "Use the torn corner",
+      "start": 83.64
+    },
+    {
+      "title": "An error of eighteen",
+      "start": 100.12
+    },
+    {
+      "title": "Test an impossible note",
+      "start": 119.15
+    }
+  ],
+  "transcript": [
+    "A warehouse docket gives the weight of a crate as three hundred and forty-seven grams. The clerk types three hundred and seventy-four instead. Both readings use the same three digits. Look at the value of each digit before deciding how much the error added.",
+    "The seven moves from ones into tens and gains sixty-three grams of value. The four moves from tens into ones and loses thirty-six. The net gain is twenty-seven. The hundreds have stayed in the same place throughout the exchange.",
+    "Replace four and seven by neighbouring digits four and five. Forty-five becomes fifty-four. One extra ten arrives while one single unit leaves. The increase is nine. A gap of three between digits produces three such increases and explains twenty-seven.",
+    "A different docket changes two hundred and sixty-three into six hundred and twenty-three. This time the hundreds and tens swap while the ones stay still. The difference is three hundred and sixty: four extra hundreds and four fewer tens. Swapping the same digits in other columns has a different price.",
+    "A two-digit crate number increases by thirty-six when its digits are reversed. The ones digit must exceed the tens digit by four. That fits fifteen, twenty-six, thirty-seven, forty-eight and fifty-nine. The difference alone leaves five possible labels.",
+    "A surviving corner says that the two original digits sum to ten. Of the five possible labels only thirty-seven has digits totalling ten. Reverse it to get seventy-three. Subtract thirty-seven to recover the stated increase of thirty-six.",
+    "The crate number is now a three-digit number with a leading five. Swapping its last two digits reduces it by eighteen. The tens digit must exceed the ones digit by two. Five hundred and twenty and five hundred and thirty-one both work, so the leading five still leaves several choices.",
+    "One note claims a swap of tens and ones added twenty-five. Each single step in the digit gap changes the result by nine units. Eighteen and twenty-seven are neighbouring multiples of nine. Twenty-five falls between them. The note needs a different explanation."
+  ],
+  "bridge": "How much does exchanging two adjacent digits change a docket, and which way does the change go?",
+  "sha256": "1586fa8f1603078b5e203e501c06e94e92069c778bdc553880f19034d0757f63"
+}

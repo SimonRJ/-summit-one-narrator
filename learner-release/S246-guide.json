@@ -1,0 +1,51 @@
+{
+  "id": "S246",
+  "title": "The mirrored gate on a ticket press",
+  "seconds": 133.933333,
+  "chapters": [
+    {
+      "title": "Turn two digits into four",
+      "start": 0.0
+    },
+    {
+      "title": "Try the current prefix",
+      "start": 16.92
+    },
+    {
+      "title": "Advance the prefix",
+      "start": 31.96
+    },
+    {
+      "title": "When the prefix already works",
+      "start": 49.4
+    },
+    {
+      "title": "Move the gate onto a mirror",
+      "start": 63.32
+    },
+    {
+      "title": "Count a short interval",
+      "start": 78.52
+    },
+    {
+      "title": "Carry across both windows",
+      "start": 97.4
+    },
+    {
+      "title": "Find a limit of the press",
+      "start": 113.88
+    }
+  ],
+  "transcript": [
+    "A press makes a four-digit ticket by choosing its first two digits and reflecting them. The order on the return trip reverses: six followed by three comes back as three followed by six. Every mirrored ticket has just one such two-digit prefix.",
+    "A gate accepts the least mirrored ticket greater than six thousand three hundred and eighty-four. Begin with its prefix, sixty-three. Reflecting those digits prints six thousand three hundred and thirty-six. That ticket falls below the gate.",
+    "Advance the prefix once to sixty-four. The reflected ticket is six thousand four hundred and forty-six. Why can you stop here? A larger prefix makes a larger four-digit number whatever its last two digits are. No whole prefix sits between sixty-three and sixty-four.",
+    "Set the gate to six thousand three hundred and eight. Reflect sixty-three again to get six thousand three hundred and thirty-six. This time it is already above the gate. Advancing the prefix every time would miss this nearer answer.",
+    "Now set the gate exactly at six thousand three hundred and thirty-six. If the sign says strictly greater, the equal ticket fails and sixty-four is the next prefix. If the sign says at least, the equal ticket is allowed.",
+    "From six thousand three hundred to six thousand five hundred inclusive, test the possible prefixes. Sixty-three and sixty-four both make tickets inside. Sixty-five reflects to six thousand five hundred and fifty-six, which is too large. The interval contains exactly two mirrored tickets.",
+    "After five thousand nine hundred and ninety-five, advance prefix fifty-nine to sixty. Mirror both new digits to print six thousand and six. Both middle positions are zero. Changing just the old middle pair would leave the first digit wrong.",
+    "What happens after the ticket nine thousand nine hundred and ninety-nine? A two-digit prefix can advance no further. If five-digit mirrored tickets are allowed, sketch the smallest one above this gate and explain what its middle digit does."
+  ],
+  "bridge": "Reflect the two-digit prefix first. Does the resulting ticket satisfy the gate exactly as written?",
+  "sha256": "4db7cd1ee48cf6ab11fdce4b1ae4b3a498f982efb67b89e3d5c4fab25bcdef3a"
+}

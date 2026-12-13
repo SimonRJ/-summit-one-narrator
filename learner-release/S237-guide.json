@@ -1,0 +1,51 @@
+{
+  "id": "S237",
+  "title": "Zero ink on the scoreboard",
+  "seconds": 139.833333,
+  "chapters": [
+    {
+      "title": "Count marks, not readings",
+      "start": 0.0
+    },
+    {
+      "title": "Watch the tens window",
+      "start": 16.28
+    },
+    {
+      "title": "Inspect the second window",
+      "start": 32.12
+    },
+    {
+      "title": "Add what each window used",
+      "start": 47.0
+    },
+    {
+      "title": "Switch to ordinary page numbers",
+      "start": 63.32
+    },
+    {
+      "title": "Extend to a hundred readings",
+      "start": 78.68
+    },
+    {
+      "title": "Add a third window",
+      "start": 95.16
+    },
+    {
+      "title": "Choose the right starting panel",
+      "start": 110.84
+    }
+  ],
+  "transcript": [
+    "A scoreboard always prints two digits. Seven appears as zero seven. Each time a zero is printed, one drop of black ink is used. A reading can spend two drops, so counting the readings that merely contain zero will miss some ink.",
+    "Print all readings from zero zero through thirty-nine once. The tens window stays zero for the first ten readings. It then shows one, two and three for ten readings each. Only its first block spends any zero ink.",
+    "The units window returns to zero once in each row of ten. It does so at zero zero, ten, twenty and thirty. That spends four more drops. At zero zero both windows must be counted, since they are separate pieces of print.",
+    "Ten drops in the tens window and four in the units window make fourteen. Check another way: zero zero uses two, zero one through zero nine use nine more, and ten, twenty and thirty use three. Both counts give fourteen.",
+    "A booklet numbers pages one through thirty-nine without leading zeroes. No tens window prints zero on pages one through nine. Only pages ten, twenty and thirty contain zero. The booklet therefore uses three zeroes on these pages.",
+    "Restore the two-digit scoreboard and run it from zero zero through ninety-nine. Each window shows each digit exactly ten times. There are twenty printed zeroes altogether. This balance applies because the full hundred readings cover every possible pair.",
+    "A three-digit display runs from zero zero zero through zero nine nine. The hundreds window prints one hundred zeroes. The last two windows together print twenty more, just as before. The complete display uses one hundred and twenty zeroes.",
+    "A scoreboard operator wants to start the same three-digit run at zero zero one. Which ink drops should disappear when the first reading is skipped? The omitted panel has a zero in hundreds, tens and ones. Remove one drop for each window. That takes three from one hundred and twenty, leaving one hundred and seventeen drops. How many drops would be saved by starting at zero zero two instead?"
+  ],
+  "bridge": "Count each printed zero in its own window. Does an unprinted leading position use any ink?",
+  "sha256": "a56d91c42ecb81ad6e897f26585ec5296ec4582a39687339599b41ad473cfa78"
+}

@@ -1,0 +1,51 @@
+{
+  "id": "S234",
+  "title": "Unprinting a numbered ticket",
+  "seconds": 137.266667,
+  "chapters": [
+    {
+      "title": "Read the arrows backwards",
+      "start": 0.0
+    },
+    {
+      "title": "Run one printing round",
+      "start": 14.2
+    },
+    {
+      "title": "Undo the output",
+      "start": 28.76
+    },
+    {
+      "title": "Peel off a complete round",
+      "start": 42.84
+    },
+    {
+      "title": "Reach the first ticket",
+      "start": 59.16
+    },
+    {
+      "title": "Spot an impossible ticket",
+      "start": 73.08
+    },
+    {
+      "title": "Change the order of the press",
+      "start": 87.96
+    },
+    {
+      "title": "Identify an unlabelled press",
+      "start": 103.32
+    }
+  ],
+  "transcript": [
+    "A ticket press changes a number in two moves. A reverse journey must undo the last move first. Imagine packing a ticket into an envelope and then sealing it. Opening the seal comes before taking the ticket out.",
+    "This press triples the number and then adds two. Start with four. Tripling makes twelve, and adding two prints fourteen. Label the middle value as well as the ends. It tells you where one operation finishes and the next begins.",
+    "Another ticket reads twenty-three after one round. Remove two to uncover twenty-one. Divide that by three to recover seven. Check by sending seven through the forward press: it becomes twenty-one, then twenty-three.",
+    "A ticket reads fifty-three after two rounds. Undo the most recent round first. Subtract two to get fifty-one, then divide by three to get seventeen. Seventeen is an intermediate ticket, because one earlier round is still wrapped around the starting number.",
+    "From seventeen subtract two to get fifteen, and divide by three to get five. Work forwards for an independent check. Five prints seventeen in the first round and seventeen prints fifty-three in the second.",
+    "Could twenty-four be the output of one round on a whole-number ticket? Removing two gives twenty-two. Twenty-two has no whole-number third. The reverse calculation has found an impossible output under the whole-number rule.",
+    "A second press adds two first and then triples. Starting from five now gives seven and then twenty-one. Reversing this new press requires dividing by three before subtracting two. Using the old inverse order would solve a different machine.",
+    "One machine triples then adds two, and the other adds two then triples. A whole-number input produced twenty-one. Which machine could have made that ticket? Test both backwards. Subtracting two leaves nineteen, which is not divisible by three. Dividing first gives seven. Take away two to recover five. For a check, five plus two makes seven, and three sevens give twenty-one. Try eight on both presses. Which one prints twenty-six?"
+  ],
+  "bridge": "Point to the last operation on a printed ticket. Which operation undoes it?",
+  "sha256": "4a91d6d50d3432e7d91249a7a4ac5a393bf64be07953dc9197f0e209b7381ba5"
+}

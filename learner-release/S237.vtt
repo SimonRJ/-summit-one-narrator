@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:02.950
+A scoreboard always prints two digits.
+
+00:00:03.540 --> 00:00:05.130
+Seven appears as zero seven.
+
+00:00:05.580 --> 00:00:08.460
+Each time a zero is printed, one drop of black
+
+00:00:08.460 --> 00:00:09.570
+ink is used.
+
+00:00:10.140 --> 00:00:13.000
+A reading can spend two drops, so counting the readings
+
+00:00:13.000 --> 00:00:15.470
+that merely contain zero will miss some ink.
+
+00:00:16.280 --> 00:00:18.520
+Print all readings from zero zero
+
+00:00:18.520 --> 00:00:20.210
+through thirty-nine once.
+
+00:00:20.620 --> 00:00:23.810
+The tens window stays zero for the first ten readings.
+
+00:00:24.420 --> 00:00:27.770
+It then shows one, two and three for ten readings each.
+
+00:00:28.340 --> 00:00:31.350
+Only its first block spends any zero ink.
+
+00:00:32.120 --> 00:00:34.700
+The units window returns to zero once in each
+
+00:00:34.700 --> 00:00:35.490
+row of ten.
+
+00:00:35.720 --> 00:00:39.090
+It does so at zero zero, ten, twenty and thirty.
+
+00:00:39.280 --> 00:00:40.990
+That spends four more drops.
+
+00:00:41.760 --> 00:00:44.180
+At zero zero both windows must be counted,
+
+00:00:44.180 --> 00:00:46.210
+since they are separate pieces of print.
+
+00:00:47.000 --> 00:00:49.900
+Ten drops in the tens window and four in the units
+
+00:00:49.900 --> 00:00:51.290
+window make fourteen.
+
+00:00:51.780 --> 00:00:55.880
+Check another way: zero zero uses two, zero one through
+
+00:00:55.880 --> 00:00:58.570
+zero nine use nine more, and ten,
+
+00:00:58.780 --> 00:01:00.730
+twenty and thirty use three.
+
+00:01:01.140 --> 00:01:02.510
+Both counts give fourteen.
+
+00:01:03.320 --> 00:01:05.680
+A booklet numbers pages one through thirty-nine
+
+00:01:05.680 --> 00:01:07.480
+without leading zeroes.
+
+00:01:07.480 --> 00:01:10.670
+No tens window prints zero on pages one through nine.
+
+00:01:11.020 --> 00:01:14.250
+Only pages ten, twenty and thirty contain zero.
+
+00:01:14.540 --> 00:01:17.690
+The booklet therefore uses three zeroes on these pages.
+
+00:01:18.680 --> 00:01:21.360
+Restore the two-digit scoreboard and run it from zero
+
+00:01:21.360 --> 00:01:23.150
+zero through ninety-nine.
+
+00:01:23.660 --> 00:01:26.750
+Each window shows each digit exactly ten times.
+
+00:01:27.180 --> 00:01:29.310
+There are twenty printed zeroes altogether.
+
+00:01:29.980 --> 00:01:32.540
+This balance applies because the full hundred readings
+
+00:01:32.540 --> 00:01:34.350
+cover every possible pair.
+
+00:01:35.160 --> 00:01:38.700
+A three-digit display runs from zero zero zero through
+
+00:01:38.700 --> 00:01:39.650
+zero nine nine.
+
+00:01:40.320 --> 00:01:43.320
+The hundreds window prints one hundred zeroes.
+
+00:01:43.320 --> 00:01:45.840
+The last two windows together print twenty more,
+
+00:01:45.840 --> 00:01:46.650
+just as before.
+
+00:01:47.040 --> 00:01:50.320
+The complete display uses one hundred and twenty zeroes.
+
+00:01:50.840 --> 00:01:53.220
+A scoreboard operator wants to start the same
+
+00:01:53.220 --> 00:01:55.570
+three-digit run at zero zero one.
+
+00:01:55.800 --> 00:01:57.940
+Which ink drops should disappear when the first
+
+00:01:57.940 --> 00:01:58.870
+reading is skipped?
+
+00:01:59.460 --> 00:02:02.930
+The omitted panel has a zero in hundreds, tens and ones.
+
+00:02:03.320 --> 00:02:05.110
+Remove one drop for each window.
+
+00:02:05.580 --> 00:02:07.630
+That takes three from one hundred and twenty,
+
+00:02:08.040 --> 00:02:10.070
+leaving one hundred and seventeen drops.
+
+00:02:10.620 --> 00:02:12.940
+How many drops would be saved by starting at zero
+
+00:02:12.940 --> 00:02:14.510
+zero two instead?

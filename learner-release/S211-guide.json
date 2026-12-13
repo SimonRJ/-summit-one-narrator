@@ -1,0 +1,51 @@
+{
+  "id": "S211",
+  "title": "Weighing three parcels in pairs",
+  "seconds": 136.8,
+  "chapters": [
+    {
+      "title": "A balance with a limit",
+      "start": 0.0
+    },
+    {
+      "title": "What changes on the pan?",
+      "start": 17.56
+    },
+    {
+      "title": "Use the third weighing",
+      "start": 33.56
+    },
+    {
+      "title": "Subtract the missing parcel",
+      "start": 49.4
+    },
+    {
+      "title": "A copied digit",
+      "start": 64.76
+    },
+    {
+      "title": "A possible repair",
+      "start": 81.72
+    },
+    {
+      "title": "One more clue",
+      "start": 99.64
+    },
+    {
+      "title": "The scale rolls away",
+      "start": 116.44
+    }
+  ],
+  "transcript": [
+    "A dispatch bench holds three sealed parcels marked Kite, Lake and Moon. Each is too light to register on its own on this particular scale. The clerk can weigh two together. Kite with Lake reads eighteen kilograms. Lake with Moon reads twenty-two.",
+    "Keep Lake on the pan and swap Kite for Moon. The reading rises from eighteen to twenty-two. Whatever Lake weighs cancels out. Moon is therefore four kilograms heavier than Kite. Several different triples could still produce those two readings.",
+    "Kite with Moon reads twenty. Add the three displays. Eighteen plus twenty-two plus twenty makes sixty. Trace the strings from the displays back to the parcels. Two strings reach each parcel. The real shipment weighs thirty kilograms.",
+    "Kite and Lake together account for eighteen of the thirty kilograms. Moon must weigh twelve. The pan holding Kite and Moon reads twenty, leaving eight for Kite. Lake weighs ten. Check the middle display: ten plus twelve is twenty-two.",
+    "A second clerk copies the pair readings as eighteen, twenty-two and twenty-one. The parcels are labelled in whole kilograms. Add the readings before trying any individual weights. Sixty-one cannot split into two equal whole-number totals, so at least one entry needs checking.",
+    "Suppose the twenty-one is definitely the copying error, and the correct display differs by one kilogram. It could read twenty or twenty-two. With twenty-two, the shipment weighs thirty-one. Subtracting the opposite pairs gives nine for Kite, nine for Lake and thirteen for Moon.",
+    "An independent label says Lake is heavier than Kite. The repair to twenty-two made those parcels equal, so it fails the clue. The repair to twenty gave Lake ten and Kite eight. Only that repair satisfies both the displays and the label.",
+    "What if the third weighing had never been taken? The first two readings alone fit Kite eight, Lake ten and Moon twelve. They also fit seven, eleven and eleven. A four-kilogram difference survives in both examples, while the individual weights change."
+  ],
+  "bridge": "Point to both displays that include Lake. When all three readings are added, how many times has each parcel been weighed?",
+  "sha256": "db44cff3a1a9d3d4b2c3777bca3cce6012ab2350d87a6c48a859f3b24653e950"
+}

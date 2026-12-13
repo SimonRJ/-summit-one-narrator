@@ -1,0 +1,51 @@
+{
+  "id": "S209",
+  "title": "A crack across the tiles",
+  "seconds": 135.833333,
+  "chapters": [
+    {
+      "title": "Follow the crack",
+      "start": 0.0
+    },
+    {
+      "title": "Five upright joins",
+      "start": 15.48
+    },
+    {
+      "title": "A double mark",
+      "start": 30.52
+    },
+    {
+      "title": "Count entries",
+      "start": 47.0
+    },
+    {
+      "title": "A longer hall",
+      "start": 64.12
+    },
+    {
+      "title": "An exact rule",
+      "start": 80.76
+    },
+    {
+      "title": "Can eleven tiles fit?",
+      "start": 97.72
+    },
+    {
+      "title": "Two different floors",
+      "start": 114.04
+    }
+  ],
+  "transcript": [
+    "A straight crack runs from the bottom left corner of a tiled floor to the top right. The floor is six square tiles wide and four high. A tile counts only when the crack passes through its interior. Touching a corner alone is not enough.",
+    "Imagine walking along the crack with a red counter. Begin by putting one counter in the first tile. Passing an inside vertical join moves you into a new column. There are five such joins between six columns. Keep their five red marks.",
+    "Three horizontal joins supply three blue marks. One red mark and one blue mark land at the very same point, three columns across and two rows up. Stepping through that corner enters just one new tile. Both marks cannot count separately there.",
+    "Count the starting tile, add five red marks and three blue marks, then take away the double count. The crack enters eight tiles. The two tiles touching the middle corner from the other sides stay whole. Look at a tiny step beyond the corner to decide which tile comes next.",
+    "Stretch the drawing to nine columns and six rows. The smallest corner on this diagonal is still three across and two up. Repeat that step three times. The first two stops are inside the hall. The last stop is the far corner and never starts another tile.",
+    "For this hall the count is one plus eight vertical joins plus five horizontal joins minus two duplicates, which makes twelve. Another way is to split at the inside corners. Each three-by-two section crosses four tiles, and there are three equal sections.",
+    "A second hall is seven tiles wide and five high. No positive whole step smaller than seven across and five up has that slope. There is no inside corner on the diagonal. The crack enters one tile at the start and adds six plus four, giving eleven.",
+    "Can a count of eight reveal the floor dimensions? Try an eight-by-one strip. Its diagonal passes through eight tiles in one row. The six-by-four floor also gave eight. Keep a sketch of the floor beside a crack count, because different dimensions can leave the same total."
+  ],
+  "bridge": "At a grid corner, how many new tile interiors does a single step along the crack enter?",
+  "sha256": "c2ba23cf6e53970a17528d77a33ec54c1868fb0e3228da2eda58b1a230e810d7"
+}

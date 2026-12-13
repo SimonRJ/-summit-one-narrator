@@ -1,0 +1,51 @@
+{
+  "id": "S213",
+  "title": "The border around thirty-six tiles",
+  "seconds": 147.333333,
+  "chapters": [
+    {
+      "title": "Cover the panel",
+      "start": 0.0
+    },
+    {
+      "title": "Start with shallow rows",
+      "start": 18.68
+    },
+    {
+      "title": "Build a complete list",
+      "start": 34.2
+    },
+    {
+      "title": "Read the shortest strip",
+      "start": 54.2
+    },
+    {
+      "title": "A bracket needs room",
+      "start": 71.0
+    },
+    {
+      "title": "Order forty tiles",
+      "start": 87.64
+    },
+    {
+      "title": "The gap test",
+      "start": 104.92
+    },
+    {
+      "title": "Read a delivery slip",
+      "start": 124.59
+    }
+  ],
+  "transcript": [
+    "A sign maker has thirty-six square tiles, each one centimetre on a side. All tiles must make one solid rectangle. A metal strip runs around the outside. Which rectangle needs the least strip? The tiles cannot be cut, and turning a sign sideways does not make a new choice.",
+    "One row of thirty-six tiles makes a very long sign. Its border measures seventy-four centimetres. Two rows of eighteen shorten the long side dramatically. Their border measures forty. The area stayed thirty-six in both arrangements.",
+    "Try whole row counts up to six. Three rows of twelve work. Four rows of nine work. Five rows leave one tile over after seven whole columns. Six rows of six fit exactly. Anything taller than six must have width below six, so its turned version is already on the list.",
+    "The last three legal borders measure thirty centimetres, twenty-six centimetres and twenty-four centimetres. Six by six wins. The argument needs both the measurements and the complete list. Finding a short example alone would not prove there is no shorter one.",
+    "The sign maker adds a bracket forcing the width to be at least eight centimetres. A square no longer qualifies. Nine by four needs twenty-six centimetres. Twelve by three needs thirty. Compare the other legal widths as well before choosing the nine-by-four sign.",
+    "A new order uses forty tiles without the bracket. The nearest whole number below its square root is six, but six does not divide forty. The nearest legal pair is five by eight. Its border uses twenty-six centimetres. Four by ten already needs twenty-eight.",
+    "Why does a nearer factor pair help? For forty tiles compare two plus twenty with five plus eight. When a fixed product is split into closer factors, their sum falls. You can certify this order directly by listing the four pairs: one and forty, two and twenty, four and ten, five and eight.",
+    "A slip lists forty tiles and a border of twenty-four centimetres. The sides would have to add to twelve. Six by six gives the greatest possible product with that sum, only thirty-six. Moving one centimetre from either six to the other makes the product smaller. The slip cannot describe this order."
+  ],
+  "bridge": "Which factor pairs have you ruled out, and which needs the least metal strip?",
+  "sha256": "93dcb43f47e91273f6966bd860ab3be9f4c3baef0e488397d0b3b95f95012234"
+}
