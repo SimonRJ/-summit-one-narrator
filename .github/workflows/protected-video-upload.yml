@@ -1,6 +1,9 @@
 name: Upload protected challenge video media
 
 on:
+  push:
+    branches: [main]
+    paths: ['production/approved-challenge-films.json']
   workflow_dispatch:
     inputs:
       artifact_run_id:
@@ -23,6 +26,7 @@ permissions:
 
 jobs:
   upload:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -65,3 +69,37 @@ jobs:
           FILM_ID: ${{ inputs.staged_film }}
           MEDIA_SHA256: ${{ inputs.reviewed_sha256 }}
         run: node postproduction/upload_protected_media.mjs --staged "$FILM_ID" "$MEDIA_SHA256"
+
+  release-approved:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /postproduction/
+            /production/approved-challenge-films.json
+            /tools/check_private_film_transfer.mjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tools/check_private_film_transfer.mjs
+      - run: npm install --no-save @supabase/supabase-js@2.78.0
+      - name: Verify and release the reviewed editions to private learner storage
+        env:
+          SUPABASE_URL: https://dyidjdagwdvsczudkryt.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          PROTECTED_VIDEO_BUCKET: summit-one-protected-video
+        run: |
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          const films = JSON.parse(readFileSync('production/approved-challenge-films.json', 'utf8'));
+          if (!films.length || new Set(films.map(f => f.id)).size !== films.length)
+            throw Error('Expected a list of distinct films.');
+          for (const {id, sha256} of films) {
+            execFileSync(process.execPath, ['postproduction/upload_protected_media.mjs', '--staged', id, sha256], {stdio:'inherit'});
+          }
+          JS
