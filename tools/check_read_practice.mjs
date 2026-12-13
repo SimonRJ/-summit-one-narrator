@@ -146,6 +146,16 @@ assert.deepEqual(filmUse,{
  technique:laterSlots.length-expectedDedicatedSlots.size,
 });
 const allLessons = [...release.lessons,...later.lessons];
+const ownMovies = new Set();
+for (const lesson of allLessons) {
+ const id = 'S' + String(lesson.slot).padStart(3,'0');
+ assert.equal(lesson.videoId, id, 'Every session needs its own film');
+ assert(!ownMovies.has(lesson.movie), 'Repeated film URL ' + id);
+ ownMovies.add(lesson.movie);
+}
+assert.equal(ownMovies.size,283);
+assert.equal(new Set(editions.map(guide => guide.sha256)).size,277);
+assert(editions.every(g => /^[0-9a-f]{64}$/.test(g.sha256)));
 for (const id of Object.keys(recorded.lessons))
  assert(allLessons.some(lesson=>lesson.videoId===id && lesson.slot===Number(id.slice(1))));
 console.log('PASS: all 228 later lessons, 912 protected questions and their skill-matched films.');
