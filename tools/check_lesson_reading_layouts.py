@@ -24,7 +24,11 @@ MEASURE = """async () => {
       markLocal:()=>{}, save:()=>{}, changedSize:()=>{}, video:()=>'<video controls></video>'});
     const stage = app.querySelector('#stage'), card = stage.querySelector('.rwl-example');
     const figure = card.querySelector('.rwl-opening-figure');
-    if (figure) await figure.decode();
+    if (figure) {
+      await figure.decode();
+      if (!figure.naturalWidth || !figure.alt.trim())
+        throw Error('Missing opening diagram or description in session '+lesson.slot);
+    }
     // The live observer runs on animation frames. Typeset explicitly so neither
     // authored-text assertions nor geometry depend on image/network scheduling.
     typesetMath(app);
@@ -32,7 +36,13 @@ MEASURE = """async () => {
     await new Promise(requestAnimationFrame);
     if (!card.isConnected || app.querySelector('.session-page').getAttribute('aria-label') !== 'Session '+lesson.slot)
       throw Error('Another lesson replaced the measured reader in lesson '+lesson.slot);
-    const next = app.querySelector('[data-screen-next]').getBoundingClientRect();
+    const button = app.querySelector('[data-screen-next]');
+    const next = button.getBoundingClientRect();
+    if (button.disabled || next.width < 1 || next.height < 1 || next.left < -2 ||
+        next.right > innerWidth + 2 || next.top < -2)
+      throw Error('The learner cannot advance from the opening for session '+lesson.slot);
+    if (authoredText(app.querySelector('.lesson-screen-header h1')) !== lesson.headline)
+      throw Error('Heading does not match lesson '+lesson.slot);
     const prompt = authoredText(card.querySelector(':scope > p'));
     const prediction = authoredText(card.querySelector('.rwl-predict'));
     const first = authoredText(card.querySelector('.rwl-first-step p'));
