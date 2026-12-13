@@ -44,7 +44,7 @@ jobs:
           HF_HUB_DOWNLOAD_TIMEOUT: '90'
         run: |
           python3 -m venv "$RUNNER_TEMP/audio-tools"
-          "$RUNNER_TEMP/audio-tools/bin/pip" install --quiet faster-whisper==1.2.1 numpy
+          "$RUNNER_TEMP/audio-tools/bin/pip" install --quiet faster-whisper==1.2.1 numpy==1.26.4 ctranslate2==4.6.0 'huggingface-hub<1'
           "$RUNNER_TEMP/audio-tools/bin/python" -I postproduction/check_sound_editions.py check
       - name: Remove temporary recordings
         if: always()
