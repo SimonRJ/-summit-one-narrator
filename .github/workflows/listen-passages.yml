@@ -1,0 +1,27 @@
+name: Review difficult number readings in private
+on:
+  push:
+    branches: [main]
+    paths: ['production/listen.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  listen:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            postproduction
+            production/listen.json
+          sparse-checkout-cone-mode: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+      - name: Extract only selected passages for private listening
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python3 -I -S postproduction/listen_passages.py
