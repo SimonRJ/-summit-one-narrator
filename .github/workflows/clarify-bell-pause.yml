@@ -1,0 +1,36 @@
+name: Clarify bell count in lesson 310
+on:
+  push:
+    branches: [main]
+    paths: ['postproduction/clarify_bell_pause.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  remaster:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            postproduction
+            data
+            tools
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python3 -I -S postproduction/clarify_bell_pause.py
+      - name: Publish only this lesson as a new edition
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=lesson-310-bell-spacing
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --latest=false --title "The perforated music strip · revised narration" --notes "A longer pause distinguishes the final beat, thirty, from the count of four bell marks." bell/S310.mp4 bell/S310.vtt bell/S310-poster.jpg bell/S310-guide.json
+          fi
+          gh release download "$tag" --dir verify
+          for name in S310.mp4 S310.vtt S310-poster.jpg S310-guide.json; do cmp "bell/$name" "verify/$name"; done
+          sha256sum verify/S310.mp4
