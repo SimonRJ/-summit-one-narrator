@@ -1,0 +1,36 @@
+name: Clarify the two sentences about bridge A in lesson 291
+on:
+  push:
+    branches: [main]
+    paths: ['postproduction/clarify_bridge_pause.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  remaster:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            postproduction
+            data
+            tools
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python3 -I -S postproduction/clarify_bridge_pause.py
+      - name: Publish only this lesson as a new edition
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=lesson-291-bridge-spacing
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --latest=false --title "The closed bridges of Reed Marsh · revised narration" --notes "Hear the end of the sentence naming vertex A before the subtraction begins." bridge/S291.mp4 bridge/S291.vtt bridge/S291-poster.jpg bridge/S291-guide.json
+          fi
+          gh release download "$tag" --dir verify
+          for name in S291.mp4 S291.vtt S291-poster.jpg S291-guide.json; do cmp "bridge/$name" "verify/$name"; done
+          sha256sum verify/S291.mp4
