@@ -1,0 +1,84 @@
+name: Private historical study exports
+on:
+  push:
+    branches: [main]
+    paths: ['production/history-queue.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  queue:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    outputs:
+      lanes: ${{ steps.read.outputs.lanes }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /production/history-queue.json
+      - id: read
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          q=json.load(open('production/history-queue.json'))
+          assert 1<=q['lanes']<=16 and len(set(q['films']))==len(q['films'])<=152
+          print('lanes='+json.dumps(list(range(q['lanes']))))
+          PY
+  studio:
+    needs: queue
+    runs-on: ubuntu-24.04
+    timeout-minutes: 270
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        lane: ${{ fromJSON(needs.queue.outputs.lanes) }}
+    env:
+      LANE: ${{ matrix.lane }}
+      HF_HUB_DISABLE_XET: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            production
+            data
+            media/voice-audition
+            postproduction
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Collect approved private scripts and drawings
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python -I -S postproduction/history_studio.py fetch
+      - name: Install pinned recording and export tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libsndfile1 fonts-dejavu-core
+          pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install 'transformers>=4.45,<5' 'huggingface-hub<1' einops pydantic soundfile librosa safetensors tqdm numpy scipy inflect addict argbind pillow
+          pip install --no-deps 'git+https://github.com/OpenBMB/VoxCPM.git@300e4260b509066151d623dc9c0aa922cf82232b'
+      - name: Record Voice C and render the chapter animations
+        run: python postproduction/history_studio.py record
+      - name: Verify private review copies by SHA-256
+        if: success() || failure()
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python -I -S postproduction/history_studio.py verify
+      - name: Remove transient scripts and media
+        if: always()
+        run: |
+          python -I -S - <<'PY'
+          import shutil,os,pathlib
+          root=pathlib.Path(os.environ['RUNNER_TEMP']).resolve()
+          folder=root/'private-history'
+          if folder.exists() and folder.resolve().parent==root and not folder.is_symlink():
+              shutil.rmtree(folder)
+          pathlib.Path('production/scripts/PRIVATE.json').unlink(missing_ok=True)
+          PY
