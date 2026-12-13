@@ -1,0 +1,49 @@
+{
+  "id": "S213",
+  "course_slot": 213,
+  "title": "The dance floor with two winners",
+  "scenes": [
+    {
+      "n": 1,
+      "heading": "Light the dance floor",
+      "title": "Light the dance floor",
+      "stage": "PUZZLE",
+      "narration": "Tonight, a festival needs a rectangular dance floor. A glowing rope runs around its edge. Every side measures a whole number of metres. With twenty metres of rope, which shape gives the dancers the most space?"
+    },
+    {
+      "n": 2,
+      "heading": "Move a strip of tiles",
+      "title": "Move a strip of tiles",
+      "stage": "BASIC",
+      "narration": "Opposite sides match, so the width and depth add to ten. Start with six by four. Cut off the last column of four tiles. Slide it underneath. A row of five needs one more tile. Five by five gains one square metre."
+    },
+    {
+      "n": 3,
+      "heading": "When a square is impossible",
+      "title": "When a square is impossible",
+      "stage": "MEDIUM",
+      "narration": "Try twenty six metres of rope. The sides now add to thirteen. Nine by four gives thirty six. Eight by five gives forty. Seven by six gives forty two. Another step just turns the rectangle around. The closest whole numbers win."
+    },
+    {
+      "n": 4,
+      "heading": "An extra line of light",
+      "title": "An extra line of light",
+      "stage": "CHALLENGE",
+      "narration": "For the final dance, use all forty two metres. This time, include a straight line of light across the floor, parallel to the two depth edges. Count carefully. We pay for two widths and three depths. Can you find two different winning floors?"
+    },
+    {
+      "n": 5,
+      "heading": "Which depths are possible?",
+      "title": "Which depths are possible?",
+      "stage": "CHALLENGE",
+      "narration": "Two widths use an even length, so three depths must also use an even length. That makes the depth even. At two metres deep, the width is eighteen. Each extra two metres of depth costs six metres of rope. Each width must shrink by three."
+    },
+    {
+      "n": 6,
+      "heading": "Prove the tie",
+      "title": "Prove the tie",
+      "stage": "RECAP",
+      "narration": "Multiply each pair. The areas climb from thirty six to sixty to seventy two. Then seventy two again, sixty, and thirty six. The next width would be zero. Twelve by six and nine by eight tie. Count every length, list the legal choices, and check both neighbours of the peak."
+    }
+  ]
+}

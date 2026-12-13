@@ -1,0 +1,49 @@
+{
+  "id": "S214",
+  "course_slot": 214,
+  "title": "The mosaic with a missing corner",
+  "scenes": [
+    {
+      "n": 1,
+      "heading": "Can you fill the frame?",
+      "title": "Can you fill the frame?",
+      "stage": "PUZZLE",
+      "narration": "A mosaic has eight rows of twelve tiles. You want to move the tiles into a square frame, ten tiles wide. How many more tiles will you need? Try to picture the gap before you multiply."
+    },
+    {
+      "n": 2,
+      "heading": "Turn the strip",
+      "title": "Turn the strip",
+      "stage": "BASIC",
+      "narration": "Slide the mosaic into the frame. Two columns stick out. Cut off that strip, turn it a quarter turn, and tuck it across the top. Eight tiles fit along each new row. The empty corner is two by two. You need four more tiles."
+    },
+    {
+      "n": 3,
+      "heading": "Measure the gap from the middle",
+      "title": "Measure the gap from the middle",
+      "stage": "METHOD",
+      "narration": "Why did we choose ten? It sits halfway between eight and twelve. One side falls short by two, and the other goes over by two. Move each side three away from ten instead. What disappears now? A square of nine tiles."
+    },
+    {
+      "n": 4,
+      "heading": "Compare the two missing corners",
+      "title": "Compare the two missing corners",
+      "stage": "MEDIUM",
+      "narration": "Which holds more tiles, forty six by fifty four, or forty nine by fifty one? Both pairs centre on fifty. The first mosaic leaves a corner of sixteen tiles. The second leaves just one. So the second holds fifteen more tiles."
+    },
+    {
+      "n": 5,
+      "heading": "Catch the extra column",
+      "title": "Catch the extra column",
+      "stage": "MISTAKE",
+      "narration": "Now change fifty one to fifty two. Can we still subtract one from fifty squared? Watch the new column. It adds forty nine tiles. The two sides are no longer equally far from fifty. Count the extra column as well."
+    },
+    {
+      "n": 6,
+      "heading": "Recover the missing dimensions",
+      "title": "Recover the missing dimensions",
+      "stage": "CHALLENGE",
+      "narration": "A rectangular mosaic has two thousand four hundred and sixty four tiles. Its width and height add to one hundred. Find both sides. Their middle is fifty. A square that size holds two thousand five hundred tiles, leaving a gap of thirty six. Six times six! Move six either way from fifty. The sides are forty four and fifty six."
+    }
+  ]
+}
