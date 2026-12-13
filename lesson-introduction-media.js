@@ -148,8 +148,16 @@ function normaliseEntry(entry) {
 export function loadIntroductionCatalogue() {
   const latest = () => [...new Map([...online, ...recorded]).values()].sort((a,b) => a.slot - b.slot);
   const studies = loadRecordedStudies();
-  if (Date.now() - loadedAt < 30_000) return studies.then(latest);
-  loading ??= readJson("lesson-intros-live.json")
+  // The six standalone lessons and 277 embedded guides cover the whole course.
+  // Use the external catalogue only to recover from a missing or older file.
+  loading ??= studies.then(async () => {
+    if (studiesLoaded && recorded.size === 277) {
+      online.clear();
+      remoteLoaded = true;
+      return;
+    }
+    if (Date.now() - loadedAt < 30_000) return;
+    await readJson("lesson-intros-live.json")
     .then(catalogue => {
       if (catalogue.version !== 1 || !Array.isArray(catalogue.entries)) throw Error("Invalid lesson catalogue");
       online.clear();
@@ -160,8 +168,8 @@ export function loadIntroductionCatalogue() {
       remoteLoaded = true;
       loadedAt = Date.now();
     })
-    .catch(() => { remoteLoaded = false; })
-    .then(() => studies).then(latest)
+    .catch(() => { remoteLoaded = false; });
+  }).then(latest)
     .finally(() => { loading = undefined; });
   return loading;
 }

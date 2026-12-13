@@ -1,4 +1,4 @@
-import {lessonFilmCorrection,introductionCatalogueComplete,introMediaSource,loadIntroductionCatalogue,loadIntroductionDetails,loadRecordedIntroduction} from "./lesson-introduction-media.js?v=lesson-films-20261208-challenges";
+import {lessonFilmCorrection,introductionCatalogueComplete,introMediaSource,loadIntroductionCatalogue,loadIntroductionDetails,loadRecordedIntroduction} from "./lesson-introduction-media.js?v=course-20261213";
 
 const formatTime = value => Math.floor(value / 60) + ":" + String(Math.floor(value % 60)).padStart(2,"0");
 const watchHref = slot => "watch-lesson-intro.html?slot=" + slot;
@@ -22,6 +22,29 @@ function loadCourseLessons() {
   return courseLessons;
 }
 
+let galleryMessage = "";
+const search = document.getElementById("filmSearch");
+const clearSearch = document.getElementById("clearSearch");
+
+function filterGallery(gallery) {
+  const query = search?.value.trim().toLowerCase() || "";
+  const exact = query.match(/^(?:(?:session|lesson|s|#)\s*)?0*(\d{1,3})$/);
+  const words = query.split(/\s+/);
+  let matches = 0;
+  for (const row of gallery.children) {
+    const number = Number(row.querySelector(".number").textContent);
+    const text = row.textContent.toLowerCase();
+    row.hidden = exact ? number !== Number(exact[1]) : !words.every(word => text.includes(word));
+    if (!row.hidden) matches++;
+  }
+  if (clearSearch) clearSearch.hidden = !search.value;
+  const status = document.getElementById("introProgress");
+  const result = matches ? matches + (matches === 1 ? " lesson found" : " lessons found")
+    : "No matches. Try a topic or a session number.";
+  const message = query ? result : galleryMessage;
+  if (status && status.textContent !== message) status.textContent = message;
+}
+
 async function addToGallery(gallery) {
   const [catalogue, sessions] = await Promise.all([loadIntroductionCatalogue(), loadCourseLessons()]);
   const films = new Map(catalogue.filter(entry => entry.status === "verified").map(entry => [entry.slot, entry]));
@@ -39,25 +62,29 @@ async function addToGallery(gallery) {
       const small = existing.querySelector("small");
       if (strong.textContent !== title) strong.textContent = title;
       if (small.textContent !== label) small.textContent = label;
+      const topic = existing.querySelector(".film-topic");
+      if (topic) topic.textContent = session.focus && session.focus !== title ? session.focus : "";
       continue;
     }
     const li = element("li");
     li.dataset.introSlot = String(session.slot);
     const link = element("a");
     link.href = watchHref(session.slot);
+    const description = element("span");
+    description.append(element("strong", title),
+      element("span", session.focus && session.focus !== title ? session.focus : "", "film-topic"));
     link.append(element("span", String(session.slot).padStart(2,"0"), "number"),
-      element("strong", title), element("small", label));
+      description, element("small", label));
     li.append(link);
     const following = [...gallery.querySelectorAll("li[data-intro-slot]")]
       .find(row => Number(row.dataset.introSlot) > session.slot);
     gallery.insertBefore(li, following ?? null);
   }
   const count = 6 + [...films.keys()].filter(slot => slot > 6).length;
-  const status = document.getElementById("introProgress");
-  const message = introductionCatalogueComplete()
+  galleryMessage = introductionCatalogueComplete()
     ? count + " of 283 lesson introductions available"
     : "Showing " + count + " lesson introductions. The full catalogue could not be loaded.";
-  if (status && status.textContent !== message) status.textContent = message;
+  filterGallery(gallery);
 }
 
 async function showStudyAlternative(slot, catalogueReady) {
@@ -228,7 +255,15 @@ async function showVideo(route) {
 
   if (!showRevision) await showGuide(entry, correction, retry);
 
-  const next = (await catalogueReady).find(item => item.slot > entry.slot && item.status === "verified");
+  const available = (await catalogueReady).filter(item => item.status === "verified");
+  const previous = available.filter(item => item.slot < entry.slot).at(-1);
+  if (previous || entry.slot === 8) {
+    const link = element("a", "← Previous lesson");
+    link.rel = "prev";
+    link.href = previous ? watchHref(previous.slot) : "watch-intro-s006.html";
+    document.getElementById("introNavigation").prepend(link);
+  }
+  const next = available.find(item => item.slot > entry.slot);
   if (next) {
     const link = element("a", "Next lesson →");
     link.rel = "next";
@@ -238,6 +273,16 @@ async function showVideo(route) {
 }
 const gallery = document.getElementById("introGallery");
 if (gallery) {
+  if (search && clearSearch) {
+    // Restore a search on Back without storing it on a student account.
+    search.value = history.state?.filmSearch || "";
+    const update = () => {
+      filterGallery(gallery);
+      history.replaceState({...history.state, filmSearch: search.value}, "");
+    };
+    search.addEventListener("input", update);
+    clearSearch.addEventListener("click", () => { search.value = ""; update(); search.focus(); });
+  }
   addToGallery(gallery);
   const refresh = () => { if (!document.hidden) addToGallery(gallery); };
   document.addEventListener("visibilitychange", refresh);

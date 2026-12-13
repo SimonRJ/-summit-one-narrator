@@ -21,7 +21,7 @@ import {mountLessonPager} from "./lesson-pager.js?v=responsive-20261113";
 import {learningScreens} from "./lesson-screenflow.js?v=data-audit-20261114";
 import {buildCourseNavigation} from "./course-menu.js?v=menu-20261113";
 import {mountCourseMenu} from "./course-menu-ui.js?v=lesson-films-20261208-challenges";
-import {introMediaSource,lessonIntroId,loadIntroductionCatalogue,introductionGuideHref,assignPublishedLessonFilms} from "./lesson-introduction-media.js?v=lesson-films-20261208-challenges";
+import {introMediaSource,lessonIntroId,loadIntroductionCatalogue,introductionGuideHref,assignPublishedLessonFilms} from "./lesson-introduction-media.js?v=course-20261213";
 
 const app=document.getElementById("app");
 const problemTemplate=document.getElementById("problemTemplate");
@@ -355,6 +355,10 @@ function assignedFilmGuide(lesson) {
  const movie = lesson.filmUse || !lessonIntroId(lesson.slot) ? lesson.movie : introMediaSource(lesson.videoId).movie;
  return introductionGuideHref(lesson.videoId, movie);
 }
+async function refreshLessonFilms(){
+ const films=await loadIntroductionCatalogue();
+ assignPublishedLessonFilms(reviewedLessons,films);
+}
 async function openLessonIntroductionFromMenu(slot){
  await pendingReviewedChange;
  const loadToken=window.SummitLoader?.beginSmall("Preparing lesson video");
@@ -372,7 +376,7 @@ async function openLessonIntroductionFromMenu(slot){
  document.body.classList.add("lesson-video-review");
  setLessonScreenTopbar();
  activeView="lesson-intro-review";
- await loadIntroductionCatalogue();
+ await refreshLessonFilms();
  const assigned=reviewedLessons.get(item.slot);
  const introId=assigned?.videoId||lessonIntroId(item.slot);
  const guide=assignedFilmGuide(assigned);
@@ -483,7 +487,7 @@ async function startSession(s){
  document.body.classList.remove("home-focus");
  const loadToken=window.SummitLoader?.beginSmall("Opening Session "+s.slot);
  try{
-  await Promise.all([refreshEvidence(),s.type==="LESSON"?loadIntroductionCatalogue():null]);
+  await Promise.all([refreshEvidence(),s.type==="LESSON"?refreshLessonFilms():null]);
   activeStage=0;currentMawa=null;
   const {data:existing,error}=await supabase.from("session_records").select("*").eq("user_id",user.id).eq("session_number",s.slot).maybeSingle();if(error)throw error;
   if(existing?.immutable){await refreshEvidence();renderReview();return}
@@ -928,7 +932,7 @@ function savedMixedAnswer(record,e){
 }
 async function renderReview(){
  document.body.classList.remove("lesson-fullscreen","home-focus","lesson-video-review");
- activeView="review";await Promise.all([refreshEvidence(),loadIntroductionCatalogue()]);
+ activeView="review";await Promise.all([refreshEvidence(),refreshLessonFilms()]);
  app.innerHTML=`<section class="panel hero-panel"><div class="eyebrow">YOUR MATHEMATICAL NOTEBOOK</div><h1>Completed sessions</h1><p class="muted">The original answers and working are locked. Use a fresh session to show new learning.</p>${[...completedRecords].reverse().map(r=>`<details class="review-detail" data-review-session="${r.session_number}"><summary>Session ${r.session_number} · ${esc(r.summary?.focus||course[r.session_number-1]?.focus||'')} <span class="type-chip">LOCKED</span></summary>${course[r.session_number-1]?.type==="LESSON"?`<button type="button" class="secondary saved-intro" data-video-session="${r.session_number}">${(reviewedLessons.has(r.session_number)||lessonIntroId(r.session_number))?"Watch introduction video":"Review lesson teaching"}</button>`:""}${reviewedLessons.has(r.session_number)?`<button class="secondary" type="button" data-revised-copy="${r.session_number}">Read the lesson and revisit practice</button>`:""}${r.summary?.takeaway?`<p><b>Key idea:</b> ${esc(r.summary.takeaway)}</p>`:""}${r.summary?.watch?`<p><b>Next time:</b> ${esc(r.summary.watch)}</p>`:""}${Object.entries(r.answers||{}).map(([id,a])=>{
  const problem=reviewedQuestions.get(id)||problemIndex.find(entry=>entry.id===id);
  const learning=lessonManifest.find(entry=>entry.id===id);

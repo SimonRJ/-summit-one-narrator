@@ -19,7 +19,8 @@ ALTERNATE = 'https://github.com/SimonRJ/-summit-one-narrator/releases/download/t
 # Exercise a pending and an external-only film even after all 283 films ship.
 # Omit these two real lesson slots only in the isolated browser fixture.
 PENDING_ID, VERIFIED_ID = 'S109', 'S117'
-VISIBLE_RECORDED_IDS = set(GUIDES) - {PENDING_ID, VERIFIED_ID}
+OMITTED = {PENDING_ID, VERIFIED_ID, 'S209'}
+VISIBLE_RECORDED_IDS = set(GUIDES) - OMITTED
 COURSE = json.loads((ROOT / 'data/sessions-372.json').read_text(encoding='utf8'))['sessions']
 LESSON_SLOTS = [row['slot'] for row in COURSE if row['type'] == 'LESSON']
 RECORDED_ID = 'S102' if 'S102' in GUIDES else next(iter(GUIDES))
@@ -56,7 +57,7 @@ async def exercise(page, base):
                             guides[key] = {'title': f'Catalogue example {slot}', 'seconds': 90,
                                            'release': 'https://example.invalid/study/'}
             else:
-                for key in (PENDING_ID, VERIFIED_ID):
+                for key in OMITTED:
                     guides.pop(key, None)
             if mode == 'separate-release' and 'S137' in guides:
                 guides['S137']['release'] = ALTERNATE
@@ -119,7 +120,7 @@ async def exercise(page, base):
     await expect(page.locator('#readerLesson')).to_have_value(str(PENDING_SLOT))
     await expect(page.locator('#reading')).to_contain_text('A route keeps some history')
     assert not any(PENDING_ID in url for url in loads)
-    # S209 reuses the published geometry film from S094. It must never present
+    # Simulate a missing S209 with the original S094 fallback. Never present
     # the earlier film as S209's own, or unlock the S209 offline reading.
     await visit('watch-lesson-intro.html?slot=209')
     figure = openings[209]['figure']
@@ -174,6 +175,20 @@ async def exercise(page, base):
         })""")
     assert slots == LESSON_SLOTS
     await fits()
+    finder = page.get_by_label('Find a lesson')
+    await finder.fill('S209')
+    await expect(gallery.locator('li:visible')).to_have_count(1)
+    await expect(gallery.locator('li:visible')).to_contain_text(GUIDES['S209']['title'])
+    await finder.fill('divisibility')
+    await expect(gallery.locator('li:visible').first).to_contain_text('Divisibility')
+    await finder.fill('room with no results')
+    await expect(gallery.locator('li:visible')).to_have_count(0)
+    await expect(page.locator('#introProgress')).to_contain_text('No matches')
+    await page.locator('#clearSearch').click()
+    await expect(gallery.locator('li:visible')).to_have_count(283)
+    await visit('watch-lesson-intro.html?slot=209')
+    await expect(page.locator('#introTitle')).to_have_text(GUIDES['S209']['title'])
+    await expect(page.locator('#introNavigation a[rel="next"]')).to_have_attribute('href','watch-lesson-intro.html?slot=211')
     await visit('watch-lesson-intro.html?slot=0')
     await expect(status).to_contain_text('Choose a lesson')
     await expect(alternative).to_be_hidden()

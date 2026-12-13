@@ -1,0 +1,528 @@
+{
+  "date": "2026-12-13",
+  "lesson_sessions": 283,
+  "standalone_sha256": {
+    "S001": "c1372ed1717d85991ca550288d2985f096281b0b5e343855807f234f55c82ace",
+    "S002": "71a6dd4fe1d12296f329f7c963b6d4e745ccd608d354b80d93557196e6d5ef34",
+    "S003": "5de2fd4d3d5c428d14c8715e7e5a576d7f6420983434ed3beb75812f25f14d24",
+    "S004": "6df47eb2be5f54629462f94d8f6aafabc3e5f415e0f539a8ab68cc49b461fbac",
+    "S005": "029eff701424463298ea1ebe0f4f33d2be2e57bcfc47d9606bdc7e011ae1ca5c",
+    "S006": "759b4dbc06f33e357893fa57fe0c67beb2d732153524ead8423b26827d481428"
+  },
+  "dedicated_before": 178,
+  "first_dedicated": 105,
+  "updated": 25,
+  "student_files_verified": 520,
+  "verification": "The release jobs checked SHA-256 for each movie, caption file, poster and chapter guide, downloaded the release and compared each returned file with its source.",
+  "batches": [
+    {
+      "commit": "1ee468579c455fef14ff8eb215969816b51c7c04",
+      "lessons": [
+        "S085",
+        "S209",
+        "S211",
+        "S213",
+        "S214",
+        "S230",
+        "S232",
+        "S233",
+        "S234",
+        "S235",
+        "S237",
+        "S239",
+        "S241",
+        "S242",
+        "S243",
+        "S244",
+        "S246",
+        "S247",
+        "S248"
+      ],
+      "delivery": "https://github.com/SimonRJ/-summit-one-narrator/releases/tag/lesson-library-1ee468579c45",
+      "verification": "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/49074825230"
+    },
+    {
+      "commit": "cb86ecbeb91f22460ea61781c655bdf36d841a48",
+      "lessons": [
+        "S249",
+        "S250",
+        "S251",
+        "S253",
+        "S254",
+        "S255",
+        "S257",
+        "S258",
+        "S260",
+        "S261",
+        "S262",
+        "S263",
+        "S265",
+        "S267",
+        "S268",
+        "S269",
+        "S270",
+        "S271",
+        "S274",
+        "S275",
+        "S276",
+        "S277",
+        "S278",
+        "S279",
+        "S281",
+        "S282",
+        "S283",
+        "S285",
+        "S286",
+        "S289",
+        "S290",
+        "S291"
+      ],
+      "delivery": "https://github.com/SimonRJ/-summit-one-narrator/releases/tag/lesson-library-cb86ecbeb91f",
+      "verification": "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/49075130072"
+    },
+    {
+      "commit": "1b037148b2e6e111e58f8437a409ff56c40628dd",
+      "lessons": [
+        "S293",
+        "S295",
+        "S296",
+        "S297",
+        "S298",
+        "S299",
+        "S300",
+        "S302",
+        "S303",
+        "S305",
+        "S306",
+        "S307",
+        "S309",
+        "S310",
+        "S311",
+        "S312",
+        "S313",
+        "S314",
+        "S317",
+        "S318",
+        "S319",
+        "S321",
+        "S323",
+        "S324",
+        "S325",
+        "S326",
+        "S327",
+        "S330",
+        "S331",
+        "S332",
+        "S333",
+        "S334",
+        "S335",
+        "S338",
+        "S339",
+        "S341",
+        "S342",
+        "S345",
+        "S346",
+        "S348"
+      ],
+      "delivery": "https://github.com/SimonRJ/-summit-one-narrator/releases/tag/lesson-library-1b037148b2e6",
+      "verification": "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/49075501897"
+    },
+    {
+      "commit": "94c7d7570ed1e11ec4a145a75c4b02d456ab3c18",
+      "lessons": [
+        "S349",
+        "S351",
+        "S353",
+        "S354",
+        "S355",
+        "S358",
+        "S359",
+        "S360",
+        "S361",
+        "S362",
+        "S365",
+        "S366",
+        "S367",
+        "S368",
+        "S370",
+        "S079",
+        "S086",
+        "S103",
+        "S106",
+        "S107",
+        "S108",
+        "S116",
+        "S117",
+        "S118",
+        "S121",
+        "S130",
+        "S131",
+        "S132",
+        "S135",
+        "S139",
+        "S146",
+        "S187",
+        "S219",
+        "S221",
+        "S222",
+        "S223",
+        "S226",
+        "S284",
+        "S347"
+      ],
+      "delivery": "https://github.com/SimonRJ/-summit-one-narrator/releases/tag/lesson-library-94c7d7570ed1",
+      "verification": "https://github.com/SimonRJ/-summit-one-narrator/actions/runs/49075834893"
+    }
+  ],
+  "transcript_check": {
+    "films": 283,
+    "passages": 73852,
+    "chapters": 2418,
+    "pairs": [],
+    "method": "Compare consecutive 14-word sequences within narrated scenes across lessons. Ignore punctuation, replace numbers and number words with a single marker and collapse adjacent markers."
+  },
+  "unchanged_approvals_restored": [
+    {
+      "id": "S053",
+      "sha256": "a78519df871737426d3d00eef832bc7538f77ed022016f2c995577cf7cfde2cc",
+      "approval": "c77c8479f21574b525e164124a8a072453b2b100"
+    },
+    {
+      "id": "S054",
+      "sha256": "a3d90a565cd190a3bd1bc4fb3b1ca578a01f60acdb23bf4bfca93e91e5b126a4",
+      "approval": "c77c8479f21574b525e164124a8a072453b2b100"
+    },
+    {
+      "id": "S058",
+      "sha256": "2ee5dc4b0bb7d72a5d19fdb7f2e09f03adc6f6d6d3b8ab04a4c67e76e0241f2c",
+      "approval": "c77c8479f21574b525e164124a8a072453b2b100"
+    },
+    {
+      "id": "S067",
+      "sha256": "061c4f6aa16e9230936deb9ca832fce167367158e771729d251217c3b19033cf",
+      "approval": "14ca7e482a1539f235988b6304cabef530d57d7d"
+    },
+    {
+      "id": "S071",
+      "sha256": "e0597844ff4914ec9eed5791739c1b1a50d3d8272209b46ec214b68f3a3190aa",
+      "approval": "f1f26cf0a69968d985725bf8c2006cc9ddea71f3"
+    },
+    {
+      "id": "S076",
+      "sha256": "fea7634049da6cd07f34e6096eb6e90f02d2d69a7bac3b2c4c9aedb95dce4723",
+      "approval": "8897ee684a93f47f5127b412a89e544b3877fead"
+    },
+    {
+      "id": "S081",
+      "sha256": "5ee92c8292d8d47dc0c20b2b63827027cc8b6d2c75e517cbc3b4c23a4405400e",
+      "approval": "c77c8479f21574b525e164124a8a072453b2b100"
+    },
+    {
+      "id": "S082",
+      "sha256": "3623bec30f76716076029303497fe2cca66b095aa2211495da8cbc70c39002f1",
+      "approval": "d4bd147412f21bb7dee889c3bfaef4caa392b54a"
+    }
+  ],
+  "previous_review_digest_source": "docs/final-lesson-video-reviews-20261119.csv at 8f152062f176472ec9c87f00ee341b3d2d896273 or the approval observation for that film",
+  "editorial": {
+    "introductions": 97,
+    "companion": 44,
+    "pending_introductions": 186,
+    "pending_companion": 28,
+    "remaining_scope": "Full audiovisual review of unsigned editions, welcome listening and protected challenge films remain separate from technical checks."
+  },
+  "companions": {
+    "T18.1": {
+      "path": "media/T18.1.mp4?v=thirteen-search",
+      "sha256": "3527d02410e4b1158af7d42a5d8abce16cb6fed702947b8fa864af25590635ce"
+    },
+    "T01.1": {
+      "path": "media/T01.1.mp4?v=t01-studio-v1",
+      "sha256": "de26a263cf9c51fa08f8a1ae107ae310baa9572c12a0392c06907d3a2258af14"
+    },
+    "T01.2": {
+      "path": "media/T01.2.mp4?v=t01-studio-v1",
+      "sha256": "e4b04c9752b5a51c57b39ed8aeede19b99a19357862254b65a714c6037229402"
+    },
+    "T01.3": {
+      "path": "media/T01.3.mp4?v=t01-studio-v1",
+      "sha256": "b227b32cb977a036e96dccf4112e6fab10ca33aa02aa23aa13698ad5dddae018"
+    },
+    "T01.E": {
+      "path": "media/T01.E.mp4?v=t01-studio-v1",
+      "sha256": "139c69120f81ec34309a7dad4156efee5d87aa1cd68eb78ad0e96d806fe86eb6"
+    },
+    "T02.1": {
+      "path": "media/T02.1.mp4?v=studio-v4",
+      "sha256": "182d6fcb40166defb6431967d53ba6bf385ebc6a21798d9be2fecbbe7c143e6e"
+    },
+    "T02.2": {
+      "path": "media/T02.2.mp4?v=studio-v1",
+      "sha256": "0a8b9d1243e5979bdb21c42ccaa3dc951a2622906eaad16a4db98be776cd83a6"
+    },
+    "T02.3": {
+      "path": "media/T02.3.mp4?v=variable-bars-20261119",
+      "sha256": "d708c47eea074fcc3a6d434d99330c9c31eea408c0657778c96795c176a58f44"
+    },
+    "T02.E": {
+      "path": "media/T02.E.mp4?v=studio-chapters-02-04-v1",
+      "sha256": "b75496215d031144b4c29126c7d7b9423ddb029273a7731cf2c6663d11ba944c"
+    },
+    "T03.1": {
+      "path": "media/T03.1.mp4?v=bead-week-review",
+      "sha256": "d5f41b3400ae38c694853dd8d91609ffa8ab502e3277dc589488bd56752749db"
+    },
+    "T03.2": {
+      "path": "media/T03.2.mp4?v=signal-timetable-20261119",
+      "sha256": "c1fb141aed0731b112d3bb0b1466c37ee5948f333981c548beb50835f9346f05"
+    },
+    "T03.3": {
+      "path": "media/T03.3.mp4?v=birthday-boxes",
+      "sha256": "562e5d746e3e96491e95ca6ee528cab6602550bcb53bfdd13578e52033539082"
+    },
+    "T03.E": {
+      "path": "media/T03.E.mp4?v=ten-remainder-boxes",
+      "sha256": "7b6a5ba8163185eb01872ef8a49903ba4e5198d4387da233ffc81ee344936828"
+    },
+    "T04.1": {
+      "path": "media/T04.1.mp4?v=factor-tree-84",
+      "sha256": "0edfb69fedfc5bc67b10e8c2f32b2d5007e6729512391abe103a7f3d680b8a67"
+    },
+    "T04.2": {
+      "path": "media/T04.2.mp4?v=divisor-choices-200",
+      "sha256": "40e9b7e3d35e6a47cb58ddc945daa04b4a06d44d0027b3ec8d1a82b7bedf263a"
+    },
+    "T04.3": {
+      "path": "media/T04.3.mp4?v=prime-rows-20-30",
+      "sha256": "ecc17b31545c79ee4005bc197a2dd424d46ff5e179077837739562f4f40dbebb"
+    },
+    "T04.E": {
+      "path": "media/T04.E.mp4?v=square-900",
+      "sha256": "f0f84f9d4b9a56bc12abca21c16f700d02b7e1e39b0ced73c8ac7380ca78dae2"
+    },
+    "T05.1": {
+      "path": "media/T05.1.mp4?v=finish-tickets",
+      "sha256": "71e513a64aaf66600ce13d91b31ce3cf9e5d6d5df7cd7feb6e1266669f3d76d6"
+    },
+    "T05.2": {
+      "path": "media/T05.2.mp4?v=number-press",
+      "sha256": "e83d4d6285f7159efb05bc83c64a0785d4c26dda4d3a8b552004e3ee0280e93c"
+    },
+    "T05.3": {
+      "path": "media/T05.3.mp4?v=seat-bookings",
+      "sha256": "47e76c563582a8177eaebfbc9fde6b6b33ed44bc2a48dc3ceb1cf7176cd86e72"
+    },
+    "T05.E": {
+      "path": "media/T05.E.mp4?v=canteen-orders",
+      "sha256": "03cb9bb88a00dcc3c778ad5be09441c2d38e6e3a6a0cdb0985d4b92458d33268"
+    },
+    "T06.1": {
+      "path": "media/T06.1.mp4?v=paired-receipts",
+      "sha256": "a4c88c2489083eb358e970d8006931ba622fe5c9099c7d15d629781bff4d3092"
+    },
+    "T06.2": {
+      "path": "media/T06.2.mp4?v=weighed-pairs",
+      "sha256": "10e3924a73653b2dd4b5ef16b8a8d6d71cb076109cfff59945da891f2510de2a"
+    },
+    "T06.3": {
+      "path": "media/T06.3.mp4?v=fixture-board",
+      "sha256": "c93c59b5c75fbaaf6352eced801f20140fbb8e5f58c11504a0c001f631eccdc6"
+    },
+    "T06.E": {
+      "path": "media/T06.E.mp4?v=seven-unit-joins",
+      "sha256": "e76d7040ed71534e51f26368b373aab8fbd6ef29a5fb80ba2fb30e341fa82346"
+    },
+    "T07.1": {
+      "path": "media/T07.1.mp4?v=six-on-eleven",
+      "sha256": "7765a80deed6d7214309a8394a7265a2e0686b4f6682d7ef58ab9896c6d5bd9a"
+    },
+    "T07.2": {
+      "path": "media/T07.2.mp4?v=balanced-fence-22",
+      "sha256": "138e0fedb2c44c3f3ebe7604646ec47b4b802a9cb490804118ee018f8290d6f2"
+    },
+    "T07.3": {
+      "path": "media/T07.3.mp4?v=one-per-column",
+      "sha256": "bb6626559cd51df99262b33a37d7fbe4b0db8bc0da77c98acf809ca77e2836eb"
+    },
+    "T07.E": {
+      "path": "media/T07.E.mp4?v=five-tray-witness",
+      "sha256": "29ea8056e8fac41c43ea8cd5259ada7325ab0ac5698a7d6e62bbf394769afb8a"
+    },
+    "T08.1": {
+      "path": "media/T08.1.mp4?v=six-matching-pairs",
+      "sha256": "b516777ecd5c93374bb9459cdbda4d195f55f9361bac7f97650186b5388306f9"
+    },
+    "T08.2": {
+      "path": "media/T08.2.mp4?v=successive-red-draws",
+      "sha256": "5bcd6afeb5a9e4fc56569aed9983a1460bd6001e4ff0e25692793bb06f6470a7"
+    },
+    "T08.3": {
+      "path": "media/T08.3.mp4?v=four-surviving-faces",
+      "sha256": "ad35cb0cbecb53a9eaf18136215415f748e75f839713440cc80d48f3368db3b1"
+    },
+    "T08.E": {
+      "path": "media/T08.E.mp4?v=different-coin-faces",
+      "sha256": "2d47e6831ff1916e07fc4e4ba6d89ae37f1bdbb13d453576882431137cbc91bf"
+    },
+    "T09.1": {
+      "path": "media/T09.1.mp4?v=tank-fifths",
+      "sha256": "3ae0762827bfe6f3c29df2b659dfead0cc1664ffa7565f9056fa3d113a548623"
+    },
+    "T09.2": {
+      "path": "media/T09.2.mp4?v=three-denominators",
+      "sha256": "88f541a2993075ceb5db92cdc1b7ee332f6f46a93971d4a1c1e2581856f09581"
+    },
+    "T09.3": {
+      "path": "media/T09.3.mp4?v=reversible-pans",
+      "sha256": "5420b9a76a6dde44f7af9c1bf7159175c6c53e90c22f9897b77d0895f0b1839a"
+    },
+    "T09.E": {
+      "path": "media/T09.E.mp4?v=four-marble-bags",
+      "sha256": "2ddf7239c3e67e8df0f19d3e3c8befb0ef9639d00102c39dad3e7353b3c2fb2e"
+    },
+    "T10.1": {
+      "path": "media/T10.1.mp4?v=twenty-one-tilings",
+      "sha256": "7d7bd966302a5dab2e0dfb06bf636886a8058849513b73685f221638545e7928"
+    },
+    "T10.2": {
+      "path": "media/T10.2.mp4?v=triple-units-cycle",
+      "sha256": "ece9853d16e4ab969b998d3215bf9f72f742a2042c6308d798502e11887fbc86"
+    },
+    "T10.3": {
+      "path": "media/T10.3.mp4?v=leave-twelve",
+      "sha256": "7e14517e19bd7e28de8e9a14f0ac284eea5082ff52581a8792f387f50fdde160"
+    },
+    "T10.E": {
+      "path": "media/T10.E.mp4?v=forty-one-new-dots",
+      "sha256": "bbfb728e774795def6c781e47b57c70eae6de7baa2c7fbf64fcdf3943386b20e"
+    },
+    "T11.1": {
+      "path": "media/T11.1.mp4?v=digit-reverse-gap",
+      "sha256": "df7b0c1a0a98fe4dadace512e663151c2d120f0612c3cb7b0ac2baa1c0ecedb8"
+    },
+    "T11.2": {
+      "path": "media/T11.2.mp4?v=six-digit-orders",
+      "sha256": "014e8835448480bb39044bbb9cf2c8326b04085cfc76f5a73b3a97c9a58ec375"
+    },
+    "T11.3": {
+      "path": "media/T11.3.mp4?v=written-threes",
+      "sha256": "1ca25f16b1bdd0d3983c88ab71e8bd1fbb9883d39f362797effee2323e989f12"
+    },
+    "T11.E": {
+      "path": "media/T11.E.mp4?v=two-column-trades",
+      "sha256": "581e15beb81c72d3d7b645b9111fa5ca0ab155743940dd295f9c9c1002b25aa0"
+    },
+    "T12.1": {
+      "path": "media/T12.1.mp4?v=angle-tracing-20261119",
+      "sha256": "023532153408d51595faee3355f6dd7b9bf35010000c8ac5c38d2501dadace1b"
+    },
+    "T12.2": {
+      "path": "media/T12.2.mp4?v=clock-arc-proof-20261119",
+      "sha256": "93e188dc7afab9e0d69ed617c5711cfada3c6096948ea0afa8a5567202e8b668"
+    },
+    "T12.3": {
+      "path": "media/T12.3.mp4?v=construction-notebook-20261119",
+      "sha256": "8dfc85177dc9767132c5d3b26d82ea64ae5a544ce54a2aad45c4154417f449b0"
+    },
+    "T12.E": {
+      "path": "media/T12.E.mp4?v=exterior-angle-sectors",
+      "sha256": "801a9190ee984668aa9717326d657fdce851f9c62b844c261af89759dc8a1337"
+    },
+    "T13.1": {
+      "path": "media/T13.1.mp4?v=moving-area-20261119",
+      "sha256": "24100ebdbb730e380ea2c1009dcb7b9d570ffd5115549e354ba6f7ecaab84a0b"
+    },
+    "T13.2": {
+      "path": "media/T13.2.mp4?v=cut-and-scale-20261119",
+      "sha256": "cb05ddb68e05ead6236ccfbc9a982455518eb1ac18c93bded2e64ed7369f2062"
+    },
+    "T13.3": {
+      "path": "media/T13.3.mp4?v=cube-workshop",
+      "sha256": "8692c103be7e53141525c4a51f0237fc594e92b0de1799492e05b4bc00812594"
+    },
+    "T13.E": {
+      "path": "media/T13.E.mp4?v=measured-edge-notch",
+      "sha256": "c22b5a943d3d9211ca06bc610822d0a07ede170989dec1ba3c6524723cb50dc8"
+    },
+    "T14.1": {
+      "path": "media/T14.1.mp4?v=teaching-films-v1",
+      "sha256": "983aa8b3c4887a142bb599b2d330fb3093cb667ff7bad6e280797a7385074986"
+    },
+    "T14.2": {
+      "path": "media/T14.2.mp4?v=teaching-films-v1",
+      "sha256": "b6d5011e674e1ea50312666947b8aebb46c09f85985041ae47519388b0990aec"
+    },
+    "T14.3": {
+      "path": "media/T14.3.mp4?v=teaching-films-v1",
+      "sha256": "f584ae6ee71e47b937a7336e8caa3cc205f39c54ba73e05e8032fe83f92a49d8"
+    },
+    "T14.E": {
+      "path": "media/T14.E.mp4?v=teaching-films-v1",
+      "sha256": "fad0d0363b6ccdce5b378ceb89a696f115e12a0bf2607c048e1e9473f6d91306"
+    },
+    "T15.1": {
+      "path": "media/T15.1.mp4?v=teaching-films-v1",
+      "sha256": "8f460d199ba5489b2433e5a0a21c14408bea1b6d52d2c6527f926ac60598033f"
+    },
+    "T15.2": {
+      "path": "media/T15.2.mp4?v=teaching-films-v1",
+      "sha256": "b96cc7529d02fd5802392096af658f5d0e5329573b27ff1c412516ef8703141e"
+    },
+    "T15.3": {
+      "path": "media/T15.3.mp4?v=teaching-films-v1",
+      "sha256": "58b2f6d6818afed98aeded4326040e7c075a6051ba111dbcc7a16f9b3a337214"
+    },
+    "T15.E": {
+      "path": "media/T15.E.mp4?v=teaching-films-v1",
+      "sha256": "e959a6d6dc691df18343f1c27734916e852cf67893e1c329dd41154ec1b1af9a"
+    },
+    "T16.1": {
+      "path": "media/T16.1.mp4?v=teaching-films-v1",
+      "sha256": "cf35c0adfdf4e428495308c048e78c9bc84569e7c5dc4820f5ca907f4f59fbb8"
+    },
+    "T16.2": {
+      "path": "media/T16.2.mp4?v=teaching-films-v1",
+      "sha256": "1004c1498a164c5fe57a568dc50ca7924a49e54e037dff778e9d86be131dad31"
+    },
+    "T16.3": {
+      "path": "media/T16.3.mp4?v=score-notebook",
+      "sha256": "e2f9653a6e0e2d7d6192bbf897e4dd22b8add0becbf2e70d8eb007bafbb23ef6"
+    },
+    "T16.E": {
+      "path": "media/T16.E.mp4?v=teaching-films-v1",
+      "sha256": "c62ba07e42e3c17fe6ce64ad9e9b4a631354cf355d477ce71f06bf65a60a78ee"
+    },
+    "T17.1": {
+      "path": "media/T17.1.mp4?v=teaching-films-v1",
+      "sha256": "6213e172edd8689ad2903f335955fb6cbfa40a3db5902b0192d9e8d73d362855"
+    },
+    "T17.2": {
+      "path": "media/T17.2.mp4?v=teaching-films-v1",
+      "sha256": "0a19ac73da0fd24bc476c9883d2785529669e9b96b0318de4ff3e54eb0ff8059"
+    },
+    "T17.3": {
+      "path": "media/T17.3.mp4?v=teaching-films-v1",
+      "sha256": "8290849dde5cac217ea1f60007a11dd13ce175a32c712386eedef978f8b4fdbe"
+    },
+    "T17.E": {
+      "path": "media/T17.E.mp4?v=teaching-films-v1",
+      "sha256": "79ed28e006bebf43d89d3a3df5d3f55118b8ec48137d92f3cf0f91299e1d9364"
+    },
+    "T18.2": {
+      "path": "media/T18.2.mp4?v=teaching-films-v1",
+      "sha256": "94b3408973c6b7435214f5727d3cf3ec1d08cc7d54f9d4fbe0f1dd3b8f518d35"
+    },
+    "T18.3": {
+      "path": "media/T18.3.mp4?v=teaching-films-v1",
+      "sha256": "852f713cc8c733392e85dd8fae088f0ffbe5e9973f36c0bfa24a1a078c9dec20"
+    },
+    "T18.E": {
+      "path": "media/T18.E.mp4?v=teaching-films-v1",
+      "sha256": "8165816cfbd4ce2d38dbc93106cc2c09b043554a5d844c55c54a9f0a79ddfa0e"
+    }
+  },
+  "welcome": {
+    "path": "media/AMCIntroduction.mp4?v=course-films-target-clock-20261125",
+    "sha256": "5373ccb4f27d875cbd2f05ce8aa4d5d57de25643529c2a434f58ef3e602bb9f5"
+  }
+}
