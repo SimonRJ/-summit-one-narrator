@@ -9,8 +9,10 @@ def fetch():
     ids=[]
     if os.environ['LANE']=='6':
         scripts={}
-        for r in access('/rest/v1/protected_narration_work?select=source_problem_id,scene_number,narration&order=source_problem_id,scene_number'):
-            scripts.setdefault(r['source_problem_id'],[]).append(r['narration'])
+        for r in access('/rest/v1/protected_animation_boards?select=film_id,frames'):
+            k=r['film_id']
+            assert re.fullmatch('[KN][0-9.]+',k)
+            scripts[k]=[access('/rest/v1/rpc/studio_animation_scene?select=speech',{'p_film':k,'p_scene':n+1})[0]['speech'] for n in range(len(r['frames']))]
     for k,url,sha in films():
         if k.startswith('S') and k!='S051':continue
         b=read(url) if url.startswith('https:') else access(url,raw=True)

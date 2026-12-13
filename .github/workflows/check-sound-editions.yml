@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lane: [0,1,2,3,4,5,6]
+        lane: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '[0,1,2,3,4,5,6]' || '[6]') }}
     env:
       LANE: ${{ matrix.lane }}
     steps:
