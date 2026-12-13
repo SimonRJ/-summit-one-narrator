@@ -1,0 +1,38 @@
+name: Check live Summit One files
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, codex/complete-learner-challenges-dec13]
+    paths: ['.github/workflows/verify-learner-release.yml', 'tools/check_live_lesson_library.py', 'notebook-challenges.js', 'data/published-lesson-films.json', 'data/recorded-studies.json']
+permissions:
+  contents: read
+concurrency:
+  group: verify-summit-pages-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*.html
+            /*.js
+            /*.css
+            /data/
+            /docs/*register*.csv
+            /review/lesson-library-20261213.json
+            /tools/check_live_lesson_library.py
+      - name: Wait for this edition on Pages
+        if: github.ref == 'refs/heads/main'
+        run: |
+          for i in {1..48}; do
+            if curl -fsSL --max-time 15 "https://simonrj.github.io/-summit-one-narrator/sw.js?v=$GITHUB_SHA-$i" | cmp -s - sw.js; then exit 0; fi
+            sleep 10
+          done
+          exit 1
+      - name: Verify production files, all 356 public movie hashes and mid-film seeks
+        run: python3 tools/check_live_lesson_library.py "$GITHUB_SHA"
