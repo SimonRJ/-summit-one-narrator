@@ -1,12 +1,16 @@
 # Summit One current status
 
+## Extra challenges — 13 December 2026
+
+All 42 original challenges have protected worked films. Choose [Extra challenges](../index.html?view=challenges) from the main menu or open the same exercises in Completed sessions. Each first response is retained. The live test used disposable learners, confirmed playback to the end and verified that viewing cannot add independent credit. The 11 previously approved originals have now passed that final playback test. The [release evidence](CHALLENGE_RELEASE_20261213.md) separates the 31 newly delivered films from the 152 historical records and lists the remaining editorial work.
+
 ## Dedicated film library — 13 December 2026
 
 All 283 sessions of type LESSON have distinct movie assignments. The [film library](../lesson-introduction-videos.html) supports searches by session number, mathematical focus and film title. The current lesson, chapter page and saved notebook use the same release. Six standalone players and 277 bundled guides no longer depend on a second catalogue host to load normally. The external catalogue remains a recovery option.
 
 The [release record](../review/lesson-library-20261213.json) lists the four batches, exact prior approvals and repeated-passage check. 105 sessions received their first dedicated movie and 25 received updated editions. Eight unchanged films regained previous approvals after the matching passages in their partner films were replaced. The [watch list](../lesson-video-review-list.html) contains the 97 approved introductions. Full audiovisual review remains open on 186 introductions, 28 companion films and the welcome.
 
-The production catalogue contains 60 split AMC sets, 10 Rossmoyne papers including the sample and 19 frozen authentic AMC papers. All 1,586 lesson prompts have protected worked solutions. The 11 approved challenge files in learner storage are separate from the public films. Their production playback after a recorded attempt remains to be checked before final review credit. The other 183 challenge films are still outstanding. Historical checkpoints follow.
+The production catalogue contains 60 split AMC sets, 10 Rossmoyne papers including the sample and 19 frozen authentic AMC papers. All 1,586 lesson prompts have protected worked solutions. See the challenge release above for current private film counts. Historical checkpoints follow.
 
 ## Private challenge films — 7 December 2026
 
