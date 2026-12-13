@@ -1,5 +1,5 @@
 """Check only newly created, disposable accounts on the actual Pages release."""
-import asyncio, json, os, re, secrets, sys, time, traceback
+import asyncio, hashlib, json, os, re, secrets, sys, time, traceback
 from urllib.request import urlopen, Request
 from urllib.error import HTTPError
 from uuid import UUID
@@ -46,9 +46,12 @@ def check():
     import subprocess
     try:
         users=[create(),create()]
-        # Only disposable credentials cross into the browser process. No traces, URLs or screenshots.
+        manifest=admin('GET','/rest/v1/protected_animation_boards?select=film_id,approved_export')
+        exports={row['film_id']:row['approved_export'] for row in manifest}
+        assert len(exports)==31 and all(re.fullmatch('[a-f0-9]{64}',v) for v in exports.values())
+        # Only disposable credentials and expected hashes cross into the browser. No traces, signed URLs or screenshots.
         env={k:os.environ[k] for k in ['PATH','HOME','LANG','DISPLAY','LD_LIBRARY_PATH','PLAYWRIGHT_BROWSERS_PATH'] if k in os.environ}
-        result=subprocess.run([sys.executable,__file__,'browser'],input=json.dumps(users).encode(),
+        result=subprocess.run([sys.executable,__file__,'browser'],input=json.dumps([users,exports]).encode(),
                               env=env,stderr=subprocess.DEVNULL,timeout=1200)
         if result.returncode:raise RuntimeError('Learner interface check failed')
         for i,(_,_,uid) in enumerate(users):
@@ -94,7 +97,7 @@ async def denied(page,key):
     }""",key)
     assert status==403
 
-async def run_group(page,keys,group):
+async def run_group(page,keys,group,exports):
     for index,key in enumerate(keys):
         await page.locator('[data-choice]').select_option(key)
         assert await page.locator('[data-replay]').is_hidden()
@@ -110,12 +113,24 @@ async def run_group(page,keys,group):
         assert await player.evaluate("""v=>v.paused && v.preload==='none' && v.currentTime===0 &&
           new URL(v.src).origin==='https://dyidjdagwdvsczudkryt.supabase.co'""")
         await player.evaluate("""async v=>{
-            v.muted=true;
+            v.muted=false;
+            v.volume=1;
+            v.playbackRate=1;
+            v.dataset.jumps='0';
+            v.addEventListener('seeking',()=>v.dataset.jumps='1');
             await v.play();
         }""",timeout=30000)
         await page.wait_for_function("""()=>{const v=document.querySelector('[data-solution] video');
           return v && v.videoWidth>=960 && v.currentTime>.3 && v.duration>5 && v.duration<65}""",timeout=20000)
         await page.wait_for_function("""()=>document.querySelector('[data-solution] video').ended""",timeout=90000)
+        if key in exports:
+            signed=await player.evaluate('v=>v.currentSrc')
+            assert signed.startswith(PROJECT+'/storage/v1/object/sign/')
+            result=await page.request.get(signed,timeout=35000)
+            assert result.ok and hashlib.sha256(await result.body()).hexdigest()==exports[key]
+            await result.dispose()
+        assert await player.evaluate("""v=>v.ended && !v.muted && v.volume===1 && v.playbackRate===1 &&
+          v.dataset.jumps==='0' && v.getVideoPlaybackQuality().totalVideoFrames>v.duration*10""")
         if index==0:
             await player.evaluate("async v=>{v.currentTime=v.duration/2;await v.play()}")
             await page.wait_for_function("()=>{const v=document.querySelector('[data-solution] video');return v.currentTime>v.duration/2+.25}")
@@ -144,15 +159,16 @@ async def check_install(browser):
 
 async def live():
     from playwright.async_api import async_playwright
-    users=json.load(sys.stdin)
+    users,exports=json.load(sys.stdin)
     async with async_playwright() as playwright:
-        browser=await playwright.chromium.launch(channel='chrome',args=['--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows'])
+        browser=await playwright.chromium.launch(channel='chrome',ignore_default_args=['--mute-audio'],args=['--autoplay-policy=no-user-gesture-required','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows'])
         try:
             await check_install(browser)
             first,page=await sign_in(browser,users[0])
             second,other=await sign_in(browser,users[1])
             keys=await page.locator('[data-choice] option').evaluate_all('opts=>opts.map(o=>o.value)')
             assert len(set(keys))==42 and all(re.fullmatch(r'K\d{3}|N[1-4]\.(26|27|28|29|30)',key) for key in keys)
+            assert set(exports)<=set(keys)
             await denied(page,keys[0])
             tabs=[page]
             for i in range(5):
@@ -161,7 +177,7 @@ async def live():
                 await tab.locator('[data-choice]').wait_for()
                 tabs.append(tab)
             print('Temporary learner login and pre-attempt denial passed.',flush=True)
-            await asyncio.gather(*(run_group(p,keys[i::6],i+1) for i,p in enumerate(tabs)))
+            await asyncio.gather(*(run_group(p,keys[i::6],i+1,exports) for i,p in enumerate(tabs)))
             await denied(other,keys[0])
             await page.reload(wait_until='domcontentloaded')
             await page.locator('[data-choice]').select_option(keys[0])
