@@ -1,0 +1,38 @@
+name: Prepare original challenge animations
+on:
+  push:
+    branches: [main]
+    paths: ['production/challenge-batch.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: private-challenge-animation
+  cancel-in-progress: false
+jobs:
+  produce:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /postproduction/animate_challenge.py
+            /postproduction/challenge_delivery.py
+            /production/challenge-batch.json
+      - name: Prepare rendering tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core python3-pil
+      - name: Verify private storage and process approved production data
+        env:
+          SHARD: ${{ matrix.shard }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: /usr/bin/python3 postproduction/challenge_delivery.py
