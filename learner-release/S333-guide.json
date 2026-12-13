@@ -1,0 +1,51 @@
+{
+  "id": "S333",
+  "title": "The mosaic paths that cannot share a tile",
+  "seconds": 132.333333,
+  "chapters": [
+    {
+      "title": "A domino at the gap",
+      "start": 0.0
+    },
+    {
+      "title": "A global count can be fooled",
+      "start": 16.12
+    },
+    {
+      "title": "Keep a separate account",
+      "start": 33.24
+    },
+    {
+      "title": "Open the passage",
+      "start": 48.92
+    },
+    {
+      "title": "A bent island",
+      "start": 64.76
+    },
+    {
+      "title": "Build a balanced companion",
+      "start": 81.56
+    },
+    {
+      "title": "Even a balanced island can fail",
+      "start": 96.6
+    },
+    {
+      "title": "Find the repair",
+      "start": 112.6
+    }
+  ],
+  "transcript": [
+    "Lay three squares in a straight strip, leave a gap, then lay another strip of three. Each domino must lie on two squares sharing an edge. A tile stretching across the gap would cover some of the table, so the two paths have to fend for themselves.",
+    "Colour the first strip dark, light, dark. Colour the second light, dark, light. Together they contain three dark squares and three light squares. A domino uses one of each. The totals look promising, although neither strip can use up its third square.",
+    "On the first strip every domino removes one dark and one light. The dark surplus stays at one. The second strip has a light surplus of one. Since a domino cannot travel between the strips, the two surpluses can never cancel during a tiling.",
+    "Move the second strip until it continues the first edge to edge, keeping the colours alternating. Starting at the far left, cover squares one and two, then three and four, then five and six. The middle domino crosses the old boundary.",
+    "Arrange four squares as a capital T. Put one light square at the junction and three dark squares on its arms. Each arm needs a domino reaching the junction. Only one can use it. This island has even area, yet two dominoes cannot cover it.",
+    "Put another T beside it, separated by a gap, and reverse every colour on the new T. The complete display has four squares of each colour. Ask whether a domino on the left can help cover an arm on the right. The gap still rules that out.",
+    "Lay four squares in a row. Give each end a leaf above and a leaf below. This connected island balances four dark squares against four light squares. Yet both leaves at the left end have the same single neighbour. A domino cannot give that neighbour to both.",
+    "Slide the lower left leaf two squares to the right. Now the two lower squares touch and can share a tile. Pair each upper leaf with its own end of the main row. Its two middle squares also pair. These four dominoes give an actual cover."
+  ],
+  "bridge": "Could both leaves find different partners? Balance the colours on each island, then try to place the tiles.",
+  "sha256": "4b1eb377094a34a8e883dc132c48823fca3b089fb926cf3a3d191cb6c600ddfc"
+}

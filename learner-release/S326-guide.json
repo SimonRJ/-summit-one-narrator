@@ -1,0 +1,51 @@
+{
+  "id": "S326",
+  "title": "The tallest mast in a set of flags",
+  "seconds": 149.9,
+  "chapters": [
+    {
+      "title": "Classify a group by its tallest mast",
+      "start": 0.0
+    },
+    {
+      "title": "Start with a tallest height of four",
+      "start": 18.36
+    },
+    {
+      "title": "Move the highest mast up one step",
+      "start": 35.31
+    },
+    {
+      "title": "Build a full distribution",
+      "start": 50.99
+    },
+    {
+      "title": "Add disjoint cases",
+      "start": 73.7
+    },
+    {
+      "title": "Limit the span as well",
+      "start": 94.18
+    },
+    {
+      "title": "Count the restricted distribution",
+      "start": 111.14
+    },
+    {
+      "title": "Use an exact span",
+      "start": 128.25
+    }
+  ],
+  "transcript": [
+    "Seven labelled masts have heights one through seven in the same unit. A photographer selects three different masts. Their order in the notebook does not matter. Every group has one tallest mast because no heights repeat. This gives a natural way to separate the possible photographs.",
+    "If four is tallest, the other two heights come from one, two and three. The possible lower pairs are one with two, one with three, and two with three. Each lower pair makes exactly one group when the four is restored. Three groups have tallest height four.",
+    "For tallest height five, choose two of the four smaller heights. There are six such pairs. Four choices for a first lower height and three for a second would give twelve ordered lists, so divide by two when the notebook records only the pair.",
+    "Tallest heights three, four, five, six and seven give one, three, six, ten and fifteen groups respectively. For instance seven leaves six lower heights and six times five divided by two is fifteen. No group has a tallest height of one or two because it needs three distinct masts.",
+    "Adding one, three, six, ten and fifteen gives thirty-five three-mast groups. Check by selecting three masts in sequence: seven times six times five ordered choices. Each group was listed in six internal orders, so dividing two hundred and ten by six also gives thirty-five.",
+    "Now the tallest and shortest chosen masts must differ by no more than three. If six is tallest, its two partners must come from three, four and five. That gives three groups. Heights one and two are too far below six even though they are shorter than it.",
+    "With the span rule, tallest height three still gives one group. For every tallest height from four to seven, exactly three smaller heights lie within the allowed window, and choosing two gives three groups. The total is one plus four times three, or thirteen.",
+    "Finally require the tallest and shortest heights to differ by exactly three. Which of the thirteen groups disappear? Alternatively fix the smallest height, place the tallest exactly three above it, and choose the middle height strictly between them. Reconcile both counts."
+  ],
+  "bridge": "After fixing the tallest mast, which shorter masts are close enough to join it? Pick the pair without ordering it.",
+  "sha256": "bd3f7de05cfd6bc9041b5b3c2891ae1dd62ea79b211c7b088f0247362ee724d1"
+}

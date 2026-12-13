@@ -1,0 +1,172 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.100
+A mosaic order covers a strip two cells
+
+00:00:03.100 --> 00:00:04.510
+high with dominoes.
+
+00:00:04.720 --> 00:00:07.970
+The strip has a fixed left end and a fixed right end.
+
+00:00:08.560 --> 00:00:11.110
+An upright domino fills one whole column.
+
+00:00:11.560 --> 00:00:14.650
+If the first open top cell takes a sideways domino,
+
+00:00:14.920 --> 00:00:18.040
+the cell below it forces a second sideways domino beside
+
+00:00:18.040 --> 00:00:19.370
+the same column pair.
+
+00:00:20.270 --> 00:00:22.930
+Tie each forced sideways pair together with
+
+00:00:22.930 --> 00:00:23.800
+a paper band.
+
+00:00:24.130 --> 00:00:27.470
+It uses two columns but the tied pair counts as a single
+
+00:00:27.470 --> 00:00:28.940
+block in a row of blocks.
+
+00:00:29.590 --> 00:00:32.200
+Undoing the bands restores an ordinary tiling.
+
+00:00:32.590 --> 00:00:35.090
+This replacement lets us keep track of the number of
+
+00:00:35.090 --> 00:00:36.720
+upright dominoes exactly.
+
+00:00:37.710 --> 00:00:40.450
+The customer wants a strip seven columns wide with
+
+00:00:40.450 --> 00:00:42.680
+exactly three upright dominoes.
+
+00:00:42.870 --> 00:00:44.540
+Those uprights use three columns.
+
+00:00:44.830 --> 00:00:47.960
+Four columns remain, requiring two sideways pairs.
+
+00:00:48.570 --> 00:00:51.380
+The completed block row therefore has five positions:
+
+00:00:51.810 --> 00:00:54.860
+three single-column blocks and two double-column blocks.
+
+00:00:55.630 --> 00:00:58.070
+Choose which two of the five positions hold
+
+00:00:58.070 --> 00:00:59.060
+the double blocks.
+
+00:00:59.450 --> 00:01:01.960
+With the first chosen position at the far left,
+
+00:01:02.150 --> 00:01:03.640
+the other has four choices.
+
+00:01:04.210 --> 00:01:06.750
+Move the first one to position two and there are
+
+00:01:06.750 --> 00:01:07.960
+three choices left.
+
+00:01:08.490 --> 00:01:11.090
+Continuing gives four plus three plus two plus
+
+00:01:11.090 --> 00:01:12.340
+one, or ten.
+
+00:01:13.230 --> 00:01:15.140
+Every choice builds one tiling.
+
+00:01:15.410 --> 00:01:18.350
+When the bands are removed, the three upright dominoes
+
+00:01:18.350 --> 00:01:20.180
+mark their original single blocks.
+
+00:01:20.950 --> 00:01:22.790
+Scanning from the left also recovers both
+
+00:01:22.790 --> 00:01:24.060
+double blocks uniquely.
+
+00:01:24.630 --> 00:01:27.170
+Ten arrangements of positions therefore mean ten
+
+00:01:27.170 --> 00:01:29.600
+different tilings of the seven-column order.
+
+00:01:30.510 --> 00:01:34.010
+What if the order instead demands exactly four uprights
+
+00:01:34.010 --> 00:01:35.520
+on the seven-column strip?
+
+00:01:36.050 --> 00:01:38.910
+Removing their four columns leaves three columns to be
+
+00:01:38.910 --> 00:01:40.580
+filled by sideways pairs.
+
+00:01:41.130 --> 00:01:43.020
+A pair always takes two columns.
+
+00:01:43.310 --> 00:01:45.990
+An odd remainder cannot be covered, so this order
+
+00:01:45.990 --> 00:01:46.940
+has no tiling.
+
+00:01:47.790 --> 00:01:50.700
+Return to the order with exactly three uprights.
+
+00:01:51.230 --> 00:01:53.910
+A visible brass mark is fixed to exactly one of
+
+00:01:53.910 --> 00:01:55.220
+those three dominoes.
+
+00:01:55.630 --> 00:01:57.990
+For each of the ten shapes, choose which upright
+
+00:01:57.990 --> 00:01:59.020
+receives the mark.
+
+00:01:59.450 --> 00:02:01.350
+Because the strip ends are labelled,
+
+00:02:01.350 --> 00:02:03.180
+all three choices remain distinct.
+
+00:02:03.510 --> 00:02:05.460
+The marked order has thirty possibilities.
+
+00:02:06.660 --> 00:02:09.920
+A nine-column strip must contain exactly five upright
+
+00:02:09.920 --> 00:02:11.770
+dominoes and the rest sideways.
+
+00:02:12.320 --> 00:02:14.380
+Find the number of double blocks and the number
+
+00:02:14.380 --> 00:02:15.450
+of block positions.
+
+00:02:15.960 --> 00:02:18.210
+How many ways can you choose the double positions?
+
+00:02:19.040 --> 00:02:21.460
+Explain why picking positions among the original nine
+
+00:02:21.460 --> 00:02:23.650
+cells would count illegal configurations.

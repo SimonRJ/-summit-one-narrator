@@ -1,0 +1,51 @@
+{
+  "id": "S345",
+  "title": "Rebuild the skyline with the fewest cubes",
+  "seconds": 138.4,
+  "chapters": [
+    {
+      "title": "A model visible from two streets",
+      "start": 0.0
+    },
+    {
+      "title": "Pay for the ground floor",
+      "start": 16.76
+    },
+    {
+      "title": "The tallest crossing",
+      "start": 33.71
+    },
+    {
+      "title": "Make two clues meet",
+      "start": 49.23
+    },
+    {
+      "title": "How large can the model be?",
+      "start": 65.71
+    },
+    {
+      "title": "Check the opposite extreme",
+      "start": 84.59
+    },
+    {
+      "title": "Repeated heights change the minimum",
+      "start": 98.51
+    },
+    {
+      "title": "Make the final stack do two jobs",
+      "start": 115.95
+    }
+  ],
+  "transcript": [
+    "Nine occupied plots form a square three plots wide. Each plot has a stack of at least one cube. Looking along each row gives maximum heights four, three and two. Looking along the columns gives three, four and two. The rest of the model is hidden.",
+    "Place one cube on each plot first. That uses nine cubes. To meet the row clues, at least one stack in the first row must gain three cubes, one in the second must gain two, and one in the third must gain one. Separate rows need separate additions.",
+    "Nine plus three plus two plus one is fifteen cubes. Can fifteen meet the column clues too? The height-four stack must go in the middle column, because its neighbours' column clues allow at most three and two. Put it in the first row there.",
+    "Place the second row's three-high stack in the first column. Place the third row's two-high stack in the last column. Every row and every column now has the recorded maximum. The model uses exactly fifteen cubes, so the lower bound is achievable.",
+    "A stack cannot exceed either its row clue or its column clue. Fill each plot up to the smaller of those two numbers. The first row becomes three, four, two. The second becomes three, three, two. The final row becomes two, two, two.",
+    "The three row totals are nine, eight and six. Together they give twenty-three cubes. Check each column maximum again. Every plot has reached its own height limit, so adding one more cube anywhere would spoil a view.",
+    "Try row clues four, four, two with column clues four, two, two. Both first rows need height four in the very same column. Those two stacks cost six extra cubes above the ground floor. The other two columns still each need a stack of height two.",
+    "Put one of those two-high stacks in the third row and one in the first row, using different short columns. Now the short row also gets its height. Nine plus six plus two gives seventeen. The required tall stacks and the two short columns prove fewer cubes cannot work."
+  ],
+  "bridge": "Can every required height share a row and a column clue? Show both the bound and a model that attains it.",
+  "sha256": "c6a7869f519bebe1403eb14b87121d92530e714cf97c1b9e5c38c780739ed1d8"
+}

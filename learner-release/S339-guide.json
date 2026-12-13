@@ -1,0 +1,51 @@
+{
+  "id": "S339",
+  "title": "The frog's last landing",
+  "seconds": 132.633333,
+  "chapters": [
+    {
+      "title": "Two jumps to remember",
+      "start": 0.0
+    },
+    {
+      "title": "A route without a jump",
+      "start": 16.6
+    },
+    {
+      "title": "Erase the last jump",
+      "start": 31.16
+    },
+    {
+      "title": "Put the jump back",
+      "start": 46.36
+    },
+    {
+      "title": "Write a row of totals",
+      "start": 62.52
+    },
+    {
+      "title": "A landing closes",
+      "start": 80.12
+    },
+    {
+      "title": "Reach seven with the closure",
+      "start": 95.48
+    },
+    {
+      "title": "Reopen the stone",
+      "start": 109.88
+    }
+  ],
+  "transcript": [
+    "A frog starts on stone zero and wants to reach a numbered stone exactly. Every jump goes forward either one stone or three stones. A jump sequence counts by its order. One then three and three then one are different routes to stone four.",
+    "How many ways can the frog finish on zero? Stay where it is. That empty route is one legitimate starting story. A stone behind zero has no such story, because forward jumps from zero can never reach it.",
+    "Pick a completed route to stone six and erase just its last jump. If that jump was short, the remaining route ends on five. If it was long, it ends on three. Those two groups cannot share a finished route because their last jumps differ.",
+    "Every route to five can take one short jump to six. Every route to three can take one long jump there. Erasing and restoring are exact opposites. This explains why we can add the two earlier counts without missing anything or counting a route twice.",
+    "From zero through two the totals are one, one and one. Stone three admits either three short jumps or one long jump. For stone four add the totals on three and one, giving three. For stone five add four's three routes and two's single route, giving four.",
+    "Close stone four. The frog may jump over it, but may not land there. Change the entry at four to zero and work forwards again. Five now has only the route arriving by a long jump from two. The blocked stone changes later entries too.",
+    "Six can be reached from five in one way or from three in two ways. That makes three routes to six. Seven receives those three by a short jump, and none from the closed stone four. Its total stays at three.",
+    "With every stone open again, six has four plus two routes, or six. Seven has six plus three, or nine. Eight then has nine plus four, or thirteen. Closing four instead leaves only four routes to eight. A single landing can influence several later totals."
+  ],
+  "bridge": "What remains when you erase the final jump? Does every surviving route allow you to restore it?",
+  "sha256": "4e57f52d45209553ef913f2d8ffa1f7b520825630ec74774b21cc008def6bd4d"
+}

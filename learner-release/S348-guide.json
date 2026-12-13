@@ -1,0 +1,51 @@
+{
+  "id": "S348",
+  "title": "The missing end of the shelf plan",
+  "seconds": 138.4,
+  "chapters": [
+    {
+      "title": "A stockroom drawing",
+      "start": 0.0
+    },
+    {
+      "title": "Pairs share a total",
+      "start": 15.8
+    },
+    {
+      "title": "Find the central shelf",
+      "start": 32.92
+    },
+    {
+      "title": "Reconstruct both ends",
+      "start": 49.56
+    },
+    {
+      "title": "A plan with an even number",
+      "start": 68.12
+    },
+    {
+      "title": "Count gaps before dividing",
+      "start": 83.96
+    },
+    {
+      "title": "Recover a torn entry",
+      "start": 99.8
+    },
+    {
+      "title": "Could a different total work?",
+      "start": 115.32
+    }
+  ],
+  "transcript": [
+    "A shelf plan shows seven shelves with a total of one hundred and fifty-four objects. Each shelf holds three more objects than the one before. Instead of guessing the first shelf and adding repeatedly, pair shelves equally far from the two ends.",
+    "Moving one position in from the left adds three objects. Moving one position in from the right takes three away. The pair total stays the same. A pair balances two copies of the middle shelf, even though its two real shelves need not hold equal numbers.",
+    "Spread the total equally across seven shelves. One hundred and fifty-four divided by seven is twenty-two. The middle shelf already has that count because each pair balances around it. Three backward steps of three give a first shelf of thirteen.",
+    "Moving three steps forwards from twenty-two gives thirty-one on the last shelf. Thirteen and thirty-one total forty-four, just as sixteen and twenty-eight do. Three pairs of forty-four plus the middle twenty-two rebuild the recorded total of one hundred and fifty-four.",
+    "Another plan has six shelves, one hundred and fifty-three objects and thirteen on the first shelf. This time there is no single middle shelf. Split the shelves into three end pairs. Dividing the total by three gives fifty-one objects in every pair.",
+    "The last shelf must hold fifty-one minus thirteen, or thirty-eight. There are five changes from the first shelf to the sixth. The twenty-five object difference is spread evenly over those five changes, so the increase is five objects per shelf.",
+    "The label on shelf four is torn. Starting from thirteen, take three increases of five to reach twenty-eight. Its partner is shelf three, holding twenty-three. Their sum is fifty-one, which is a check on both the position and the recovered entry.",
+    "Suppose the second plan claimed one hundred and fifty-six objects while keeping thirteen first. Each of three pairs would total fifty-two, making the last shelf thirty-nine. The end difference of twenty-six cannot split into five equal whole-number steps. No such stockroom plan exists."
+  ],
+  "bridge": "Count the gaps between the two ends. Does the end difference divide into equal whole-number increases?",
+  "sha256": "5a1cb43b4e49a6897bae7f46eb0d686ed04a4c6e152b5dae6296ea0666fbd3cd"
+}

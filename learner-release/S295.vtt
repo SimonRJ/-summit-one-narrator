@@ -1,0 +1,169 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.110
+A woodworker paints every outside face of a large cube,
+
+00:00:04.240 --> 00:00:06.410
+then cuts it into equal little cubes.
+
+00:00:06.860 --> 00:00:08.590
+The cuts follow a regular grid.
+
+00:00:09.240 --> 00:00:11.820
+Put a little cube on the sorting bench and count how
+
+00:00:11.820 --> 00:00:13.610
+many of its faces carry paint.
+
+00:00:13.920 --> 00:00:15.660
+This count tells you where it could have sat
+
+00:00:15.660 --> 00:00:16.490
+before the cuts.
+
+00:00:17.390 --> 00:00:19.860
+Choose one face of the large cube.
+
+00:00:20.310 --> 00:00:23.410
+The little cubes strictly inside that face have paint on
+
+00:00:23.410 --> 00:00:24.820
+exactly one side.
+
+00:00:25.410 --> 00:00:28.720
+A border one cube wide keeps them away from every edge.
+
+00:00:29.190 --> 00:00:31.920
+If five little cubes run along the large edge,
+
+00:00:32.210 --> 00:00:35.040
+the inner square has side three and contains nine.
+
+00:00:35.940 --> 00:00:39.060
+A different cube produces sixteen one-painted pieces on
+
+00:00:39.060 --> 00:00:40.170
+one chosen face.
+
+00:00:40.700 --> 00:00:42.550
+Sixteen is a four-by-four square.
+
+00:00:42.920 --> 00:00:45.470
+Add the two border positions to its side of four.
+
+00:00:45.620 --> 00:00:47.860
+The whole cube must have six little cubes
+
+00:00:47.860 --> 00:00:49.010
+along each edge.
+
+00:00:49.460 --> 00:00:52.410
+Check by removing a frame from a six-by-six square.
+
+00:00:53.220 --> 00:00:55.850
+Pick one outer edge on the six-wide cube.
+
+00:00:56.200 --> 00:00:58.220
+Its two endpoints are corner cubes with
+
+00:00:58.220 --> 00:00:59.530
+three painted faces.
+
+00:01:00.280 --> 00:01:02.840
+Between them sit four pieces, each showing exactly
+
+00:01:02.840 --> 00:01:04.250
+two painted faces.
+
+00:01:04.700 --> 00:01:05.830
+There are twelve edges.
+
+00:01:06.240 --> 00:01:08.680
+Counting their interior positions gives forty-eight
+
+00:01:08.680 --> 00:01:10.690
+two-painted pieces altogether.
+
+00:01:11.620 --> 00:01:14.720
+A second sorting box contains sixty pieces marked
+
+00:01:14.720 --> 00:01:16.670
+exactly two painted faces.
+
+00:01:17.180 --> 00:01:19.210
+Every edge supplies the same number.
+
+00:01:19.780 --> 00:01:22.880
+Sixty divided by twelve gives five interior positions
+
+00:01:22.880 --> 00:01:24.130
+along each edge.
+
+00:01:24.580 --> 00:01:26.460
+Restoring the two corner positions gives
+
+00:01:26.460 --> 00:01:27.610
+edge length seven.
+
+00:01:27.920 --> 00:01:30.550
+The eight corners never belonged in that sorting box.
+
+00:01:31.450 --> 00:01:35.170
+Inside the seven-wide cube, a little cube avoids paint
+
+00:01:35.170 --> 00:01:37.770
+only if it avoids both outside layers
+
+00:01:37.770 --> 00:01:38.960
+in every direction.
+
+00:01:39.450 --> 00:01:42.300
+Five positions remain along each of three axes.
+
+00:01:42.970 --> 00:01:45.714
+Five times five times five gives one hundred and
+
+00:01:45.714 --> 00:01:48.440
+twenty-five unpainted pieces in its core.
+
+00:01:49.210 --> 00:01:51.786
+The seven-wide cube holds three hundred and
+
+00:01:51.786 --> 00:01:53.660
+forty-three little cubes.
+
+00:01:54.250 --> 00:01:57.060
+It has eight corners, sixty two-painted pieces,
+
+00:01:57.370 --> 00:01:59.720
+and six inner face squares of twenty-five,
+
+00:01:59.970 --> 00:02:02.800
+making one hundred and fifty one-painted pieces.
+
+00:02:03.390 --> 00:02:05.270
+Adding these to the one hundred and twenty-five
+
+00:02:05.270 --> 00:02:08.840
+unpainted pieces returns three hundred and forty-three.
+
+00:02:10.000 --> 00:02:12.880
+Suppose a label claims there are fifty-four pieces with
+
+00:02:12.880 --> 00:02:15.980
+exactly two painted faces from one completely painted
+
+00:02:15.980 --> 00:02:17.250
+cube cut this way.
+
+00:02:17.680 --> 00:02:20.390
+Decide whether a whole edge length can fit the claim.
+
+00:02:20.640 --> 00:02:23.040
+Then consider fifty-four pieces with exactly
+
+00:02:23.040 --> 00:02:24.310
+one painted face.
+
+00:02:24.640 --> 00:02:26.730
+Can that different label belong to a cube?

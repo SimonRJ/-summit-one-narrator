@@ -1,0 +1,51 @@
+{
+  "id": "S318",
+  "title": "One closed crossing on the mosaic walk",
+  "seconds": 141.3,
+  "chapters": [
+    {
+      "title": "Mark a street and mark a crossing",
+      "start": 0.0
+    },
+    {
+      "title": "Build the unrestricted board",
+      "start": 17.24
+    },
+    {
+      "title": "Close the crossing one across and one up",
+      "start": 34.68
+    },
+    {
+      "title": "Reopen the crossing but close its south entry",
+      "start": 50.84
+    },
+    {
+      "title": "Trace an arrival from the west",
+      "start": 67.0
+    },
+    {
+      "title": "Add a second street closure",
+      "start": 84.6
+    },
+    {
+      "title": "Correct the double subtraction",
+      "start": 103.16
+    },
+    {
+      "title": "Close an exit instead",
+      "start": 119.16
+    }
+  ],
+  "transcript": [
+    "A mosaic map is three unit streets wide and two high. Walk from the lower left corner to the upper right, moving only right or up. A closure may block one street segment or an entire crossing. Those instructions affect different collections of walks.",
+    "Write one at the start. Every corner on the bottom and left edges has just one direct route. At other corners, add the counts at the two possible previous corners. The middle row reads one, two, three, four. The top row reads one, three, six, ten.",
+    "There are two ways to reach that crossing. From there the destination needs two right moves and one up move, in three possible orders. Two arrivals times three departures makes six walks through the crossing. Closing it leaves four of the original ten walks.",
+    "This time close only the street from one across on the bottom up to the same crossing. Just one path reaches the lower end of that street. After traversing it, there are still three ways to finish. The single street closure removes three walks and leaves seven.",
+    "A walker can still go up at the start and then right into the crossing from its west side. None of those walks uses the closed south entry. Three completions are available from this surviving arrival. These are exactly the three walks that distinguish the street closure from the crossing closure.",
+    "Keep the closed south entry. Also close the upward street from two across and one up. With the board initially open, three walks use this second street. Exactly one original walk uses both closed streets. Its middle move travels right between their upper and lower endpoints.",
+    "Three original walks use the first closed street, and three use the second. Their one shared walk would be removed twice if we subtracted both counts directly. Six minus one gives five distinct lost walks. The other five of the ten can still finish.",
+    "Restore every street, then close only the rightward exit of the crossing one across and one up. How many open-board paths reach the start of that segment? From its far end, how many paths can still finish? Multiply to find the loss and check the number of remaining walks."
+  ],
+  "bridge": "Compare the counts on the two ends of a closed street. Which arrivals at the far crossing can still use a different entrance?",
+  "sha256": "003f8b26de6e71b4cb7f40c5c13f696d8cc1dc9074993af5d45b4a30cc3982de"
+}

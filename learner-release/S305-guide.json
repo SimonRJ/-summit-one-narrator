@@ -1,0 +1,51 @@
+{
+  "id": "S305",
+  "title": "The stationer’s rounded invoice",
+  "seconds": 151.333333,
+  "chapters": [
+    {
+      "title": "Read the direction of the rounding",
+      "start": 0.0
+    },
+    {
+      "title": "Correct a whole stack together",
+      "start": 17.72
+    },
+    {
+      "title": "Two articles round in opposite directions",
+      "start": 36.12
+    },
+    {
+      "title": "Recover the real invoice",
+      "start": 55.63
+    },
+    {
+      "title": "Work backwards from the error",
+      "start": 72.75
+    },
+    {
+      "title": "Swap the error attached to an item",
+      "start": 90.99
+    },
+    {
+      "title": "Check the hidden contents",
+      "start": 109.55
+    },
+    {
+      "title": "Test an impossible receipt",
+      "start": 129.86
+    }
+  ],
+  "transcript": [
+    "A stationer packs eighteen notebooks at nineteen dollars each. The estimate prices every notebook at twenty. Each estimated notebook costs one dollar more than the real one. Predict whether the true bill lies above or below the estimate before doing any large multiplication.",
+    "Eighteen notebooks at twenty dollars give three hundred and sixty dollars. The excess dollar was included eighteen times. Remove eighteen from three hundred and sixty to obtain three hundred and forty-two. Multiplying nineteen by ten and by eight separately gives the same total.",
+    "Add twelve folders that cost eleven dollars each. Round each folder down to ten, giving a folder estimate of one hundred and twenty. That estimate is twelve dollars too low. The notebook estimate was eighteen too high. The direction belongs to each item line, so the two corrections can cancel in part.",
+    "The rounded bill for both lines is four hundred and eighty dollars. Remove eighteen for notebooks and add twelve for folders. The exact bill is four hundred and seventy-four dollars. Check the two true lines separately: three hundred and forty-two plus one hundred and thirty-two.",
+    "A later crate holds thirty articles, all notebooks or folders at the same prices. The twenty-and-ten estimate is eight dollars too high. Imagine every article were a folder. Each would make the estimate one dollar too low. This imagined estimate would therefore be thirty dollars too low.",
+    "Reclassifying one imagined folder as a notebook changes its estimation error from one dollar too low to one dollar too high. That raises the total error by two dollars. To go from thirty too low to eight too high needs thirty-eight dollars of movement, which requires nineteen notebooks.",
+    "Nineteen notebooks leave eleven folders. Their estimate errors are plus nineteen and minus eleven, for a net overestimate of eight. The rounded bill is four hundred and ninety dollars. At the true prices the two lines cost three hundred and sixty-one and one hundred and twenty-one, making four hundred and eighty-two.",
+    "Could another thirty-article crate at these same prices give an estimate seven dollars too high? Begin from the all-folder error again. Each swap moves the error by exactly two. Explain what this tells you about all possible net errors before trying different numbers of notebooks."
+  ],
+  "bridge": "Would this line make the estimate too high or too low? Keep its sign when you combine it with the next line.",
+  "sha256": "6b2aeb113542cef37f325344ae423587cb731e1c318b6b54602135c060c32acb"
+}

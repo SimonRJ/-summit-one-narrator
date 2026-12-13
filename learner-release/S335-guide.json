@@ -1,0 +1,51 @@
+{
+  "id": "S335",
+  "title": "The flag strings missing a colour",
+  "seconds": 140.633333,
+  "chapters": [
+    {
+      "title": "Thread four ordered flags",
+      "start": 0.0
+    },
+    {
+      "title": "The missing-red list",
+      "start": 17.39
+    },
+    {
+      "title": "Compare all three lists",
+      "start": 33.07
+    },
+    {
+      "title": "Restore the signals charged twice",
+      "start": 50.35
+    },
+    {
+      "title": "Build them a different way",
+      "start": 66.99
+    },
+    {
+      "title": "Give the other flags an order",
+      "start": 82.35
+    },
+    {
+      "title": "Lengthen the line",
+      "start": 98.99
+    },
+    {
+      "title": "An endpoint is compulsory",
+      "start": 116.91
+    }
+  ],
+  "transcript": [
+    "Four places on a signal line can each hold a red, blue or gold flag. Reading from the mast gives the order, so moving a flag can change the signal. There are three choices at each of four places, giving eighty-one signals before any colour is required.",
+    "The keeper wants all three colours somewhere on the line. First count the signals with no red at all. Each place then has just blue or gold as its options. Doubling four times gives sixteen signals on this one forbidden list.",
+    "There are also sixteen signals without blue and sixteen without gold. Subtracting all three lists from eighty-one leaves thirty-three. Test the all-gold signal. Its single entry in our original count was removed once for missing red and once again for missing blue.",
+    "There is exactly one all-gold signal, one all-red and one all-blue. Each landed on two forbidden lists. Add one copy of each back to cancel its extra subtraction. Thirty-three plus three gives thirty-six signals containing red, blue and gold.",
+    "Four flags showing three colours must use one colour twice and each other colour once. Choose which colour to repeat in three ways. Choose its two places among the four. The six pairs run from the first two places through to the last two.",
+    "Two empty places remain. Fill them with the two unused colours in either order. Three choices for the repeat, six pairs of places and two orders multiply to thirty-six. Every finished signal tells you exactly which choices produced it.",
+    "With five places there are two hundred and forty-three signals in all. A specified missing colour leaves thirty-two possibilities. Remove three lists of thirty-two, then restore the three single-colour signals. That leaves one hundred and fifty signals showing all three colours.",
+    "For a four-flag line, pin red at the mast. The other three places admit twenty-seven fillings. Eight avoid blue, eight avoid gold, and one all-red filling avoids both. The keeper can use twelve signals. Red, blue and gold are equally good choices for that first flag."
+  ],
+  "bridge": "If the mast flag is fixed, which two colours must still appear in the other places?",
+  "sha256": "8ca55ed214c1327623793fb82b222f0691a792be62366b72e5dfdbfad87ddbdb"
+}

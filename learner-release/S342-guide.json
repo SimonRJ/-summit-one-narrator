@@ -1,0 +1,51 @@
+{
+  "id": "S342",
+  "title": "The hidden interval in the bell tower",
+  "seconds": 138.566667,
+  "chapters": [
+    {
+      "title": "A record of joint strikes",
+      "start": 0.0
+    },
+    {
+      "title": "The hidden interval divides sixty",
+      "start": 16.12
+    },
+    {
+      "title": "A divisor can still fail",
+      "start": 30.68
+    },
+    {
+      "title": "Give the clocks their factors",
+      "start": 45.88
+    },
+    {
+      "title": "List all viable intervals",
+      "start": 62.2
+    },
+    {
+      "title": "A watchkeeper narrows the list",
+      "start": 80.12
+    },
+    {
+      "title": "Read a single extra entry",
+      "start": 98.2
+    },
+    {
+      "title": "Try a smaller tower",
+      "start": 114.84
+    }
+  ],
+  "transcript": [
+    "Two bells strike together at noon. The bronze bell then strikes every twelve minutes. A log says their next joint strike occurs sixty minutes after noon. We want possible whole-minute intervals for the silver bell. There may be more than one answer.",
+    "The silver bell makes a whole number of intervals by minute sixty. So its interval divides sixty. An interval of eight minutes fails straight away. Its strikes at fifty-six and sixty-four minutes fall on either side of the recorded joint strike.",
+    "Try an interval of six minutes. It fits evenly into sixty, yet both bells would strike together at minute twelve. The log says sixty was their first joint return. We must test that no earlier positive multiple is common to the two lists.",
+    "Twelve is four times three. Sixty is four times three times five. The bronze bell already supplies the factors four and three for a common return. To make that return need a factor of five, the silver interval must itself contain a five.",
+    "Among the divisors of sixty, the ones containing a five are five, ten, fifteen, twenty, thirty and sixty. Each divides sixty. None can coincide with the bronze bell at twelve, twenty-four, thirty-six or forty-eight, since none of those four times is divisible by five.",
+    "The watchkeeper heard the silver bell's first solo strike after minute fourteen but before minute twenty-five. Since both bells started together, that first silver strike tells us its interval. Our six candidates reduce to fifteen and twenty. Neither first strike is a bronze strike.",
+    "The same log marks a silver strike at minute forty. Fifteen does not divide forty, whereas twenty does. The hidden interval must therefore be twenty minutes. Listing twenty, forty and sixty confirms that sixty is its first positive meeting with the bronze bell.",
+    "A different bronze bell sounds every four minutes and the first joint return is at twelve. Which silver intervals can do this? They must divide twelve and supply a factor of three. Three, six and twelve survive. Hearing the silver bell at minute six would still leave two possibilities."
+  ],
+  "bridge": "A hidden period must divide the return time. Which factor is missing from the known bell?",
+  "sha256": "34fc09c40cf38a0aea2e1add6ed9cf7b7c680a4392ab152188b78bcecdf43163"
+}

@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.420
+A frog starts on stone zero and wants to reach a
+
+00:00:03.420 --> 00:00:04.830
+numbered stone exactly.
+
+00:00:05.300 --> 00:00:07.400
+Every jump goes forward either one stone
+
+00:00:07.400 --> 00:00:08.470
+or three stones.
+
+00:00:09.120 --> 00:00:11.290
+A jump sequence counts by its order.
+
+00:00:11.800 --> 00:00:14.900
+One then three and three then one are different routes
+
+00:00:14.900 --> 00:00:15.910
+to stone four.
+
+00:00:16.600 --> 00:00:19.030
+How many ways can the frog finish on zero?
+
+00:00:19.580 --> 00:00:20.650
+Stay where it is.
+
+00:00:20.860 --> 00:00:24.170
+That empty route is one legitimate starting story.
+
+00:00:24.720 --> 00:00:27.260
+A stone behind zero has no such story,
+
+00:00:27.260 --> 00:00:30.370
+because forward jumps from zero can never reach it.
+
+00:00:31.160 --> 00:00:34.160
+Pick a completed route to stone six and erase just
+
+00:00:34.160 --> 00:00:35.130
+its last jump.
+
+00:00:35.560 --> 00:00:37.760
+If that jump was short, the remaining route
+
+00:00:37.760 --> 00:00:38.750
+ends on five.
+
+00:00:39.200 --> 00:00:41.170
+If it was long, it ends on three.
+
+00:00:41.580 --> 00:00:44.260
+Those two groups cannot share a finished route because
+
+00:00:44.260 --> 00:00:45.570
+their last jumps differ.
+
+00:00:46.360 --> 00:00:49.610
+Every route to five can take one short jump to six.
+
+00:00:50.180 --> 00:00:53.130
+Every route to three can take one long jump there.
+
+00:00:53.500 --> 00:00:56.130
+Erasing and restoring are exact opposites.
+
+00:00:56.540 --> 00:00:58.960
+This explains why we can add the two earlier counts
+
+00:00:58.960 --> 00:01:01.550
+without missing anything or counting a route twice.
+
+00:01:02.520 --> 00:01:06.390
+From zero through two the totals are one, one and one.
+
+00:01:06.960 --> 00:01:09.660
+Stone three admits either three short jumps or
+
+00:01:09.660 --> 00:01:10.630
+one long jump.
+
+00:01:11.020 --> 00:01:13.360
+For stone four add the totals on three and
+
+00:01:13.360 --> 00:01:14.650
+one, giving three.
+
+00:01:14.940 --> 00:01:18.180
+For stone five add four's three routes and two's single
+
+00:01:18.180 --> 00:01:19.470
+route, giving four.
+
+00:01:20.120 --> 00:01:21.610
+Close stone four.
+
+00:01:21.800 --> 00:01:24.770
+The frog may jump over it, but may not land there.
+
+00:01:25.100 --> 00:01:26.940
+Change the entry at four to zero and
+
+00:01:26.940 --> 00:01:28.070
+work forwards again.
+
+00:01:28.480 --> 00:01:31.060
+Five now has only the route arriving by a long
+
+00:01:31.060 --> 00:01:32.010
+jump from two.
+
+00:01:32.340 --> 00:01:34.960
+The blocked stone changes later entries too.
+
+00:01:35.480 --> 00:01:38.840
+Six can be reached from five in one way or from three
+
+00:01:38.840 --> 00:01:39.670
+in two ways.
+
+00:01:40.020 --> 00:01:41.670
+That makes three routes to six.
+
+00:01:42.260 --> 00:01:44.650
+Seven receives those three by a short jump,
+
+00:01:44.900 --> 00:01:46.970
+and none from the closed stone four.
+
+00:01:47.300 --> 00:01:49.010
+Its total stays at three.
+
+00:01:49.880 --> 00:01:53.200
+With every stone open again, six has four plus two
+
+00:01:53.200 --> 00:01:54.630
+routes, or six.
+
+00:01:54.960 --> 00:01:57.230
+Seven has six plus three, or nine.
+
+00:01:57.560 --> 00:02:00.270
+Eight then has nine plus four, or thirteen.
+
+00:02:00.740 --> 00:02:03.950
+Closing four instead leaves only four routes to eight.
+
+00:02:04.280 --> 00:02:07.210
+A single landing can influence several later totals.

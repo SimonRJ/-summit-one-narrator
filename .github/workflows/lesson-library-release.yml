@@ -1,0 +1,56 @@
+name: Release verified lesson library
+on:
+  push:
+    branches: ['codex/lesson-library-20261213-*']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: learner-release
+          persist-credentials: false
+      - name: Check every learner file
+        shell: python
+        run: |
+          import hashlib, json, pathlib, re
+          root = pathlib.Path('learner-release')
+          items = json.loads((root/'assets.json').read_text())
+          assert 0 < len(items) <= 130
+          expected = {'assets.json'}
+          for key, hashes in items.items():
+              assert re.fullmatch(r'S[0-9]{3}',key)
+              assert set(hashes)=={key+s for s in ['.mp4','.vtt','-guide.json','-poster.jpg']}
+              for name, sha in hashes.items():
+                  file=root/name
+                  assert file.is_file() and not file.is_symlink()
+                  assert hashlib.sha256(file.read_bytes()).hexdigest()==sha
+                  expected.add(name)
+              guide=json.loads((root/(key+'-guide.json')).read_text())
+              assert guide['id']==key and guide['sha256']==hashes[key+'.mp4']
+              assert len(guide['transcript'])==len(guide['chapters'])>1
+              assert guide['chapters'][0]['start']==0
+              assert (root/(key+'.vtt')).read_text().startswith('WEBVTT')
+          assert {f.name for f in root.iterdir()}==expected
+          print(len(items),'student editions ready')
+      - name: Publish edition and compare the returned files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="lesson-library-${GITHUB_SHA:0:12}"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --latest=false --title "Summit One lesson films" --notes "Full HD lessons with chapter guides and captions."
+          fi
+          gh release view "$tag" --json assets --jq '.assets[].name' > "$RUNNER_TEMP/done"
+          files=()
+          for file in learner-release/*; do
+            if ! grep -Fqx "$(basename "$file")" "$RUNNER_TEMP/done"; then files+=("$file"); fi
+          done
+          if (( ${#files[@]} )); then gh release upload "$tag" "${files[@]}"; fi
+          gh release download "$tag" --dir "$RUNNER_TEMP/returned"
+          diff -qr learner-release "$RUNNER_TEMP/returned"
+          echo "All learner files match $tag"

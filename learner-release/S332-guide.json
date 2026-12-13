@@ -1,0 +1,51 @@
+{
+  "id": "S332",
+  "title": "Which bag did the token come from?",
+  "seconds": 150.7,
+  "chapters": [
+    {
+      "title": "Separate the choice of bag from the draw",
+      "start": 0.0
+    },
+    {
+      "title": "Follow the striped route",
+      "start": 18.04
+    },
+    {
+      "title": "Follow the dotted route",
+      "start": 35.32
+    },
+    {
+      "title": "Combine two routes to red",
+      "start": 51.63
+    },
+    {
+      "title": "Make eight equal tickets",
+      "start": 69.22
+    },
+    {
+      "title": "Mixing the bags changes the experiment",
+      "start": 89.38
+    },
+    {
+      "title": "Change the selector",
+      "start": 108.09
+    },
+    {
+      "title": "The drawn token is red",
+      "start": 129.36
+    }
+  ],
+  "transcript": [
+    "Two sealed bags sit on a bench. The striped bag holds one red token and one blue. The dotted bag holds three red tokens and one blue. A fair coin chooses a bag, after which one token is drawn uniformly from that bag. The two choices happen in order.",
+    "Half the coin tosses select stripes. Of those stripe selections, half produce red. Multiplying one half by one half gives one quarter for the complete striped-and-red route. That is one quarter of all trials, not merely a quarter of the striped trials.",
+    "The dotted bag is also chosen half the time. Three fourths of its tokens are red, so the dotted-and-red route has probability one half times three fourths, or three eighths. The coin makes the two bags equally likely even though their token counts differ.",
+    "Red can arrive through stripes or dots, never through both on a single draw. One quarter is two eighths. Add the dotted three eighths to get five eighths for red overall. The blue routes give two eighths from stripes and one eighth from dots, completing the remaining three eighths.",
+    "Build a picture with eight equally likely tickets. Four tickets belong to each bag. Among the four striped tickets, two are red and two blue. Among the four dotted tickets, three are red and one blue. This drawing displays the actual process, even though the real bags contain only six tokens between them.",
+    "Imagine emptying both bags into one bowl before drawing. Four of its six tokens are red, making two thirds. That differs from five eighths because the bowl now gives four of six chances to the dotted bag's former tokens. In the coin experiment that bag had only half the chances.",
+    "Replace the fair coin with a spinner that chooses stripes on one of three equal sectors and dots on two. The striped-red route becomes one sixth. The dotted-red route becomes two thirds times three quarters, or one half. Adding gives two thirds. Here the spinner happens to choose bags in proportion to their token counts.",
+    "Reset the fair coin and suppose the drawn token is red. Restrict the eight-ticket picture to its five red tickets. How many of those came from the dotted bag? Use these surviving tickets to find the probability that dots was the selected route, given the red result."
+  ],
+  "bridge": "After hearing the drawn colour, which tickets are still possible? Use their total for the new denominator.",
+  "sha256": "65a365e51c887687aada8859105bc843cc0c66b01da4ed101869f4c2c17f1c4f"
+}

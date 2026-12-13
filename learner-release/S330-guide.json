@@ -1,0 +1,51 @@
+{
+  "id": "S330",
+  "title": "Three different weights for the parcel shelf",
+  "seconds": 142.233333,
+  "chapters": [
+    {
+      "title": "Fix a first weight to start the search",
+      "start": 0.0
+    },
+    {
+      "title": "Choose the lightest weight as one",
+      "start": 17.24
+    },
+    {
+      "title": "Move the lightest weight to two",
+      "start": 33.24
+    },
+    {
+      "title": "Search the next two branches",
+      "start": 48.6
+    },
+    {
+      "title": "Explain why the search stops",
+      "start": 67.8
+    },
+    {
+      "title": "Check the list by reflection",
+      "start": 85.24
+    },
+    {
+      "title": "Find triples that reflect to themselves",
+      "start": 105.08
+    },
+    {
+      "title": "Remove a damaged weight",
+      "start": 121.72
+    }
+  ],
+  "transcript": [
+    "A shelf holds one weight of each size from one through nine kilograms. Choose three different weights totalling fifteen kilograms. The order of laying them on the scale does not matter. Write each triple in increasing order so that you can always recognise the same selection.",
+    "With one chosen, the other two must total fourteen. If the middle weight is below five, its partner would exceed nine. Five pairs with nine, and six pairs with eight. Seven with seven repeats a weight and is forbidden. This branch gives two selections.",
+    "With two chosen, the other pair must sum to thirteen. The middle weight must exceed two but be smaller than its partner. Four and nine, five and eight, and six and seven meet the limits. A middle three would need ten, outside the shelf.",
+    "With three as the smallest, the pair must total twelve. Four with eight and five with seven work; six with six repeats. With four as the smallest, the pair must total eleven. Only five and six fit. We now have two plus three plus two plus one selections.",
+    "Could the smallest weight be five? The two other distinct weights would each need to be larger. The smallest such triple is five, six and seven, already totalling eighteen. Any larger minimum only increases that lower bound. The eight recorded triples exhaust the search.",
+    "Replace each chosen weight by ten minus its value. The new three values are still different and still lie from one to nine. Their total is thirty minus fifteen, again fifteen. The triple one, six and eight becomes two, four and nine after sorting. This gives a check on both branches.",
+    "A triple unchanged as a set must contain the middle value five, because the other values come in opposite pairs such as one and nine. Four pairs around five are available. Each pair with five makes total fifteen. These four triples are exactly the unchanged ones.",
+    "The five-kilogram weight is taken off the shelf. How many of the original eight selections survive? Use the reflection argument to say exactly which selections disappear. Check your answer by scanning the branches for lightest weight one, two, three and four."
+  ],
+  "bridge": "Choose the smallest weight first. How does the partner you still need change when you increase the middle weight by one?",
+  "sha256": "a0c1b569b8f55a5ff4e380da3c7d84b1a93b60a5be9ef83db811545a11683273"
+}

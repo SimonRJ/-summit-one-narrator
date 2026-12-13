@@ -1,0 +1,163 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.390
+Two repair spools carry different numbers of beads.
+
+00:00:03.880 --> 00:00:06.100
+The red spool carries five more beads than
+
+00:00:06.100 --> 00:00:07.010
+the grey spool.
+
+00:00:07.300 --> 00:00:08.870
+Together they carry thirty-one.
+
+00:00:09.500 --> 00:00:11.930
+Imagine covering the last five red beads.
+
+00:00:12.300 --> 00:00:14.080
+The two uncovered lengths must match,
+
+00:00:14.080 --> 00:00:16.270
+because you removed exactly the difference.
+
+00:00:17.240 --> 00:00:21.340
+Thirty-one minus five leaves twenty-six beads on the
+
+00:00:21.340 --> 00:00:22.590
+two equal lengths.
+
+00:00:23.100 --> 00:00:25.450
+Each length therefore contains thirteen.
+
+00:00:25.980 --> 00:00:28.670
+Return the five covered beads to the red spool,
+
+00:00:28.780 --> 00:00:31.190
+giving eighteen there and thirteen on grey.
+
+00:00:31.560 --> 00:00:33.360
+Check both the total and the difference
+
+00:00:33.360 --> 00:00:34.590
+before moving anything.
+
+00:00:35.320 --> 00:00:37.510
+Let the grey spool hold g beads.
+
+00:00:37.880 --> 00:00:40.390
+The red spool then holds g plus five.
+
+00:00:40.720 --> 00:00:43.120
+Together that makes twice g plus five,
+
+00:00:43.120 --> 00:00:44.650
+equal to thirty-one.
+
+00:00:45.600 --> 00:00:48.530
+Subtract five first and divide by two next.
+
+00:00:49.020 --> 00:00:51.940
+The symbols repeat exactly the covering and sharing
+
+00:00:51.940 --> 00:00:53.310
+that recovered thirteen.
+
+00:00:54.200 --> 00:00:56.660
+Move two red beads onto the grey spool
+
+00:00:56.660 --> 00:00:58.010
+without losing any.
+
+00:00:58.540 --> 00:01:01.010
+Red now holds sixteen and grey fifteen.
+
+00:01:01.440 --> 00:01:04.810
+One move lowers red by one and raises grey by one.
+
+00:01:05.180 --> 00:01:07.910
+Moving a bead across changes the difference by two,
+
+00:01:08.020 --> 00:01:10.350
+even though it leaves the combined count fixed.
+
+00:01:11.320 --> 00:01:14.110
+The starting difference was five, an odd number.
+
+00:01:14.480 --> 00:01:16.350
+After two transfers it was one.
+
+00:01:16.600 --> 00:01:19.240
+A third transfer would put fifteen on red and
+
+00:01:19.240 --> 00:01:20.410
+sixteen on grey.
+
+00:01:20.800 --> 00:01:23.910
+The difference changes sign without ever becoming zero.
+
+00:01:24.300 --> 00:01:27.300
+An odd combined total also rules out two equal
+
+00:01:27.300 --> 00:01:28.330
+whole bead counts.
+
+00:01:29.400 --> 00:01:31.970
+Restore the original eighteen and thirteen.
+
+00:01:32.360 --> 00:01:35.500
+The workshop adds fresh beads only to grey until it
+
+00:01:35.500 --> 00:01:37.150
+carries twice as many as red.
+
+00:01:37.560 --> 00:01:39.920
+Red stays at eighteen, so the target for
+
+00:01:39.920 --> 00:01:41.150
+grey is thirty-six.
+
+00:01:41.860 --> 00:01:44.010
+Twenty-three new beads must arrive.
+
+00:01:44.440 --> 00:01:46.640
+This change increases the total as well as
+
+00:01:46.640 --> 00:01:47.670
+changing the difference.
+
+00:01:48.600 --> 00:01:51.390
+Try a different delivery to the original spools.
+
+00:01:51.920 --> 00:01:54.610
+Each spool receives the same number of new beads.
+
+00:01:55.120 --> 00:01:57.610
+Red then holds four thirds as many as grey.
+
+00:01:58.160 --> 00:01:59.710
+Their difference stays five.
+
+00:01:59.980 --> 00:02:03.080
+In a four-to-three ratio this difference is one equal
+
+00:02:03.080 --> 00:02:06.110
+share, so the new counts are twenty and fifteen.
+
+00:02:07.000 --> 00:02:09.820
+If the final counts are twenty on red and fifteen on
+
+00:02:09.820 --> 00:02:12.310
+grey, how many beads did each receive?
+
+00:02:12.900 --> 00:02:15.440
+Subtract the original counts separately and check that
+
+00:02:15.440 --> 00:02:16.810
+the two increases agree.
+
+00:02:17.240 --> 00:02:19.720
+Then use the final total to give a second check on
+
+00:02:19.720 --> 00:02:20.670
+the complete shipment.

@@ -1,0 +1,51 @@
+{
+  "id": "S296",
+  "title": "A harbour licence with two torn digits",
+  "seconds": 153.6,
+  "chapters": [
+    {
+      "title": "Read the licence before filling it",
+      "start": 0.0
+    },
+    {
+      "title": "Start where four can be checked",
+      "start": 17.88
+    },
+    {
+      "title": "Test licences ending in two",
+      "start": 36.92
+    },
+    {
+      "title": "Try the other permitted ending",
+      "start": 56.44
+    },
+    {
+      "title": "Test the complete numbers",
+      "start": 72.92
+    },
+    {
+      "title": "Apply the faded age rule",
+      "start": 92.76
+    },
+    {
+      "title": "Switch the leading digit",
+      "start": 110.83
+    },
+    {
+      "title": "Allow the hundreds position to be empty of value",
+      "start": 130.35
+    }
+  ],
+  "transcript": [
+    "A harbour launch carries a four-digit licence. The first digit is four and the third is seven. Spray has washed out the second and last digits. Two inspection stamps say the whole number is divisible by both four and nine. Find every possible original licence.",
+    "For divisibility by four, the hundreds and thousands can be put aside. Each whole hundred is already a multiple of four. The last two digits are seventy-something. In the seventies, the multiples of four are seventy-two and seventy-six. The final digit can only be two or six.",
+    "Fix the end at seventy-two. The known digits four, seven and two add to thirteen. The missing hundreds digit must carry this total to a multiple of nine. Adding five gives eighteen. Adding fourteen would also reach a multiple of nine but fourteen cannot occupy one digit slot.",
+    "With seventy-six on the end, the three fixed digits add to seventeen. A one in the hundreds position brings the sum to eighteen. A ten would bring it to twenty-seven, but again a digit cannot be ten. This branch therefore gives exactly one licence too.",
+    "The two surviving licences are four thousand five hundred and seventy-two, and four thousand one hundred and seventy-six. Each has digit sum eighteen. Their final pairs, seventy-two and seventy-six, both divide by four without remainder. Listing both endings proves the search has missed no option.",
+    "A harbour clerk finds an extra stamp saying that the hundreds digit is smaller than the last digit. On the first licence the comparison is five against two, which fails. On the second it is one against six, which works. A rule about the positions can separate two otherwise valid numbers.",
+    "A second licence starts with six and has seven as its third digit. Keep both divisibility rules but remove the smaller-digit rule. On the seventy-two branch the fixed digits sum to fifteen, needing a three. On the seventy-six branch they sum to nineteen, needing an eight to reach twenty-seven.",
+    "Try nine first and seven third. With seventy-two on the end, the fixed digits already total eighteen. An interior zero is allowed, and a nine would reach the next multiple of nine. Which hundreds digit works on the seventy-six branch? Find and check all three finished licences."
+  ],
+  "bridge": "Which clue speaks only about the final pair? Keep testing the entire digit range even after you find a passing value.",
+  "sha256": "52f0d43fb411f3e3635dc950d272dae7758082381ebe1753bbd41d08bdb84254"
+}

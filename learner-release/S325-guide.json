@@ -1,0 +1,51 @@
+{
+  "id": "S325",
+  "title": "The two sides of the survey marker",
+  "seconds": 143.033333,
+  "chapters": [
+    {
+      "title": "A distance has no built-in direction",
+      "start": 0.0
+    },
+    {
+      "title": "Test an extra range clue",
+      "start": 17.4
+    },
+    {
+      "title": "A boundary can remove one answer",
+      "start": 34.83
+    },
+    {
+      "title": "Distance zero needs care",
+      "start": 52.1
+    },
+    {
+      "title": "Combine two distance clues",
+      "start": 69.06
+    },
+    {
+      "title": "Sometimes neither candidate survives",
+      "start": 86.18
+    },
+    {
+      "title": "Find the equally distant post",
+      "start": 103.62
+    },
+    {
+      "title": "Make a clue that distinguishes them",
+      "start": 120.74
+    }
+  ],
+  "transcript": [
+    "A survey track is marked at every whole metre from zero through twenty. A hidden marker is five metres from post twelve. A distance tells us a gap but does not tell us which way to go. Moving five left from twelve reaches seven. Moving five right reaches seventeen.",
+    "The marker is also beyond post ten, so seven is ruled out and seventeen survives. Check seventeen against both statements: its gap to twelve is five and it lies beyond ten. Crossing off one candidate did not change how the two original candidates were generated.",
+    "On a different trial the marker is seven metres from post three, with no extra direction clue. On an unlimited line the two positions would be minus four and ten. The physical track starts at zero, so only ten is allowed. The boundary has done the work of a second clue.",
+    "Another marker is zero metres from post nine. Moving zero to the left and zero to the right ends on the same post. There is just one possible marker position, nine. It would be an error to count two because the forward formula was written twice.",
+    "The original marker is again five metres from twelve. Instead of the range clue, learn it is three metres from post ten. That second clue permits seven or thirteen. The first allowed seven or seventeen. Only seven occurs on both candidate lists.",
+    "Keep the first distance of five from twelve. Replace the second clue with four from ten. The second list is six and fourteen. Neither equals seven or seventeen. The clues contradict each other inside this track; a question about distance need not have any solution.",
+    "A marker lies equally far from posts four and sixteen. Put the two posts on the line and find their midpoint. That is ten, six metres from each. Outside the interval, moving farther beyond one end increases both distances equally and leaves their difference at twelve.",
+    "Return once more to the candidates seven and seventeen. Find a whole-number post from which both candidates have the same distance. Explain why a distance measured from that post cannot distinguish the two. Then give a different post and the two different gaps that it would report."
+  ],
+  "bridge": "Mark the possible positions from each individual clue first. Which positions carry a mark from every clue?",
+  "sha256": "99b2b43dedd04c50b50ae627b5dd43bf9deba9811957e7a595af45df15cbefaa"
+}

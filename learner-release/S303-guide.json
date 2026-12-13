@@ -1,0 +1,51 @@
+{
+  "id": "S303",
+  "title": "Three coloured admission stamps",
+  "seconds": 148.133333,
+  "chapters": [
+    {
+      "title": "Count visitors or impressions?",
+      "start": 0.0
+    },
+    {
+      "title": "Read the overlapping logs",
+      "start": 18.84
+    },
+    {
+      "title": "Fill from the middle out",
+      "start": 36.43
+    },
+    {
+      "title": "Finish the single-colour groups",
+      "start": 52.43
+    },
+    {
+      "title": "Count visitors exactly once",
+      "start": 70.51
+    },
+    {
+      "title": "Explain the add-back",
+      "start": 89.71
+    },
+    {
+      "title": "Exactly two is a different question",
+      "start": 108.75
+    },
+    {
+      "title": "A fourth visitor enters the centre",
+      "start": 126.83
+    }
+  ],
+  "transcript": [
+    "At a discovery fair, entry to the sky room earns a blue stamp, the reef room a green stamp and the cave room a gold stamp. A visitor can collect several colours, with at most one stamp of each colour. Adding the room counts measures stamp impressions, which can exceed the number of visitors.",
+    "The blue log contains twenty visitors, the green eighteen and the gold fifteen. Eight visited both blue and green, six both blue and gold, and five both green and gold. Those pair counts include anyone who visited all three. The centre group contains three visitors.",
+    "Put three in the all-colours centre first. Of the eight blue-and-green visitors, five then belong to that pair alone. The blue-and-gold pair alone has three, and the green-and-gold pair alone has two. These three numbers now describe separate groups.",
+    "The blue room contains three visitors in the centre, five in blue-green alone and three in blue-gold alone. Nine blue visitors therefore have only blue. The same subtraction leaves eight green-only and seven gold-only. Each of the three original logs can now be reconstructed.",
+    "Add the seven distinct groups. The three single-colour groups give twenty-four. The three double-colour groups give ten. The centre contributes three, making thirty-seven visitors who visited at least one coloured room. If forty tickets were sold, exactly three ticket holders used none of those rooms.",
+    "Start instead with all fifty-three stamp impressions. Remove the full pair counts of eight, six and five. A two-colour visitor is now counted once. A three-colour visitor began with three copies and lost a copy in each pair, leaving zero. Restore the three centre visitors to reach thirty-seven.",
+    "The pair logs add to nineteen. The three visitors with all colours each occur once in every pair log, supplying nine of those nineteen appearances. Remove all nine to count visitors who have exactly two colours. This gives the same ten found by filling the three pair-only boxes.",
+    "Keep all seven groups as they were, except that one visitor with only blue and green now also visits gold. Predict the effect on the number with at least one colour and on the number with exactly two. Which room log, and which pair logs, must change for the new totals to agree?"
+  ],
+  "bridge": "When a visitor gains a third stamp, follow their move between two exact groups and then change every log they enter.",
+  "sha256": "62a92d8b2a69f7a86b5c67a9e84735e58e25d87fcddfafe20dd2e3b38f68f737"
+}

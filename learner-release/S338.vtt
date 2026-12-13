@@ -1,0 +1,169 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.140
+A sensor flashes at zero seconds and every
+
+00:00:03.140 --> 00:00:04.370
+six seconds afterwards.
+
+00:00:04.840 --> 00:00:07.180
+A gate opens at twelve seconds and closes
+
+00:00:07.180 --> 00:00:08.450
+at thirty seconds.
+
+00:00:09.040 --> 00:00:11.480
+The engineer asks how many flashes happened while
+
+00:00:11.480 --> 00:00:12.130
+it was open.
+
+00:00:12.480 --> 00:00:15.260
+Before counting, ask what happens to a flash exactly
+
+00:00:15.260 --> 00:00:15.970
+on a bell.
+
+00:00:16.760 --> 00:00:20.110
+If only flashes strictly between the bells qualify,
+
+00:00:20.540 --> 00:00:22.430
+twelve and thirty must be crossed out.
+
+00:00:22.780 --> 00:00:25.700
+The flashes at eighteen and twenty-four are the only
+
+00:00:25.700 --> 00:00:26.970
+ones left inside.
+
+00:00:27.440 --> 00:00:29.760
+An interval lasting eighteen seconds did not
+
+00:00:29.760 --> 00:00:32.250
+automatically give us three qualifying flashes.
+
+00:00:33.240 --> 00:00:36.000
+The engineer now includes the opening instant but
+
+00:00:36.000 --> 00:00:37.950
+excludes the closing instant.
+
+00:00:38.600 --> 00:00:41.200
+Mark twelve with a filled dot and thirty with
+
+00:00:41.200 --> 00:00:42.170
+a hollow dot.
+
+00:00:43.060 --> 00:00:45.510
+Twelve, eighteen and twenty-four qualify.
+
+00:00:46.160 --> 00:00:48.640
+Sliding a finger from left to right helps keep the
+
+00:00:48.640 --> 00:00:49.670
+two rules straight.
+
+00:00:50.680 --> 00:00:53.210
+A second logger keeps both endpoint readings.
+
+00:00:53.740 --> 00:00:56.320
+Twelve, eighteen, twenty-four and thirty
+
+00:00:56.320 --> 00:00:57.350
+give four flashes.
+
+00:00:57.880 --> 00:00:59.840
+There are three six-second gaps between
+
+00:00:59.840 --> 00:01:00.930
+those four entries.
+
+00:01:01.420 --> 00:01:04.180
+Counting the gaps is why dividing the duration by six
+
+00:01:04.180 --> 00:01:06.290
+was one too small for this logger.
+
+00:01:07.160 --> 00:01:09.480
+Make the next window start at thirty and
+
+00:01:09.480 --> 00:01:10.570
+end at forty-eight.
+
+00:01:11.060 --> 00:01:14.010
+Each window includes its start and excludes its end.
+
+00:01:14.460 --> 00:01:16.540
+The flash at thirty goes into the second
+
+00:01:16.540 --> 00:01:18.150
+window exactly once.
+
+00:01:18.580 --> 00:01:20.600
+The combined log covers six flashes,
+
+00:01:20.600 --> 00:01:22.570
+from twelve up to forty-two.
+
+00:01:23.640 --> 00:01:26.480
+Reset the sensor to flash at two seconds and
+
+00:01:26.480 --> 00:01:27.530
+then every six.
+
+00:01:27.940 --> 00:01:30.320
+Keep the original window from twelve inclusive
+
+00:01:30.320 --> 00:01:31.890
+to thirty exclusive.
+
+00:01:32.380 --> 00:01:35.070
+Its flashes are fourteen, twenty and twenty-six.
+
+00:01:35.560 --> 00:01:38.540
+The boundary rule still matters, although this time no
+
+00:01:38.540 --> 00:01:40.090
+flash lands on either bell.
+
+00:01:40.920 --> 00:01:44.000
+Replace seconds with milliseconds by multiplying the
+
+00:01:44.000 --> 00:01:45.490
+time labels by a thousand.
+
+00:01:46.020 --> 00:01:48.930
+Fourteen seconds becomes fourteen thousand milliseconds.
+
+00:01:49.500 --> 00:01:52.100
+The three qualifying flashes stay in exactly
+
+00:01:52.100 --> 00:01:53.230
+the same places.
+
+00:01:53.760 --> 00:01:56.780
+Including an endpoint is a decision about the instant,
+
+00:01:56.780 --> 00:01:59.410
+independent of the unit printed on the dial.
+
+00:02:00.280 --> 00:02:03.620
+Return to the original sensor, flashing at multiples
+
+00:02:03.620 --> 00:02:04.630
+of six seconds.
+
+00:02:05.140 --> 00:02:08.230
+Open a narrow check strictly after twenty-four seconds
+
+00:02:08.500 --> 00:02:10.450
+and up to and including thirty.
+
+00:02:10.860 --> 00:02:13.650
+Twenty-four is outside, thirty is inside,
+
+00:02:13.960 --> 00:02:16.250
+and no multiple of six lies between them.
+
+00:02:16.640 --> 00:02:18.390
+Exactly one flash is recorded.

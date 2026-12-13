@@ -1,0 +1,154 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.140
+A restorer covers a board two squares high
+
+00:00:03.140 --> 00:00:04.790
+with ordinary dominoes.
+
+00:00:04.980 --> 00:00:08.000
+One vertical domino is already bolted to the middle
+
+00:00:08.000 --> 00:00:09.910
+column of a seven-column board.
+
+00:00:10.540 --> 00:00:13.060
+Can the remaining dominoes on the left affect a choice
+
+00:00:13.060 --> 00:00:14.030
+made on the right?
+
+00:00:14.560 --> 00:00:16.570
+Trace the solid column from top to bottom.
+
+00:00:17.400 --> 00:00:21.040
+For a board just one column wide, a vertical tile is
+
+00:00:21.040 --> 00:00:22.090
+the only choice.
+
+00:00:22.440 --> 00:00:25.540
+Two columns admit either two vertical tiles or a
+
+00:00:25.540 --> 00:00:27.650
+matching pair of horizontal tiles.
+
+00:00:28.120 --> 00:00:31.520
+A board of width zero counts once: leaving the empty
+
+00:00:31.520 --> 00:00:33.290
+space alone completes it.
+
+00:00:34.040 --> 00:00:36.830
+A vertical tile here uses the first column.
+
+00:00:37.220 --> 00:00:40.120
+A horizontal tile uses the first two top squares and
+
+00:00:40.120 --> 00:00:43.140
+forces another below, since the bottom left has nowhere
+
+00:00:43.140 --> 00:00:44.050
+else to go.
+
+00:00:44.540 --> 00:00:47.200
+The remaining board is narrower by one column or
+
+00:00:47.200 --> 00:00:48.070
+by two columns.
+
+00:00:48.910 --> 00:00:51.300
+Add the counts for the two narrower boards.
+
+00:00:51.770 --> 00:00:54.900
+Three columns give two plus one, or three coverings.
+
+00:00:55.170 --> 00:00:57.860
+Four columns give three plus two, or five.
+
+00:00:58.210 --> 00:01:01.000
+Five columns give five plus three, or eight.
+
+00:01:01.550 --> 00:01:03.270
+Draw the three coverings of width three
+
+00:01:03.270 --> 00:01:04.400
+before going further.
+
+00:01:05.390 --> 00:01:07.480
+Return to the seven-column board.
+
+00:01:07.930 --> 00:01:10.460
+The middle bolt leaves two boards of width three.
+
+00:01:10.890 --> 00:01:12.940
+For each of the three choices on the left,
+
+00:01:13.210 --> 00:01:15.240
+all three right choices remain available.
+
+00:01:15.610 --> 00:01:17.830
+That makes nine complete coverings with this
+
+00:01:17.830 --> 00:01:19.140
+particular tile fixed.
+
+00:01:20.110 --> 00:01:22.440
+Fix the tile in column three instead.
+
+00:01:22.910 --> 00:01:24.950
+The left width becomes two, and the right
+
+00:01:24.950 --> 00:01:26.220
+width becomes four.
+
+00:01:26.510 --> 00:01:29.800
+The table gives two times five, or ten coverings.
+
+00:01:30.150 --> 00:01:33.190
+The same board and the same kind of fixed tile can give
+
+00:01:33.190 --> 00:01:35.300
+a different count after a small move.
+
+00:01:36.110 --> 00:01:39.770
+On a board eight columns wide, bolt vertical dominoes
+
+00:01:39.770 --> 00:01:41.340
+into columns three and six.
+
+00:01:41.670 --> 00:01:44.720
+That leaves three separate rooms each two columns wide.
+
+00:01:45.250 --> 00:01:47.290
+Choose either of two coverings independently
+
+00:01:47.290 --> 00:01:48.460
+in each room.
+
+00:01:48.870 --> 00:01:51.560
+Two times two times two makes eight coverings.
+
+00:01:52.430 --> 00:01:55.310
+On a taller board, one fixed tile need not
+
+00:01:55.310 --> 00:01:56.220
+span the height.
+
+00:01:56.710 --> 00:02:00.350
+In this three-row example a vertical tile fills only the
+
+00:02:00.350 --> 00:02:02.420
+upper two cells of column three.
+
+00:02:02.730 --> 00:02:05.150
+A horizontal domino can still cross underneath
+
+00:02:05.150 --> 00:02:06.320
+into column four.
+
+00:02:06.630 --> 00:02:09.230
+The earlier multiplication needs a genuine barrier
+
+00:02:09.230 --> 00:02:10.240
+through every row.

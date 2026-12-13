@@ -1,0 +1,51 @@
+{
+  "id": "S319",
+  "title": "Carries on the enamel sign order",
+  "seconds": 151.0,
+  "chapters": [
+    {
+      "title": "Two smudged prices make a total",
+      "start": 0.0
+    },
+    {
+      "title": "Carry one ten into the tens column",
+      "start": 18.99
+    },
+    {
+      "title": "Introduce the difference clue",
+      "start": 38.34
+    },
+    {
+      "title": "Narrow the smaller digit first",
+      "start": 56.74
+    },
+    {
+      "title": "Write four candidate totals",
+      "start": 74.33
+    },
+    {
+      "title": "An extra rule for letter digits",
+      "start": 93.85
+    },
+    {
+      "title": "Find the order in the price band",
+      "start": 110.81
+    },
+    {
+      "title": "An order without the price band",
+      "start": 130.33
+    }
+  ],
+  "transcript": [
+    "An enamel shop adds two two-digit prices. The first ends in seven, the second in eight. Their sum is a three-digit amount with hundreds digit one and units digit five. Let the two unknown price tens be A and B, and the unknown tens of the total be C.",
+    "Seven plus eight makes fifteen units. Write down the five and carry one ten into the tens column. There the sum of A, B and the carried one gives ten plus C. The ten makes the hundreds digit one. It must be accounted for even if the units digit already looks correct.",
+    "The first tens digit A is exactly two more than B. Substitute B plus two in the column sum. Two copies of B plus three equal ten plus C, so C is twice B minus seven. The expression must be a single digit from zero through nine.",
+    "B cannot be three or smaller, because twice three minus seven is already negative. B cannot be eight or larger because then A, which is two larger, would need two digits. The only candidates for B are four, five, six and seven. Test all four.",
+    "With B equal to four, five, six and seven, the corresponding C values are one, three, five and seven. The totals are one hundred and fifteen, one hundred and thirty-five, one hundred and fifty-five and one hundred and seventy-five. These all satisfy the column arithmetic.",
+    "The order form states that the three letter digits A, B and C must differ from one another. They may match a printed digit elsewhere. In the last candidate B and C both equal seven, so remove it. The first three candidates all keep their three letter digits different.",
+    "The final total is above one hundred and thirty dollars and below one hundred and fifty. Only one hundred and thirty-five remains. The prices are seventy-seven and fifty-eight. Add them: fifteen units give five and a carry, while seven tens plus five tens plus that carry gives thirteen tens.",
+    "Remove the price-band clue but keep the different-letter rule. A customer says the first price was the highest allowed. Which surviving pair does that describe? Build its two prices from the actual digits, then verify both the sum and the difference between their tens."
+  ],
+  "bridge": "Track the ten that crosses the column line. Which candidates do the arithmetic and the letter rule eliminate separately?",
+  "sha256": "ebed5db8a4b18711fd530838f8f449fb2aa7442bb289a66d79ca3baeedc95235"
+}

@@ -1,0 +1,51 @@
+{
+  "id": "S309",
+  "title": "The mosaic order sorted by upright tiles",
+  "seconds": 149.266667,
+  "chapters": [
+    {
+      "title": "Describe the order in pieces",
+      "start": 0.0
+    },
+    {
+      "title": "Bundle the sideways pair",
+      "start": 20.27
+    },
+    {
+      "title": "Build the seven-column order",
+      "start": 37.71
+    },
+    {
+      "title": "Choose the two double positions",
+      "start": 55.63
+    },
+    {
+      "title": "Check that a band cannot move",
+      "start": 73.23
+    },
+    {
+      "title": "Check a parity restriction",
+      "start": 90.51
+    },
+    {
+      "title": "Place one distinguished upright",
+      "start": 107.79
+    },
+    {
+      "title": "Wrap a longer order",
+      "start": 126.66
+    }
+  ],
+  "transcript": [
+    "A mosaic order covers a strip two cells high with dominoes. The strip has a fixed left end and a fixed right end. An upright domino fills one whole column. If the first open top cell takes a sideways domino, the cell below it forces a second sideways domino beside the same column pair.",
+    "Tie each forced sideways pair together with a paper band. It uses two columns but the tied pair counts as a single block in a row of blocks. Undoing the bands restores an ordinary tiling. This replacement lets us keep track of the number of upright dominoes exactly.",
+    "The customer wants a strip seven columns wide with exactly three upright dominoes. Those uprights use three columns. Four columns remain, requiring two sideways pairs. The completed block row therefore has five positions: three single-column blocks and two double-column blocks.",
+    "Choose which two of the five positions hold the double blocks. With the first chosen position at the far left, the other has four choices. Move the first one to position two and there are three choices left. Continuing gives four plus three plus two plus one, or ten.",
+    "Every choice builds one tiling. When the bands are removed, the three upright dominoes mark their original single blocks. Scanning from the left also recovers both double blocks uniquely. Ten arrangements of positions therefore mean ten different tilings of the seven-column order.",
+    "What if the order instead demands exactly four uprights on the seven-column strip? Removing their four columns leaves three columns to be filled by sideways pairs. A pair always takes two columns. An odd remainder cannot be covered, so this order has no tiling.",
+    "Return to the order with exactly three uprights. A visible brass mark is fixed to exactly one of those three dominoes. For each of the ten shapes, choose which upright receives the mark. Because the strip ends are labelled, all three choices remain distinct. The marked order has thirty possibilities.",
+    "A nine-column strip must contain exactly five upright dominoes and the rest sideways. Find the number of double blocks and the number of block positions. How many ways can you choose the double positions? Explain why picking positions among the original nine cells would count illegal configurations."
+  ],
+  "bridge": "Number the banded blocks after building the tiling. How many positions are available for choosing the two double blocks?",
+  "sha256": "0569ccd81808d12a869550914558682ef52c78d119d15e215efaf1e095aee7a1"
+}

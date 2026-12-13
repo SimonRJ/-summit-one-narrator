@@ -1,0 +1,51 @@
+{
+  "id": "S338",
+  "title": "The sensor at the closing bell",
+  "seconds": 143.7,
+  "chapters": [
+    {
+      "title": "Start the log at zero",
+      "start": 0.0
+    },
+    {
+      "title": "Ignore both bells",
+      "start": 16.76
+    },
+    {
+      "title": "Allow the opening bell",
+      "start": 33.24
+    },
+    {
+      "title": "Allow both bells",
+      "start": 50.68
+    },
+    {
+      "title": "Join two recording windows",
+      "start": 67.16
+    },
+    {
+      "title": "A clock with a late start",
+      "start": 83.64
+    },
+    {
+      "title": "Change the units",
+      "start": 100.92
+    },
+    {
+      "title": "A narrow inspection",
+      "start": 120.28
+    }
+  ],
+  "transcript": [
+    "A sensor flashes at zero seconds and every six seconds afterwards. A gate opens at twelve seconds and closes at thirty seconds. The engineer asks how many flashes happened while it was open. Before counting, ask what happens to a flash exactly on a bell.",
+    "If only flashes strictly between the bells qualify, twelve and thirty must be crossed out. The flashes at eighteen and twenty-four are the only ones left inside. An interval lasting eighteen seconds did not automatically give us three qualifying flashes.",
+    "The engineer now includes the opening instant but excludes the closing instant. Mark twelve with a filled dot and thirty with a hollow dot. Twelve, eighteen and twenty-four qualify. Sliding a finger from left to right helps keep the two rules straight.",
+    "A second logger keeps both endpoint readings. Twelve, eighteen, twenty-four and thirty give four flashes. There are three six-second gaps between those four entries. Counting the gaps is why dividing the duration by six was one too small for this logger.",
+    "Make the next window start at thirty and end at forty-eight. Each window includes its start and excludes its end. The flash at thirty goes into the second window exactly once. The combined log covers six flashes, from twelve up to forty-two.",
+    "Reset the sensor to flash at two seconds and then every six. Keep the original window from twelve inclusive to thirty exclusive. Its flashes are fourteen, twenty and twenty-six. The boundary rule still matters, although this time no flash lands on either bell.",
+    "Replace seconds with milliseconds by multiplying the time labels by a thousand. Fourteen seconds becomes fourteen thousand milliseconds. The three qualifying flashes stay in exactly the same places. Including an endpoint is a decision about the instant, independent of the unit printed on the dial.",
+    "Return to the original sensor, flashing at multiples of six seconds. Open a narrow check strictly after twenty-four seconds and up to and including thirty. Twenty-four is outside, thirty is inside, and no multiple of six lies between them. Exactly one flash is recorded."
+  ],
+  "bridge": "Draw dots at the actual flash times before counting. Which flashes land exactly on a bell?",
+  "sha256": "48909a41575dc127b99b7c55ce9bb92fb19c9082768f861803d42eb696c2713c"
+}

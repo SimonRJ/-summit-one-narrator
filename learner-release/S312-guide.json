@@ -1,0 +1,51 @@
+{
+  "id": "S312",
+  "title": "The rescue crews and their radios",
+  "seconds": 141.9,
+  "chapters": [
+    {
+      "title": "Separate a crew from a job title",
+      "start": 0.0
+    },
+    {
+      "title": "Fix one person to organise the cases",
+      "start": 17.55
+    },
+    {
+      "title": "Check an overcount",
+      "start": 32.91
+    },
+    {
+      "title": "Give the boats different destinations",
+      "start": 52.27
+    },
+    {
+      "title": "Put a radio in each crew",
+      "start": 67.15
+    },
+    {
+      "title": "Take the labels off again",
+      "start": 84.9
+    },
+    {
+      "title": "A pair cannot work together",
+      "start": 101.7
+    },
+    {
+      "title": "Recover the last job count",
+      "start": 119.14
+    }
+  ],
+  "transcript": [
+    "Four trained helpers, Ada, Ben, Cai and Dee, must work in pairs. For the first exercise the two rescue dinghies are identical and neither person has a special job. A drawing with Ada beside Ben is the same crew as a drawing with Ben beside Ada.",
+    "Keep your finger on Ada's name. Her partner can be Ben, Cai or Dee. Once that choice is made, the two other people form the second crew automatically. That gives three ways to divide the helpers, with no missing crew and no repeated division.",
+    "A helper lists all six possible two-person crews and calls each one the first crew. Choosing Ada with Ben leaves Cai with Dee. Choosing Cai with Dee leaves Ada with Ben. These two choices produce the same division on identical dinghies. Every division appears twice in the six.",
+    "One dinghy now heads to the reef and the other to the inlet. Start with any one of the three divisions. Either of its two crews can go to the reef, with the remaining crew going to the inlet. The destination labels give six assignments.",
+    "Keep the destinations distinct. On each boat one helper operates its radio and the other steers. Once the crew is fixed there are two ways to select the radio operator on each boat. Six destination assignments times two times two gives twenty-four full duty lists.",
+    "The crews still choose an operator, but the dinghies once more have no destinations or names. Use the three original crew divisions. Each crew has two radio choices, so there are twelve duty lists. Renaming an entire dinghy has ceased to make a new assignment.",
+    "Ada and Ben must board different dinghies. Among the three original crew divisions, one put them together, so two remain. With the dinghies unnamed and one operator per crew, each of those two divisions gives four lists. Eight duty lists satisfy the separation rule.",
+    "Keep Ada and Ben apart, restore the reef and inlet labels, and require Ada to operate the radio on her boat. On each allowed crew division, choose which boat goes to the reef. How many radio decisions remain on the other boat? Use those choices to count all valid duty lists."
+  ],
+  "bridge": "Try exchanging whole boats and then exchanging the two people aboard one boat. Which swap changes a duty?",
+  "sha256": "049adc0aa258f29f4eafea99f2723685e236080edbd472e5c6b965c3226ca0fa"
+}

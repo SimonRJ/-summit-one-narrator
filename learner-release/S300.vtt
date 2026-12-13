@@ -1,0 +1,163 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.300
+A tiler snaps a straight chalk line between opposite
+
+00:00:03.300 --> 00:00:04.970
+corners of a rectangular floor.
+
+00:00:05.240 --> 00:00:08.130
+A tile counts only when the chalk crosses its interior.
+
+00:00:08.760 --> 00:00:12.050
+At an exact grid corner the chalk touches four tiles,
+
+00:00:12.320 --> 00:00:14.840
+but it was inside only one of them just before the
+
+00:00:14.840 --> 00:00:16.650
+corner and one just after.
+
+00:00:17.400 --> 00:00:20.990
+Take a floor five tiles across and three tiles high.
+
+00:00:21.260 --> 00:00:22.990
+Start in its lower left tile.
+
+00:00:23.360 --> 00:00:26.480
+Four interior vertical lines stand in the way and two
+
+00:00:26.480 --> 00:00:28.570
+interior horizontal lines do too.
+
+00:00:29.000 --> 00:00:31.730
+This diagonal reaches no interior grid corner.
+
+00:00:32.080 --> 00:00:35.250
+Each crossing therefore opens exactly one fresh tile.
+
+00:00:36.110 --> 00:00:38.270
+There are six separate crossing events on
+
+00:00:38.270 --> 00:00:39.680
+the five-by-three floor.
+
+00:00:40.010 --> 00:00:42.730
+The chalk already touched the interior of its starting
+
+00:00:42.730 --> 00:00:44.440
+tile before the first crossing.
+
+00:00:44.990 --> 00:00:48.120
+Six new tiles plus that original one makes seven.
+
+00:00:48.470 --> 00:00:50.810
+The finishing corner does not add another tile
+
+00:00:50.810 --> 00:00:51.760
+beyond the floor.
+
+00:00:52.590 --> 00:00:55.610
+On a six-by-four floor, the diagonal reaches the grid
+
+00:00:55.610 --> 00:00:57.680
+point three across and two up.
+
+00:00:57.950 --> 00:01:00.390
+There, a vertical line and a horizontal line
+
+00:01:00.390 --> 00:01:01.720
+are crossed simultaneously.
+
+00:01:02.770 --> 00:01:04.970
+Counting them as separate events would invent a tile
+
+00:01:04.970 --> 00:01:07.180
+that the chalk touched only at its corner.
+
+00:01:07.950 --> 00:01:10.490
+The six-by-four diagonal passes through two
+
+00:01:10.490 --> 00:01:12.820
+consecutive three-by-two rectangles.
+
+00:01:13.210 --> 00:01:16.200
+Each small diagonal enters four tile interiors.
+
+00:01:16.550 --> 00:01:19.360
+Their floors share a corner and no interior tile,
+
+00:01:19.510 --> 00:01:21.340
+so the full line enters eight.
+
+00:01:21.730 --> 00:01:23.820
+Counting crossings gives the same result:
+
+00:01:24.170 --> 00:01:27.650
+five vertical plus three horizontal, minus one double
+
+00:01:27.650 --> 00:01:29.220
+event, plus the start.
+
+00:01:30.020 --> 00:01:31.710
+Try a twelve-by-eight floor.
+
+00:01:32.020 --> 00:01:34.850
+The reduced step is three across and two up.
+
+00:01:35.320 --> 00:01:37.490
+Four such steps reach the far corner.
+
+00:01:37.800 --> 00:01:40.680
+The three joins are exactly the interior grid corners
+
+00:01:40.680 --> 00:01:41.510
+on the line.
+
+00:01:41.920 --> 00:01:44.230
+Each little diagonal visits four tiles,
+
+00:01:44.360 --> 00:01:45.790
+giving sixteen in all.
+
+00:01:46.660 --> 00:01:50.470
+Widen the floor to thirteen while keeping it eight high.
+
+00:01:50.940 --> 00:01:54.030
+Thirteen and eight have no common factor above one.
+
+00:01:54.380 --> 00:01:56.460
+The interior line crossings are now all
+
+00:01:56.460 --> 00:01:57.450
+at different points.
+
+00:01:57.960 --> 00:02:00.860
+Twelve vertical and seven horizontal crossings plus the
+
+00:02:00.860 --> 00:02:02.490
+starting tile make twenty.
+
+00:02:02.920 --> 00:02:05.450
+Adding a column changed where all the crossings occur.
+
+00:02:06.330 --> 00:02:09.080
+A floor is fifteen tiles wide and nine high.
+
+00:02:09.450 --> 00:02:11.970
+Reduce its width and height to the smallest whole-number
+
+00:02:11.970 --> 00:02:13.320
+step along the diagonal.
+
+00:02:13.870 --> 00:02:16.550
+Use the number of copies to predict how many tile
+
+00:02:16.550 --> 00:02:18.020
+interiors receive chalk.
+
+00:02:18.470 --> 00:02:20.950
+Check by subtracting the double events from all the
+
+00:02:20.950 --> 00:02:22.200
+interior line crossings.

@@ -1,0 +1,166 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.320
+Five seed trays carry different positive whole
+
+00:00:03.320 --> 00:00:04.450
+numbers of seedlings.
+
+00:00:04.760 --> 00:00:05.850
+Their mean is eight.
+
+00:00:06.220 --> 00:00:08.600
+A notebook asks for the largest possible count
+
+00:00:08.600 --> 00:00:09.550
+in one tray.
+
+00:00:10.340 --> 00:00:12.820
+Multiply the mean by five to recover forty
+
+00:00:12.820 --> 00:00:13.990
+seedlings in all.
+
+00:00:14.320 --> 00:00:17.060
+A high count in one tray leaves fewer available for
+
+00:00:17.060 --> 00:00:17.830
+the other four.
+
+00:00:18.520 --> 00:00:21.510
+To leave as many seedlings as possible for one tray,
+
+00:00:21.900 --> 00:00:24.330
+the other four must use as few as the rules permit.
+
+00:00:24.840 --> 00:00:27.960
+They are distinct and positive, so in increasing order
+
+00:00:27.960 --> 00:00:31.030
+they are at least one, two, three and four.
+
+00:00:31.420 --> 00:00:34.330
+These minimum counts already require ten seedlings.
+
+00:00:35.160 --> 00:00:36.770
+Subtract ten from forty.
+
+00:00:37.040 --> 00:00:39.570
+No tray can hold more than thirty seedlings.
+
+00:00:39.820 --> 00:00:42.470
+Build a distribution of one, two, three,
+
+00:00:42.580 --> 00:00:43.610
+four and thirty.
+
+00:00:44.000 --> 00:00:47.050
+It obeys every condition and has total forty.
+
+00:00:47.420 --> 00:00:50.200
+An upper bound together with an example that attains it
+
+00:00:50.200 --> 00:00:51.630
+establishes the maximum.
+
+00:00:52.600 --> 00:00:54.670
+The trial leader changes the rule.
+
+00:00:55.040 --> 00:00:57.890
+Every tray must now hold at least four seedlings,
+
+00:00:58.060 --> 00:00:59.830
+and counts must still differ.
+
+00:01:00.360 --> 00:01:04.290
+The smallest legal four are four, five, six and seven.
+
+00:01:04.600 --> 00:01:07.630
+They use twenty-two, leaving eighteen for the highest.
+
+00:01:08.320 --> 00:01:11.720
+Check four, five, six, seven and eighteen as
+
+00:01:11.720 --> 00:01:12.630
+a complete trial.
+
+00:01:13.390 --> 00:01:16.510
+On a fresh trial, counts can start at one but
+
+00:01:16.510 --> 00:01:19.330
+neighbouring counts in increasing order must differ by
+
+00:01:19.330 --> 00:01:20.180
+at least two.
+
+00:01:20.570 --> 00:01:24.860
+The smallest first four are one, three, five and seven.
+
+00:01:25.250 --> 00:01:26.580
+Their total is sixteen.
+
+00:01:26.930 --> 00:01:30.050
+The fifth can take twenty-four, which is safely at least
+
+00:01:30.050 --> 00:01:31.160
+two above seven.
+
+00:01:31.950 --> 00:01:34.880
+Return to the original positive and distinct rule.
+
+00:01:35.330 --> 00:01:38.280
+Could all five trays contain at most nine seedlings?
+
+00:01:38.810 --> 00:01:41.750
+The largest possible five counts below that ceiling are
+
+00:01:41.750 --> 00:01:44.220
+five, six, seven, eight and nine.
+
+00:01:44.570 --> 00:01:46.890
+They total thirty-five, which is short of
+
+00:01:46.890 --> 00:01:47.980
+the required forty.
+
+00:01:48.190 --> 00:01:49.440
+The ceiling is impossible.
+
+00:01:50.340 --> 00:01:54.370
+A ceiling of ten allows six, seven, eight, nine and ten.
+
+00:01:54.640 --> 00:01:56.290
+These total forty exactly.
+
+00:01:56.760 --> 00:01:59.350
+We already ruled out nine and anything smaller.
+
+00:01:59.920 --> 00:02:02.860
+Thus ten is the smallest possible value of the highest
+
+00:02:02.860 --> 00:02:05.660
+tray, although the highest tray could be much larger
+
+00:02:05.660 --> 00:02:06.630
+in another trial.
+
+00:02:07.460 --> 00:02:10.410
+Now one tray is known to hold exactly eight.
+
+00:02:10.800 --> 00:02:13.780
+Under the original rule, find the largest count another
+
+00:02:13.780 --> 00:02:14.770
+tray can hold.
+
+00:02:15.360 --> 00:02:16.590
+Reserve the known eight first.
+
+00:02:17.200 --> 00:02:20.330
+How few seedlings can the other three smaller trays use,
+
+00:02:20.600 --> 00:02:23.260
+and does the resulting proposed highest count really
+
+00:02:23.260 --> 00:02:25.590
+differ from all four reserved values?

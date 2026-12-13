@@ -1,0 +1,51 @@
+{
+  "id": "S321",
+  "title": "The first two flashes of the beacon",
+  "seconds": 149.6,
+  "chapters": [
+    {
+      "title": "Locate the start of the repeat",
+      "start": 0.0
+    },
+    {
+      "title": "Number the first block carefully",
+      "start": 19.31
+    },
+    {
+      "title": "Count through pulse fifty-eight",
+      "start": 36.75
+    },
+    {
+      "title": "Restore the starting red",
+      "start": 53.87
+    },
+    {
+      "title": "Count part of the run by subtraction",
+      "start": 69.71
+    },
+    {
+      "title": "Find the previous red using its block",
+      "start": 90.03
+    },
+    {
+      "title": "Reverse the count",
+      "start": 108.59
+    },
+    {
+      "title": "Check the hundredth flash of red",
+      "start": 127.15
+    }
+  ],
+  "transcript": [
+    "A beacon sends a blue flash on pulse one and a red flash on pulse two as a starting signal. From pulse three onward it repeats a five-flash block: red, blue, red, green, green. The first two pulses belong to the starting signal and will never be inserted between later blocks.",
+    "The first regular block occupies pulses three through seven. Its red flashes occur at pulses three and five. The second block begins at pulse eight. Its reds occur at eight and ten. Equal positions in successive blocks are separated by five pulses.",
+    "Among pulses one through fifty-eight, remove the two starting pulses. Fifty-six regular pulses remain. Eleven complete blocks use fifty-five of them and supply twenty-two red flashes. The one remaining regular pulse is first in its block, so it is red too.",
+    "The starting signal contained one red. Add that one to the twenty-two in whole blocks and the one regular leftover. There are twenty-four red flashes through pulse fifty-eight. Counting complete blocks alone would have missed two red flashes for quite different reasons.",
+    "How many reds occur from pulse nineteen through pulse fifty-eight, including both ends? Remove all reds through pulse eighteen. Its sixteen regular pulses form three blocks and one leftover. Counting the starting red too gives eight reds through eighteen. Twenty-four minus eight leaves sixteen.",
+    "Pulse fifty-eight is first in a regular block. The preceding block begins at fifty-three and has its two reds at fifty-three and fifty-five. Its last two flashes are green. The red just before pulse fifty-eight is therefore fifty-five, even though the two reds within a block were two pulses apart.",
+    "The very first red belongs to the two-pulse start. To reach the hundredth red, another ninety-nine regular reds are needed. Forty-nine complete blocks supply ninety-eight regular reds and use two hundred and forty-five pulses. The first pulse of the next block supplies the last required red.",
+    "Combine the two starting pulses, the two hundred and forty-five pulses in complete regular blocks, and the final one. The hundredth red arrives on pulse two hundred and forty-eight. Check by counting reds through pulse two hundred and forty-seven. How many do you have one pulse before the target?"
+  ],
+  "bridge": "Draw a divider before pulse three. Which red flashes come from the start, the whole blocks and the last partial block?",
+  "sha256": "8f595e6e10ed4e98703e28808a0958d5ae1ca846a1fc047484d2e43864c60053"
+}

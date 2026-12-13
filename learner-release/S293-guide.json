@@ -1,0 +1,51 @@
+{
+  "id": "S293",
+  "title": "Beads on the two repair spools",
+  "seconds": 145.933333,
+  "chapters": [
+    {
+      "title": "Name the spool that stays put",
+      "start": 0.0
+    },
+    {
+      "title": "Find the original lengths",
+      "start": 17.24
+    },
+    {
+      "title": "Write the same move with a letter",
+      "start": 35.32
+    },
+    {
+      "title": "Transfer beads between the spools",
+      "start": 54.2
+    },
+    {
+      "title": "Can a transfer make them equal?",
+      "start": 71.32
+    },
+    {
+      "title": "Restore the spools and add stock",
+      "start": 89.4
+    },
+    {
+      "title": "Find an unknown shipment",
+      "start": 108.6
+    },
+    {
+      "title": "Check the shipment in reverse",
+      "start": 127.0
+    }
+  ],
+  "transcript": [
+    "Two repair spools carry different numbers of beads. The red spool carries five more beads than the grey spool. Together they carry thirty-one. Imagine covering the last five red beads. The two uncovered lengths must match, because you removed exactly the difference.",
+    "Thirty-one minus five leaves twenty-six beads on the two equal lengths. Each length therefore contains thirteen. Return the five covered beads to the red spool, giving eighteen there and thirteen on grey. Check both the total and the difference before moving anything.",
+    "Let the grey spool hold g beads. The red spool then holds g plus five. Together that makes twice g plus five, equal to thirty-one. Subtract five first and divide by two next. The symbols repeat exactly the covering and sharing that recovered thirteen.",
+    "Move two red beads onto the grey spool without losing any. Red now holds sixteen and grey fifteen. One move lowers red by one and raises grey by one. Moving a bead across changes the difference by two, even though it leaves the combined count fixed.",
+    "The starting difference was five, an odd number. After two transfers it was one. A third transfer would put fifteen on red and sixteen on grey. The difference changes sign without ever becoming zero. An odd combined total also rules out two equal whole bead counts.",
+    "Restore the original eighteen and thirteen. The workshop adds fresh beads only to grey until it carries twice as many as red. Red stays at eighteen, so the target for grey is thirty-six. Twenty-three new beads must arrive. This change increases the total as well as changing the difference.",
+    "Try a different delivery to the original spools. Each spool receives the same number of new beads. Red then holds four thirds as many as grey. Their difference stays five. In a four-to-three ratio this difference is one equal share, so the new counts are twenty and fifteen.",
+    "If the final counts are twenty on red and fifteen on grey, how many beads did each receive? Subtract the original counts separately and check that the two increases agree. Then use the final total to give a second check on the complete shipment."
+  ],
+  "bridge": "Which stays fixed in a transfer, and which stays fixed when equal shipments arrive?",
+  "sha256": "06b41758463fb99e18c8dc8beb4ee5bb2001ed89442d20055ae00f7a4b8cf721"
+}

@@ -1,0 +1,51 @@
+{
+  "id": "S314",
+  "title": "The highest tray in a seed trial",
+  "seconds": 151.033333,
+  "chapters": [
+    {
+      "title": "Turn the mean into a fixed supply",
+      "start": 0.0
+    },
+    {
+      "title": "Set aside the smallest legal counts",
+      "start": 18.52
+    },
+    {
+      "title": "Give a bound and build it",
+      "start": 35.16
+    },
+    {
+      "title": "Raise the minimum tray count",
+      "start": 52.6
+    },
+    {
+      "title": "Leave a gap between counts",
+      "start": 73.39
+    },
+    {
+      "title": "Test a lower ceiling",
+      "start": 91.95
+    },
+    {
+      "title": "Minimise the highest tray instead",
+      "start": 110.34
+    },
+    {
+      "title": "Keep one published reading",
+      "start": 127.46
+    }
+  ],
+  "transcript": [
+    "Five seed trays carry different positive whole numbers of seedlings. Their mean is eight. A notebook asks for the largest possible count in one tray. Multiply the mean by five to recover forty seedlings in all. A high count in one tray leaves fewer available for the other four.",
+    "To leave as many seedlings as possible for one tray, the other four must use as few as the rules permit. They are distinct and positive, so in increasing order they are at least one, two, three and four. These minimum counts already require ten seedlings.",
+    "Subtract ten from forty. No tray can hold more than thirty seedlings. Build a distribution of one, two, three, four and thirty. It obeys every condition and has total forty. An upper bound together with an example that attains it establishes the maximum.",
+    "The trial leader changes the rule. Every tray must now hold at least four seedlings, and counts must still differ. The smallest legal four are four, five, six and seven. They use twenty-two, leaving eighteen for the highest. Check four, five, six, seven and eighteen as a complete trial.",
+    "On a fresh trial, counts can start at one but neighbouring counts in increasing order must differ by at least two. The smallest first four are one, three, five and seven. Their total is sixteen. The fifth can take twenty-four, which is safely at least two above seven.",
+    "Return to the original positive and distinct rule. Could all five trays contain at most nine seedlings? The largest possible five counts below that ceiling are five, six, seven, eight and nine. They total thirty-five, which is short of the required forty. The ceiling is impossible.",
+    "A ceiling of ten allows six, seven, eight, nine and ten. These total forty exactly. We already ruled out nine and anything smaller. Thus ten is the smallest possible value of the highest tray, although the highest tray could be much larger in another trial.",
+    "Now one tray is known to hold exactly eight. Under the original rule, find the largest count another tray can hold. Reserve the known eight first. How few seedlings can the other three smaller trays use, and does the resulting proposed highest count really differ from all four reserved values?"
+  ],
+  "bridge": "After you reserve the compulsory seedlings, build the complete five-tray display. Does it obey every restriction?",
+  "sha256": "bcd27bb2054ba2cfa595df767efd55070b219867e4967add7903f74c10dd82a7"
+}

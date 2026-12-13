@@ -1,0 +1,51 @@
+{
+  "id": "S341",
+  "title": "The tile bolted to the board",
+  "seconds": 135.366667,
+  "chapters": [
+    {
+      "title": "A bolt through both rows",
+      "start": 0.0
+    },
+    {
+      "title": "Start with tiny boards",
+      "start": 17.4
+    },
+    {
+      "title": "Look at the top left square",
+      "start": 34.04
+    },
+    {
+      "title": "Build the width table",
+      "start": 48.91
+    },
+    {
+      "title": "Multiply across the bolt",
+      "start": 65.39
+    },
+    {
+      "title": "Move the bolt one column",
+      "start": 80.11
+    },
+    {
+      "title": "Two barriers make three rooms",
+      "start": 96.11
+    },
+    {
+      "title": "Check before separating",
+      "start": 112.43
+    }
+  ],
+  "transcript": [
+    "A restorer covers a board two squares high with ordinary dominoes. One vertical domino is already bolted to the middle column of a seven-column board. Can the remaining dominoes on the left affect a choice made on the right? Trace the solid column from top to bottom.",
+    "For a board just one column wide, a vertical tile is the only choice. Two columns admit either two vertical tiles or a matching pair of horizontal tiles. A board of width zero counts once: leaving the empty space alone completes it.",
+    "A vertical tile here uses the first column. A horizontal tile uses the first two top squares and forces another below, since the bottom left has nowhere else to go. The remaining board is narrower by one column or by two columns.",
+    "Add the counts for the two narrower boards. Three columns give two plus one, or three coverings. Four columns give three plus two, or five. Five columns give five plus three, or eight. Draw the three coverings of width three before going further.",
+    "Return to the seven-column board. The middle bolt leaves two boards of width three. For each of the three choices on the left, all three right choices remain available. That makes nine complete coverings with this particular tile fixed.",
+    "Fix the tile in column three instead. The left width becomes two, and the right width becomes four. The table gives two times five, or ten coverings. The same board and the same kind of fixed tile can give a different count after a small move.",
+    "On a board eight columns wide, bolt vertical dominoes into columns three and six. That leaves three separate rooms each two columns wide. Choose either of two coverings independently in each room. Two times two times two makes eight coverings.",
+    "On a taller board, one fixed tile need not span the height. In this three-row example a vertical tile fills only the upper two cells of column three. A horizontal domino can still cross underneath into column four. The earlier multiplication needs a genuine barrier through every row."
+  ],
+  "bridge": "Which columns really cut off all crossings? Use the width table on each separate room.",
+  "sha256": "7eaced0991390351e7a3c5aba7884aab0b892a0a82b1a2c10bb211f1526a5d96"
+}

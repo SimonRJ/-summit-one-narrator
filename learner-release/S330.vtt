@@ -1,0 +1,154 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.220
+A shelf holds one weight of each size from one
+
+00:00:03.220 --> 00:00:04.310
+through nine kilograms.
+
+00:00:04.880 --> 00:00:06.020
+Choose three different weights
+
+00:00:06.020 --> 00:00:07.630
+totalling fifteen kilograms.
+
+00:00:08.380 --> 00:00:11.110
+The order of laying them on the scale does not matter.
+
+00:00:11.500 --> 00:00:14.040
+Write each triple in increasing order so that you can
+
+00:00:14.040 --> 00:00:16.270
+always recognise the same selection.
+
+00:00:17.240 --> 00:00:20.310
+With one chosen, the other two must total fourteen.
+
+00:00:20.720 --> 00:00:22.470
+If the middle weight is below five,
+
+00:00:22.640 --> 00:00:24.450
+its partner would exceed nine.
+
+00:00:24.780 --> 00:00:27.570
+Five pairs with nine, and six pairs with eight.
+
+00:00:28.060 --> 00:00:30.270
+Seven with seven repeats a weight and is forbidden.
+
+00:00:30.680 --> 00:00:32.270
+This branch gives two selections.
+
+00:00:33.240 --> 00:00:36.330
+With two chosen, the other pair must sum to thirteen.
+
+00:00:36.660 --> 00:00:39.340
+The middle weight must exceed two but be smaller
+
+00:00:39.340 --> 00:00:40.290
+than its partner.
+
+00:00:40.860 --> 00:00:43.780
+Four and nine, five and eight, and six and seven
+
+00:00:43.780 --> 00:00:44.590
+meet the limits.
+
+00:00:45.060 --> 00:00:47.730
+A middle three would need ten, outside the shelf.
+
+00:00:48.600 --> 00:00:51.730
+With three as the smallest, the pair must total twelve.
+
+00:00:52.060 --> 00:00:55.480
+Four with eight and five with seven work; six
+
+00:00:55.480 --> 00:00:56.650
+with six repeats.
+
+00:00:57.320 --> 00:01:00.590
+With four as the smallest, the pair must total eleven.
+
+00:01:01.020 --> 00:01:02.710
+Only five and six fit.
+
+00:01:03.140 --> 00:01:06.810
+We now have two plus three plus two plus one selections.
+
+00:01:07.800 --> 00:01:09.510
+Could the smallest weight be five?
+
+00:01:09.800 --> 00:01:11.840
+The two other distinct weights would each need
+
+00:01:11.840 --> 00:01:12.590
+to be larger.
+
+00:01:12.960 --> 00:01:16.310
+The smallest such triple is five, six and seven,
+
+00:01:16.580 --> 00:01:18.030
+already totalling eighteen.
+
+00:01:18.480 --> 00:01:21.430
+Any larger minimum only increases that lower bound.
+
+00:01:21.860 --> 00:01:24.330
+The eight recorded triples exhaust the search.
+
+00:01:25.240 --> 00:01:28.850
+Replace each chosen weight by ten minus its value.
+
+00:01:29.200 --> 00:01:32.100
+The new three values are still different and still lie
+
+00:01:32.100 --> 00:01:33.170
+from one to nine.
+
+00:01:33.640 --> 00:01:36.950
+Their total is thirty minus fifteen, again fifteen.
+
+00:01:37.360 --> 00:01:40.030
+The triple one, six and eight becomes two,
+
+00:01:40.040 --> 00:01:41.730
+four and nine after sorting.
+
+00:01:42.140 --> 00:01:44.130
+This gives a check on both branches.
+
+00:01:45.080 --> 00:01:47.920
+A triple unchanged as a set must contain the middle
+
+00:01:47.920 --> 00:01:50.660
+value five, because the other values come in opposite
+
+00:01:50.660 --> 00:01:52.550
+pairs such as one and nine.
+
+00:01:52.880 --> 00:01:54.790
+Four pairs around five are available.
+
+00:01:55.240 --> 00:01:57.550
+Each pair with five makes total fifteen.
+
+00:01:58.080 --> 00:02:00.830
+These four triples are exactly the unchanged ones.
+
+00:02:01.720 --> 00:02:04.270
+The five-kilogram weight is taken off the shelf.
+
+00:02:04.780 --> 00:02:07.370
+How many of the original eight selections survive?
+
+00:02:07.900 --> 00:02:10.080
+Use the reflection argument to say exactly
+
+00:02:10.080 --> 00:02:11.770
+which selections disappear.
+
+00:02:12.240 --> 00:02:14.900
+Check your answer by scanning the branches for lightest
+
+00:02:14.900 --> 00:02:17.150
+weight one, two, three and four.

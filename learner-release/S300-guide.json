@@ -1,0 +1,51 @@
+{
+  "id": "S300",
+  "title": "The chalk line across a tiled studio",
+  "seconds": 147.5,
+  "chapters": [
+    {
+      "title": "A touch need not enter a tile",
+      "start": 0.0
+    },
+    {
+      "title": "Trace five by three",
+      "start": 17.4
+    },
+    {
+      "title": "Count the starting tile",
+      "start": 36.11
+    },
+    {
+      "title": "See two crossings at one instant",
+      "start": 52.59
+    },
+    {
+      "title": "Break the diagonal into copies",
+      "start": 67.95
+    },
+    {
+      "title": "A common factor sets the repeat",
+      "start": 90.02
+    },
+    {
+      "title": "Compare a neighbouring width",
+      "start": 106.66
+    },
+    {
+      "title": "A corner is a counting clue",
+      "start": 126.33
+    }
+  ],
+  "transcript": [
+    "A tiler snaps a straight chalk line between opposite corners of a rectangular floor. A tile counts only when the chalk crosses its interior. At an exact grid corner the chalk touches four tiles, but it was inside only one of them just before the corner and one just after.",
+    "Take a floor five tiles across and three tiles high. Start in its lower left tile. Four interior vertical lines stand in the way and two interior horizontal lines do too. This diagonal reaches no interior grid corner. Each crossing therefore opens exactly one fresh tile.",
+    "There are six separate crossing events on the five-by-three floor. The chalk already touched the interior of its starting tile before the first crossing. Six new tiles plus that original one makes seven. The finishing corner does not add another tile beyond the floor.",
+    "On a six-by-four floor, the diagonal reaches the grid point three across and two up. There, a vertical line and a horizontal line are crossed simultaneously. Counting them as separate events would invent a tile that the chalk touched only at its corner.",
+    "The six-by-four diagonal passes through two consecutive three-by-two rectangles. Each small diagonal enters four tile interiors. Their floors share a corner and no interior tile, so the full line enters eight. Counting crossings gives the same result: five vertical plus three horizontal, minus one double event, plus the start.",
+    "Try a twelve-by-eight floor. The reduced step is three across and two up. Four such steps reach the far corner. The three joins are exactly the interior grid corners on the line. Each little diagonal visits four tiles, giving sixteen in all.",
+    "Widen the floor to thirteen while keeping it eight high. Thirteen and eight have no common factor above one. The interior line crossings are now all at different points. Twelve vertical and seven horizontal crossings plus the starting tile make twenty. Adding a column changed where all the crossings occur.",
+    "A floor is fifteen tiles wide and nine high. Reduce its width and height to the smallest whole-number step along the diagonal. Use the number of copies to predict how many tile interiors receive chalk. Check by subtracting the double events from all the interior line crossings."
+  ],
+  "bridge": "Mark each instant the chalk enters a fresh tile. At which grid points would a vertical and a horizontal count be the same event?",
+  "sha256": "3303697ebe62fdab30865fb0e8bdfbaa514d6aadf0cc70110adb930bd4c7a176"
+}

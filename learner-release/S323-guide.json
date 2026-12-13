@@ -1,0 +1,51 @@
+{
+  "id": "S323",
+  "title": "The missing cells of the walking survey",
+  "seconds": 147.7,
+  "chapters": [
+    {
+      "title": "Sort by two answers at once",
+      "start": 0.0
+    },
+    {
+      "title": "Start with a complete row",
+      "start": 17.56
+    },
+    {
+      "title": "Use the other direction",
+      "start": 34.04
+    },
+    {
+      "title": "Beware adding overlapping totals",
+      "start": 52.92
+    },
+    {
+      "title": "Lose the inner clue",
+      "start": 71.96
+    },
+    {
+      "title": "Keep every outside total fixed",
+      "start": 90.04
+    },
+    {
+      "title": "Find the extremes without guessing",
+      "start": 109.08
+    },
+    {
+      "title": "Test a visitor's claim",
+      "start": 127.0
+    }
+  ],
+  "transcript": [
+    "A school asks twenty-four children whether they walked to the fair and whether they brought a hat. Each child belongs in exactly one of four boxes. The rows say walked or rode. The columns say hat or no hat. A row total and a column total can refer to some of the same people.",
+    "Fourteen walked, so ten rode. Fifteen brought hats, and nine of the walkers wore hats. Put nine in the walked-with-hat box. Of the fourteen walkers, the remaining five must have walked without a hat. These two boxes alone now account for every walker.",
+    "Fifteen hats were recorded in all. Nine were already assigned to walkers. The riders must supply six more hats. There are ten riders, so four riders wore no hat. Check the no-hat column: five walkers plus four riders gives nine, the same as twenty-four minus fifteen.",
+    "How many children walked or brought a hat, possibly both? Adding fourteen walkers and fifteen hat wearers gives twenty-nine marks. Nine walked in hats and are included twice. Removing those nine extra copies leaves twenty children. The four remaining children rode without hats.",
+    "Imagine the nine written in the first box smudges away. The outside totals remain: fourteen walkers, ten riders, fifteen hats and nine without. Do those totals force the inner nine? Move one hat from a walker to a rider and move one no-hat label in the opposite direction.",
+    "A second table has eight walkers wearing hats and six walkers without. Seven riders now wear hats and three do not. Check both row totals and both column totals. The outside numbers agree exactly, although the answer to walked or wore a hat has changed from twenty to twenty-one.",
+    "Only ten riders exist, so even if all ten wear hats, five of the fifteen hats must still belong to walkers. At the other extreme, no more than all fourteen walkers can wear hats. Both limits can be reached. The walker-with-hat count can range from five to fourteen inclusive.",
+    "With the inner clue still missing, a visitor says exactly six people rode without hats. Construct a full table that gives this number, or show it impossible. Begin with the ten riders, fill their hat box, and use the hat column before checking the walker row."
+  ],
+  "bridge": "Move a counter in one cell, then restore its row and its column totals. Which other three cells must change?",
+  "sha256": "6150bb27c4dc5e04ec66cc75ce8c075cec8636a3a1bd9509be68b9e4d43619e0"
+}

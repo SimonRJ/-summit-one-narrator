@@ -1,0 +1,160 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:02.950
+A lock code is a three-digit number.
+
+00:00:03.500 --> 00:00:05.560
+Choose different digits from one through seven,
+
+00:00:05.560 --> 00:00:08.720
+and arrange them in strictly increasing order from
+
+00:00:08.720 --> 00:00:09.550
+left to right.
+
+00:00:10.280 --> 00:00:12.410
+The lock also needs a multiple of six.
+
+00:00:12.920 --> 00:00:15.520
+Once the digits are chosen, how much freedom remains
+
+00:00:15.520 --> 00:00:16.630
+to rearrange them?
+
+00:00:17.400 --> 00:00:20.950
+A multiple of six must be even and divisible by three.
+
+00:00:21.300 --> 00:00:24.150
+Its last digit can be two, four or six.
+
+00:00:24.860 --> 00:00:27.220
+Ending in two would require two different smaller
+
+00:00:27.220 --> 00:00:29.430
+digits, and only one is available.
+
+00:00:30.020 --> 00:00:32.080
+Cross out that entire branch before testing
+
+00:00:32.080 --> 00:00:33.130
+any digit sums.
+
+00:00:34.040 --> 00:00:37.530
+For a final four, choose two smaller digits from one,
+
+00:00:37.620 --> 00:00:38.630
+two and three.
+
+00:00:38.980 --> 00:00:41.610
+Their possible sums are three, four and five.
+
+00:00:42.260 --> 00:00:44.530
+Adding four must give a multiple of three,
+
+00:00:44.640 --> 00:00:46.050
+so only five works.
+
+00:00:46.540 --> 00:00:48.720
+The pair two and three makes the code two
+
+00:00:48.720 --> 00:00:50.010
+hundred and thirty-four.
+
+00:00:50.840 --> 00:00:54.000
+When the last digit is six, the other two digits must
+
+00:00:54.000 --> 00:00:56.370
+already sum to a multiple of three.
+
+00:00:56.800 --> 00:00:58.930
+Put one through five in remainder groups.
+
+00:00:59.500 --> 00:01:00.770
+One and four leave one.
+
+00:01:00.980 --> 00:01:02.390
+Two and five leave two.
+
+00:01:02.600 --> 00:01:03.930
+Three alone leaves zero.
+
+00:01:04.760 --> 00:01:07.600
+Take one digit from the remainder-one group and another
+
+00:01:07.600 --> 00:01:09.210
+from the remainder-two group.
+
+00:01:09.560 --> 00:01:10.810
+There are four selections.
+
+00:01:11.300 --> 00:01:13.250
+Each has a unique increasing order.
+
+00:01:13.760 --> 00:01:15.250
+Read the four codes on screen.
+
+00:01:15.740 --> 00:01:19.000
+Two remainder-zero digits would work too, but only one
+
+00:01:19.000 --> 00:01:20.830
+such digit is available here.
+
+00:01:21.560 --> 00:01:25.050
+One code ends in four and four codes end in six.
+
+00:01:25.380 --> 00:01:27.780
+All five are even and have digit sums
+
+00:01:27.780 --> 00:01:29.090
+divisible by three.
+
+00:01:29.480 --> 00:01:31.480
+Every admissible even ending was
+
+00:01:31.480 --> 00:01:33.230
+considered exactly once.
+
+00:01:33.740 --> 00:01:36.680
+There is no extra arrangement obtained by swapping the
+
+00:01:36.680 --> 00:01:39.190
+first two dials: that would break the order.
+
+00:01:40.120 --> 00:01:42.090
+Allow the digit eight as well.
+
+00:01:42.440 --> 00:01:45.800
+Existing codes still work, and every genuinely new code
+
+00:01:45.800 --> 00:01:48.390
+must end in eight because the digits increase.
+
+00:01:49.280 --> 00:01:52.170
+Eight leaves remainder two on division by three.
+
+00:01:52.480 --> 00:01:54.900
+The first pair must therefore leave remainder one
+
+00:01:54.900 --> 00:01:55.950
+when added together.
+
+00:01:56.920 --> 00:01:59.980
+Among digits one to seven, there are two remainder-zero
+
+00:01:59.980 --> 00:02:02.610
+choices and three remainder-one choices.
+
+00:02:03.260 --> 00:02:04.970
+Pairing one of each gives six pairs.
+
+00:02:05.540 --> 00:02:08.490
+Or use both remainder-two digits, two and five,
+
+00:02:08.640 --> 00:02:09.890
+giving one more pair.
+
+00:02:10.200 --> 00:02:13.440
+The new ending adds seven codes, so twelve codes open
+
+00:02:13.440 --> 00:02:14.510
+the expanded lock.

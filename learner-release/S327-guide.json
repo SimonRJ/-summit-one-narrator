@@ -1,0 +1,51 @@
+{
+  "id": "S327",
+  "title": "The two-colour paint booth",
+  "seconds": 150.866667,
+  "chapters": [
+    {
+      "title": "Find the line where two colours meet",
+      "start": 0.0
+    },
+    {
+      "title": "Trace the common edge",
+      "start": 19.0
+    },
+    {
+      "title": "Count just the gold pieces",
+      "start": 38.68
+    },
+    {
+      "title": "Count every coloured piece once",
+      "start": 57.72
+    },
+    {
+      "title": "Move the blue spray behind the block",
+      "start": 77.56
+    },
+    {
+      "title": "Put the two sprays opposite",
+      "start": 94.51
+    },
+    {
+      "title": "Make the display thinner",
+      "start": 111.3
+    },
+    {
+      "title": "Try a side with a different length",
+      "start": 129.69
+    }
+  ],
+  "transcript": [
+    "A solid display block measures five little cubes from left to right, four from front to back and three from bottom to top. The booth colours its top face gold and its front face blue. All other outside faces stay bare. After the block separates, which pieces can carry both colours?",
+    "A piece with both colours must lie in the top layer and also in the front row. Those two conditions meet along one edge running left to right. That edge contains five positions. Its two corner pieces still count: their third exposed faces are bare, which does not remove either of the two colours.",
+    "The whole gold face contains five times four, or twenty pieces. Five lie on the common edge and carry blue as well. Subtract them to find fifteen that have gold alone. The small cubes are sorted by which paint is actually on them, regardless of any other unpainted outside faces.",
+    "The blue face has five times three, or fifteen pieces. Ten are blue alone. Joining fifteen gold-only, ten blue-only and five two-colour pieces gives thirty coloured pieces. The block held sixty little cubes, so the other thirty have no paint, including some pieces on bare outside faces.",
+    "Keep gold on top but move the blue spray from the front face to the back. Top and back again meet along a five-piece edge, so the same four category counts result. The actual cubes on the shared edge are different. A count alone does not identify their locations.",
+    "Now paint the top gold and the bottom blue. The block has three layers of cubes. Its painted top and bottom layers have a separate middle layer between them. No cube has both colours. Twenty cubes have gold and twenty have blue. The twenty middle cubes are bare.",
+    "Keep the five-by-four footprint but rebuild it just one cube high. Its top and bottom are opposite faces of the same twenty pieces. Painting the top gold and the bottom blue now puts both colours on every cube. Opposite painted faces can share pieces if the block is only one layer thick.",
+    "Restore the original five-by-four-by-three block. Paint the top gold and the left face blue. Which dimension runs along their common edge this time? Work out both colours, gold only, blue only and neither. Check that the four counts rebuild all sixty little cubes."
+  ],
+  "bridge": "Describe the coordinates of a cube reached by both sprays. Which coordinate can you still choose?",
+  "sha256": "2a1eab132b968039c9f5fa72423cd9eb798d6a507a65c42ca5dae1a604b889e1"
+}

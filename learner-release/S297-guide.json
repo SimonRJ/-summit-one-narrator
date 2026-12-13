@@ -1,0 +1,51 @@
+{
+  "id": "S297",
+  "title": "The germination trays with missing labels",
+  "seconds": 148.633333,
+  "chapters": [
+    {
+      "title": "Count shoots as well as seeds",
+      "start": 0.0
+    },
+    {
+      "title": "Give both trays the lower rate",
+      "start": 17.88
+    },
+    {
+      "title": "Measure one dark group",
+      "start": 36.12
+    },
+    {
+      "title": "Rebuild the nursery counts",
+      "start": 54.04
+    },
+    {
+      "title": "Swap the imagined starting point",
+      "start": 71.32
+    },
+    {
+      "title": "The limits come before the arithmetic",
+      "start": 90.99
+    },
+    {
+      "title": "Use whole seeds to check possibility",
+      "start": 108.91
+    },
+    {
+      "title": "One change in the target",
+      "start": 127.15
+    }
+  ],
+  "transcript": [
+    "A nursery tests two trays of seeds. Exactly one half of the pale seeds sprout and exactly three quarters of the dark seeds sprout. Together there are forty seeds and twenty-six shoots. The trays need not contain the same number. How many seeds were dark?",
+    "Imagine that only half of every tray had sprouted. Across forty seeds that imagined display has twenty shoots. The actual nursery has six more. The pale tray already has the assumed rate, so every extra shoot in the comparison must be accounted for by the dark seeds.",
+    "In a group of four dark seeds the imagined half rate gives two shoots. The true three-quarter rate gives three. Every whole group of four dark seeds therefore explains one extra shoot. Six extra shoots require six such groups, containing twenty-four dark seeds.",
+    "There are sixteen pale seeds left. Eight of them sprout. The twenty-four dark seeds produce eighteen shoots. Eight plus eighteen gives the advertised twenty-six. Compare this with taking the ordinary mean of the two rates, which would assume two equally sized trays.",
+    "You can also pretend all forty seeds sprout at three quarters. That gives thirty shoots, four too many. A group of four pale seeds gives two actual shoots instead of three imagined shoots. Four missing shoots correspond to sixteen pale seeds, the same tray recovered from the lower end.",
+    "Could the two original rates combine to give thirty-one shoots from forty seeds? Even at the higher rate on every seed, thirty is the largest possible total. Mixing in any pale seeds lowers the count. A proposed average outside the two component rates fails immediately.",
+    "Suppose the nursery reports twenty-seven shoots instead. Relative to the twenty-shoot baseline, the seven extras mean twenty-eight dark seeds. Twelve remain pale. Dark gives twenty-one sprouts and pale gives six. Both trays have the required whole numbers of successes.",
+    "Go back to twenty-six shoots and forty seeds. Replace four pale seeds by four dark seeds, retaining the stated exact rates. Predict the new number of shoots before calculating both trays again. Explain why the increase is one although four seeds changed trays."
+  ],
+  "bridge": "Mark the dark groups of four. Which one shoot in each dark group changes the total from the half-rate estimate?",
+  "sha256": "b5434e862de0dcf8140f8b5bca2b74696e8bfa345d48cb42493611bafdeb249a"
+}

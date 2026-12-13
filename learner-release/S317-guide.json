@@ -1,0 +1,51 @@
+{
+  "id": "S317",
+  "title": "The five timber drums",
+  "seconds": 150.4,
+  "chapters": [
+    {
+      "title": "Turn the sound test into five slots",
+      "start": 0.0
+    },
+    {
+      "title": "Join the doubling and order clues",
+      "start": 22.04
+    },
+    {
+      "title": "Try the smaller doubled reading",
+      "start": 38.84
+    },
+    {
+      "title": "Use the forced high reading",
+      "start": 57.72
+    },
+    {
+      "title": "Prove that more information is needed",
+      "start": 74.52
+    },
+    {
+      "title": "Read the last drum test",
+      "start": 93.39
+    },
+    {
+      "title": "One clue in the other direction",
+      "start": 111.63
+    },
+    {
+      "title": "Test a proposed extra clue",
+      "start": 129.39
+    }
+  ],
+  "transcript": [
+    "A maker tests five timber drums named Ash, Birch, Cedar, Drift and Elm. Their readings are two, four, six, eight and ten, each used exactly once. Ash reads below Cedar, and Cedar reads below Elm. Cedar also reads exactly twice as high as Birch. Which values could Cedar still take?",
+    "A doubled reading from this list can only be four or eight. Doubling two gives four and doubling four gives eight; doubling six already exceeds ten. At this stage we have two candidate Birch-and-Cedar pairs. Keep both until another clue rules one out.",
+    "Suppose Cedar reads four. Then Birch must read two. Ash also needs a reading below Cedar. The only one below four is two, already used by Birch. Because all readings belong to different drums, this entire branch fails. That single collision removes two proposed assignments together.",
+    "Cedar must now read eight and Birch four. Only ten lies above Cedar, so Elm must take ten. Cross four, eight and ten from the unused readings. Two and six are left for Ash and Drift. Either can go on Ash while the current clues stand.",
+    "Write the first candidate with Ash two and Drift six. Then exchange only those two readings. In both displays Ash is below Cedar, Elm is above it, and Cedar still doubles Birch. Producing two legal displays proves that the current clues cannot separate Ash from Drift.",
+    "A final test says Drift reads higher than Birch. Birch is already four. Of the two unused values, only six is higher than four. Drift gets six and Ash gets two. Read every old clue again to make sure this new choice did not repair one line by breaking another.",
+    "Replace just that final clue with Drift reads lower than Birch. The first part of the reasoning still forces Birch four, Cedar eight and Elm ten. Now Drift must take two, leaving Ash six. Reversing a late comparison changes exactly two drums.",
+    "Return to the version with Drift higher than Birch. Another note claims Elm reads twice as high as Drift. Could both notes have been made in this same test? Use the forced readings to decide. Identify the particular pair of numbers responsible for your verdict."
+  ],
+  "bridge": "When a drum takes a reading, cross that reading off the other drums. Which clue eliminates a branch before the final comparison?",
+  "sha256": "8a4c42132af8784d3567dc68db4a7644b36c5b997cc8d32c1d2e9b8a303c616e"
+}

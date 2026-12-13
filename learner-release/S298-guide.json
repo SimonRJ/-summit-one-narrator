@@ -1,0 +1,51 @@
+{
+  "id": "S298",
+  "title": "The doubling ribbon dispenser",
+  "seconds": 155.5,
+  "chapters": [
+    {
+      "title": "Read the cuts in order",
+      "start": 0.0
+    },
+    {
+      "title": "Line up a shifted copy",
+      "start": 17.72
+    },
+    {
+      "title": "Subtract before measuring",
+      "start": 37.24
+    },
+    {
+      "title": "Build the next length from the sum",
+      "start": 56.12
+    },
+    {
+      "title": "Start halfway through the dispenser",
+      "start": 73.88
+    },
+    {
+      "title": "A missing strip breaks the chain",
+      "start": 92.76
+    },
+    {
+      "title": "Recover the last cut",
+      "start": 111.0
+    },
+    {
+      "title": "Change the machine setting",
+      "start": 131.79
+    }
+  ],
+  "transcript": [
+    "A ribbon dispenser cuts a first strip three centimetres long. Each later cut is twice as long as the previous one. Lay the first four strips in order. Their lengths are three, six, twelve and twenty-four. We want the full length without adding a long column each time.",
+    "Place a second row below the first, using strips twice as long. Move that row sideways so its six sits beneath the original six. The common entries six, twelve and twenty-four now sit in pairs. The original three has no partner and the doubled row ends with forty-eight.",
+    "The lower row contains twice the length of the upper row. Taking the upper length away leaves one upper length. In the lined-up display all paired terms cancel. The unmatched forty-eight contributes positively and the unmatched three comes off. The four original strips total forty-five centimetres.",
+    "Add a fifth strip of forty-eight centimetres. The new total is ninety-three. The following single strip would be ninety-six, again three more than the accumulated total. The first strip supplies the fixed difference, however many consecutive cuts from the starting point you include.",
+    "An order uses only cuts three, four and five. Its first strip is twelve, followed by twenty-four and forty-eight. The next strip would be ninety-six. The same alignment now leaves an unmatched twelve at the small end. The order uses eighty-four centimetres, not ninety-three.",
+    "Suppose that order loses its middle strip, twenty-four. The remaining twelve and forty-eight are no longer consecutive doubles. The shifted lists do not cancel all their middle terms. Recover the length by first calculating the intact eighty-four, then subtracting the missing twenty-four to get sixty.",
+    "A parcel of consecutive cuts from the original three totals three hundred and eighty-one centimetres. Add back the first three to find the following cut, three hundred and eighty-four. The final strip actually in the parcel is half that, one hundred and ninety-two. Double from three to check it lies on the dispenser's sequence.",
+    "A different dispenser starts at four centimetres and triples each strip. Its first four strips are four, twelve, thirty-six and one hundred and eight. Align a tripled copy with the original. This time how many copies of the original total remain after subtraction? Use the unmatched ends to recover that total."
+  ],
+  "bridge": "Point to the unpaired number on each line. How many copies of the original sum does their difference represent?",
+  "sha256": "3207ebee8722855a73080d0ec1676e16cb1d850ab3e4e4ff331bc932cb96cb64"
+}
