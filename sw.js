@@ -1,5 +1,5 @@
 const scope = new URL(self.registration.scope);
-const CACHE="summit-one-course-20261213";
+const CACHE="summit-one-challenges-20261213";
 const cachePrefix = scope.pathname + ':summit-one-';
 const cacheName = scope.pathname + ':' + CACHE;
 const reader = new URL('offline-reader.html', scope).href;
@@ -43,7 +43,8 @@ const staticFiles = [
   "./route-model.css?v=paths-20261121",
   "./offline-reader.html",
   "./public-study-theme.css?v=local-fonts-20261125",
-  "./notebook-challenges.js",
+  "./challenge-study.css?v=challenges-20261213",
+  "./notebook-challenges.js?v=challenges-20261213",
   "./offline-reader.js?v=study-20261212",
   "./domino-model.js?v=github-20261121",
   "./domino-model.css?v=github-20261121",
@@ -111,10 +112,10 @@ const staticFiles = [
   "./boot-loader.css?v=cinematic-20261113",
   "./main.css?v=worked-films-20261122",
   "./summit-polish.css?v=craft-20261121",
-  "./app-main.js?v=course-20261213",
+  "./app-main.js?v=challenges-20261213",
   "./workshop-studies.js?v=workshops-20261122",
   "./course-menu.js?v=menu-20261113",
-  "./course-menu-ui.js?v=lesson-films-20261208-challenges",
+  "./course-menu-ui.js?v=challenges-20261213",
   "./data/recorded-studies.json?v=lesson-films-20261203l",
   "./lesson-introduction-media.js?v=course-20261213",
   "./lesson-pager.js?v=responsive-20261113",

@@ -1,0 +1,31 @@
+.challenge-study{max-width:860px;margin:1rem auto;overflow-wrap:anywhere}
+.challenge-study .ch-tools{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin-top:20px}
+.challenge-study .ch-tools label{flex:1 1 300px;min-width:0}
+.challenge-study label{display:grid;gap:7px;font-weight:650}
+.challenge-study select,.challenge-study textarea{display:block;width:100%;max-width:100%;min-width:0;min-height:46px;box-sizing:border-box;font:inherit;font-size:1rem;line-height:1.45;padding:.7rem;border:1px solid #78938e;border-radius:10px;background:white;color:#173a3b}
+.challenge-study select{text-overflow:ellipsis}
+.challenge-study button{min-height:46px}
+.challenge-study button:disabled{opacity:.58;cursor:default}
+.challenge-study .ch-count{font-size:1rem;font-weight:650;color:#226451;margin:12px 0 20px}
+.challenge-study article{border-top:1px solid #b7cfca;padding-top:1rem}
+.challenge-study h2{margin:0 0 12px}
+.challenge-study .ch-prompt,.challenge-study [data-saved] p,.solution-reading p{white-space:pre-line;line-height:1.6;overflow-wrap:anywhere}
+.challenge-study .ch-help{display:flex;align-items:center;gap:.7rem;min-height:48px;font-weight:500;margin:.5rem 0}
+.challenge-study .ch-help input{width:22px;height:22px;min-height:0;margin:0;accent-color:#16624c}
+.challenge-study [hidden],.solution-reading [hidden]{display:none!important}
+.challenge-study [data-saved]{background:#eff6f1;border-radius:12px;padding:14px 18px}
+.challenge-study [data-saved] p{margin:4px 0 0}
+.challenge-study .ch-outcome{font-weight:600}
+.challenge-study .ch-outcome:empty{display:none}
+.solution-reading{max-width:100%;min-width:0;scroll-margin-top:6rem}
+.solution-reading .worked-solution-film{display:block;max-width:100%;width:100%;max-height:70svh;aspect-ratio:16/9;background:#10233a;border-radius:12px;margin:10px auto}
+.solution-reading summary{cursor:pointer;padding:12px 0;min-height:44px}
+.solution-reading .ch-film-title{font-size:1.1rem;font-weight:700;margin:1rem 0 .5rem}
+@media (max-width:560px){.challenge-study .ch-tools{display:grid;grid-template-columns:minmax(0,1fr)}.challenge-study .ch-tools button,.challenge-study form button{width:100%}.challenge-study article h2{font-size:1.45rem}.challenge-study select{font-size:16px}}
+.challenge-study .ch-tools label,.challenge-study form label:not(.ch-help){grid-template-columns:minmax(0,1fr);min-width:0;max-width:100%}
+.challenge-study .ch-tools select{width:100%;min-inline-size:0;max-inline-size:100%;white-space:nowrap}
+.challenge-study{min-width:0;width:100%;box-sizing:border-box}
+body:not(.exam-mode) .challenge-study.panel{padding:clamp(16px,4vw,36px)}
+.challenge-study .ch-tools label{overflow:hidden;padding:4px;margin:-4px}
+.challenge-study .ch-tools select:focus-visible{outline:3px solid #14664f;outline-offset:1px}
+.challenge-study .ch-tools select{display:block;appearance:none;-webkit-appearance:none;padding-right:36px;background-image:linear-gradient(45deg,transparent 50%,#145649 50%),linear-gradient(135deg,#145649 50%,transparent 50%);background-size:7px 7px,7px 7px;background-position:calc(100% - 20px) 50%,calc(100% - 13px) 50%;background-repeat:no-repeat}

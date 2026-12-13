@@ -41,7 +41,8 @@ def check_movie(item):
     return len(data)
 
 if __name__ == '__main__':
-    for path in ['index.html','app-main.js','sw.js','lesson-introduction-media.js',
+    for path in ['index.html','app-main.js','sw.js','course-menu-ui.js','notebook-challenges.js','challenge-study.css',
+                 'lesson-introduction-media.js',
                  'lesson-introduction-library.js','watch-lesson-intro.html','lesson-introduction-videos.html',
                  'docs/lesson-introduction-review-register-20261116.csv','lesson-video-review-list.html']:
         checked_file(path)
