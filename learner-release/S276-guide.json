@@ -1,0 +1,51 @@
+{
+  "id": "S276",
+  "title": "Labels on the atlas shelf",
+  "seconds": 141.6,
+  "chapters": [
+    {
+      "title": "Arrows on the shelf plan",
+      "start": 0.0
+    },
+    {
+      "title": "Connect two pieces of evidence",
+      "start": 16.6
+    },
+    {
+      "title": "Leave an unanswered comparison open",
+      "start": 32.44
+    },
+    {
+      "title": "Find a fixed end",
+      "start": 52.12
+    },
+    {
+      "title": "List the surviving rows",
+      "start": 68.76
+    },
+    {
+      "title": "Add a comparison",
+      "start": 85.56
+    },
+    {
+      "title": "Spot an impossible arrow",
+      "start": 101.72
+    },
+    {
+      "title": "Ask less of the clues",
+      "start": 118.68
+    }
+  ],
+  "transcript": [
+    "Four atlases must stand in a row: Coast, Delta, Forest and Ridge. Each clue tells which of two named atlases is further left. Draw an arrow from the earlier atlas to the later one. A clue saying earlier allows space between them.",
+    "Coast is earlier than Delta. Delta is earlier than Ridge. Following the two arrows proves Coast is earlier than Ridge. This conclusion holds whether or not those books are next to each other. The arrows record order, not the sizes of any gaps.",
+    "Forest is also earlier than Ridge. Does this put Forest earlier than Delta? Try Coast, Delta, Forest, Ridge. Then try Forest, Coast, Delta, Ridge. Both rows obey the three arrows, yet Forest and Delta exchange their relative positions. Their comparison is still open.",
+    "Each of the other three atlases must stand before Ridge. Coast reaches it through Delta, and Forest points directly to it. Ridge must therefore occupy the last slot. Once Ridge is parked, the only remaining condition is Coast before Delta among the three first slots.",
+    "Fill the first three slots by sliding Forest around the ordered pair Coast and Delta. Forest can be before both, between them, or after both. These three rows exhaust the possibilities because the position of Forest determines the positions of the other two books.",
+    "A fresh note says Delta is earlier than Forest. This removes the rows in which Forest came first or between Coast and Delta. Only Coast, Delta, Forest, Ridge survives. Point along the connected arrows before naming the second atlas.",
+    "Suppose someone now adds Ridge earlier than Coast. Combining it with Coast earlier than Delta and Delta earlier than Ridge leads back to Ridge. No straight shelf can put a book earlier than itself. The closed chain proves that this set of clues is inconsistent.",
+    "Erase the impossible arrow and also erase the fresh Delta-before-Forest note. The original three rows are possible again. Is it possible to identify the last atlas with certainty? Can you identify the first atlas with the same certainty? Use two surviving rows to justify the difference."
+  ],
+  "bridge": "Try two complete shelf orders before deciding that one book must precede another.",
+  "sha256": "a45c9353cc2ab8d32af9f16e10ede518842f98b1c334db985e38d40209b18229"
+}

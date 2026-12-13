@@ -1,0 +1,148 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.630
+A signal box displays a left lamp and a right lamp.
+
+00:00:03.940 --> 00:00:07.210
+An unlit lamp reads zero and a lit lamp reads one.
+
+00:00:07.740 --> 00:00:10.770
+On a click, the right lamp moves into the left window.
+
+00:00:11.160 --> 00:00:13.860
+The new right lamp shows one when the old lamps differed
+
+00:00:13.860 --> 00:00:15.330
+and zero when they agreed.
+
+00:00:16.120 --> 00:00:19.170
+Start with zero on the left and one on the right.
+
+00:00:19.520 --> 00:00:22.650
+The old lamps differ, giving a new right lamp of one.
+
+00:00:22.940 --> 00:00:24.870
+The pair becomes one, one.
+
+00:00:25.360 --> 00:00:28.970
+Now the lamps agree, so the following pair is one, zero.
+
+00:00:29.440 --> 00:00:31.910
+Click once more to return to zero, one.
+
+00:00:32.760 --> 00:00:34.950
+At the start the right lamp is lit.
+
+00:00:35.300 --> 00:00:37.350
+It is also lit after one click.
+
+00:00:37.760 --> 00:00:40.480
+Yet the right lamp after the next click differs in
+
+00:00:40.480 --> 00:00:41.690
+those two situations.
+
+00:00:42.380 --> 00:00:45.150
+Knowing just the last reading would blur together zero,
+
+00:00:45.260 --> 00:00:46.420
+one and one, one.
+
+00:00:46.420 --> 00:00:49.030
+The left window makes their futures distinguishable.
+
+00:00:49.880 --> 00:00:52.280
+After three clicks the ordered pair is back
+
+00:00:52.280 --> 00:00:53.010
+at the start.
+
+00:00:53.300 --> 00:00:56.030
+It follows exactly the same path on the next three.
+
+00:00:56.500 --> 00:00:58.690
+Thirty clicks make ten complete returns.
+
+00:00:59.240 --> 00:01:02.380
+With two clicks still to go, the state after thirty-two
+
+00:01:02.380 --> 00:01:05.810
+clicks must be one on the left and zero on the right.
+
+00:01:06.680 --> 00:01:08.690
+Two bits allow four ordered pairs.
+
+00:01:09.040 --> 00:01:10.890
+The path already uses three.
+
+00:01:11.100 --> 00:01:13.370
+The missing state is zero, zero.
+
+00:01:13.960 --> 00:01:15.870
+Start there and both lamps agree,
+
+00:01:16.240 --> 00:01:18.840
+producing another zero; the shifted left window
+
+00:01:18.840 --> 00:01:20.200
+is zero too.
+
+00:01:20.200 --> 00:01:22.630
+The unlit pair stays put on every click.
+
+00:01:23.480 --> 00:01:26.050
+The controller receives the pair one, zero.
+
+00:01:26.440 --> 00:01:28.810
+Before the click the right lamp must have been one,
+
+00:01:28.920 --> 00:01:30.270
+because it shifted left.
+
+00:01:30.740 --> 00:01:33.730
+A new right lamp of zero tells us the old lamps agreed.
+
+00:01:34.200 --> 00:01:36.510
+The previous pair must have been one, one.
+
+00:01:36.820 --> 00:01:39.390
+A recorded pair can reconstruct its predecessor.
+
+00:01:40.280 --> 00:01:43.940
+A logbook shows zero, one after a smudge and says the
+
+00:01:43.940 --> 00:01:45.870
+previous two states are unreadable.
+
+00:01:46.360 --> 00:01:47.390
+Work backwards once.
+
+00:01:48.080 --> 00:01:51.030
+The former right was zero, and the lamps had to differ,
+
+00:01:51.260 --> 00:01:52.610
+giving one, zero.
+
+00:01:53.220 --> 00:01:56.270
+Work backwards a second time to reach one, one.
+
+00:01:56.660 --> 00:01:58.770
+A single lamp would leave more uncertainty.
+
+00:01:59.790 --> 00:02:03.150
+Starting with zero, one, record only the right lamp
+
+00:02:03.150 --> 00:02:05.750
+after each click, from click one through click
+
+00:02:05.750 --> 00:02:06.840
+one hundred inclusive.
+
+00:02:07.570 --> 00:02:10.940
+In three clicks its readings are one, zero, one.
+
+00:02:11.310 --> 00:02:14.050
+How many complete triples fit and what will the one
+
+00:02:14.050 --> 00:02:15.280
+extra click contribute?

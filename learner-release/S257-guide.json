@@ -1,0 +1,51 @@
+{
+  "id": "S257",
+  "title": "Seats under the curved roof",
+  "seconds": 131.2,
+  "chapters": [
+    {
+      "title": "Look along the rows",
+      "start": 0.0
+    },
+    {
+      "title": "Locate the back row",
+      "start": 15.48
+    },
+    {
+      "title": "Pair the outside rows",
+      "start": 30.84
+    },
+    {
+      "title": "Handle the unpaired row",
+      "start": 47.48
+    },
+    {
+      "title": "Check with a second seating plan",
+      "start": 63.32
+    },
+    {
+      "title": "An even number of rows",
+      "start": 79.64
+    },
+    {
+      "title": "Recover the two ends",
+      "start": 95.64
+    },
+    {
+      "title": "Extend both sides",
+      "start": 111.96
+    }
+  ],
+  "transcript": [
+    "A small theatre has eleven rows. The front row seats seven people. Each row behind it has three more seats than the row before. Counting every chair separately is possible, but the layout gives a shorter way to audit all eleven rows.",
+    "There are ten gaps between eleven rows. Crossing those ten gaps adds thirty seats to the front count of seven. The back row therefore has thirty-seven. If you added eleven steps of three, the imaginary extra row would put the total too high.",
+    "The front and back rows together have forty-four seats. Move one row inward from each end. The front count rises by three while the back count falls by three. Their combined count remains forty-four. Every outside pair balances in the same way.",
+    "Five pairs use ten of the eleven rows, accounting for two hundred and twenty seats. Row six sits alone in the middle. Five steps behind the first row put it at twenty-two seats. Add that middle row once to obtain two hundred and forty-two.",
+    "Imagine giving each row exactly twenty-two places. Move fifteen seats from the longest row to the shortest, then twelve between the next pair. Keep balancing across the centre. No chair is lost. Eleven equal rows of twenty-two confirm the total.",
+    "A second theatre has eight rows, each with four more seats than its predecessor. Its total is two hundred. Four outside pairs must each total fifty. The back row exceeds the front by seven gaps of four, making a difference of twenty-eight.",
+    "Take the extra twenty-eight away from the pair total of fifty. Twenty-two remain for two equal front-row counts. The front has eleven seats and the back thirty-nine. Their sum is fifty, and seven steps of four really do take eleven to thirty-nine.",
+    "Return to the first theatre. Add a new front row with three fewer seats than seven and a new back row with three more than thirty-seven. Predict the new total by counting just these two rows. Has the average number of seats per row changed?"
+  ],
+  "bridge": "Trace a pair of rows at equal distance from the ends. What happens to their combined seat count?",
+  "sha256": "2352dc36e82456a3d22592fb1cea23d7d622fd865143fa70642767e719c996de"
+}

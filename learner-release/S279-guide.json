@@ -1,0 +1,51 @@
+{
+  "id": "S279",
+  "title": "The shuttle dispatch board",
+  "seconds": 147.533333,
+  "chapters": [
+    {
+      "title": "Read two clocks for one shuttle",
+      "start": 0.0
+    },
+    {
+      "title": "Pair a departure with its arrival",
+      "start": 17.4
+    },
+    {
+      "title": "Count departures through ten",
+      "start": 34.84
+    },
+    {
+      "title": "Count arrivals on the same clock",
+      "start": 53.88
+    },
+    {
+      "title": "Which buses are moving?",
+      "start": 72.76
+    },
+    {
+      "title": "A boundary makes the difference",
+      "start": 91.32
+    },
+    {
+      "title": "Reconstruct by subtraction",
+      "start": 106.84
+    },
+    {
+      "title": "Close one timetable column",
+      "start": 126.68
+    }
+  ],
+  "transcript": [
+    "Several shuttle buses leave a station every twelve minutes, starting at nine o’clock. Each one takes eighteen minutes to reach the observatory. There is a separate bus for every listed departure. The dispatch board has two columns because leaving and arriving are distinct events.",
+    "The nine o’clock bus arrives at nine eighteen. The nine twelve bus arrives at nine thirty, and the nine twenty-four bus arrives at nine forty-two. Across any row the difference is eighteen minutes. Down either column the entries are separated by twelve minutes.",
+    "Starting at nine and ending at ten, including both endpoints, the departures are at zero, twelve, twenty-four, thirty-six, forty-eight and sixty minutes after nine. Five complete twelve-minute gaps create six departures. The first departure needs no preceding gap inside the window.",
+    "Only buses that left at least eighteen minutes before ten can arrive by ten. The latest possible departure time is nine forty-two. On the actual board the latest departure at or before that time is nine thirty-six. Four buses have arrived by ten, the last at nine fifty-four.",
+    "At nine forty-eight, include the bus that has just left and exclude any already at its destination. The nine thirty-six bus is still moving until nine fifty-four. The nine forty-eight bus is just starting. Every earlier departure has arrived, so two buses are in transit.",
+    "Inspect nine thirty exactly. The nine twelve bus is arriving at that instant and is therefore counted as arrived. The nine twenty-four bus is still on the road. One bus is moving at nine thirty, even though just before nine thirty there were two.",
+    "At nine forty-eight five buses have departed, from nine through nine forty-eight inclusive. Three arrivals have occurred, at nine eighteen, nine thirty and nine forty-two. Subtracting arrivals from departures leaves the same two buses on the road. Each bus appears in both columns eventually.",
+    "At ten exactly six buses have departed and four have arrived. Suppose the station cancels the departure scheduled for ten, and nothing else changes. How many buses would then be on the road at ten? Use either the subtraction check or the individual rows."
+  ],
+  "bridge": "At the instant of arrival, move that bus out of the travelling count. Where is its departure entry?",
+  "sha256": "33ffeb542b725f379ac16f87bc07b20f44cf5193fdf2f6623ef0e052f134d4d5"
+}

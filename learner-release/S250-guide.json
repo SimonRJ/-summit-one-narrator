@@ -1,0 +1,51 @@
+{
+  "id": "S250",
+  "title": "The table runner with a marked seam",
+  "seconds": 130.7,
+  "chapters": [
+    {
+      "title": "One runner and a red thread",
+      "start": 0.0
+    },
+    {
+      "title": "Fill the first column",
+      "start": 16.12
+    },
+    {
+      "title": "Build a short catalogue",
+      "start": 32.59
+    },
+    {
+      "title": "Respect the red thread",
+      "start": 48.59
+    },
+    {
+      "title": "Deliberately cross the seam",
+      "start": 64.1
+    },
+    {
+      "title": "Remove the crossing pair",
+      "start": 80.1
+    },
+    {
+      "title": "Recover the whole count",
+      "start": 94.98
+    },
+    {
+      "title": "Move the seam one column",
+      "start": 110.98
+    }
+  ],
+  "transcript": [
+    "A runner is two squares high. Cover it with dominoes, each covering exactly two edge-sharing squares. A red thread marks a vertical line between columns. A domino crosses the thread only when one of its squares lies strictly on each side.",
+    "At the left edge a vertical domino fills both squares of the first column. If the upper square instead takes a horizontal domino, the lower square must also take a horizontal one. Those two pieces use two complete columns before the remaining runner begins.",
+    "There is one way to cover a one-column runner. Two columns can hold two upright dominoes, or a pair lying across. Three columns allow three arrangements. Either start upright and finish a two-column runner, or start with a horizontal pair and finish one column.",
+    "Take a five-column runner with the thread after column two. To keep every domino on its own side, tile two columns on the left and three on the right. Each of two left arrangements works with each of three right arrangements. Six respect the seam.",
+    "If a horizontal domino crosses this seam in the top row, must another cross below? The two left columns contain four squares. A single crossing would leave three on the left for whole dominoes to cover. That is impossible. Crossings therefore occur as a pair.",
+    "The crossing pair occupies columns two and three. What remains is a single column on the left and two columns on the right. There is one left covering and there are two right coverings. Exactly two complete runners cross the red thread.",
+    "Every covering either respects the seam or crosses it. The six respecting and two crossing coverings total eight. As a separate check, counts for widths one through five are one, two, three, five and eight, by the first-column rule.",
+    "Move the thread to the line after column one on the same five-column runner. Find how many coverings respect it. For the others, remove the pair of crossing dominoes and count the exposed runner. Does moving a thread change the total number of coverings?"
+  ],
+  "bridge": "Trace the red thread from top to bottom. Which dominoes actually occupy squares on both sides?",
+  "sha256": "2816f1c6d3e2561c0903d5bbca5a5104dc028f40774c49cdf4efa28647b4d4b3"
+}

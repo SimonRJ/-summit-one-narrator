@@ -1,0 +1,51 @@
+{
+  "id": "S282",
+  "title": "The rain keeper’s overlapping strips",
+  "seconds": 152.166667,
+  "chapters": [
+    {
+      "title": "A week on two strips",
+      "start": 0.0
+    },
+    {
+      "title": "Recover Thursday’s rain",
+      "start": 18.36
+    },
+    {
+      "title": "Check the two sides separately",
+      "start": 37.72
+    },
+    {
+      "title": "Widen just the blue strip",
+      "start": 55.32
+    },
+    {
+      "title": "Now two boxes are shared",
+      "start": 71.96
+    },
+    {
+      "title": "When a pair total is all you know",
+      "start": 89.56
+    },
+    {
+      "title": "Slide a three-day window",
+      "start": 109.24
+    },
+    {
+      "title": "A gap can reveal a day too",
+      "start": 129.24
+    }
+  ],
+  "transcript": [
+    "A rain keeper writes daily amounts in seven boxes, from Monday through Sunday. A blue strip covers Monday to Thursday. A green strip covers Thursday to Sunday. Each strip includes both end days. Their overlap is a whole day of rain, even though each strip has four boxes.",
+    "The blue strip totals thirty-four millimetres. The green strip totals forty-two, and the complete week totals sixty-five. Adding the strip totals gives seventy-six. All seven days appear once, with one extra copy of Thursday. The extra eleven millimetres must be Thursday’s reading.",
+    "Remove Thursday's eleven millimetres from each strip. Monday to Wednesday then total twenty-three, and Friday to Sunday total thirty-one. The two outside groups are disjoint. Twenty-three plus eleven plus thirty-one restores the weekly total of sixty-five.",
+    "Extend the blue strip through Friday. Its total becomes forty-six millimetres. The old blue strip ended on Thursday with thirty-four, so the new day adds twelve. No knowledge of Monday, Tuesday or Wednesday individually is needed to recover Friday.",
+    "The widened blue strip and the original green strip now both cover Thursday and Friday. Their totals add to eighty-eight. Removing the weekly total of sixty-five leaves twenty-three millimetres in the overlap. This agrees with eleven on Thursday plus twelve on Friday.",
+    "Imagine losing the old blue strip. The widened blue total, green total and weekly total still reveal twenty-three across Thursday and Friday. They cannot separate the pair. Ten and thirteen, or eleven and twelve, would give the same overlap total if the other five daily readings were kept fixed.",
+    "A short strip for Monday through Wednesday totals twenty-three. Shift it one box to the right and the new Tuesday-through-Thursday total is twenty-eight. Tuesday and Wednesday cancel from the comparison. The increase of five is Thursday minus Monday. With Thursday at eleven, Monday must be six.",
+    "Use only the first three days, the last three days and the weekly total. These two short strips share no boxes and leave one uncovered day. Explain why subtracting both short totals from the week gives Thursday directly. Compare this subtraction with the earlier overlap calculation."
+  ],
+  "bridge": "Shade the days covered twice and the days covered zero times before combining the strip totals.",
+  "sha256": "7baf69ae7e11e278d3e597b08e8120d3ddba7a85f529bd49fedb9bc9a7c4e3dc"
+}

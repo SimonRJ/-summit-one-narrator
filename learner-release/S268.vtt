@@ -1,0 +1,157 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.930
+A glazier draws a grid of five columns and four rows.
+
+00:00:04.220 --> 00:00:07.120
+A frame must lie on grid lines and cover a rectangle
+
+00:00:07.120 --> 00:00:08.410
+of whole panes.
+
+00:00:08.920 --> 00:00:11.870
+A blue pane sits in column two, row two.
+
+00:00:12.180 --> 00:00:15.230
+A cracked pane sits in column four, row three.
+
+00:00:15.660 --> 00:00:18.120
+Count frames covering the blue pane while leaving the
+
+00:00:18.120 --> 00:00:19.270
+cracked pane outside.
+
+00:00:20.110 --> 00:00:23.580
+Label the six vertical boundary lines zero through five.
+
+00:00:23.930 --> 00:00:26.290
+Label the five horizontal lines zero through
+
+00:00:26.290 --> 00:00:28.020
+four, counting upwards.
+
+00:00:28.570 --> 00:00:31.820
+A frame is exactly one left line, one right line,
+
+00:00:32.030 --> 00:00:34.060
+one lower line and one upper line.
+
+00:00:34.670 --> 00:00:36.870
+Recording these four choices makes accidental
+
+00:00:36.870 --> 00:00:38.260
+double counting visible.
+
+00:00:39.150 --> 00:00:42.640
+To cover column two, the left line can be zero or one,
+
+00:00:42.750 --> 00:00:45.760
+and the right line can be two, three, four or five.
+
+00:00:46.510 --> 00:00:49.170
+To cover row two, there are two lower lines and
+
+00:00:49.170 --> 00:00:50.280
+three upper lines.
+
+00:00:50.950 --> 00:00:54.430
+Multiply two, four, two and three to count forty-eight
+
+00:00:54.430 --> 00:00:57.240
+frames around blue before excluding the crack.
+
+00:00:58.020 --> 00:01:01.020
+A frame covering both panes must stretch at least from
+
+00:01:01.020 --> 00:01:04.460
+column two across to column four, and from row two up
+
+00:01:04.460 --> 00:01:05.330
+to row three.
+
+00:01:05.780 --> 00:01:08.010
+Draw that smallest enclosing rectangle.
+
+00:01:08.500 --> 00:01:10.900
+Each of its four sides may be pushed outwards
+
+00:01:10.900 --> 00:01:13.980
+independently, but no side may move in and cut
+
+00:01:13.980 --> 00:01:14.970
+off either pane.
+
+00:01:15.780 --> 00:01:17.910
+The left edge still has two choices.
+
+00:01:18.300 --> 00:01:21.230
+The right edge can now be only line four or five.
+
+00:01:21.540 --> 00:01:24.640
+The lower edge has two choices, and the upper edge can
+
+00:01:24.640 --> 00:01:26.110
+be line three or four.
+
+00:01:26.400 --> 00:01:29.440
+Two choices on each of four sides give sixteen frames
+
+00:01:29.440 --> 00:01:30.730
+containing both marks.
+
+00:01:31.610 --> 00:01:34.190
+From the forty-eight blue frames subtract those
+
+00:01:34.190 --> 00:01:35.580
+sixteen covering both.
+
+00:01:36.070 --> 00:01:38.260
+Thirty-two cover blue but avoid the crack.
+
+00:01:38.690 --> 00:01:41.070
+A frame that shares a boundary line with the cracked
+
+00:01:41.070 --> 00:01:44.500
+pane is legal if it covers none of that pane's interior.
+
+00:01:44.990 --> 00:01:47.640
+Exactly touching a line does not cover the pane.
+
+00:01:48.560 --> 00:01:51.800
+A blue frame misses the crack either by ending before
+
+00:01:51.800 --> 00:01:54.830
+column four or by ending below row three.
+
+00:01:55.300 --> 00:01:57.760
+Count twenty-four of the first type and sixteen
+
+00:01:57.760 --> 00:01:58.610
+of the second.
+
+00:01:58.960 --> 00:02:02.400
+Eight end both early and low, so adding the two lists
+
+00:02:02.400 --> 00:02:03.710
+would count eight twice.
+
+00:02:04.240 --> 00:02:07.530
+Twenty-four plus sixteen minus eight gives thirty-two.
+
+00:02:08.550 --> 00:02:11.500
+Slide the cracked pane straight down into row two,
+
+00:02:11.650 --> 00:02:13.080
+keeping it in column four.
+
+00:02:13.330 --> 00:02:16.210
+A frame around blue can no longer avoid the crack by
+
+00:02:16.210 --> 00:02:17.540
+stopping below its row.
+
+00:02:17.750 --> 00:02:20.770
+Which of the two earlier cases survives, and how many
+
+00:02:20.770 --> 00:02:22.080
+legal frames remain?

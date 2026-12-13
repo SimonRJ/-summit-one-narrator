@@ -1,0 +1,51 @@
+{
+  "id": "S249",
+  "title": "The engraver’s unordered pairs",
+  "seconds": 131.533333,
+  "chapters": [
+    {
+      "title": "Two numbers on one badge",
+      "start": 0.0
+    },
+    {
+      "title": "Choose a representative",
+      "start": 17.88
+    },
+    {
+      "title": "Prove the list ends",
+      "start": 33.56
+    },
+    {
+      "title": "Add an engraving restriction",
+      "start": 48.28
+    },
+    {
+      "title": "An odd order behaves differently",
+      "start": 63.64
+    },
+    {
+      "title": "Count by facing direction",
+      "start": 79.48
+    },
+    {
+      "title": "Make a uniqueness claim",
+      "start": 95.48
+    },
+    {
+      "title": "Choose a condition that cannot work",
+      "start": 112.12
+    }
+  ],
+  "transcript": [
+    "An engraver puts two positive whole numbers on a round badge. Turning the badge around exchanges the numbers, so order does not distinguish designs. The first order asks for a sum of twelve. Equal numbers are allowed. How shall the catalogue be organised?",
+    "Write the smaller number first, using either side first if they are equal. The possible first entries are one through six. Once the first entry is known, subtract it from twelve to obtain its partner. Every design now has exactly one line.",
+    "The line beginning with six gives six and six. Any line beginning with seven or more would need a smaller partner to keep the sum at twelve. It would be the reverse of a line already recorded. Six distinct designs satisfy the first order.",
+    "The customer now wants the numbers to differ by at least four. The differences along the six lines are ten, eight, six, four, two and zero. Keep the first four lines, including four and eight. The word at least includes the boundary case.",
+    "For a sum of thirteen the possible smaller entries are again one through six. Their partners run from twelve down to seven. This time there is no equal pair, because two equal whole numbers always make an even sum. We still have six designs.",
+    "Place the sum-twelve designs on a straight strip where left and right now matter. Each of the five unequal pairs can face two ways. The equal pair can face only one way. These eleven strips agree with choosing the left number from one through eleven.",
+    "A new sum-twelve badge must have a difference of six. Of the six catalogue lines, only three and nine work. There is also a short proof. Removing the extra six from the larger number leaves two equal parts sharing six. Each smaller part is three.",
+    "An order asks for a sum of thirteen and a difference of four. Imagine taking four from the larger number. Could the remaining total of nine be split into two equal whole-number parts? Decide whether the engraver should accept this design."
+  ],
+  "bridge": "Choose which engraving to write first so every round badge has exactly one catalogue entry.",
+  "sha256": "684a003f940c186812ce9960799d7ed3dc284dbb49c57bbb628ff8a07386b619"
+}

@@ -1,0 +1,51 @@
+{
+  "id": "S260",
+  "title": "The divisibility stamp inspector",
+  "seconds": 148.0,
+  "chapters": [
+    {
+      "title": "Two punches on a carton",
+      "start": 0.0
+    },
+    {
+      "title": "Inspect just the last two digits",
+      "start": 17.4
+    },
+    {
+      "title": "Inspect the digit sum",
+      "start": 35.48
+    },
+    {
+      "title": "Find every export carton in one hundred",
+      "start": 53.72
+    },
+    {
+      "title": "Check the window edges",
+      "start": 72.43
+    },
+    {
+      "title": "Restore a rubbed-off tens digit",
+      "start": 88.27
+    },
+    {
+      "title": "Make the second punch decide",
+      "start": 109.22
+    },
+    {
+      "title": "Move the smudge",
+      "start": 127.94
+    }
+  ],
+  "transcript": [
+    "An inspector gives a carton a square punch if its number is divisible by four, and a round punch if its number is divisible by nine. A carton needs both punches for export. Passing either separate test gives a candidate, so keep the two marks in distinct columns.",
+    "In an ordinary three-digit number the hundreds contribute a multiple of one hundred, which is divisible by four. Therefore the final two digits decide the square punch. Four hundred and thirty-two ends in thirty-two, so it earns that punch regardless of the hundreds digit.",
+    "The round punch uses the sum of all the digits. In four hundred and thirty-two the sum is nine, so the round punch also fits. Four hundred and thirty-six ends in thirty-six and passes the first test, but its digit sum is thirteen. Withhold its round punch.",
+    "The run from four hundred through four hundred and ninety-nine must pass both tests. Because four and nine share no prime factor, the eligible numbers are precisely the multiples of thirty-six. Eleven times thirty-six is three hundred and ninety-six, just below this run.",
+    "Step forward by thirty-six from three hundred and ninety-six. The next two labels are four hundred and thirty-two and four hundred and sixty-eight. One more step reaches five hundred and four, outside the run. The list of two has both a left and a right boundary check.",
+    "A damaged label reads two, a missing digit, then six. For the last two digits to divide evenly by four, they may be sixteen, thirty-six, fifty-six, seventy-six or ninety-six. Exactly the odd tens digits survive the square-punch test. The round punch now has fewer cases to check.",
+    "The hundreds and units already contribute eight to the digit sum. Adding the missing tens digit must give a multiple of nine. Only one works: the digit one gives nine, whereas the next target of eighteen would need a digit of ten. The repaired label is two hundred and sixteen.",
+    "Another label ends in two four but its hundreds digit is missing. Every candidate already has the square punch. Decide which hundreds digit earns the round punch as well. Test your repaired label by dividing it by thirty-six."
+  ],
+  "bridge": "Give the two punches separate columns. Does a complete label pass both tests?",
+  "sha256": "52e1ac73ec33623e4aba34a461b6ec0f557b91e236d7ec4fbad007cac58e5e77"
+}

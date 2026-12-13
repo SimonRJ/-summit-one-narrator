@@ -1,0 +1,51 @@
+{
+  "id": "S261",
+  "title": "Two marble score rails",
+  "seconds": 145.933333,
+  "chapters": [
+    {
+      "title": "Release the same number of marbles",
+      "start": 0.0
+    },
+    {
+      "title": "Read the initial lead",
+      "start": 18.36
+    },
+    {
+      "title": "Watch one gap shrink",
+      "start": 36.28
+    },
+    {
+      "title": "Compare a later round",
+      "start": 52.92
+    },
+    {
+      "title": "Move the starting marker",
+      "start": 68.92
+    },
+    {
+      "title": "A crossing can miss a tie",
+      "start": 86.68
+    },
+    {
+      "title": "Read a lead backwards",
+      "start": 106.84
+    },
+    {
+      "title": "Change the target lead",
+      "start": 124.92
+    }
+  ],
+  "transcript": [
+    "A red score rail begins with twenty-two points and gains three for each marble. A blue rail begins with six and gains seven per marble. Both rails receive exactly one marble per round. Put their starting markers at round zero so the comparison uses the same input.",
+    "Before a marble is released, red leads by sixteen points. After one round red shows twenty-five and blue shows thirteen. The lead has fallen to twelve. Red still scores points, even while its advantage shrinks. Track the two readings separately from their difference.",
+    "Every new marble gives blue four more points than red gains in that round. The sixteen-point lead therefore lasts exactly four rounds. At round four, red has twenty-two plus twelve and blue has six plus twenty-eight. Both score thirty-four.",
+    "At round six the red rail reads forty and the blue rail reads forty-eight. Blue leads by eight points. This is two rounds beyond the tie, each adding four to blue's advantage. Both direct readings and the change in the gap give the same result.",
+    "Reset the board with red at twenty-three instead of twenty-two. Blue still starts at six, and the scoring rates do not change. Red begins seventeen ahead. Since each whole round closes four points, the sequence of leads passes from five to one to a lead for blue.",
+    "Inspect rounds four and five on the reset board. After four, red is thirty-five and blue thirty-four. After five, red is thirty-eight and blue forty-one. Blue has taken over, yet no whole round showed equal scores. The seventeen-point gap cannot be spent in equal lots of four.",
+    "Return to the original twenty-two-point start. A photo shows blue exactly twelve ahead. Blue had to erase red's initial sixteen and then build its own twelve. That is twenty-eight points of relative gain. At four per round, the photo was taken after seven rounds.",
+    "On the reset board, blue is asked to finish exactly six points ahead. Start with the seventeen points it must recover and add the target lead. Can a whole number of four-point gains achieve that total? Use one division to decide whether such a photograph is possible."
+  ],
+  "bridge": "Mark both scores after the same whole round. Can the rails cross without ever displaying a tie?",
+  "sha256": "ac79edf70a94e0b658ed00ebaee2952e79f0db66b38414102e5552e5346ad93b"
+}

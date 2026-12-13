@@ -1,0 +1,154 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:02.290
+A runner is two squares high.
+
+00:00:02.560 --> 00:00:05.180
+Cover it with dominoes, each covering exactly
+
+00:00:05.180 --> 00:00:06.850
+two edge-sharing squares.
+
+00:00:07.280 --> 00:00:10.230
+A red thread marks a vertical line between columns.
+
+00:00:10.800 --> 00:00:13.660
+A domino crosses the thread only when one of its squares
+
+00:00:13.660 --> 00:00:15.370
+lies strictly on each side.
+
+00:00:16.120 --> 00:00:19.420
+At the left edge a vertical domino fills both squares of
+
+00:00:19.420 --> 00:00:20.350
+the first column.
+
+00:00:20.820 --> 00:00:23.950
+If the upper square instead takes a horizontal domino,
+
+00:00:24.220 --> 00:00:27.050
+the lower square must also take a horizontal one.
+
+00:00:27.420 --> 00:00:30.440
+Those two pieces use two complete columns before the
+
+00:00:30.440 --> 00:00:31.610
+remaining runner begins.
+
+00:00:32.590 --> 00:00:34.900
+There is one way to cover a one-column runner.
+
+00:00:35.210 --> 00:00:37.470
+Two columns can hold two upright dominoes,
+
+00:00:37.470 --> 00:00:39.000
+or a pair lying across.
+
+00:00:39.410 --> 00:00:41.420
+Three columns allow three arrangements.
+
+00:00:42.030 --> 00:00:44.820
+Either start upright and finish a two-column runner,
+
+00:00:44.930 --> 00:00:47.820
+or start with a horizontal pair and finish one column.
+
+00:00:48.590 --> 00:00:50.670
+Take a five-column runner with the thread
+
+00:00:50.670 --> 00:00:51.820
+after column two.
+
+00:00:52.110 --> 00:00:55.310
+To keep every domino on its own side, tile two columns
+
+00:00:55.310 --> 00:00:57.240
+on the left and three on the right.
+
+00:00:57.810 --> 00:01:00.150
+Each of two left arrangements works with each of
+
+00:01:00.150 --> 00:01:01.340
+three right arrangements.
+
+00:01:01.790 --> 00:01:03.220
+Six respect the seam.
+
+00:01:04.100 --> 00:01:07.350
+If a horizontal domino crosses this seam in the top row,
+
+00:01:07.560 --> 00:01:08.830
+must another cross below?
+
+00:01:09.240 --> 00:01:11.630
+The two left columns contain four squares.
+
+00:01:12.060 --> 00:01:14.500
+A single crossing would leave three on the left for
+
+00:01:14.500 --> 00:01:15.830
+whole dominoes to cover.
+
+00:01:16.160 --> 00:01:17.030
+That is impossible.
+
+00:01:17.520 --> 00:01:19.350
+Crossings therefore occur as a pair.
+
+00:01:20.100 --> 00:01:23.350
+The crossing pair occupies columns two and three.
+
+00:01:23.520 --> 00:01:26.780
+What remains is a single column on the left and two
+
+00:01:26.780 --> 00:01:27.930
+columns on the right.
+
+00:01:28.300 --> 00:01:30.040
+There is one left covering and there are
+
+00:01:30.040 --> 00:01:31.270
+two right coverings.
+
+00:01:31.320 --> 00:01:34.050
+Exactly two complete runners cross the red thread.
+
+00:01:34.980 --> 00:01:38.430
+Every covering either respects the seam or crosses it.
+
+00:01:38.660 --> 00:01:40.640
+The six respecting and two crossing
+
+00:01:40.640 --> 00:01:42.030
+coverings total eight.
+
+00:01:42.480 --> 00:01:45.580
+As a separate check, counts for widths one through five
+
+00:01:45.580 --> 00:01:48.520
+are one, two, three, five and eight,
+
+00:01:48.520 --> 00:01:50.210
+by the first-column rule.
+
+00:01:50.980 --> 00:01:53.660
+Move the thread to the line after column one on the
+
+00:01:53.660 --> 00:01:55.110
+same five-column runner.
+
+00:01:55.500 --> 00:01:57.490
+Find how many coverings respect it.
+
+00:01:57.820 --> 00:02:00.700
+For the others, remove the pair of crossing dominoes and
+
+00:02:00.700 --> 00:02:02.170
+count the exposed runner.
+
+00:02:02.520 --> 00:02:04.240
+Does moving a thread change the total
+
+00:02:04.240 --> 00:02:05.410
+number of coverings?

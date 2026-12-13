@@ -1,0 +1,51 @@
+{
+  "id": "S263",
+  "title": "The stamp that turns then slides",
+  "seconds": 139.666667,
+  "chapters": [
+    {
+      "title": "An arrow on squared paper",
+      "start": 0.0
+    },
+    {
+      "title": "Turn the grid about the origin",
+      "start": 17.08
+    },
+    {
+      "title": "Slide after turning",
+      "start": 32.92
+    },
+    {
+      "title": "Change only the order",
+      "start": 48.44
+    },
+    {
+      "title": "Undo the first route",
+      "start": 66.84
+    },
+    {
+      "title": "Follow a second mark",
+      "start": 83.96
+    },
+    {
+      "title": "Ask about distance",
+      "start": 101.08
+    },
+    {
+      "title": "Double the instruction",
+      "start": 119.95
+    }
+  ],
+  "transcript": [
+    "A rubber stamp leaves a small arrow pointing right. Mark the grid point at its tip so you can track both position and direction. Place that point two squares right and one square above the origin. The stamp will receive two instructions, one at a time.",
+    "Turn the stamp a quarter turn anticlockwise about the origin. The tip that was two right and one up becomes one left and two up. The arrow itself now points up. A turn about the origin can move the tip even though the origin remains fixed.",
+    "From that turned position slide three squares to the right. The height stays two squares above the axis. Starting one square left of the origin and moving three right puts the tip two right and two up. Sliding never changes which way the arrow points.",
+    "Reset the stamp to its original point, two right and one up. Slide three squares right first, taking it to five right and one up. Now turn a quarter turn anticlockwise. The tip finishes one left and five up. Both orders point the arrow upwards, but their final tips differ.",
+    "Use the finish of the turn-then-slide route, two right and two up. Undo the slide first by moving three left. Now turn clockwise about the same origin. The point one left and two up returns to two right and one up. An inverse route reads the actions backwards.",
+    "Place a dot at the origin and send it through the first route. Turning leaves it at the origin, then the slide puts it three right. The original displacement from this dot to the arrow tip was two right and one up. After the whole route that displacement is one left and two up.",
+    "Before either action the squared distance from dot to tip was two squared plus one squared, which is five. Afterwards the relative displacement has squares one and four, again five. Measure between the two transformed marks. Measuring one mark against the old origin would answer a different question.",
+    "Apply the turn-then-slide instruction once more to the tip now at two right and two up. Mark the point immediately after the new turn, before sliding. Where does the second slide put it, and which way will the arrow point after its second quarter turn?"
+  ],
+  "bridge": "Write down the tip after the first action. A later slide or turn starts at that recorded point.",
+  "sha256": "e2db80d151c744aa128058faad44a7f4dafcf5d505c7e3f5e0ba57d076c3f1d5"
+}

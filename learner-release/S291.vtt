@@ -1,0 +1,166 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.050
+A walker enters Reed Marsh at the west gate.
+
+00:00:03.540 --> 00:00:06.820
+Two footpaths lead to the island labelled A and one to
+
+00:00:06.820 --> 00:00:08.090
+the island labelled B.
+
+00:00:08.940 --> 00:00:10.730
+Count the two paths to A separately.
+
+00:00:11.220 --> 00:00:13.890
+From A there is one bridge north and one south.
+
+00:00:14.360 --> 00:00:16.350
+From B there is only a bridge south.
+
+00:00:17.240 --> 00:00:19.640
+From the north bank there are two ways to walk
+
+00:00:19.640 --> 00:00:20.370
+to the finish.
+
+00:00:20.860 --> 00:00:22.450
+From the south bank there are three.
+
+00:00:22.800 --> 00:00:24.990
+A route goes forward at every step.
+
+00:00:25.440 --> 00:00:27.920
+Getting to A in two ways gives two ways across
+
+00:00:27.920 --> 00:00:28.930
+its north bridge.
+
+00:00:29.400 --> 00:00:32.140
+Getting south can happen via either of the two A paths
+
+00:00:32.140 --> 00:00:33.630
+or the single B path.
+
+00:00:34.510 --> 00:00:37.540
+Two arrivals in the north can each use two exits,
+
+00:00:37.770 --> 00:00:39.180
+making four finished routes.
+
+00:00:39.610 --> 00:00:42.050
+Three arrivals in the south can each use three
+
+00:00:42.050 --> 00:00:43.600
+exits, making nine.
+
+00:00:43.930 --> 00:00:46.060
+No finish route uses both banks,
+
+00:00:46.290 --> 00:00:47.860
+so the total is thirteen.
+
+00:00:48.250 --> 00:00:50.780
+The two counts describe separate last stages.
+
+00:00:51.790 --> 00:00:54.900
+A closure removes the bridge from A to the south bank.
+
+00:00:55.310 --> 00:00:58.530
+A lost route must first reach A, do that crossing and
+
+00:00:58.530 --> 00:00:59.760
+then leave the south bank.
+
+00:01:00.190 --> 00:01:02.030
+There were two choices before the bridge
+
+00:01:02.030 --> 00:01:03.220
+and three afterwards.
+
+00:01:03.730 --> 00:01:05.430
+Exactly six routes disappear.
+
+00:01:05.430 --> 00:01:07.440
+Seven still reach the finish.
+
+00:01:08.270 --> 00:01:11.400
+One of the three south-bank exits now closes as well.
+
+00:01:11.590 --> 00:01:14.450
+With the A crossing already shut, only the path through
+
+00:01:14.450 --> 00:01:15.940
+B can reach that exit.
+
+00:01:16.350 --> 00:01:18.960
+The new closure costs a single additional route.
+
+00:01:19.530 --> 00:01:21.720
+Four northern and two southern routes remain,
+
+00:01:21.910 --> 00:01:23.320
+giving six in total.
+
+00:01:24.110 --> 00:01:27.070
+If the south exit had closed first, it would have
+
+00:01:27.070 --> 00:01:28.360
+removed three routes.
+
+00:01:28.710 --> 00:01:31.590
+Adding that loss of three to the earlier loss of six
+
+00:01:31.590 --> 00:01:33.360
+counts some walkers twice.
+
+00:01:34.010 --> 00:01:36.940
+Two original routes used both closed bridges,
+
+00:01:37.250 --> 00:01:39.390
+corresponding to the two ways to reach A.
+
+00:01:39.390 --> 00:01:42.960
+Nine minus two gives seven distinct lost routes.
+
+00:01:43.790 --> 00:01:47.250
+Close the south exit first and leave the A crossing open
+
+00:01:47.250 --> 00:01:48.040
+for a moment.
+
+00:01:48.650 --> 00:01:49.580
+Ten routes remain.
+
+00:01:49.930 --> 00:01:53.580
+The A crossing now has only two working exits after it,
+
+00:01:53.710 --> 00:01:55.820
+so closing it costs four routes.
+
+00:01:56.290 --> 00:01:58.750
+Ten minus four agrees with the previous final
+
+00:01:58.750 --> 00:01:59.800
+answer of six.
+
+00:02:00.910 --> 00:02:03.700
+Both closures are in place and six routes work.
+
+00:02:04.310 --> 00:02:06.680
+Repair just the bridge from A to the south bank.
+
+00:02:07.170 --> 00:02:08.780
+How many extra routes return?
+
+00:02:09.350 --> 00:02:12.070
+Trace choices before and after that bridge using the
+
+00:02:12.070 --> 00:02:13.540
+exits that are open now.
+
+00:02:13.810 --> 00:02:15.910
+Check the answer by counting finished routes
+
+00:02:15.910 --> 00:02:16.800
+from each bank.

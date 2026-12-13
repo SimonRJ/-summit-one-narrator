@@ -1,0 +1,51 @@
+{
+  "id": "S278",
+  "title": "The mirror-number stamp",
+  "seconds": 144.6,
+  "chapters": [
+    {
+      "title": "Two wheels make a four-digit stamp",
+      "start": 0.0
+    },
+    {
+      "title": "Count free wheels",
+      "start": 18.99
+    },
+    {
+      "title": "Add each free digit twice",
+      "start": 35.79
+    },
+    {
+      "title": "Find eligible wheel sums",
+      "start": 53.23
+    },
+    {
+      "title": "Count the wheel pairs",
+      "start": 68.9
+    },
+    {
+      "title": "Add a final-digit condition",
+      "start": 87.45
+    },
+    {
+      "title": "Odd-length mirrors have a lone centre",
+      "start": 107.13
+    },
+    {
+      "title": "Predict the new middle",
+      "start": 124.08
+    }
+  ],
+  "transcript": [
+    "A stamp prints a four-digit number that reads the same forwards and backwards. The operator sets only the first two wheels. The mechanism copies the second digit into the third position and the first digit into the last. A zero is allowed on the second wheel, but cannot start the number.",
+    "The first wheel can show any digit from one to nine. The second can show any digit from zero to nine. Every pair of choices makes exactly one stamp, and the left half tells you how to reset it. That makes ninety different four-digit mirror numbers.",
+    "For the stamp three zero zero three, the digit sum is six. In every such stamp both chosen digits appear twice. If their sum is s, the printed digit sum is twice s. This makes divisibility by nine a question about the two free wheels alone.",
+    "The two chosen digits have sum at least one and at most eighteen. Doubling that sum gives a multiple of nine only when the original sum is a multiple of nine, since two shares no factor with nine. The possible sums are therefore nine and eighteen.",
+    "For a sum of nine, the first wheel can be any digit one through nine. The second is uniquely determined: eight after one, seven after two, down to zero after nine. For a sum of eighteen only nine and nine work. Altogether ten mirror numbers pass the nine test.",
+    "Require divisibility by five as well. The last printed digit must be zero or five, and it is a copy of the nonzero first digit. Both ends must therefore show five. The only allowed wheel sum now is nine, with second digit four. The single stamp is five four four five.",
+    "Change to a five-digit stamp with the left two wheels fixed at three and four. Their mirrored copies supply fourteen to the digit sum before the middle wheel is set. The centre contributes only once. A middle four raises the sum to eighteen and gives a multiple of nine.",
+    "On that five-digit stamp change the second wheel from four to five, leaving the outside threes in place. How does the mirrored pair change the sum before the centre is chosen? Determine which centre digit now makes the entire stamp divisible by nine."
+  ],
+  "bridge": "Circle the wheels the operator sets. How many printed positions change when one wheel turns?",
+  "sha256": "4207834289549e619d9f767abbe281e457ce71fc96eb6e9b2976d6c5815c3435"
+}

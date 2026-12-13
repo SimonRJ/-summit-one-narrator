@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.290
+At a maths fair a red spinner shows one, three or five.
+
+00:00:04.560 --> 00:00:07.490
+A green spinner shows two, four or six.
+
+00:00:08.440 --> 00:00:10.930
+Spin both and add their readings to make a score.
+
+00:00:11.240 --> 00:00:13.800
+There are two different questions: how many labelled
+
+00:00:13.800 --> 00:00:16.920
+spin pairs exist, and how many different scores can
+
+00:00:16.920 --> 00:00:18.070
+the scoreboard display?
+
+00:00:18.990 --> 00:00:22.500
+For red one, the green readings produce scores three,
+
+00:00:22.610 --> 00:00:23.440
+five and seven.
+
+00:00:23.710 --> 00:00:26.960
+For red three they produce five, seven and nine.
+
+00:00:27.390 --> 00:00:30.000
+For red five they give seven, nine and eleven.
+
+00:00:30.370 --> 00:00:32.970
+Every cell names a unique pair of readings because its
+
+00:00:32.970 --> 00:00:35.480
+row and column recover what each spinner showed.
+
+00:00:36.430 --> 00:00:38.980
+Read the table by value instead of by cell.
+
+00:00:39.290 --> 00:00:42.160
+The available totals are three, five, seven,
+
+00:00:42.350 --> 00:00:43.440
+nine and eleven.
+
+00:00:43.750 --> 00:00:46.200
+There are five scores from nine spin pairs.
+
+00:00:47.030 --> 00:00:49.260
+Seven appears in three different cells.
+
+00:00:49.690 --> 00:00:52.490
+A scoreboard showing only seven cannot tell which
+
+00:00:52.490 --> 00:00:53.540
+cell produced it.
+
+00:00:54.350 --> 00:00:57.200
+Count the cells for each score in increasing order.
+
+00:00:57.530 --> 00:01:00.740
+The frequencies are one, two, three, two and one.
+
+00:01:01.030 --> 00:01:03.390
+Their sum is nine, so the strip accounts for
+
+00:01:03.390 --> 00:01:04.260
+all the pairs.
+
+00:01:04.810 --> 00:01:08.630
+Three pairs tie at seven because increasing red by two
+
+00:01:08.630 --> 00:01:11.660
+can be balanced by decreasing green by two.
+
+00:01:12.580 --> 00:01:15.230
+Reset the scoreboard to red minus green.
+
+00:01:15.440 --> 00:01:16.790
+A difference can be negative.
+
+00:01:17.320 --> 00:01:19.870
+Red one with green six gives negative five,
+
+00:01:20.080 --> 00:01:23.170
+while red five with green two gives positive three.
+
+00:01:23.480 --> 00:01:26.170
+The differences move in twos, giving negative five,
+
+00:01:26.400 --> 00:01:29.270
+negative three, negative one, one and three.
+
+00:01:30.010 --> 00:01:33.620
+Use the display rule ten times red plus green instead.
+
+00:01:34.090 --> 00:01:36.990
+The red values appear in the tens position and the green
+
+00:01:36.990 --> 00:01:38.520
+values appear in the units.
+
+00:01:39.090 --> 00:01:41.770
+All nine scores are now distinct, since reading their
+
+00:01:41.770 --> 00:01:44.660
+two digits recovers the labelled spinner pair exactly.
+
+00:01:45.850 --> 00:01:49.330
+Return to the ordinary sum but accept only scores
+
+00:01:49.330 --> 00:01:50.920
+strictly above seven.
+
+00:01:51.310 --> 00:01:53.680
+The surviving scores are nine and eleven.
+
+00:01:54.250 --> 00:01:57.260
+Nine comes from two pairs and eleven from one,
+
+00:01:57.370 --> 00:01:59.480
+leaving three accepted spin pairs.
+
+00:01:59.930 --> 00:02:02.350
+The number of accepted readings and the number of
+
+00:02:02.350 --> 00:02:04.340
+accepted pairs are different counts.
+
+00:02:05.210 --> 00:02:08.220
+Give the green spinner another possible reading, eight.
+
+00:02:08.610 --> 00:02:11.310
+For each red reading write the new sum that appears in
+
+00:02:11.310 --> 00:02:12.240
+the extra column.
+
+00:02:12.630 --> 00:02:15.450
+Which sums were already in the old table, and how many
+
+00:02:15.450 --> 00:02:18.200
+genuinely new scoreboard readings are possible now?

@@ -1,0 +1,51 @@
+{
+  "id": "S254",
+  "title": "The stocktake behind the shelf",
+  "seconds": 140.0,
+  "chapters": [
+    {
+      "title": "A stack hides part of its own story",
+      "start": 0.0
+    },
+    {
+      "title": "Rebuild the hidden column",
+      "start": 18.68
+    },
+    {
+      "title": "Take horizontal slices",
+      "start": 34.84
+    },
+    {
+      "title": "Finish the layer audit",
+      "start": 51.96
+    },
+    {
+      "title": "Read a packing slip backwards",
+      "start": 69.56
+    },
+    {
+      "title": "Recover the height collection",
+      "start": 84.28
+    },
+    {
+      "title": "Can you recover their positions?",
+      "start": 101.71
+    },
+    {
+      "title": "Test a suspect layer slip",
+      "start": 119.14
+    }
+  ],
+  "transcript": [
+    "A stockroom keeps wooden cubes in four vertical stacks on labelled floor squares. Every cube rests directly on the floor or on another cube, with no hidden gaps. A front panel conceals one stack. Counts from the other three can recover it if the total is known.",
+    "The visible stack heights are three, one and four cubes. There are fifteen cubes in the whole display. The visible columns use eight, leaving seven in the fourth. The hidden height is seven only because the other three columns and the total account for every cube.",
+    "At floor level all four stacks contain a cube. At the second level the one-cube stack drops out, leaving three cubes. At the third level there are still three. At the fourth level only the four-high and seven-high stacks remain, giving two cubes there.",
+    "Levels five, six and seven each contain one cube from the tallest stack. The layer counts are four, three, three, two, one, one and one. Their sum is fifteen, which agrees with adding the four column heights. The two audits count the same cubes in different orders.",
+    "A different display has four cubes on level one, three on level two, three on level three and one on level four. No cube reaches level five. The drop from four stacks to three shows exactly one stack ends at height one.",
+    "The count stays three between levels two and three, so no stack ends at two. It drops from three to one above level three, so two stacks end at three. The final stack reaches four. The four heights are one, three, three and four, totalling eleven.",
+    "The packing slip lists only the number of cubes per level. It never identifies a floor square. Choose one of four squares for the tallest stack and one of the remaining three for the shortest. The two equal middle stacks then fill the open squares. Twelve labelled layouts fit.",
+    "A final slip claims four, two and three cubes on successive levels from the floor upwards. An upper cube needs a supporting cube in the same column directly below. Could the count climb from two to three? Explain the obstruction before proposing any heights."
+  ],
+  "bridge": "Read a floor level across all four stacks. How many stacks still reach the level above it?",
+  "sha256": "bf4d9ca5f3f19b589bd840e58997f8c11ef1b7a7e0473691b190defe8f6022b5"
+}

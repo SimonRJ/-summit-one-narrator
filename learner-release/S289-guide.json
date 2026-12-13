@@ -1,0 +1,51 @@
+{
+  "id": "S289",
+  "title": "The two-window signal box",
+  "seconds": 140.8,
+  "chapters": [
+    {
+      "title": "The signal box remembers two bits",
+      "start": 0.0
+    },
+    {
+      "title": "Trace a complete return",
+      "start": 16.12
+    },
+    {
+      "title": "One lamp conceals the next move",
+      "start": 32.76
+    },
+    {
+      "title": "Jump over whole returns",
+      "start": 49.88
+    },
+    {
+      "title": "Which fourth state was missing?",
+      "start": 66.68
+    },
+    {
+      "title": "Recover the previous pair",
+      "start": 83.48
+    },
+    {
+      "title": "Rebuild a smudged log",
+      "start": 100.28
+    },
+    {
+      "title": "Count lit readings over a long run",
+      "start": 119.79
+    }
+  ],
+  "transcript": [
+    "A signal box displays a left lamp and a right lamp. An unlit lamp reads zero and a lit lamp reads one. On a click, the right lamp moves into the left window. The new right lamp shows one when the old lamps differed and zero when they agreed.",
+    "Start with zero on the left and one on the right. The old lamps differ, giving a new right lamp of one. The pair becomes one, one. Now the lamps agree, so the following pair is one, zero. Click once more to return to zero, one.",
+    "At the start the right lamp is lit. It is also lit after one click. Yet the right lamp after the next click differs in those two situations. Knowing just the last reading would blur together zero, one and one, one. The left window makes their futures distinguishable.",
+    "After three clicks the ordered pair is back at the start. It follows exactly the same path on the next three. Thirty clicks make ten complete returns. With two clicks still to go, the state after thirty-two clicks must be one on the left and zero on the right.",
+    "Two bits allow four ordered pairs. The path already uses three. The missing state is zero, zero. Start there and both lamps agree, producing another zero; the shifted left window is zero too. The unlit pair stays put on every click.",
+    "The controller receives the pair one, zero. Before the click the right lamp must have been one, because it shifted left. A new right lamp of zero tells us the old lamps agreed. The previous pair must have been one, one. A recorded pair can reconstruct its predecessor.",
+    "A logbook shows zero, one after a smudge and says the previous two states are unreadable. Work backwards once. The former right was zero, and the lamps had to differ, giving one, zero. Work backwards a second time to reach one, one. A single lamp would leave more uncertainty.",
+    "Starting with zero, one, record only the right lamp after each click, from click one through click one hundred inclusive. In three clicks its readings are one, zero, one. How many complete triples fit and what will the one extra click contribute?"
+  ],
+  "bridge": "Which two windows identify a state? Trace one arrow backwards and explain what its old right lamp must have shown.",
+  "sha256": "51766da4b5a7d3b3ee6821253f180a74a06039f3ac3f5bc8ff0e087d8740eaa5"
+}

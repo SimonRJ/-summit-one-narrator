@@ -1,0 +1,51 @@
+{
+  "id": "S262",
+  "title": "Glass beads and the empty gaps",
+  "seconds": 138.9,
+  "chapters": [
+    {
+      "title": "Clips that must stay apart",
+      "start": 0.0
+    },
+    {
+      "title": "Count even the end spaces",
+      "start": 16.76
+    },
+    {
+      "title": "Choose two distinct gaps",
+      "start": 32.28
+    },
+    {
+      "title": "Check the count in reverse",
+      "start": 49.88
+    },
+    {
+      "title": "Colour the clips differently",
+      "start": 67.64
+    },
+    {
+      "title": "Close the ends",
+      "start": 83.8
+    },
+    {
+      "title": "A larger commission",
+      "start": 100.12
+    },
+    {
+      "title": "Require one end only",
+      "start": 120.44
+    }
+  ],
+  "transcript": [
+    "A craft worker strings three identical white beads and two identical black clips on a straight wire. No two clips may touch. Reading the wire from left to right matters. Start with the white beads alone and look at the spaces where a clip could go.",
+    "Three white beads create four gaps: before the first bead, between each neighbouring pair and after the last bead. A clip in the first gap is just as legal as a clip in the last. Number the gaps in reading order so none is forgotten.",
+    "Put the two black clips into two different gaps. A gap holds at most one clip because clips in the same gap would touch. Choose two of the four gap numbers. The pairs starting with one are one-two, one-three and one-four. Three other pairs start later.",
+    "The six gap pairs give six finished wires. To reverse the construction, remove both clips from any legal wire while remembering the numbers of their gaps. The remaining three beads look exactly the same each time. That is why exchanging the two black clips creates no extra wire.",
+    "Now one clip is silver and the other is copper. Each of the six chosen pairs of gaps allows two assignments of the colours. Silver may occupy the earlier gap or the later gap. Twelve wires meet the separation rule with these distinguishable clips.",
+    "Return to identical black clips and forbid them at either end. With three white beads only the two internal gaps remain. Both must receive a clip. The one possible wire alternates white, black, white, black, white. Its ends are indeed white.",
+    "A new wire uses five identical white beads and three identical black clips. End gaps are open again. Six gaps are available and three must be occupied. Count ordered gap choices as six times five times four, then divide by the six orders of the same three chosen gaps. Twenty wires work.",
+    "In the larger commission require a clip at the left end and none at the right. Remove both end gaps from consideration after fixing the left clip. How many internal gaps remain, and how many of them must hold the two remaining clips?"
+  ],
+  "bridge": "Remove the clips, leaving the beads in place. Which numbered gaps remember the finished wire?",
+  "sha256": "36be4ac452f4419b4f8ef3df2ad0061cf3ede2e65ca936187942de0baa4cef96"
+}

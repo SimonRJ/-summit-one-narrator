@@ -1,0 +1,51 @@
+{
+  "id": "S258",
+  "title": "Five bookings at the pottery kiln",
+  "seconds": 133.433333,
+  "chapters": [
+    {
+      "title": "Put the bookings in order",
+      "start": 0.0
+    },
+    {
+      "title": "Fence in the bowl",
+      "start": 16.76
+    },
+    {
+      "title": "Pin the bowl to three",
+      "start": 31.16
+    },
+    {
+      "title": "List the four middle bookings",
+      "start": 45.56
+    },
+    {
+      "title": "Fix the pot at the end",
+      "start": 62.67
+    },
+    {
+      "title": "Use one final clue",
+      "start": 78.35
+    },
+    {
+      "title": "Release the extra bookings",
+      "start": 94.03
+    },
+    {
+      "title": "Choose slots without listing schedules",
+      "start": 111.79
+    }
+  ],
+  "transcript": [
+    "A kiln has five numbered firing slots. A cup must go before a bowl, and the bowl before a jug. A dish must go before a pot. The two chains can interleave, but no slot can hold two objects. Find the bounds before guessing complete schedules.",
+    "At least one slot before the bowl is needed for the cup, and one after it for the jug. Therefore the bowl can occupy only slots two, three or four. The dish also needs a later pot, so it can never take slot five.",
+    "With the bowl in slot three, the cup may use slot one or two. The jug may use slot four or five. Once those two choices are made the remaining two slots are forced: the dish takes the earlier one and the pot the later one.",
+    "Make a small table with two possible cup positions as rows and two possible jug positions as columns. Each cell represents a different schedule, because its cup and jug positions can be recovered from the finished order. Two times two gives four schedules with the bowl third.",
+    "Keep the bowl third and add the clue that the pot is fifth. The jug must be after the bowl and cannot now use five. It takes four. Slots one and two remain for the cup and dish. At this stage both possible orders of those two are legal.",
+    "The dish must now be before the cup. Only dish, cup, bowl, jug, pot survives. Read each original chain back along the completed schedule. The final clue decided the first two slots, while the earlier clues had already fixed the last three.",
+    "Remove the extra clues and allow the bowl to move again. If it is second, the cup is first and the jug has three possible later slots. If it is fourth, the jug is last and the cup has three earlier choices. Include the four middle schedules to get ten in total.",
+    "Try counting the same ten schedules by selecting three of the five slots for the cup, bowl and jug. Their internal order is already fixed. Which objects must occupy the two unchosen slots, and why does each chosen group of three give exactly one firing order?"
+  ],
+  "bridge": "Reserve the slots needed before and after the bowl. How much freedom is left in the second chain?",
+  "sha256": "717257b888f061b4c608c89b106625a8c8f074d786f76dee3019c44b8e782842"
+}

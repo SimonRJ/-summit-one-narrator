@@ -1,0 +1,163 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.960
+A craft worker strings three identical white beads and
+
+00:00:03.960 --> 00:00:06.690
+two identical black clips on a straight wire.
+
+00:00:07.080 --> 00:00:08.490
+No two clips may touch.
+
+00:00:09.280 --> 00:00:11.450
+Reading the wire from left to right matters.
+
+00:00:11.940 --> 00:00:14.680
+Start with the white beads alone and look at the spaces
+
+00:00:14.680 --> 00:00:15.930
+where a clip could go.
+
+00:00:16.760 --> 00:00:20.540
+Three white beads create four gaps: before the first
+
+00:00:20.540 --> 00:00:23.280
+bead, between each neighbouring pair and after
+
+00:00:23.280 --> 00:00:24.190
+the last bead.
+
+00:00:24.540 --> 00:00:27.280
+A clip in the first gap is just as legal as a clip
+
+00:00:27.280 --> 00:00:28.010
+in the last.
+
+00:00:28.480 --> 00:00:31.330
+Number the gaps in reading order so none is forgotten.
+
+00:00:32.280 --> 00:00:34.950
+Put the two black clips into two different gaps.
+
+00:00:35.460 --> 00:00:38.700
+A gap holds at most one clip because clips in the same
+
+00:00:38.700 --> 00:00:39.750
+gap would touch.
+
+00:00:40.780 --> 00:00:42.410
+Choose two of the four gap numbers.
+
+00:00:42.880 --> 00:00:45.250
+The pairs starting with one are one-two,
+
+00:00:45.600 --> 00:00:47.050
+one-three and one-four.
+
+00:00:47.420 --> 00:00:48.990
+Three other pairs start later.
+
+00:00:49.880 --> 00:00:52.430
+The six gap pairs give six finished wires.
+
+00:00:52.860 --> 00:00:55.800
+To reverse the construction, remove both clips from any
+
+00:00:55.800 --> 00:00:58.830
+legal wire while remembering the numbers of their gaps.
+
+00:00:59.380 --> 00:01:01.580
+The remaining three beads look exactly the
+
+00:01:01.580 --> 00:01:02.730
+same each time.
+
+00:01:03.020 --> 00:01:05.540
+That is why exchanging the two black clips creates
+
+00:01:05.540 --> 00:01:06.770
+no extra wire.
+
+00:01:07.640 --> 00:01:10.430
+Now one clip is silver and the other is copper.
+
+00:01:10.780 --> 00:01:13.640
+Each of the six chosen pairs of gaps allows two
+
+00:01:13.640 --> 00:01:14.970
+assignments of the colours.
+
+00:01:15.620 --> 00:01:18.650
+Silver may occupy the earlier gap or the later gap.
+
+00:01:19.160 --> 00:01:21.280
+Twelve wires meet the separation rule with
+
+00:01:21.280 --> 00:01:22.810
+these distinguishable clips.
+
+00:01:23.800 --> 00:01:26.680
+Return to identical black clips and forbid them
+
+00:01:26.680 --> 00:01:27.530
+at either end.
+
+00:01:27.780 --> 00:01:29.800
+With three white beads only the two
+
+00:01:29.800 --> 00:01:31.210
+internal gaps remain.
+
+00:01:31.740 --> 00:01:33.130
+Both must receive a clip.
+
+00:01:33.520 --> 00:01:36.230
+The one possible wire alternates white, black,
+
+00:01:36.400 --> 00:01:37.390
+white, black, white.
+
+00:01:37.740 --> 00:01:39.290
+Its ends are indeed white.
+
+00:01:40.120 --> 00:01:43.580
+A new wire uses five identical white beads and three
+
+00:01:43.580 --> 00:01:44.970
+identical black clips.
+
+00:01:45.560 --> 00:01:46.810
+End gaps are open again.
+
+00:01:47.100 --> 00:01:49.910
+Six gaps are available and three must be occupied.
+
+00:01:50.440 --> 00:01:54.090
+Count ordered gap choices as six times five times four,
+
+00:01:54.320 --> 00:01:56.660
+then divide by the six orders of the same
+
+00:01:56.660 --> 00:01:58.010
+three chosen gaps.
+
+00:01:58.580 --> 00:01:59.690
+Twenty wires work.
+
+00:02:00.440 --> 00:02:03.200
+In the larger commission require a clip at the left end
+
+00:02:03.200 --> 00:02:04.390
+and none at the right.
+
+00:02:05.000 --> 00:02:07.820
+Remove both end gaps from consideration after fixing
+
+00:02:07.820 --> 00:02:08.730
+the left clip.
+
+00:02:09.060 --> 00:02:12.040
+How many internal gaps remain, and how many of them must
+
+00:02:12.040 --> 00:02:13.570
+hold the two remaining clips?

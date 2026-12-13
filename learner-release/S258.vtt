@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:02.930
+A kiln has five numbered firing slots.
+
+00:00:03.340 --> 00:00:06.410
+A cup must go before a bowl, and the bowl before a jug.
+
+00:00:06.740 --> 00:00:08.230
+A dish must go before a pot.
+
+00:00:08.860 --> 00:00:11.740
+The two chains can interleave, but no slot can
+
+00:00:11.740 --> 00:00:12.850
+hold two objects.
+
+00:00:13.360 --> 00:00:15.830
+Find the bounds before guessing complete schedules.
+
+00:00:16.760 --> 00:00:19.680
+At least one slot before the bowl is needed for the cup,
+
+00:00:19.680 --> 00:00:21.610
+and one after it for the jug.
+
+00:00:22.040 --> 00:00:24.830
+Therefore the bowl can occupy only slots two,
+
+00:00:24.900 --> 00:00:25.930
+three or four.
+
+00:00:26.240 --> 00:00:29.160
+The dish also needs a later pot, so it can never
+
+00:00:29.160 --> 00:00:30.290
+take slot five.
+
+00:00:31.160 --> 00:00:33.900
+With the bowl in slot three, the cup may use slot
+
+00:00:33.900 --> 00:00:34.770
+one or two.
+
+00:00:34.940 --> 00:00:37.110
+The jug may use slot four or five.
+
+00:00:37.480 --> 00:00:40.520
+Once those two choices are made the remaining two slots
+
+00:00:40.520 --> 00:00:43.900
+are forced: the dish takes the earlier one and the pot
+
+00:00:43.900 --> 00:00:44.790
+the later one.
+
+00:00:45.560 --> 00:00:48.780
+Make a small table with two possible cup positions as
+
+00:00:48.780 --> 00:00:51.830
+rows and two possible jug positions as columns.
+
+00:00:52.400 --> 00:00:54.400
+Each cell represents a different schedule,
+
+00:00:54.400 --> 00:00:57.480
+because its cup and jug positions can be recovered from
+
+00:00:57.480 --> 00:00:58.370
+the finished order.
+
+00:00:59.000 --> 00:01:01.890
+Two times two gives four schedules with the bowl third.
+
+00:01:02.670 --> 00:01:05.110
+Keep the bowl third and add the clue that the
+
+00:01:05.110 --> 00:01:06.020
+pot is fifth.
+
+00:01:06.450 --> 00:01:09.840
+The jug must be after the bowl and cannot now use five.
+
+00:01:10.150 --> 00:01:11.140
+It takes four.
+
+00:01:11.630 --> 00:01:13.920
+Slots one and two remain for the cup and dish.
+
+00:01:14.350 --> 00:01:16.630
+At this stage both possible orders of those
+
+00:01:16.630 --> 00:01:17.540
+two are legal.
+
+00:01:18.350 --> 00:01:20.360
+The dish must now be before the cup.
+
+00:01:20.750 --> 00:01:23.920
+Only dish, cup, bowl, jug, pot survives.
+
+00:01:24.250 --> 00:01:26.010
+Read each original chain back along
+
+00:01:26.010 --> 00:01:27.220
+the completed schedule.
+
+00:01:27.550 --> 00:01:30.080
+The final clue decided the first two slots,
+
+00:01:30.290 --> 00:01:32.390
+while the earlier clues had already fixed
+
+00:01:32.390 --> 00:01:33.340
+the last three.
+
+00:01:34.030 --> 00:01:37.440
+Remove the extra clues and allow the bowl to move again.
+
+00:01:37.930 --> 00:01:41.390
+If it is second, the cup is first and the jug has three
+
+00:01:41.390 --> 00:01:42.680
+possible later slots.
+
+00:01:43.310 --> 00:01:46.150
+If it is fourth, the jug is last and the cup has
+
+00:01:46.150 --> 00:01:47.540
+three earlier choices.
+
+00:01:48.010 --> 00:01:50.900
+Include the four middle schedules to get ten in total.
+
+00:01:51.790 --> 00:01:54.930
+Try counting the same ten schedules by selecting three
+
+00:01:54.930 --> 00:01:57.660
+of the five slots for the cup, bowl and jug.
+
+00:01:58.050 --> 00:02:00.160
+Their internal order is already fixed.
+
+00:02:00.790 --> 00:02:03.740
+Which objects must occupy the two unchosen slots,
+
+00:02:04.110 --> 00:02:06.890
+and why does each chosen group of three give exactly
+
+00:02:06.890 --> 00:02:08.140
+one firing order?

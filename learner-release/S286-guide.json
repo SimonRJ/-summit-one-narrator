@@ -1,0 +1,51 @@
+{
+  "id": "S286",
+  "title": "The warehouse shelf skylines",
+  "seconds": 141.433333,
+  "chapters": [
+    {
+      "title": "A level cuts across stacks",
+      "start": 0.0
+    },
+    {
+      "title": "Count by horizontal floors",
+      "start": 18.04
+    },
+    {
+      "title": "Fill the order to height three",
+      "start": 35.16
+    },
+    {
+      "title": "Count just the newly lit places",
+      "start": 51.63
+    },
+    {
+      "title": "An exact height changes the job",
+      "start": 68.43
+    },
+    {
+      "title": "Separate moves from supply",
+      "start": 83.79
+    },
+    {
+      "title": "Stretch only the occupied stacks",
+      "start": 101.87
+    },
+    {
+      "title": "Read two different orders",
+      "start": 120.11
+    }
+  ],
+  "transcript": [
+    "Five storage bays hold stacks of identical cartons. From left to right their heights are one, four, two, zero and three. Imagine sliding a narrow light across the warehouse at the middle of each floor. The light meets a carton only in bays that reach that floor.",
+    "On floor one, four bays contain a carton. On floor two there are three occupied bays. Floor three meets two, and floor four meets just one. Four plus three plus two plus one gives ten cartons, matching the sum of the five stack heights.",
+    "An order asks for at least three cartons in every bay. Leave the tall stack of four alone. Add two to the first bay, one to the third, and three to the empty fourth bay. Six new cartons complete the order. The last bay already meets its target.",
+    "At the first floor, only the empty bay needed filling. At the second floor, the original stacks of zero and one both needed a carton. At the third floor, three bays needed filling. One plus two plus three confirms six additions without altering the fourth floor.",
+    "A second order demands exactly three in every bay. Six places below the target still need filling, but the second bay has an unwanted carton on floor four. Moving that carton into an empty place leaves five more cartons to fetch from outside.",
+    "If every carton lifted counts as one move, the transfer from the tall bay takes one move, and bringing five new cartons takes five more. The warehouse ends with fifteen cartons instead of ten. Its stock increased by five even though six cartons changed position or arrived.",
+    "Return to the original heights. Put one extra carton on each occupied stack and leave the empty bay empty. Four cartons are added, one per occupied bay. The new heights are two, five, three, zero and four. The tallest stack gains only a single floor.",
+    "Starting again with the original stacks, require at least four cartons in every bay. Compare the empty places on the first four floors. How many deliveries does that order need? This time explain why making the heights exactly four costs no extra removal."
+  ],
+  "bridge": "Will the surplus carton leave the room or fill a hole? Keep a stock count and a lift count separately.",
+  "sha256": "744fd629ff738de415f334fec0af0d678b8b61f88fbb7baa2746c1bf85e36a59"
+}

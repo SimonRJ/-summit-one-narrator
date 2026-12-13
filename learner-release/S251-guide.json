@@ -1,0 +1,51 @@
+{
+  "id": "S251",
+  "title": "The harbour’s two moving gates",
+  "seconds": 138.4,
+  "chapters": [
+    {
+      "title": "A shared opening",
+      "start": 0.0
+    },
+    {
+      "title": "Separate the gate logs",
+      "start": 16.76
+    },
+    {
+      "title": "Make the earliest return visible",
+      "start": 33.88
+    },
+    {
+      "title": "Name the next two entries",
+      "start": 51.8
+    },
+    {
+      "title": "Count an interval including its start",
+      "start": 66.36
+    },
+    {
+      "title": "Add a lookout light",
+      "start": 82.2
+    },
+    {
+      "title": "A delay that matters",
+      "start": 101.08
+    },
+    {
+      "title": "Test a five-minute delay",
+      "start": 118.67
+    }
+  ],
+  "transcript": [
+    "Two small harbour gates open briefly at regular times. The north gate opens every twelve minutes and the east gate opens every eighteen minutes. At ten o’clock both swing open together. A boat needs to see both openings at the same instant.",
+    "In the first half hour after ten, the north log records openings twelve and twenty-four minutes after the start. The east log records eighteen. No positive time is in both lists yet. A gap between their first openings is different from a shared return.",
+    "Break the intervals into six-minute blocks. The north gate opens every two blocks and the east gate every three. The smallest positive number of blocks divisible by both two and three is six. Six blocks take thirty-six minutes, so the shared return is at ten thirty-six.",
+    "Once both gates return, each clock is at the same stage as it was at ten. The next common times are seventy-two and one hundred and eight minutes after the start. The third positive shared opening occurs at eleven forty-eight.",
+    "A harbour log covers ten o’clock up to and including noon. The common openings occur zero, thirty-six, seventy-two and one hundred and eight minutes after ten. The next is outside the log. Four entries appear, even though only three of them are returns.",
+    "A light also flashes at ten, then every twenty-four minutes. Which common gate openings coincide with it? Thirty-six is not divisible by twenty-four. Seventy-two is. Every second common gate opening after the start matches the lamp, and no earlier positive match was skipped.",
+    "Reset the north gate to open at ten and use its twelve-minute cycle. Delay the east gate so its first opening is at ten oh six, then repeat every eighteen minutes. At twenty-four minutes the north gate opens, and the east gate is eighteen minutes beyond its delayed start.",
+    "Try an east-gate delay of five minutes instead of six. Every north opening occurs a multiple of six minutes after ten. An east opening would always be five minutes beyond a multiple of six. Can those two time logs ever contain the same entry?"
+  ],
+  "bridge": "Mark the shared start in the harbour log. Which opening is the first positive return?",
+  "sha256": "8196b058d17fc7fa0c634616e170ec8dfe63f4d680d4a009fa0395e487a31357"
+}

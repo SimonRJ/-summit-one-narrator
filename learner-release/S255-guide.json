@@ -1,0 +1,51 @@
+{
+  "id": "S255",
+  "title": "The code cabinet with an even latch",
+  "seconds": 138.066667,
+  "chapters": [
+    {
+      "title": "Choose cards for the cabinet",
+      "start": 0.0
+    },
+    {
+      "title": "Zero in the units slot",
+      "start": 19.32
+    },
+    {
+      "title": "Two in the units slot",
+      "start": 35.0
+    },
+    {
+      "title": "Finish with eight",
+      "start": 50.2
+    },
+    {
+      "title": "Narrow the cabinet’s range",
+      "start": 66.2
+    },
+    {
+      "title": "Start with the largest card",
+      "start": 83.96
+    },
+    {
+      "title": "Use the remaining card as a clue",
+      "start": 99.0
+    },
+    {
+      "title": "One final clue",
+      "start": 117.71
+    }
+  ],
+  "transcript": [
+    "Four metal cards show zero, two, five and eight. The cabinet accepts an ordinary three-digit even number, using each card at most once. A leading zero is forbidden. Choosing the last digit first makes both the even-number rule and the awkward zero easier to manage.",
+    "Park zero at the right end. Any of two, five and eight can now be the hundreds digit. After choosing it, two cards remain for the tens slot. This gives six numbers ending in zero. Check that two hundred and fifty belongs to this group.",
+    "Put two at the right instead. The hundreds slot can use five or eight, but never zero. Once its card is chosen, either of the two remaining cards can fill the tens slot. That gives four numbers ending in two, including five hundred and two.",
+    "With eight in the units slot, the possible hundreds digits are two and five. Each leaves two choices for the middle. Four more numbers finish in eight. The three end groups are disjoint. Altogether six plus four plus four makes fourteen accepted numbers.",
+    "An extra latch now requires the number to exceed five hundred. Its hundreds digit must be five or eight. Starting with five, choose two different cards from zero, two and eight for the last two positions. All three possible units are even, so six such numbers work.",
+    "When eight leads, the units digit can be zero or two. Either choice leaves two options for the tens card. Four qualifying numbers begin with eight. Added to the six that begin with five, ten accepted numbers exceed five hundred.",
+    "The cabinet displays the unused card after each entry. If five is left over, the entry must use zero, two and eight. Out of their six possible orders, the two that begin with zero are invalid. The other four all end evenly. The display clue alone does not tell their order.",
+    "Keep five unused and add the earlier condition that the number exceeds five hundred. Which card now has to lead? List the two possible completions. Then decide whether being divisible by four would distinguish one completion from the other."
+  ],
+  "bridge": "Reserve an even card for the units slot. Which of the remaining cards can stand at the front?",
+  "sha256": "f4fa4b6f2c09ff35cdb99612a15028aa6c39839256b753795e7415d0deaa0818"
+}

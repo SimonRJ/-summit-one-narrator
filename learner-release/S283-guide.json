@@ -1,0 +1,51 @@
+{
+  "id": "S283",
+  "title": "The last wheel on a power press",
+  "seconds": 139.2,
+  "chapters": [
+    {
+      "title": "A wheel that forgets the tens",
+      "start": 0.0
+    },
+    {
+      "title": "Let the tens fall away",
+      "start": 17.08
+    },
+    {
+      "title": "Wait for the starting window",
+      "start": 32.12
+    },
+    {
+      "title": "Find pull seventy-three",
+      "start": 49.24
+    },
+    {
+      "title": "Start the count at zero",
+      "start": 67.0
+    },
+    {
+      "title": "Select a different multiplier",
+      "start": 82.84
+    },
+    {
+      "title": "Combine two stamped labels",
+      "start": 100.76
+    },
+    {
+      "title": "An offset starting position",
+      "start": 117.87
+    }
+  ],
+  "transcript": [
+    "A badge press starts with a one in its window. Each pull multiplies the whole badge number by three, but only the units wheel is visible. After one pull the full number is three. After two it is nine. What information must the wheel remember for the next pull?",
+    "Nine times three makes twenty-seven, so the third reading is seven. Any other number ending in nine also gives a product ending in seven when tripled. Its tens contribute a multiple of thirty, which cannot turn the final wheel.",
+    "Tripling seven ends in one. The visible window has now read one, three, nine, seven, one, counting the untouched machine at pull zero. From that returning one, the next window is forced to be three. The same four changes repeat.",
+    "Stop the press after seventy-three pulls. Seventy-two pulls contain eighteen whole circuits, leaving the wheel at its starting one. One more pull shows three. Dividing by four is useful because four pulls restore the window, although the hidden number has grown enormously.",
+    "A helper writes three in column zero and predicts nine for pull seventy-three. Check the untouched machine to find the mistake. Column zero must hold one. Alternatively label three as pull one and keep that label when stepping forwards in jumps of four.",
+    "Fit the press with a seven-times gear. Its window starts at one and next shows seven, nine, three, then one. Both gears happen to return in four pulls. Their readings on the first and third pulls are exchanged, so the length alone does not identify the digit.",
+    "One label records three to the seventy-third power. Another records seven to the forty-second power. To find the last digit of their product, take three from the first wheel. Forty pulls return the second to one, and two more give nine. Their product ends in seven.",
+    "A repaired press starts with a two already showing. It triples on each pull. After the first few pulls, which reading returns to two? Follow the completed circuit to predict the window on pull one hundred and one. Check your prediction against twice the ordinary starting wheel."
+  ],
+  "bridge": "Where is pull zero on the press? Trace the last two steps of the larger exponent on the matching wheel.",
+  "sha256": "aa65adbdc7236a8766a817159fae8843e0cf4400a88075cce62e706564c0f204"
+}

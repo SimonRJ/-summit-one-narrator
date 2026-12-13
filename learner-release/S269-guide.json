@@ -1,0 +1,51 @@
+{
+  "id": "S269",
+  "title": "The factor cabinets",
+  "seconds": 142.233333,
+  "chapters": [
+    {
+      "title": "Build a key from prime tiles",
+      "start": 0.0
+    },
+    {
+      "title": "Lay out the prime supply",
+      "start": 17.88
+    },
+    {
+      "title": "An exponent is a choice count",
+      "start": 35.32
+    },
+    {
+      "title": "Read one shelf of the cabinet",
+      "start": 52.92
+    },
+    {
+      "title": "Take only square keys",
+      "start": 71.48
+    },
+    {
+      "title": "Pair a key with its partner",
+      "start": 88.92
+    },
+    {
+      "title": "Require an even multiple of three",
+      "start": 105.24
+    },
+    {
+      "title": "A spare tile changes the cabinet",
+      "start": 122.2
+    }
+  ],
+  "transcript": [
+    "A key cabinet is labelled seventy-two. A positive whole number opens it exactly when that number divides seventy-two with no remainder. Seventy-two itself opens the cabinet. Dismantle the label into prime tiles and decide how many of each tile a key uses.",
+    "Seventy-two is eight times nine. Eight breaks into three twos, while nine breaks into two threes. There are no other prime tiles. A positive divisor may use none, some or all of the copies of each prime, but it cannot use a fourth two or a third three.",
+    "There are four choices for the number of twos: zero, one, two or three. There are three choices for the number of threes. The choices are independent. Four times three produces twelve positive divisor keys. Choosing no tile at all represents the key one.",
+    "Fix exactly one three. With zero, one, two or three twos, this shelf reads three, six, twelve and twenty-four. Each divides seventy-two. The row with no threes and the row with two threes cannot duplicate any entry on this shelf, because their prime descriptions differ.",
+    "A square needs an even number of copies of every prime. For the twos choose zero or two; for the threes choose zero or two. Four keys survive: one, four, nine and thirty-six. Check thirty-six by using two twos and two threes.",
+    "If a key has value d, the matching factor is seventy-two divided by d. Keys eight and nine are partners. No key here is partnered with itself, since seventy-two is not a square. The twelve keys therefore make six unordered factor pairs.",
+    "A key that is even and divisible by three must contain at least one two and one three. Choose one, two or three twos and one or two threes. The six resulting keys are six, twelve, twenty-four, eighteen, thirty-six and seventy-two.",
+    "Attach one extra prime tile of value five to the original cabinet label. Compare the new positive divisors with the old twelve. Which new keys contain five, and can any of them coincide with an old key that used only twos and threes?"
+  ],
+  "bridge": "A drawer address gives the number of twos and threes. Which address makes a square key?",
+  "sha256": "51645a231adf931b82c11b00405121a88852e2c1fcf246301086c812416aa765"
+}

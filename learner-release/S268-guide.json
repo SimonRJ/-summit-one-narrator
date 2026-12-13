@@ -1,0 +1,51 @@
+{
+  "id": "S268",
+  "title": "The two glazed panes",
+  "seconds": 147.3,
+  "chapters": [
+    {
+      "title": "A frame needs four edges",
+      "start": 0.0
+    },
+    {
+      "title": "Use lines instead of panes",
+      "start": 20.11
+    },
+    {
+      "title": "Wrap the blue pane alone first",
+      "start": 39.15
+    },
+    {
+      "title": "Box both marked panes",
+      "start": 58.02
+    },
+    {
+      "title": "Count the forbidden group",
+      "start": 75.78
+    },
+    {
+      "title": "Keep the requested part",
+      "start": 91.61
+    },
+    {
+      "title": "A second way to get thirty-two",
+      "start": 108.56
+    },
+    {
+      "title": "Move the crack onto the blue row",
+      "start": 128.55
+    }
+  ],
+  "transcript": [
+    "A glazier draws a grid of five columns and four rows. A frame must lie on grid lines and cover a rectangle of whole panes. A blue pane sits in column two, row two. A cracked pane sits in column four, row three. Count frames covering the blue pane while leaving the cracked pane outside.",
+    "Label the six vertical boundary lines zero through five. Label the five horizontal lines zero through four, counting upwards. A frame is exactly one left line, one right line, one lower line and one upper line. Recording these four choices makes accidental double counting visible.",
+    "To cover column two, the left line can be zero or one, and the right line can be two, three, four or five. To cover row two, there are two lower lines and three upper lines. Multiply two, four, two and three to count forty-eight frames around blue before excluding the crack.",
+    "A frame covering both panes must stretch at least from column two across to column four, and from row two up to row three. Draw that smallest enclosing rectangle. Each of its four sides may be pushed outwards independently, but no side may move in and cut off either pane.",
+    "The left edge still has two choices. The right edge can now be only line four or five. The lower edge has two choices, and the upper edge can be line three or four. Two choices on each of four sides give sixteen frames containing both marks.",
+    "From the forty-eight blue frames subtract those sixteen covering both. Thirty-two cover blue but avoid the crack. A frame that shares a boundary line with the cracked pane is legal if it covers none of that pane's interior. Exactly touching a line does not cover the pane.",
+    "A blue frame misses the crack either by ending before column four or by ending below row three. Count twenty-four of the first type and sixteen of the second. Eight end both early and low, so adding the two lists would count eight twice. Twenty-four plus sixteen minus eight gives thirty-two.",
+    "Slide the cracked pane straight down into row two, keeping it in column four. A frame around blue can no longer avoid the crack by stopping below its row. Which of the two earlier cases survives, and how many legal frames remain?"
+  ],
+  "bridge": "A pane counts only when its interior lies inside the frame. Which side can stop before the crack?",
+  "sha256": "4f8dfb4735ba69d1efe3535c13cc72192b3be34c92da39465a9f25e3cc22dfde"
+}

@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.990
+Four metal cards show zero, two, five and eight.
+
+00:00:04.480 --> 00:00:07.690
+The cabinet accepts an ordinary three-digit even number,
+
+00:00:07.960 --> 00:00:09.810
+using each card at most once.
+
+00:00:10.200 --> 00:00:11.770
+A leading zero is forbidden.
+
+00:00:12.560 --> 00:00:15.560
+Choosing the last digit first makes both the even-number
+
+00:00:15.560 --> 00:00:18.390
+rule and the awkward zero easier to manage.
+
+00:00:19.320 --> 00:00:21.130
+Park zero at the right end.
+
+00:00:21.480 --> 00:00:23.940
+Any of two, five and eight can now be
+
+00:00:23.940 --> 00:00:24.950
+the hundreds digit.
+
+00:00:25.540 --> 00:00:28.630
+After choosing it, two cards remain for the tens slot.
+
+00:00:29.120 --> 00:00:31.290
+This gives six numbers ending in zero.
+
+00:00:31.800 --> 00:00:34.190
+Check that two hundred and fifty belongs to this group.
+
+00:00:35.000 --> 00:00:36.430
+Put two at the right instead.
+
+00:00:36.700 --> 00:00:39.810
+The hundreds slot can use five or eight, but never zero.
+
+00:00:40.280 --> 00:00:42.960
+Once its card is chosen, either of the two remaining
+
+00:00:42.960 --> 00:00:44.850
+cards can fill the tens slot.
+
+00:00:45.140 --> 00:00:47.490
+That gives four numbers ending in two,
+
+00:00:47.680 --> 00:00:49.410
+including five hundred and two.
+
+00:00:50.200 --> 00:00:52.760
+With eight in the units slot, the possible hundreds
+
+00:00:52.760 --> 00:00:54.410
+digits are two and five.
+
+00:00:54.760 --> 00:00:56.670
+Each leaves two choices for the middle.
+
+00:00:57.040 --> 00:00:58.810
+Four more numbers finish in eight.
+
+00:00:59.220 --> 00:01:01.050
+The three end groups are disjoint.
+
+00:01:01.520 --> 00:01:03.760
+Altogether six plus four plus four makes
+
+00:01:03.760 --> 00:01:05.330
+fourteen accepted numbers.
+
+00:01:06.200 --> 00:01:08.580
+An extra latch now requires the number to
+
+00:01:08.580 --> 00:01:09.750
+exceed five hundred.
+
+00:01:10.340 --> 00:01:12.810
+Its hundreds digit must be five or eight.
+
+00:01:13.320 --> 00:01:16.000
+Starting with five, choose two different cards from
+
+00:01:16.000 --> 00:01:19.070
+zero, two and eight for the last two positions.
+
+00:01:19.520 --> 00:01:21.390
+All three possible units are even,
+
+00:01:21.480 --> 00:01:23.190
+so six such numbers work.
+
+00:01:23.960 --> 00:01:27.390
+When eight leads, the units digit can be zero or two.
+
+00:01:27.680 --> 00:01:30.450
+Either choice leaves two options for the tens card.
+
+00:01:30.860 --> 00:01:33.130
+Four qualifying numbers begin with eight.
+
+00:01:33.600 --> 00:01:35.340
+Added to the six that begin with five,
+
+00:01:35.340 --> 00:01:37.950
+ten accepted numbers exceed five hundred.
+
+00:01:39.000 --> 00:01:42.490
+The cabinet displays the unused card after each entry.
+
+00:01:42.880 --> 00:01:45.770
+If five is left over, the entry must use zero,
+
+00:01:45.840 --> 00:01:46.710
+two and eight.
+
+00:01:47.180 --> 00:01:50.020
+Out of their six possible orders, the two that begin
+
+00:01:50.020 --> 00:01:51.370
+with zero are invalid.
+
+00:01:51.780 --> 00:01:53.730
+The other four all end evenly.
+
+00:01:54.340 --> 00:01:56.890
+The display clue alone does not tell their order.
+
+00:01:57.710 --> 00:02:00.870
+Keep five unused and add the earlier condition that the
+
+00:02:00.870 --> 00:02:02.460
+number exceeds five hundred.
+
+00:02:03.110 --> 00:02:04.760
+Which card now has to lead?
+
+00:02:05.290 --> 00:02:07.080
+List the two possible completions.
+
+00:02:07.630 --> 00:02:10.530
+Then decide whether being divisible by four would
+
+00:02:10.530 --> 00:02:12.880
+distinguish one completion from the other.

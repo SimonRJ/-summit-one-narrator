@@ -1,0 +1,163 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.620
+An inspector gives a carton a square punch if its number
+
+00:00:03.620 --> 00:00:06.900
+is divisible by four, and a round punch if its number is
+
+00:00:06.900 --> 00:00:08.010
+divisible by nine.
+
+00:00:08.680 --> 00:00:11.170
+A carton needs both punches for export.
+
+00:00:11.920 --> 00:00:14.030
+Passing either separate test gives a candidate,
+
+00:00:14.240 --> 00:00:16.550
+so keep the two marks in distinct columns.
+
+00:00:17.400 --> 00:00:20.320
+In an ordinary three-digit number the hundreds
+
+00:00:20.320 --> 00:00:22.550
+contribute a multiple of one hundred,
+
+00:00:22.880 --> 00:00:24.470
+which is divisible by four.
+
+00:00:24.740 --> 00:00:28.230
+Therefore the final two digits decide the square punch.
+
+00:00:28.900 --> 00:00:31.170
+Four hundred and thirty-two ends in thirty-two,
+
+00:00:31.520 --> 00:00:34.610
+so it earns that punch regardless of the hundreds digit.
+
+00:00:35.480 --> 00:00:38.150
+The round punch uses the sum of all the digits.
+
+00:00:38.520 --> 00:00:41.210
+In four hundred and thirty-two the sum is nine,
+
+00:00:41.300 --> 00:00:43.110
+so the round punch also fits.
+
+00:00:44.420 --> 00:00:47.040
+Four hundred and thirty-six ends in thirty-six and
+
+00:00:47.040 --> 00:00:50.650
+passes the first test, but its digit sum is thirteen.
+
+00:00:51.300 --> 00:00:52.730
+Withhold its round punch.
+
+00:00:53.720 --> 00:00:56.088
+The run from four hundred through four hundred and
+
+00:00:56.088 --> 00:00:58.730
+ninety-nine must pass both tests.
+
+00:00:59.380 --> 00:01:01.790
+Because four and nine share no prime factor,
+
+00:01:02.040 --> 00:01:04.400
+the eligible numbers are precisely the
+
+00:01:04.400 --> 00:01:06.010
+multiples of thirty-six.
+
+00:01:06.840 --> 00:01:09.810
+Eleven times thirty-six is three hundred and ninety-six,
+
+00:01:10.560 --> 00:01:11.670
+just below this run.
+
+00:01:12.430 --> 00:01:14.434
+Step forward by thirty-six from three
+
+00:01:14.434 --> 00:01:15.300
+hundred and ninety-six.
+
+00:01:16.110 --> 00:01:18.690
+The next two labels are four hundred and thirty-two and
+
+00:01:18.690 --> 00:01:19.920
+four hundred and sixty-eight.
+
+00:01:20.470 --> 00:01:22.420
+One more step reaches five hundred and four,
+
+00:01:22.910 --> 00:01:23.920
+outside the run.
+
+00:01:24.290 --> 00:01:26.270
+The list of two has both a left and a
+
+00:01:26.270 --> 00:01:27.380
+right boundary check.
+
+00:01:28.270 --> 00:01:32.260
+A damaged label reads two, a missing digit, then six.
+
+00:01:32.770 --> 00:01:35.820
+For the last two digits to divide evenly by four,
+
+00:01:36.070 --> 00:01:38.900
+they may be sixteen, thirty-six, fifty-six,
+
+00:01:39.310 --> 00:01:41.380
+seventy-six or ninety-six.
+
+00:01:42.270 --> 00:01:44.190
+Exactly the odd tens digits survive
+
+00:01:44.190 --> 00:01:45.500
+the square-punch test.
+
+00:01:45.770 --> 00:01:48.420
+The round punch now has fewer cases to check.
+
+00:01:49.220 --> 00:01:52.220
+The hundreds and units already contribute eight to
+
+00:01:52.220 --> 00:01:53.050
+the digit sum.
+
+00:01:53.580 --> 00:01:55.640
+Adding the missing tens digit must give a
+
+00:01:55.640 --> 00:01:56.870
+multiple of nine.
+
+00:01:57.320 --> 00:02:00.230
+Only one works: the digit one gives nine,
+
+00:02:00.500 --> 00:02:03.140
+whereas the next target of eighteen would need a
+
+00:02:03.140 --> 00:02:04.150
+digit of ten.
+
+00:02:04.640 --> 00:02:06.750
+The repaired label is two hundred and sixteen.
+
+00:02:07.940 --> 00:02:10.860
+Another label ends in two four but its hundreds
+
+00:02:10.860 --> 00:02:12.030
+digit is missing.
+
+00:02:12.540 --> 00:02:15.110
+Every candidate already has the square punch.
+
+00:02:15.660 --> 00:02:17.880
+Decide which hundreds digit earns the round
+
+00:02:17.880 --> 00:02:18.910
+punch as well.
+
+00:02:19.380 --> 00:02:22.310
+Test your repaired label by dividing it by thirty-six.

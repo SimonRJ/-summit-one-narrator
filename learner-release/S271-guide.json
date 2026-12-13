@@ -1,0 +1,51 @@
+{
+  "id": "S271",
+  "title": "Two spinners and one scoreboard",
+  "seconds": 143.5,
+  "chapters": [
+    {
+      "title": "Different spins can show one total",
+      "start": 0.0
+    },
+    {
+      "title": "Fill a row for each red reading",
+      "start": 18.99
+    },
+    {
+      "title": "Collect the different scores",
+      "start": 36.43
+    },
+    {
+      "title": "Make a frequency strip",
+      "start": 54.35
+    },
+    {
+      "title": "Change the rule to subtraction",
+      "start": 72.58
+    },
+    {
+      "title": "Restore the lost pair information",
+      "start": 90.01
+    },
+    {
+      "title": "Restrict the shop’s display",
+      "start": 105.85
+    },
+    {
+      "title": "One spinner gains a new sector",
+      "start": 125.21
+    }
+  ],
+  "transcript": [
+    "At a maths fair a red spinner shows one, three or five. A green spinner shows two, four or six. Spin both and add their readings to make a score. There are two different questions: how many labelled spin pairs exist, and how many different scores can the scoreboard display?",
+    "For red one, the green readings produce scores three, five and seven. For red three they produce five, seven and nine. For red five they give seven, nine and eleven. Every cell names a unique pair of readings because its row and column recover what each spinner showed.",
+    "Read the table by value instead of by cell. The available totals are three, five, seven, nine and eleven. There are five scores from nine spin pairs. Seven appears in three different cells. A scoreboard showing only seven cannot tell which cell produced it.",
+    "Count the cells for each score in increasing order. The frequencies are one, two, three, two and one. Their sum is nine, so the strip accounts for all the pairs. Three pairs tie at seven because increasing red by two can be balanced by decreasing green by two.",
+    "Reset the scoreboard to red minus green. A difference can be negative. Red one with green six gives negative five, while red five with green two gives positive three. The differences move in twos, giving negative five, negative three, negative one, one and three.",
+    "Use the display rule ten times red plus green instead. The red values appear in the tens position and the green values appear in the units. All nine scores are now distinct, since reading their two digits recovers the labelled spinner pair exactly.",
+    "Return to the ordinary sum but accept only scores strictly above seven. The surviving scores are nine and eleven. Nine comes from two pairs and eleven from one, leaving three accepted spin pairs. The number of accepted readings and the number of accepted pairs are different counts.",
+    "Give the green spinner another possible reading, eight. For each red reading write the new sum that appears in the extra column. Which sums were already in the old table, and how many genuinely new scoreboard readings are possible now?"
+  ],
+  "bridge": "Choose a table cell, then read its score. Can the score tell you which row and column generated it?",
+  "sha256": "4f6d37a44fb9d063721fe662e35c3745a456642bd340cf0b7f2d273a6301ffaa"
+}

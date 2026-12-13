@@ -1,0 +1,51 @@
+{
+  "id": "S285",
+  "title": "The naturalists’ specimen ledger",
+  "seconds": 148.966667,
+  "chapters": [
+    {
+      "title": "Read a row and a column",
+      "start": 0.0
+    },
+    {
+      "title": "Reconcile the two totals",
+      "start": 20.27
+    },
+    {
+      "title": "When at most two people inspect",
+      "start": 40.27
+    },
+    {
+      "title": "Read the page the other way",
+      "start": 57.07
+    },
+    {
+      "title": "Introduce a third inspector",
+      "start": 74.67
+    },
+    {
+      "title": "Recover both missing groups",
+      "start": 92.11
+    },
+    {
+      "title": "Why the missing rule matters",
+      "start": 109.87
+    },
+    {
+      "title": "One extra ledger entry",
+      "start": 127.31
+    }
+  ],
+  "transcript": [
+    "Four naturalists label specimens in a field collection. Each person writes one tick beside each specimen they have inspected. A specimen may have several ticks, but a naturalist can tick its column only once. A row counts inspections by one person. A column counts inspectors for one specimen.",
+    "Each naturalist inspects six specimens. Four rows of six give twenty-four ticks on the page. Fifteen different specimens were inspected. Giving every specimen one tick would use fifteen. The remaining nine ticks tell us about repeat inspections, but have yet to tell us how many specimens were repeated.",
+    "Suppose no specimen has more than two inspectors. A twice-inspected specimen needs exactly one tick above the first. Each of the nine spare ticks must therefore belong to a different specimen. Nine specimens have two ticks and the remaining six have one.",
+    "Count the ledger down the columns to check. Nine columns with two ticks contribute eighteen, and six columns with one tick contribute six. Together that is twenty-four. The check counts inspections, so a specimen seen by two people appears twice in this total.",
+    "The curator corrects a rule. Exactly three specimens were inspected by three people each. All other specimens have one or two inspectors. The ledger still holds twenty-four ticks among fifteen specimens. Each of the three triple columns now takes two of the nine spare ticks.",
+    "The triple columns swallow six spare ticks. The last three spare ticks create three double columns. We have used six specimen columns altogether, so nine columns are single. Nine singles plus six ticks in doubles plus nine ticks in triples restore twenty-four.",
+    "What could be known without the number of triples? Trade two double columns for one triple and one single. Both arrangements use two specimens and four ticks. The ledger totals stay fixed, so those totals alone cannot certify how many specimens had just one inspector.",
+    "Keep the corrected ledger with nine singles, three doubles and three triples. One naturalist now inspects a specimen that previously had only one inspector. Predict all three group sizes after the new entry. Check both the number of specimens and the new count of inspection ticks."
+  ],
+  "bridge": "Cover the first tick in every specimen column. Which columns account for the marks you can still see?",
+  "sha256": "6008ff5eaad94f50609c905d40479aeb70a4d1e251504dcd9956bc99c8f3d68e"
+}
