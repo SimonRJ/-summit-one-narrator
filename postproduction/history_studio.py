@@ -103,6 +103,9 @@ def main():
                     for line in (WORK/(film+'.log')).read_text(errors='ignore').splitlines()[-4:]:
                         status=re.match(r'([a-zA-Z.]{1,60}(?:Error|Exception)):',line)
                         if status:print('Recording status',status.group(1),flush=True)
+                    for line in (WORK/(film+'.log')).read_text(errors='ignore').splitlines()[-20:]:
+                        pos=re.search(r'/(history_studio|animate_challenge|synth)\.py", line (\d+)',line)
+                        if pos:print('Location',*pos.groups(),flush=True)
                     raise RuntimeError('Incomplete recording')
                 print('Encoded',film,flush=True)
             if phase=='verify':verify(film)
