@@ -1,0 +1,48 @@
+name: Check revised S310 on Pages
+on:
+  push:
+    branches: [main]
+    paths: ['data/published-lesson-films.json', '.github/workflows/verify-bell-film.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      RUNNER_LABEL: S310
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            postproduction
+            tools
+            data
+      - name: Check live guide and all revised file bytes
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python3 - <<'PY'
+          import time,os,json,sys,hashlib
+          from pathlib import Path
+          sys.path.insert(0,'postproduction')
+          import check_current_editions as check
+          from watch_editions import WORK
+          g=json.load(open('data/published-lesson-films.json'))['lessons']['S310']
+          for i in range(95):
+              if json.loads(check.read(check.SITE+'data/published-lesson-films.json?updated='+os.environ['GITHUB_SHA']+str(i)))['lessons']['S310']==g:break
+              time.sleep(12)
+          else:raise RuntimeError('Pages is serving a different edition')
+          base=g['release']+'S310'
+          print("METRIC",json.dumps(check.inspect('S310',base+'.mp4',g['sha256'])),flush=True)
+          for suffix in ['.vtt','-poster.jpg','-guide.json']:assert check.read(base+suffix)
+          (WORK/'S310.mp4').write_bytes(check.read(base+'.mp4'))
+          (WORK/'inputs.json').write_text(json.dumps([['S310',g['sha256']]]))
+          PY
+      - name: Play the new recording to the end
+        run: |
+          python3 -m venv "$RUNNER_TEMP/study"
+          "$RUNNER_TEMP/study/bin/pip" install -q playwright
+          "$RUNNER_TEMP/study/bin/python" -I postproduction/watch_editions.py play
