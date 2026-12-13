@@ -1,0 +1,66 @@
+{
+  "id": "S106",
+  "title": "The workshop’s two rate clocks",
+  "seconds": 183.833333,
+  "chapters": [
+    {
+      "title": "Measure the job",
+      "start": 0.0
+    },
+    {
+      "title": "Put each rate on a time line",
+      "start": 17.71
+    },
+    {
+      "title": "Two map folders",
+      "start": 35.79
+    },
+    {
+      "title": "Divide maps between workers",
+      "start": 51.47
+    },
+    {
+      "title": "A sorter leaves the bench",
+      "start": 70.83
+    },
+    {
+      "title": "Read a corner in the graph",
+      "start": 84.75
+    },
+    {
+      "title": "Use the finished tank as a clue",
+      "start": 103.63
+    },
+    {
+      "title": "Identify what went down the drain",
+      "start": 121.71
+    },
+    {
+      "title": "Read both contributions",
+      "start": 137.71
+    },
+    {
+      "title": "Keep rates with their intervals",
+      "start": 151.95
+    },
+    {
+      "title": "Choose the units first",
+      "start": 165.55
+    }
+  ],
+  "transcript": [
+    "A work rate tells you how much of one complete job is done per unit of time. If one worker takes six minutes, the rate is one sixth of the job each minute. Workers on the same job contribute their rates. An activity that undoes progress subtracts from that total rate.",
+    "In AMC practice, filling tanks, packing boxes or shared work can be described by the time for a whole task. Rewrite that time as progress per minute. A Rossmoyne style problem might change workers part of the way through. Split the timeline and keep the remaining work.",
+    "Two volunteers fold a delivery of sixty maps. Working steadily, one can fold the whole delivery in ten minutes and the other in thirty. They work at different tables. How long would the complete delivery take if both began folding together?",
+    "The first table adds six finished maps per minute and the second adds two. Together that is eight maps every minute. In seven minutes they finish fifty-six maps. In the next half minute the first folds three more and the second folds one. At seven and a half minutes all sixty maps are ready.",
+    "Two sorters begin with forty-eight cards. The first sorts four per minute and the second sorts two. After four minutes the first sorter leaves. Look at the number still on the bench before you draw the slower part of the graph.",
+    "In the first four minutes the finished pile grows by twenty-four cards. Twenty-four still need sorting, now at just two per minute. That takes a further twelve minutes. Sixteen minutes from the start, the finished pile reaches forty-eight. The graph changes slope when the first sorter leaves.",
+    "A display tank holds thirty units. Its inlet delivers four units per minute. Starting empty, it runs for five minutes with the drain shut. The drain then opens and the tank first becomes full exactly five minutes later. Can you recover the drain's rate from the two readings?",
+    "Five minutes of inlet flow would bring twenty units during the second interval. Yet the level rose only ten units before reaching the top. Ten units must have gone down the drain in five minutes. Two units per minute escaped, leaving a net gain of two per minute.",
+    "The first period contributes twenty units. During the second period, the net addition is ten units. The two contributions fill exactly one tank. The two different rates apply to two different time intervals.",
+    "Times for a whole job do not add when two workers are working at once. Convert both times to rates before adding. A leak running during the second period has no effect on the first period's work. Keep the rate with its own interval.",
+    "Choose a convenient number of units for the job. A common multiple of the given times often gives whole-number rates. After every change, subtract completed work from the whole. Use the new net rate only for the remaining work."
+  ],
+  "bridge": "At each change of speed, mark the time and the amount already finished on separate axes.",
+  "sha256": "3c7fc798e7dbc318e12c51096245e6f8b966b3ea4a38f2b9bf8ddc711711d4ac"
+}

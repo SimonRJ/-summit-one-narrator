@@ -1,0 +1,51 @@
+{
+  "id": "S358",
+  "title": "Restore the cracked number tile",
+  "seconds": 140.8,
+  "chapters": [
+    {
+      "title": "A nine-cell inscription",
+      "start": 0.0
+    },
+    {
+      "title": "Find the common line sum",
+      "start": 17.56
+    },
+    {
+      "title": "The centre appears four times",
+      "start": 34.2
+    },
+    {
+      "title": "Use the opposite corners",
+      "start": 53.08
+    },
+    {
+      "title": "Close the top and bottom rows",
+      "start": 69.08
+    },
+    {
+      "title": "Finish both outside columns",
+      "start": 83.96
+    },
+    {
+      "title": "Could the top corners swap?",
+      "start": 98.84
+    },
+    {
+      "title": "A neighbouring tile",
+      "start": 119.15
+    }
+  ],
+  "transcript": [
+    "A square tile once contained the digits one to nine, each exactly once. Every row, every column and both diagonals had the same sum. Its top-left corner still reads eight and its top-right corner six. Use the rules to restore the other seven cells.",
+    "The nine digits have total forty-five. The three rows use all of them once, and have equal sums. Each row must total fifteen. The columns and diagonals share that same target. Write fifteen beside the tile before filling any blanks.",
+    "Add the middle row, the middle column and both diagonals. Four lines of fifteen total sixty. Together they contain every outside cell once and the centre four times. Compared with forty-five for the whole tile, three extra copies of the centre contribute fifteen. The centre is five.",
+    "Every line through the centre has ten left over for its two ends. The eight in the top-left corner needs a two in the bottom-right. The six in the top-right needs a four in the bottom-left. Those are different diagonal clues, both using the same five.",
+    "Eight and six already make fourteen on top. Place one between them to reach fifteen. Four and two make six on the bottom, leaving nine for the bottom middle. The middle column now reads one, five, nine and passes its check.",
+    "Eight and four in the left column need three between them. Six and two in the right column need seven. The middle row becomes three, five, seven. Read each of the eight lines and verify both the common sum and the nine different digits.",
+    "Suppose the report only said that eight and six occupied the top corners, without saying which was left. Reflecting the restored tile exchanges those corners and preserves all eight line sums. Once the left corner is chosen, the same forced steps determine everything else. Exactly two restorations remain.",
+    "On a different tile the top corners are eight and four in that order. The middle is still five. Opposite corners must be two and six, and the top middle is three. Finish the rows and columns. The centre column reads three, five, seven, another check on the reconstruction."
+  ],
+  "bridge": "How many extra times does the centre occur in the four lines through it? Test the result against all eight lines.",
+  "sha256": "73831b485a37eacfb15b5e63cbfa8d46a48b6fadd09caba7ef5b71fab2d4b70e"
+}

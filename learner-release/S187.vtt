@@ -1,0 +1,166 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.500
+A four-window ticket counter prints the same four-digit
+
+00:00:03.500 --> 00:00:04.970
+number forwards and backwards.
+
+00:00:05.660 --> 00:00:07.670
+Its two outside wheels must match.
+
+00:00:08.380 --> 00:00:10.210
+So must its two inside wheels.
+
+00:00:10.900 --> 00:00:12.790
+The outside digit cannot be zero.
+
+00:00:13.320 --> 00:00:15.260
+Watch what changes when you click just one
+
+00:00:15.260 --> 00:00:16.130
+pair of wheels.
+
+00:00:17.080 --> 00:00:19.170
+Start with four zero zero four.
+
+00:00:19.680 --> 00:00:21.710
+Move both inside wheels one step.
+
+00:00:22.200 --> 00:00:25.010
+The new ticket is four one one four.
+
+00:00:25.520 --> 00:00:28.080
+The hundreds wheel adds one hundred, and the tens
+
+00:00:28.080 --> 00:00:29.290
+wheel adds ten.
+
+00:00:29.840 --> 00:00:32.500
+Each inside click therefore raises the ticket value by
+
+00:00:32.500 --> 00:00:33.070
+one hundred and ten.
+
+00:00:34.520 --> 00:00:35.990
+Leave the middle pair at one.
+
+00:00:36.220 --> 00:00:38.790
+Advance the outside pair from four to five.
+
+00:00:39.140 --> 00:00:42.100
+The thousands wheel and the units wheel together add one
+
+00:00:42.100 --> 00:00:42.870
+thousand and one.
+
+00:00:43.580 --> 00:00:45.330
+That is ninety-one groups of eleven.
+
+00:00:45.860 --> 00:00:48.010
+An inside click adds ten groups of eleven.
+
+00:00:48.920 --> 00:00:51.160
+Build a ticket from zero by choosing the
+
+00:00:51.160 --> 00:00:52.190
+two pair settings.
+
+00:00:52.840 --> 00:00:56.000
+Every contribution is a whole number of elevens.
+
+00:00:56.000 --> 00:00:59.400
+For instance five one one five consists of five lots of
+
+00:00:59.400 --> 00:01:01.670
+one thousand and one, plus one hundred and ten.
+
+00:01:02.700 --> 00:01:04.900
+Its quotient on division by eleven is
+
+00:01:04.900 --> 00:01:06.450
+four hundred and sixty-five.
+
+00:01:07.310 --> 00:01:10.570
+A ticket is a multiple of twenty-two exactly when it is
+
+00:01:10.570 --> 00:01:12.380
+a multiple of eleven and is even.
+
+00:01:12.970 --> 00:01:14.480
+We already have the elevens.
+
+00:01:14.570 --> 00:01:16.580
+The units wheel controls evenness.
+
+00:01:17.130 --> 00:01:19.080
+Since it matches the thousands wheel,
+
+00:01:19.390 --> 00:01:22.780
+the outside choices are two, four, six and eight.
+
+00:01:23.630 --> 00:01:26.850
+The inspector also rejects tickets whose inside digit
+
+00:01:26.850 --> 00:01:28.520
+equals the outside digit.
+
+00:01:28.830 --> 00:01:30.640
+Fix the outside pair at six.
+
+00:01:31.130 --> 00:01:32.610
+There are ten settings for the inside
+
+00:01:32.610 --> 00:01:34.520
+wheels, including zero.
+
+00:01:35.650 --> 00:01:37.500
+Only six is barred, leaving nine.
+
+00:01:38.270 --> 00:01:40.730
+Each of the four possible outside settings has nine
+
+00:01:40.730 --> 00:01:42.860
+partners, for thirty-six tickets.
+
+00:01:43.950 --> 00:01:46.890
+A torn ticket shows an outside digit of eight and a
+
+00:01:46.890 --> 00:01:48.140
+digit sum of twenty-six.
+
+00:01:49.030 --> 00:01:50.500
+The two eights supply sixteen.
+
+00:01:51.370 --> 00:01:53.590
+The identical inside digits must share the
+
+00:01:53.590 --> 00:01:54.720
+remaining ten equally.
+
+00:01:55.370 --> 00:01:58.380
+The restored ticket reads eight five five eight.
+
+00:01:58.650 --> 00:02:01.300
+It is even, and its unequal pairs pass inspection.
+
+00:02:02.510 --> 00:02:05.350
+Suppose the inside digit must now be smaller than the
+
+00:02:05.350 --> 00:02:06.580
+even outside digit.
+
+00:02:07.150 --> 00:02:10.820
+For an outside two the inside choices are zero and one.
+
+00:02:11.430 --> 00:02:14.940
+The outside digits four, six and eight allow four,
+
+00:02:15.030 --> 00:02:16.300
+six and eight choices.
+
+00:02:17.150 --> 00:02:19.170
+Adding these counts gives twenty tickets without
+
+00:02:19.170 --> 00:02:21.140
+listing ninety palindromes.

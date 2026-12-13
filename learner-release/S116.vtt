@@ -1,0 +1,199 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.180
+A doubling pattern multiplies the current amount by
+
+00:00:03.180 --> 00:00:04.380
+two each time.
+
+00:00:04.840 --> 00:00:07.740
+Compare it with adding a fixed amount: its increases get
+
+00:00:07.740 --> 00:00:09.400
+larger as the terms grow.
+
+00:00:09.800 --> 00:00:12.800
+To sum a doubling sequence, double the whole sum and
+
+00:00:12.800 --> 00:00:14.180
+align the common terms.
+
+00:00:14.680 --> 00:00:16.720
+Subtract to leave only the two ends.
+
+00:00:17.720 --> 00:00:22.040
+An AMC problem may use objects that double each day or a
+
+00:00:22.040 --> 00:00:24.400
+prize that grows by a fixed multiplier.
+
+00:00:25.000 --> 00:00:27.540
+Mark whether it asks for one term or a total.
+
+00:00:27.900 --> 00:00:30.900
+In a Mawa style investigation, compare the total with
+
+00:00:30.900 --> 00:00:31.740
+the next term.
+
+00:00:32.240 --> 00:00:34.220
+Changing the starting number scales both.
+
+00:00:35.000 --> 00:00:37.760
+A display begins with four lights on day one.
+
+00:00:38.100 --> 00:00:39.600
+The number doubles each day.
+
+00:00:40.060 --> 00:00:41.460
+How many are on at day six?
+
+00:00:42.400 --> 00:00:45.160
+Count how many doublings happen after the first day.
+
+00:00:48.730 --> 00:00:50.370
+There are five doublings.
+
+00:00:50.630 --> 00:00:53.130
+Each one multiplies the current number by two,
+
+00:00:53.310 --> 00:00:54.870
+so use that power of two.
+
+00:00:55.130 --> 00:00:57.430
+Multiply the starting amount by that power.
+
+00:00:58.150 --> 00:01:00.690
+Day six has one hundred and twenty-eight lights.
+
+00:01:01.690 --> 00:01:04.710
+Find the sum of the first seven terms of the sequence
+
+00:01:05.090 --> 00:01:07.550
+one, two, four, eight and so on.
+
+00:01:07.790 --> 00:01:09.970
+What stays after you double the sum and
+
+00:01:09.970 --> 00:01:11.110
+subtract the original?
+
+00:01:14.780 --> 00:01:16.400
+Let the whole sum be S.
+
+00:01:16.660 --> 00:01:18.590
+Doubling every term begins at two
+
+00:01:18.590 --> 00:01:21.190
+and ends at one hundred and twenty-eight.
+
+00:01:21.280 --> 00:01:22.300
+Subtract S.
+
+00:01:22.780 --> 00:01:25.840
+Every term shared by the two rows cancels.
+
+00:01:25.840 --> 00:01:28.980
+Only the last term of the doubled row and the first term
+
+00:01:28.980 --> 00:01:30.260
+of the original remain.
+
+00:01:30.660 --> 00:01:33.520
+So the sum is one hundred and twenty-eight minus one,
+
+00:01:33.520 --> 00:01:34.900
+or one hundred and twenty-seven.
+
+00:01:36.050 --> 00:01:39.090
+A project uses five tokens on day one.
+
+00:01:39.350 --> 00:01:40.870
+Each day's requirement doubles.
+
+00:01:41.310 --> 00:01:42.610
+There are one thousand five hundred and ninety-five
+
+00:01:42.610 --> 00:01:45.130
+tokens in the whole budget.
+
+00:01:45.610 --> 00:01:47.550
+How many complete days can it run?
+
+00:01:47.930 --> 00:01:50.850
+A day counts only if all of its tokens are available.
+
+00:01:54.580 --> 00:01:58.140
+The total through day n is five times two to the power n
+
+00:01:58.140 --> 00:02:01.300
+minus one, with the minus one inside the multiplier.
+
+00:02:01.660 --> 00:02:04.766
+The total for eight days is one thousand two hundred and
+
+00:02:04.766 --> 00:02:07.000
+seventy-five, which fits the budget.
+
+00:02:07.320 --> 00:02:09.537
+The next total would be two thousand five
+
+00:02:09.537 --> 00:02:10.920
+hundred and fifty-five.
+
+00:02:11.440 --> 00:02:14.000
+The next total is over budget, so there are
+
+00:02:14.000 --> 00:02:15.160
+eight complete days.
+
+00:02:15.560 --> 00:02:18.580
+The unused balance is three hundred and twenty tokens.
+
+00:02:19.530 --> 00:02:22.270
+After day eight, the amount needed for the next single
+
+00:02:22.270 --> 00:02:25.230
+day is one thousand two hundred and eighty tokens.
+
+00:02:25.610 --> 00:02:26.870
+It exceeds the balance.
+
+00:02:27.490 --> 00:02:31.070
+Every additional day uses positive tokens, so no later
+
+00:02:31.070 --> 00:02:32.650
+stopping point can be cheaper.
+
+00:02:33.010 --> 00:02:35.450
+The two consecutive totals prove the bound.
+
+00:02:36.330 --> 00:02:39.630
+The value on a day and the amount used across all days
+
+00:02:39.630 --> 00:02:41.030
+are different quantities.
+
+00:02:41.610 --> 00:02:43.950
+Check whether the problem says on or through.
+
+00:02:44.310 --> 00:02:46.730
+Keep the first term when indexing the powers.
+
+00:02:47.190 --> 00:02:49.030
+There are zero doublings at the start.
+
+00:02:49.770 --> 00:02:52.450
+Find the first term and the repeated multiplier.
+
+00:02:52.870 --> 00:02:55.550
+Mark whether you are calculating a term or a sum.
+
+00:02:55.870 --> 00:02:58.890
+For a budget limit, show the last affordable total and
+
+00:02:58.890 --> 00:02:59.690
+the next one.
+
+00:02:59.870 --> 00:03:01.430
+They prove where you must stop.

@@ -1,0 +1,51 @@
+{
+  "id": "S355",
+  "title": "What the rain gauge can prove",
+  "seconds": 134.7,
+  "chapters": [
+    {
+      "title": "Read the collection marks",
+      "start": 0.0
+    },
+    {
+      "title": "Use a difference of levels",
+      "start": 19.32
+    },
+    {
+      "title": "Two histories fit the marks",
+      "start": 34.68
+    },
+    {
+      "title": "When a flat interval is decisive",
+      "start": 51.96
+    },
+    {
+      "title": "The last part of the record",
+      "start": 68.59
+    },
+    {
+      "title": "Exactly three is a different claim",
+      "start": 84.43
+    },
+    {
+      "title": "A limit gives new information",
+      "start": 98.83
+    },
+    {
+      "title": "Show that the bound is attainable",
+      "start": 113.71
+    }
+  ],
+  "transcript": [
+    "A rain gauge records how much water has collected since the morning. Its line starts at zero millimetres. Three hours later the mark is twelve. At five hours it is still twelve. At eight hours it is twenty-one. No water spills, drains or evaporates during this experiment.",
+    "In the first three hours the gauge gained twelve millimetres. The mean gain per hour was four millimetres. Does that force four millimetres in the second hour? Keep the start and end marks fixed and try two different hourly records.",
+    "One possible record puts zero, twelve and zero millimetres in the three hours. Another puts six, zero and six there. Both reach twelve at hour three, yet they disagree completely about hour two. Joining measured points with a straight line cannot settle what happened between them.",
+    "From hour three to hour five the total never falls and both measured levels are twelve. Any positive rain during those two hours would have raised the later mark. With the gauge conditions stated at the start, the flat interval really does force zero additional rain.",
+    "The reading grew from twelve to twenty-one during the final three hours, a gain of nine. Their average is three millimetres per hour. If all three hourly gains were less than three, their sum would be less than nine. At least one reached three or more.",
+    "Take hourly gains of two, two and five in that final period. They add to nine, yet none equals three. This possible history disproves the stronger claim that some individual hour must have had exactly the average.",
+    "A second instrument now shows that none of the last three hours gained more than four millimetres. The first two of these could supply at most eight between them. To reach nine, the last hour must therefore supply at least one millimetre.",
+    "Try four, four and one for the final hours. The gauge ends at twenty-one and the four-millimetre cap holds. The lower bound of one is reached. Put one, four and four instead, and the last hour changes while the same recorded totals remain true."
+  ],
+  "bridge": "Can two hourly records share the same measured levels? Use a counterexample for a claim that need not hold.",
+  "sha256": "ee1345501fc6b53f6c8b6d889fbdced0de1629b83af72ec1cb03d3ae8d26f049"
+}

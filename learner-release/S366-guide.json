@@ -1,0 +1,51 @@
+{
+  "id": "S366",
+  "title": "The delivery route that remembers a gate",
+  "seconds": 138.233333,
+  "chapters": [
+    {
+      "title": "Two stamps for a delivery",
+      "start": 0.0
+    },
+    {
+      "title": "Count unrestricted routes",
+      "start": 17.4
+    },
+    {
+      "title": "Insist on the first stamp",
+      "start": 33.08
+    },
+    {
+      "title": "Count visits to the other gate",
+      "start": 48.76
+    },
+    {
+      "title": "Trace a card with both stamps",
+      "start": 66.52
+    },
+    {
+      "title": "Keep just one stamp",
+      "start": 83.31
+    },
+    {
+      "title": "A card with no stamp",
+      "start": 100.75
+    },
+    {
+      "title": "Why a junction needs memory",
+      "start": 114.67
+    }
+  ],
+  "transcript": [
+    "A courier moves only east or north along a rectangular street grid. The depot is at zero, zero and the finish is four blocks east and three north. Gate A is at one, one. Gate B is at three, two. A visit stamps the courier's card.",
+    "Every trip to the finish contains four east steps and three north steps. Choose the three north positions among seven steps. That gives thirty-five unrestricted routes. This single total does not tell us whether either stamp is on the card.",
+    "Two different routes reach gate A. From A to the finish the courier has three east steps and two north steps left. Their orders give ten continuations. Each of the two beginnings joins any of the ten endings, making twenty routes through A.",
+    "Gate B requires three east steps and two north steps from the depot, giving ten beginnings. Two further steps, one east and one north, reach the finish in either order. That also makes twenty routes through B. Some cards counted here already carry A.",
+    "A must come before B because returning from B to A would require going west or south. There are two ways to A, three ways from A to B using two east steps and one north, and two ways from B to the finish. Twelve cards receive both stamps.",
+    "Among the twenty routes through A, twelve also go through B, leaving eight with A alone. The same subtraction leaves eight with B alone. Exactly one stamp occurs on sixteen routes. Counting the doubly stamped routes again would break the word exactly.",
+    "Split all journeys into A alone, B alone, both, and neither. The first three counts are eight, eight and twelve. Their sum is twenty-eight, leaving seven of the thirty-five routes with a blank card at the finish.",
+    "At B there are ten arriving routes. Six of those already visited A, because two ways to A are followed by three ways from A to B. Four did not. Each count doubles on the last two steps. Keeping the two card states separate recovers twelve with both and eight with B alone."
+  ],
+  "bridge": "At gate B, separate the arrivals that already visited A from those with a blank card.",
+  "sha256": "0cfa3b17e1a430184be2d7797deaacb82da9019d81136f910aa32bc5be2d9f95"
+}

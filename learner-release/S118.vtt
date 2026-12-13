@@ -1,0 +1,136 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.040
+A parcel label has four columns named A through D and
+
+00:00:04.040 --> 00:00:06.230
+three numbered rows, counted downwards.
+
+00:00:06.760 --> 00:00:09.830
+A frame follows grid lines and encloses whole cells.
+
+00:00:10.340 --> 00:00:11.950
+One stamp sits in B two.
+
+00:00:12.280 --> 00:00:14.050
+Rather than drawing frames at random,
+
+00:00:14.220 --> 00:00:15.450
+choose their four edges.
+
+00:00:16.440 --> 00:00:19.860
+For a frame to cover B two, its left edge can start
+
+00:00:19.860 --> 00:00:22.630
+beside column A or beside column B.
+
+00:00:23.020 --> 00:00:26.670
+Its right edge can finish just after B, C or D.
+
+00:00:26.960 --> 00:00:29.460
+The two choices on the left pair with three on the
+
+00:00:29.460 --> 00:00:31.830
+right, giving six horizontal spans.
+
+00:00:32.920 --> 00:00:35.910
+The top edge may start above row one or row two.
+
+00:00:36.200 --> 00:00:39.470
+The bottom edge may finish below row two or row three.
+
+00:00:39.920 --> 00:00:42.620
+Those four vertical spans pair freely with the
+
+00:00:42.620 --> 00:00:44.130
+six horizontal spans.
+
+00:00:44.600 --> 00:00:46.930
+Twenty-four different frames cover B two.
+
+00:00:47.800 --> 00:00:50.290
+Which of those frames also cover D one?
+
+00:00:50.720 --> 00:00:53.550
+Their right edge is forced to the outside of column D
+
+00:00:53.720 --> 00:00:56.170
+and their top edge is forced above row one.
+
+00:00:56.480 --> 00:00:59.510
+The left still has two choices and the bottom has two.
+
+00:00:59.800 --> 00:01:01.570
+Four frames cover both stamps.
+
+00:01:02.520 --> 00:01:06.180
+Twenty-four frames covered B two, and four of them also
+
+00:01:06.180 --> 00:01:07.390
+covered D one.
+
+00:01:07.740 --> 00:01:10.660
+Removing those four leaves twenty frames with the first
+
+00:01:10.660 --> 00:01:12.170
+stamp but not the second.
+
+00:01:12.560 --> 00:01:14.840
+Notice that a frame may touch the outside of
+
+00:01:14.840 --> 00:01:15.690
+the parcel grid.
+
+00:01:16.440 --> 00:01:19.880
+D one alone has four possible left edges and three
+
+00:01:19.880 --> 00:01:21.210
+possible bottom edges.
+
+00:01:21.600 --> 00:01:23.430
+Its right and top edges are fixed.
+
+00:01:24.000 --> 00:01:26.380
+Twelve frames cover it, including the same
+
+00:01:26.380 --> 00:01:28.190
+four two-stamp frames.
+
+00:01:28.600 --> 00:01:30.850
+Eight cover D one without B two.
+
+00:01:31.640 --> 00:01:35.120
+The twenty frames with B two only and the eight with D
+
+00:01:35.120 --> 00:01:36.610
+one only can be added.
+
+00:01:37.020 --> 00:01:40.400
+No frame appears in both groups, so twenty-eight frames
+
+00:01:40.400 --> 00:01:42.210
+contain exactly one stamp.
+
+00:01:42.680 --> 00:01:45.680
+Adding twenty-four to twelve directly would have counted
+
+00:01:45.680 --> 00:01:47.650
+each two-stamp frame twice.
+
+00:01:48.760 --> 00:01:51.360
+For a final challenge choose two of the five vertical
+
+00:01:51.360 --> 00:01:54.290
+grid lines and two of the four horizontal ones.
+
+00:01:54.680 --> 00:01:56.310
+This counts all parcel frames.
+
+00:01:56.940 --> 00:01:58.570
+How many contain neither stamp?
+
+00:01:59.000 --> 00:02:01.840
+In your subtraction, decide whether a frame covering
+
+00:02:01.840 --> 00:02:04.330
+both stamps has been removed once or twice.

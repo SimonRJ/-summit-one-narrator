@@ -1,0 +1,51 @@
+{
+  "id": "S118",
+  "title": "Two stamps on the parcel grid",
+  "seconds": 129.766667,
+  "chapters": [
+    {
+      "title": "The four edges of a frame",
+      "start": 0.0
+    },
+    {
+      "title": "Move the left and right clips",
+      "start": 16.44
+    },
+    {
+      "title": "Choose the other edges",
+      "start": 32.92
+    },
+    {
+      "title": "A second stamp in D one",
+      "start": 47.8
+    },
+    {
+      "title": "Keep the first stamp only",
+      "start": 62.52
+    },
+    {
+      "title": "Look from the second stamp",
+      "start": 76.44
+    },
+    {
+      "title": "Exactly one stamp",
+      "start": 91.64
+    },
+    {
+      "title": "A frame with no stamp",
+      "start": 108.76
+    }
+  ],
+  "transcript": [
+    "A parcel label has four columns named A through D and three numbered rows, counted downwards. A frame follows grid lines and encloses whole cells. One stamp sits in B two. Rather than drawing frames at random, choose their four edges.",
+    "For a frame to cover B two, its left edge can start beside column A or beside column B. Its right edge can finish just after B, C or D. The two choices on the left pair with three on the right, giving six horizontal spans.",
+    "The top edge may start above row one or row two. The bottom edge may finish below row two or row three. Those four vertical spans pair freely with the six horizontal spans. Twenty-four different frames cover B two.",
+    "Which of those frames also cover D one? Their right edge is forced to the outside of column D and their top edge is forced above row one. The left still has two choices and the bottom has two. Four frames cover both stamps.",
+    "Twenty-four frames covered B two, and four of them also covered D one. Removing those four leaves twenty frames with the first stamp but not the second. Notice that a frame may touch the outside of the parcel grid.",
+    "D one alone has four possible left edges and three possible bottom edges. Its right and top edges are fixed. Twelve frames cover it, including the same four two-stamp frames. Eight cover D one without B two.",
+    "The twenty frames with B two only and the eight with D one only can be added. No frame appears in both groups, so twenty-eight frames contain exactly one stamp. Adding twenty-four to twelve directly would have counted each two-stamp frame twice.",
+    "For a final challenge choose two of the five vertical grid lines and two of the four horizontal ones. This counts all parcel frames. How many contain neither stamp? In your subtraction, decide whether a frame covering both stamps has been removed once or twice."
+  ],
+  "bridge": "Which grid lines are still free to move once the frame must cover both B2 and D1?",
+  "sha256": "937f971da317c5d115a3a71e02eb381b576fc749affa7ebf3052c41ec184eefc"
+}

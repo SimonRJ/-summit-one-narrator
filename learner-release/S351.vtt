@@ -1,0 +1,154 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.860
+A ticket number leaves two over when divided by five and
+
+00:00:03.860 --> 00:00:05.670
+four over when divided by seven.
+
+00:00:05.980 --> 00:00:08.300
+The station clerk knows it lies between fifty
+
+00:00:08.300 --> 00:00:09.210
+and one hundred.
+
+00:00:10.040 --> 00:00:12.170
+Instead of listing every two-digit ticket,
+
+00:00:12.520 --> 00:00:14.710
+compare each leftover with the next multiple.
+
+00:00:15.640 --> 00:00:19.930
+Two is three below five, and four is three below seven.
+
+00:00:20.280 --> 00:00:21.930
+Add three to the unknown ticket.
+
+00:00:22.420 --> 00:00:24.440
+The result must now be a multiple of both
+
+00:00:24.440 --> 00:00:25.690
+five and seven.
+
+00:00:25.980 --> 00:00:28.760
+This same shift matters: adding different amounts would
+
+00:00:28.760 --> 00:00:30.270
+have made two different numbers.
+
+00:00:31.160 --> 00:00:33.950
+Five and seven have no shared prime factor,
+
+00:00:34.040 --> 00:00:37.090
+so their shared multiples are spaced thirty-five apart.
+
+00:00:37.680 --> 00:00:40.600
+In the shifted range above fifty-three and below one
+
+00:00:40.600 --> 00:00:42.920
+hundred and three, the only multiple of
+
+00:00:42.920 --> 00:00:44.550
+thirty-five is seventy.
+
+00:00:44.920 --> 00:00:47.130
+Take three back off to recover sixty-seven.
+
+00:00:48.280 --> 00:00:52.220
+Thirteen lots of five give sixty-five, leaving two from
+
+00:00:52.220 --> 00:00:53.050
+the ticket number.
+
+00:00:53.420 --> 00:00:56.990
+Nine lots of seven give sixty-three, leaving four.
+
+00:00:57.300 --> 00:00:59.630
+Both leftovers are smaller than their divisors,
+
+00:00:59.780 --> 00:01:02.850
+and sixty-seven lies inside the station clerk's range.
+
+00:01:03.300 --> 00:01:05.690
+The shifted answer passes the original tests.
+
+00:01:06.680 --> 00:01:09.400
+Change the second clue to a remainder of one upon
+
+00:01:09.400 --> 00:01:10.490
+division by seven.
+
+00:01:10.900 --> 00:01:13.510
+Keep remainder two upon division by five.
+
+00:01:13.940 --> 00:01:16.650
+The earlier shift of three fixes the five clue,
+
+00:01:16.840 --> 00:01:18.710
+but it cannot fix the seven clue.
+
+00:01:19.060 --> 00:01:21.950
+Start a stepping list at two, moving in fives.
+
+00:01:22.680 --> 00:01:25.830
+The first candidates are two, seven, twelve,
+
+00:01:26.060 --> 00:01:27.590
+seventeen and twenty-two.
+
+00:01:27.980 --> 00:01:30.050
+Twenty-two is one more than twenty-one,
+
+00:01:30.280 --> 00:01:31.790
+so it fits both clues.
+
+00:01:32.380 --> 00:01:34.970
+Adding thirty-five preserves both remainders.
+
+00:01:35.260 --> 00:01:36.740
+The next candidates that work are
+
+00:01:36.740 --> 00:01:38.330
+fifty-seven and ninety-two.
+
+00:01:39.320 --> 00:01:42.110
+Now divide by six and by nine instead.
+
+00:01:42.720 --> 00:01:45.630
+Seek remainder two for six and remainder five for nine.
+
+00:01:45.980 --> 00:01:49.460
+Fourteen works: two sixes leave two and one
+
+00:01:49.460 --> 00:01:50.810
+nine leaves five.
+
+00:01:51.240 --> 00:01:54.300
+Adding eighteen preserves both, since eighteen is the
+
+00:01:54.300 --> 00:01:57.010
+first positive multiple of both six and nine.
+
+00:01:57.880 --> 00:02:00.500
+Keep remainder two for six, but demand remainder
+
+00:02:00.500 --> 00:02:01.610
+four for nine.
+
+00:02:02.080 --> 00:02:04.540
+The first clue forces a remainder of two on
+
+00:02:04.540 --> 00:02:05.590
+division by three.
+
+00:02:05.920 --> 00:02:08.080
+The second forces a remainder of one on
+
+00:02:08.080 --> 00:02:09.190
+division by three.
+
+00:02:09.520 --> 00:02:12.580
+The same ticket cannot give both, so this last search
+
+00:02:12.580 --> 00:02:13.730
+has no solution.

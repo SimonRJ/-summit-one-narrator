@@ -1,0 +1,51 @@
+{
+  "id": "S361",
+  "title": "The raffle tickets that pair to a multiple",
+  "seconds": 139.533333,
+  "chapters": [
+    {
+      "title": "Draw two different tickets",
+      "start": 0.0
+    },
+    {
+      "title": "Three remainder baskets",
+      "start": 15.16
+    },
+    {
+      "title": "Choose from different baskets",
+      "start": 34.36
+    },
+    {
+      "title": "Choose twice from zero",
+      "start": 51.48
+    },
+    {
+      "title": "Remove the ticket numbered eight",
+      "start": 66.2
+    },
+    {
+      "title": "A new multiple of three",
+      "start": 81.72
+    },
+    {
+      "title": "Change the prize condition",
+      "start": 98.84
+    },
+    {
+      "title": "Check every pair was assigned",
+      "start": 117.24
+    }
+  ],
+  "transcript": [
+    "A small raffle uses the ticket numbers one through eleven. Two different tickets are drawn, and their order does not matter. A prize is awarded when their sum is divisible by three. Sort the tickets before deciding how many pairs win.",
+    "Tickets three, six and nine go in the zero basket. One, four, seven and ten leave remainder one. Two, five, eight and eleven leave remainder two. Adding numbers adds their remainders as far as divisibility by three is concerned.",
+    "One plus two makes three, so every choice of a remainder-one ticket and a remainder-two ticket wins. Four choices from each basket make sixteen pairs. Each winning pair of this kind has just one member in each named basket, so its order was never counted twice.",
+    "Two different tickets from the zero basket also win. The pairs are three with six, three with nine, and six with nine. There are three such pairs. Adding them to the sixteen mixed pairs gives nineteen possible prize-winning draws.",
+    "Suppose ticket eight is missing. It leaves remainder two, so it used to win with each of the four tickets in the remainder-one basket. Exactly four wins disappear. None of the zero-basket pairs change. Fifteen winning pairs remain.",
+    "Restore eight, then add a twelfth ticket. Twelve joins the zero basket. Its new winning partners are three, six and nine. Pairing twelve with itself is forbidden because we draw distinct tickets. The new total rises from nineteen to twenty-two.",
+    "Return to one through eleven. Now a prize requires a sum leaving remainder one. A zero and a one supply twelve pairs. Two remainder-two tickets also work, since two plus two leaves one after division by three. Choosing two different tickets from four gives six more pairs.",
+    "The remainder-one total is eighteen. For remainder two, choose zero with two or two different remainder-one tickets, again giving eighteen. The three totals are nineteen, eighteen and eighteen. Their sum is fifty-five, exactly the number of unordered pairs of eleven different tickets."
+  ],
+  "bridge": "Separate pairs from different baskets and pairs from the same basket. Did you use any ticket twice?",
+  "sha256": "dd36d51842305c195f66a7a63da317ecfd9f7baa3cdd10776b52be019245a728"
+}

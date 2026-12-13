@@ -1,0 +1,51 @@
+{
+  "id": "S359",
+  "title": "The frame maker's missing grid",
+  "seconds": 143.666667,
+  "chapters": [
+    {
+      "title": "Recover a lost drawing",
+      "start": 0.0
+    },
+    {
+      "title": "Choose the two heights",
+      "start": 17.55
+    },
+    {
+      "title": "Recover the horizontal spans",
+      "start": 33.07
+    },
+    {
+      "title": "Build the line-pair table",
+      "start": 48.91
+    },
+    {
+      "title": "Check by widths",
+      "start": 66.51
+    },
+    {
+      "title": "Attach one more column",
+      "start": 84.59
+    },
+    {
+      "title": "Both dimensions disappear",
+      "start": 101.87
+    },
+    {
+      "title": "Recover the second drawing",
+      "start": 122.19
+    }
+  ],
+  "transcript": [
+    "A frame maker drew a rectangular grid with two rows of equal square cells. The vertical measurements were lost, but her notebook records thirty different rectangles with sides on the grid lines. Squares count as rectangles. How many columns did her drawing have?",
+    "Two rows of cells need three horizontal lines. Choose a top and a bottom from those three lines. The pairs are top and middle, middle and bottom, or top and bottom. Every rectangle has exactly one of these three height choices.",
+    "The thirty rectangles split equally among the three pairs of horizontal lines. For each pair, any two different vertical lines make a rectangle. There must therefore be ten pairs of vertical lines. We still need to turn a pair count into a column count.",
+    "Two vertical lines provide one pair. Adding a third line makes two new pairs, giving three altogether. A fourth makes three new pairs, bringing the total to six. A fifth makes four new pairs, bringing it to ten. Five lines enclose four columns.",
+    "In a four-column grid, four spans have width one, three have width two, two have width three and one has width four. Those ten spans work for each of the three pairs of horizontal lines. Two pairs enclose one row and the third encloses both. Thirty rectangles is correct.",
+    "Draw a new line at the right of the original grid. Every newly formed rectangle must use it as its right side. Any of the five old vertical lines can be its left side. Five choices times three height choices produce fifteen new rectangles, for forty-five altogether.",
+    "A second notebook says only that a grid contains thirty-six rectangles, and that it has at least two rows and two columns. Each line-pair count must divide thirty-six. The available pair counts up to thirty-six are one, three, six, ten, fifteen, twenty-one, twenty-eight and thirty-six.",
+    "With at least two rows and columns, neither factor can be one. Three would need twelve as its partner, but twelve is absent from the pair-count list. Six times six is the only fit. Six line pairs need four lines, giving three rows and three columns."
+  ],
+  "bridge": "Count line pairs in each direction. How many cells lie between four parallel grid lines?",
+  "sha256": "7a883062a1dae79e1364008fc774d4769893c0281e14e6fafe07122ddae3bf35"
+}

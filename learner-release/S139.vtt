@@ -1,0 +1,202 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.310
+A control desk shows an arrow and a lamp.
+
+00:00:02.740 --> 00:00:05.840
+The arrow advances one quarter turn on each press and
+
+00:00:05.840 --> 00:00:08.250
+the lamp changes colour every third press.
+
+00:00:09.140 --> 00:00:11.780
+Seeing the arrow point up twice does not tell you that
+
+00:00:11.780 --> 00:00:14.430
+the entire desk is back at its starting state.
+
+00:00:15.200 --> 00:00:18.150
+Inside the lamp is a three-position counter.
+
+00:00:18.600 --> 00:00:20.390
+It advances on every press.
+
+00:00:20.820 --> 00:00:23.630
+On its return to zero the lamp switches colour.
+
+00:00:24.100 --> 00:00:27.070
+The full record therefore includes the arrow direction,
+
+00:00:27.360 --> 00:00:29.070
+the counter position and the colour.
+
+00:00:29.440 --> 00:00:31.800
+Omitting the counter could make the next press
+
+00:00:31.800 --> 00:00:33.190
+impossible to predict.
+
+00:00:34.080 --> 00:00:36.860
+Start with the arrow up, the counter at zero and
+
+00:00:36.860 --> 00:00:37.690
+the lamp gold.
+
+00:00:37.940 --> 00:00:41.020
+After six presses the lamp is gold again and its counter
+
+00:00:41.020 --> 00:00:43.810
+is back at zero, but the arrow points down.
+
+00:00:44.320 --> 00:00:46.480
+Only after twelve presses have all three
+
+00:00:46.480 --> 00:00:47.810
+parts returned together.
+
+00:00:48.630 --> 00:00:51.160
+Instead of running a hundred and nineteen presses,
+
+00:00:51.710 --> 00:00:53.420
+locate press one hundred and twenty,
+
+00:00:53.810 --> 00:00:55.040
+a multiple of twelve.
+
+00:00:55.430 --> 00:00:57.680
+That press restores the starting record.
+
+00:00:58.010 --> 00:01:00.200
+One press earlier the arrow points left,
+
+00:01:00.390 --> 00:01:03.260
+the counter reads two and the lamp has the other colour.
+
+00:01:03.590 --> 00:01:05.120
+Verify by pressing once.
+
+00:01:06.070 --> 00:01:08.440
+Another desk lights just one numbered lamp.
+
+00:01:08.570 --> 00:01:11.460
+Its start sequence is one, two, three, four.
+
+00:01:11.790 --> 00:01:15.550
+From four onward it visits five, six, seven and eight
+
+00:01:15.550 --> 00:01:17.380
+before jumping back to four.
+
+00:01:17.570 --> 00:01:20.430
+A diagram of these arrows has a short entrance leading
+
+00:01:20.430 --> 00:01:21.700
+into a closed loop.
+
+00:01:22.540 --> 00:01:25.840
+A finger following the arrows cannot return to lamp one
+
+00:01:25.840 --> 00:01:26.830
+after it leaves.
+
+00:01:27.380 --> 00:01:30.920
+The starting lamp is labelled step zero, so lamp four is
+
+00:01:30.920 --> 00:01:32.350
+reached at step three.
+
+00:01:32.780 --> 00:01:34.770
+Anchor the repeat at that entrance instant.
+
+00:01:35.040 --> 00:01:37.880
+Dividing the full step number by five too early counts
+
+00:01:37.880 --> 00:01:39.410
+the approach as part of the lap.
+
+00:01:40.140 --> 00:01:43.510
+Write the first three entries that revisit lamp four:
+
+00:01:43.980 --> 00:01:46.090
+steps eight, thirteen and eighteen.
+
+00:01:46.640 --> 00:01:48.750
+Each is five beyond its predecessor.
+
+00:01:49.400 --> 00:01:52.470
+Now include the earlier first arrival at step three.
+
+00:01:52.800 --> 00:01:56.100
+These marks form one straight row five units apart on
+
+00:01:56.100 --> 00:01:56.810
+the step ruler.
+
+00:01:57.740 --> 00:02:00.780
+From the first arrival at step three to the target at
+
+00:02:00.780 --> 00:02:03.610
+step sixty-five there are sixty-two moves.
+
+00:02:04.080 --> 00:02:07.110
+Break that distance into sixty moves followed by two.
+
+00:02:07.500 --> 00:02:10.030
+The long part has exactly twelve full laps,
+
+00:02:10.360 --> 00:02:13.050
+leaving a short walk of two arrows to mark on the loop.
+
+00:02:13.900 --> 00:02:16.550
+Each complete loop returns to state four.
+
+00:02:16.860 --> 00:02:19.720
+After twelve complete loops, we are back at that state
+
+00:02:19.720 --> 00:02:21.150
+at step sixty-three.
+
+00:02:21.880 --> 00:02:24.420
+Take two more moves from there to reach state six
+
+00:02:24.420 --> 00:02:25.870
+at step sixty-five.
+
+00:02:26.860 --> 00:02:29.740
+How many times is lamp four lit from step zero
+
+00:02:29.740 --> 00:02:31.110
+through step sixty-five?
+
+00:02:31.620 --> 00:02:33.540
+Its marked steps start at three and
+
+00:02:33.540 --> 00:02:34.790
+finish at sixty-three.
+
+00:02:35.240 --> 00:02:38.070
+There are twelve gaps of five between those endpoints,
+
+00:02:38.220 --> 00:02:39.790
+but thirteen marked steps.
+
+00:02:40.280 --> 00:02:42.650
+The initial arrival belongs in a visit count.
+
+00:02:43.500 --> 00:02:46.610
+Begin a fresh run at lamp six and call this step zero.
+
+00:02:47.140 --> 00:02:49.030
+Where are we after sixty-five moves?
+
+00:02:49.480 --> 00:02:51.570
+Thirteen whole laps bring us back to six.
+
+00:02:52.140 --> 00:02:54.730
+Trace the first three moves from each starting lamp.
+
+00:02:55.100 --> 00:02:57.250
+Both runs reach four at step three.
+
+00:02:57.600 --> 00:03:00.290
+From then on, each follows exactly the same arrows.

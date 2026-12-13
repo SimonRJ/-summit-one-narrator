@@ -1,0 +1,148 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.120
+A courier moves only east or north along a
+
+00:00:03.120 --> 00:00:04.490
+rectangular street grid.
+
+00:00:04.800 --> 00:00:08.180
+The depot is at zero, zero and the finish is four blocks
+
+00:00:08.180 --> 00:00:09.590
+east and three north.
+
+00:00:10.340 --> 00:00:12.110
+Gate A is at one, one.
+
+00:00:12.480 --> 00:00:14.390
+Gate B is at three, two.
+
+00:00:14.760 --> 00:00:16.650
+A visit stamps the courier's card.
+
+00:00:17.400 --> 00:00:20.700
+Every trip to the finish contains four east steps and
+
+00:00:20.700 --> 00:00:21.870
+three north steps.
+
+00:00:22.440 --> 00:00:25.230
+Choose the three north positions among seven steps.
+
+00:00:25.480 --> 00:00:28.130
+That gives thirty-five unrestricted routes.
+
+00:00:28.660 --> 00:00:31.420
+This single total does not tell us whether either stamp
+
+00:00:31.420 --> 00:00:32.250
+is on the card.
+
+00:00:33.080 --> 00:00:35.160
+Two different routes reach gate A.
+
+00:00:35.160 --> 00:00:37.900
+From A to the finish the courier has three east steps
+
+00:00:37.900 --> 00:00:39.810
+and two north steps left.
+
+00:00:40.200 --> 00:00:42.250
+Their orders give ten continuations.
+
+00:00:43.040 --> 00:00:46.030
+Each of the two beginnings joins any of the ten endings,
+
+00:00:46.240 --> 00:00:47.970
+making twenty routes through A.
+
+00:00:48.760 --> 00:00:52.520
+Gate B requires three east steps and two north steps
+
+00:00:52.520 --> 00:00:54.770
+from the depot, giving ten beginnings.
+
+00:00:55.460 --> 00:00:58.450
+Two further steps, one east and one north,
+
+00:00:58.620 --> 00:01:00.410
+reach the finish in either order.
+
+00:01:00.740 --> 00:01:02.990
+That also makes twenty routes through B.
+
+00:01:03.340 --> 00:01:05.810
+Some cards counted here already carry A.
+
+00:01:06.520 --> 00:01:09.820
+A must come before B because returning from B to A would
+
+00:01:09.820 --> 00:01:11.550
+require going west or south.
+
+00:01:11.960 --> 00:01:15.440
+There are two ways to A, three ways from A to B using
+
+00:01:15.440 --> 00:01:18.920
+two east steps and one north, and two ways from B
+
+00:01:18.920 --> 00:01:19.610
+to the finish.
+
+00:01:20.280 --> 00:01:22.330
+Twelve cards receive both stamps.
+
+00:01:23.310 --> 00:01:26.690
+Among the twenty routes through A, twelve also go
+
+00:01:26.690 --> 00:01:29.100
+through B, leaving eight with A alone.
+
+00:01:29.470 --> 00:01:32.240
+The same subtraction leaves eight with B alone.
+
+00:01:32.810 --> 00:01:35.560
+Exactly one stamp occurs on sixteen routes.
+
+00:01:36.210 --> 00:01:38.490
+Counting the doubly stamped routes again would break
+
+00:01:38.490 --> 00:01:39.600
+the word exactly.
+
+00:01:40.750 --> 00:01:44.120
+Split all journeys into A alone, B alone,
+
+00:01:44.390 --> 00:01:45.480
+both, and neither.
+
+00:01:45.910 --> 00:01:48.600
+The first three counts are eight, eight and twelve.
+
+00:01:49.050 --> 00:01:51.310
+Their sum is twenty-eight, leaving seven of the
+
+00:01:51.310 --> 00:01:53.720
+thirty-five routes with a blank card at the finish.
+
+00:01:54.670 --> 00:01:56.840
+At B there are ten arriving routes.
+
+00:01:57.410 --> 00:02:01.050
+Six of those already visited A, because two ways to A
+
+00:02:01.050 --> 00:02:03.620
+are followed by three ways from A to B.
+
+00:02:04.090 --> 00:02:04.920
+Four did not.
+
+00:02:05.370 --> 00:02:07.640
+Each count doubles on the last two steps.
+
+00:02:07.970 --> 00:02:10.590
+Keeping the two card states separate recovers twelve
+
+00:02:10.590 --> 00:02:12.940
+with both and eight with B alone.

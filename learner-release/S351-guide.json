@@ -1,0 +1,51 @@
+{
+  "id": "S351",
+  "title": "The number three steps before a meeting",
+  "seconds": 139.033333,
+  "chapters": [
+    {
+      "title": "Two leftovers describe a number",
+      "start": 0.0
+    },
+    {
+      "title": "Shift both clocks together",
+      "start": 15.64
+    },
+    {
+      "title": "Read the common stops",
+      "start": 31.16
+    },
+    {
+      "title": "Check in the original language",
+      "start": 48.28
+    },
+    {
+      "title": "When the shortfalls disagree",
+      "start": 66.68
+    },
+    {
+      "title": "Find the next repeating pattern",
+      "start": 82.68
+    },
+    {
+      "title": "Divisors can share a factor",
+      "start": 99.32
+    },
+    {
+      "title": "Spot an impossible pair",
+      "start": 117.88
+    }
+  ],
+  "transcript": [
+    "A ticket number leaves two over when divided by five and four over when divided by seven. The station clerk knows it lies between fifty and one hundred. Instead of listing every two-digit ticket, compare each leftover with the next multiple.",
+    "Two is three below five, and four is three below seven. Add three to the unknown ticket. The result must now be a multiple of both five and seven. This same shift matters: adding different amounts would have made two different numbers.",
+    "Five and seven have no shared prime factor, so their shared multiples are spaced thirty-five apart. In the shifted range above fifty-three and below one hundred and three, the only multiple of thirty-five is seventy. Take three back off to recover sixty-seven.",
+    "Thirteen lots of five give sixty-five, leaving two from the ticket number. Nine lots of seven give sixty-three, leaving four. Both leftovers are smaller than their divisors, and sixty-seven lies inside the station clerk's range. The shifted answer passes the original tests.",
+    "Change the second clue to a remainder of one upon division by seven. Keep remainder two upon division by five. The earlier shift of three fixes the five clue, but it cannot fix the seven clue. Start a stepping list at two, moving in fives.",
+    "The first candidates are two, seven, twelve, seventeen and twenty-two. Twenty-two is one more than twenty-one, so it fits both clues. Adding thirty-five preserves both remainders. The next candidates that work are fifty-seven and ninety-two.",
+    "Now divide by six and by nine instead. Seek remainder two for six and remainder five for nine. Fourteen works: two sixes leave two and one nine leaves five. Adding eighteen preserves both, since eighteen is the first positive multiple of both six and nine.",
+    "Keep remainder two for six, but demand remainder four for nine. The first clue forces a remainder of two on division by three. The second forces a remainder of one on division by three. The same ticket cannot give both, so this last search has no solution."
+  ],
+  "bridge": "Can one shift remove both remainders? If the divisors share a factor, test consistency modulo that factor.",
+  "sha256": "c98e5683bcbbee6fa6f9384f555f6bee3401af27893c5c53e6c74c978580c466"
+}

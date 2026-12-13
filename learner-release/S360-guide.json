@@ -1,0 +1,51 @@
+{
+  "id": "S360",
+  "title": "Packing prime factors in pairs",
+  "seconds": 141.433333,
+  "chapters": [
+    {
+      "title": "A square on the workshop floor",
+      "start": 0.0
+    },
+    {
+      "title": "Circle matching primes",
+      "start": 17.4
+    },
+    {
+      "title": "Supply the missing partner",
+      "start": 36.12
+    },
+    {
+      "title": "A larger delivery",
+      "start": 51.8
+    },
+    {
+      "title": "Why the smallest is forced",
+      "start": 67.16
+    },
+    {
+      "title": "A square can be enlarged",
+      "start": 84.92
+    },
+    {
+      "title": "Another lot of one hundred and eighty",
+      "start": 101.88
+    },
+    {
+      "title": "Find the next possible order",
+      "start": 119.96
+    }
+  ],
+  "transcript": [
+    "The workshop has seventy-two small tiles. The packer may order several identical lots of seventy-two and wants their total to form a square with a whole-number side. How many lots are needed at minimum? Start by breaking seventy-two into prime factors.",
+    "Seventy-two is two times two times two times three times three. Put the two threes in a pair. Pair two of the twos. One two is left over. Square numbers have every prime occurring an even number of times because the two equal sides supply matching factor lists.",
+    "Multiplying by two supplies one more two, so every factor now has a partner. Read one factor from each pair to get two times two times three, or twelve. Two lots make one hundred and forty-four tiles arranged in a twelve-by-twelve square.",
+    "A new lot holds one thousand two hundred and sixty tiles. Its prime factors are two twos, two threes, one five and one seven. Only five and seven lack partners. Circle both missing partners before choosing a multiplier.",
+    "Any multiplier producing a square must bring at least one five and one seven. So it must be divisible by thirty-five. Thirty-five itself adds exactly those two factors. The completed square has side two times three times five times seven, or two hundred and ten.",
+    "Multiplying that successful thirty-five by four gives another successful multiplier, because four is a square. The side of the completed square doubles. Multiplying by two instead leaves a new unpaired two. A larger multiplier does not automatically work.",
+    "One hundred and eighty factors into two twos, two threes and one five. The smallest multiplier is five, yielding nine hundred tiles with side thirty. After providing that five, every additional prime in the multiplier must come in pairs for the completed total to stay square.",
+    "The possible multipliers for this last lot are five times square numbers. The first is five times one. The next is five times four, or twenty. Twenty lots of one hundred and eighty give three thousand six hundred tiles, a square with side sixty."
+  ],
+  "bridge": "Which primes occur an odd number of times? Give each a partner, then read one prime from each pair.",
+  "sha256": "12a21923ca0396eb0c5b160e6ce7741603370574a37e0e3d6b50f33e93e3d960"
+}

@@ -1,0 +1,66 @@
+{
+  "id": "S139",
+  "title": "The control desk’s return log",
+  "seconds": 185.633333,
+  "chapters": [
+    {
+      "title": "A repeated lamp can mislead",
+      "start": 0.0
+    },
+    {
+      "title": "Record the hidden timer",
+      "start": 15.2
+    },
+    {
+      "title": "Compare six presses with twelve",
+      "start": 34.08
+    },
+    {
+      "title": "Look backwards from a return",
+      "start": 48.63
+    },
+    {
+      "title": "A second machine has numbered lamps",
+      "start": 66.07
+    },
+    {
+      "title": "Ignore the entrance on later laps",
+      "start": 82.54
+    },
+    {
+      "title": "Make a return log",
+      "start": 100.14
+    },
+    {
+      "title": "Place step sixty-five",
+      "start": 117.74
+    },
+    {
+      "title": "Read the reached state",
+      "start": 133.9
+    },
+    {
+      "title": "Count visits, not moves",
+      "start": 146.86
+    },
+    {
+      "title": "Start inside the loop",
+      "start": 163.5
+    }
+  ],
+  "transcript": [
+    "A control desk shows an arrow and a lamp. The arrow advances one quarter turn on each press and the lamp changes colour every third press. Seeing the arrow point up twice does not tell you that the entire desk is back at its starting state.",
+    "Inside the lamp is a three-position counter. It advances on every press. On its return to zero the lamp switches colour. The full record therefore includes the arrow direction, the counter position and the colour. Omitting the counter could make the next press impossible to predict.",
+    "Start with the arrow up, the counter at zero and the lamp gold. After six presses the lamp is gold again and its counter is back at zero, but the arrow points down. Only after twelve presses have all three parts returned together.",
+    "Instead of running a hundred and nineteen presses, locate press one hundred and twenty, a multiple of twelve. That press restores the starting record. One press earlier the arrow points left, the counter reads two and the lamp has the other colour. Verify by pressing once.",
+    "Another desk lights just one numbered lamp. Its start sequence is one, two, three, four. From four onward it visits five, six, seven and eight before jumping back to four. A diagram of these arrows has a short entrance leading into a closed loop.",
+    "A finger following the arrows cannot return to lamp one after it leaves. The starting lamp is labelled step zero, so lamp four is reached at step three. Anchor the repeat at that entrance instant. Dividing the full step number by five too early counts the approach as part of the lap.",
+    "Write the first three entries that revisit lamp four: steps eight, thirteen and eighteen. Each is five beyond its predecessor. Now include the earlier first arrival at step three. These marks form one straight row five units apart on the step ruler.",
+    "From the first arrival at step three to the target at step sixty-five there are sixty-two moves. Break that distance into sixty moves followed by two. The long part has exactly twelve full laps, leaving a short walk of two arrows to mark on the loop.",
+    "Each complete loop returns to state four. After twelve complete loops, we are back at that state at step sixty-three. Take two more moves from there to reach state six at step sixty-five.",
+    "How many times is lamp four lit from step zero through step sixty-five? Its marked steps start at three and finish at sixty-three. There are twelve gaps of five between those endpoints, but thirteen marked steps. The initial arrival belongs in a visit count.",
+    "Begin a fresh run at lamp six and call this step zero. Where are we after sixty-five moves? Thirteen whole laps bring us back to six. Trace the first three moves from each starting lamp. Both runs reach four at step three. From then on, each follows exactly the same arrows."
+  ],
+  "bridge": "Mark the first time the machine enters its loop. Which steps belong only to the approach?",
+  "sha256": "dab044fb96cfb0950e6df6f1dbf88cbd59c0294b104572d72aacab91f0259172"
+}

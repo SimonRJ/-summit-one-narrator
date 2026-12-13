@@ -1,0 +1,51 @@
+{
+  "id": "S367",
+  "title": "The four corner lamps remember",
+  "seconds": 137.6,
+  "chapters": [
+    {
+      "title": "Switch a complete line",
+      "start": 0.0
+    },
+    {
+      "title": "Follow only those corners",
+      "start": 17.56
+    },
+    {
+      "title": "One lamp is impossible",
+      "start": 32.6
+    },
+    {
+      "title": "An even total can still fail",
+      "start": 49.24
+    },
+    {
+      "title": "Build a possible pattern",
+      "start": 66.99
+    },
+    {
+      "title": "Work backwards from a target",
+      "start": 81.87
+    },
+    {
+      "title": "Use the first row and column",
+      "start": 98.03
+    },
+    {
+      "title": "Every interior lamp is forced",
+      "start": 114.03
+    }
+  ],
+  "transcript": [
+    "A sign has three rows and four columns of lamps. Each move reverses every lamp in a single row or every lamp in a single column. Start with the whole sign dark. Pick two rows and two columns, then mark the four corners where those chosen lines cross.",
+    "Switching one of the chosen rows flips two marked corners. Switching any other row flips none. The same is true for a column. When two corners flip, the number lit among them changes by two, by zero, or by minus two.",
+    "The marked corners began with zero lights on. Their lit count must always be even. If a target lights only the top-left lamp, choose a corner rectangle containing it. That rectangle would have exactly one corner lit, so the target cannot be reached.",
+    "Try lighting only the top-left and bottom-right lamps of the whole sign. Two is an even total. Look instead at the small square made from the first two rows and the first two columns. It contains just the top-left lit corner. That single rectangle rules the target out.",
+    "Switch the first and third columns on the dark sign. All three rows now show on, off, on, off from the left. Switch the middle row. Its lamps now show off, on, off, on. The other rows keep their original stripes.",
+    "Every line switch undoes itself when repeated. Starting with the striped target we just made, switch the first and third columns so the top row goes dark. Only the middle row remains completely lit. Switching that row finishes the return to darkness.",
+    "Suppose every four-corner rectangle in a target has an even lit count. Clear its top row by switching each column whose top lamp is on. Then clear the first column by switching each lower row whose first lamp is on. The top row stays dark.",
+    "Pick any remaining lamp away from the top row and first column. Complete its rectangle with the top-left corner, the lamp above it in the top row and the lamp to its left in the first column. Those three are all dark. Even parity forces the fourth dark too. Reversing the clearing moves builds the original target."
+  ],
+  "bridge": "Clear the first row and first column. Which three known dark corners force each remaining lamp to be dark?",
+  "sha256": "dade506167dd5e7e82c6c7aae134527e0719fa76aa76e72e95cd1f824b366a42"
+}

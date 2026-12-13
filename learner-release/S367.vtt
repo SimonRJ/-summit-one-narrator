@@ -1,0 +1,154 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.530
+A sign has three rows and four columns of lamps.
+
+00:00:04.120 --> 00:00:07.760
+Each move reverses every lamp in a single row or every
+
+00:00:07.760 --> 00:00:09.210
+lamp in a single column.
+
+00:00:09.880 --> 00:00:11.350
+Start with the whole sign dark.
+
+00:00:11.780 --> 00:00:14.680
+Pick two rows and two columns, then mark the four
+
+00:00:14.680 --> 00:00:16.650
+corners where those chosen lines cross.
+
+00:00:17.560 --> 00:00:19.920
+Switching one of the chosen rows flips
+
+00:00:19.920 --> 00:00:21.230
+two marked corners.
+
+00:00:21.720 --> 00:00:23.570
+Switching any other row flips none.
+
+00:00:24.000 --> 00:00:25.490
+The same is true for a column.
+
+00:00:25.920 --> 00:00:28.720
+When two corners flip, the number lit among them changes
+
+00:00:28.720 --> 00:00:31.770
+by two, by zero, or by minus two.
+
+00:00:32.600 --> 00:00:35.230
+The marked corners began with zero lights on.
+
+00:00:35.440 --> 00:00:37.550
+Their lit count must always be even.
+
+00:00:38.160 --> 00:00:40.630
+If a target lights only the top-left lamp,
+
+00:00:40.920 --> 00:00:43.150
+choose a corner rectangle containing it.
+
+00:00:43.500 --> 00:00:46.370
+That rectangle would have exactly one corner lit,
+
+00:00:46.600 --> 00:00:48.310
+so the target cannot be reached.
+
+00:00:49.240 --> 00:00:52.600
+Try lighting only the top-left and bottom-right lamps of
+
+00:00:52.600 --> 00:00:53.430
+the whole sign.
+
+00:00:53.960 --> 00:00:55.230
+Two is an even total.
+
+00:00:55.620 --> 00:00:58.260
+Look instead at the small square made from the first two
+
+00:00:58.260 --> 00:00:59.990
+rows and the first two columns.
+
+00:01:00.400 --> 00:01:02.810
+It contains just the top-left lit corner.
+
+00:01:03.400 --> 00:01:05.990
+That single rectangle rules the target out.
+
+00:01:06.990 --> 00:01:09.920
+Switch the first and third columns on the dark sign.
+
+00:01:10.330 --> 00:01:13.560
+All three rows now show on, off, on, off from the left.
+
+00:01:14.110 --> 00:01:15.080
+Switch the middle row.
+
+00:01:15.330 --> 00:01:18.440
+Its lamps now show off, on, off, on.
+
+00:01:18.830 --> 00:01:20.940
+The other rows keep their original stripes.
+
+00:01:21.870 --> 00:01:24.840
+Every line switch undoes itself when repeated.
+
+00:01:25.490 --> 00:01:27.620
+Starting with the striped target we just made,
+
+00:01:27.810 --> 00:01:30.310
+switch the first and third columns so the top
+
+00:01:30.310 --> 00:01:31.360
+row goes dark.
+
+00:01:31.710 --> 00:01:34.260
+Only the middle row remains completely lit.
+
+00:01:34.650 --> 00:01:37.160
+Switching that row finishes the return to darkness.
+
+00:01:38.030 --> 00:01:41.410
+Suppose every four-corner rectangle in a target has an
+
+00:01:41.410 --> 00:01:42.520
+even lit count.
+
+00:01:43.090 --> 00:01:45.870
+Clear its top row by switching each column whose top
+
+00:01:45.870 --> 00:01:46.660
+lamp is on.
+
+00:01:47.130 --> 00:01:49.970
+Then clear the first column by switching each lower row
+
+00:01:49.970 --> 00:01:51.420
+whose first lamp is on.
+
+00:01:51.770 --> 00:01:53.220
+The top row stays dark.
+
+00:01:54.030 --> 00:01:56.390
+Pick any remaining lamp away from the top row
+
+00:01:56.390 --> 00:01:57.420
+and first column.
+
+00:01:57.870 --> 00:02:00.480
+Complete its rectangle with the top-left corner,
+
+00:02:00.710 --> 00:02:03.410
+the lamp above it in the top row and the lamp to its
+
+00:02:03.410 --> 00:02:04.880
+left in the first column.
+
+00:02:05.110 --> 00:02:06.560
+Those three are all dark.
+
+00:02:06.770 --> 00:02:09.140
+Even parity forces the fourth dark too.
+
+00:02:09.570 --> 00:02:12.300
+Reversing the clearing moves builds the original target.

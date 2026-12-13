@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:02.680
+A small raffle uses the ticket numbers
+
+00:00:02.680 --> 00:00:03.750
+one through eleven.
+
+00:00:04.200 --> 00:00:06.300
+Two different tickets are drawn, and their order
+
+00:00:06.300 --> 00:00:07.210
+does not matter.
+
+00:00:07.760 --> 00:00:10.990
+A prize is awarded when their sum is divisible by three.
+
+00:00:11.580 --> 00:00:14.370
+Sort the tickets before deciding how many pairs win.
+
+00:00:15.160 --> 00:00:18.770
+Tickets three, six and nine go in the zero basket.
+
+00:00:19.500 --> 00:00:23.390
+One, four, seven and ten leave remainder one.
+
+00:00:23.700 --> 00:00:28.410
+Two, five, eight and eleven leave remainder two.
+
+00:00:28.900 --> 00:00:31.480
+Adding numbers adds their remainders as far as
+
+00:00:31.480 --> 00:00:33.510
+divisibility by three is concerned.
+
+00:00:34.360 --> 00:00:37.220
+One plus two makes three, so every choice of a
+
+00:00:37.220 --> 00:00:40.130
+remainder-one ticket and a remainder-two ticket wins.
+
+00:00:40.700 --> 00:00:43.670
+Four choices from each basket make sixteen pairs.
+
+00:00:44.360 --> 00:00:47.100
+Each winning pair of this kind has just one member in
+
+00:00:47.100 --> 00:00:50.530
+each named basket, so its order was never counted twice.
+
+00:00:51.480 --> 00:00:54.490
+Two different tickets from the zero basket also win.
+
+00:00:54.940 --> 00:00:57.490
+The pairs are three with six, three with nine,
+
+00:00:57.740 --> 00:00:58.810
+and six with nine.
+
+00:00:59.200 --> 00:01:00.550
+There are three such pairs.
+
+00:01:01.080 --> 00:01:03.660
+Adding them to the sixteen mixed pairs gives nineteen
+
+00:01:03.660 --> 00:01:05.230
+possible prize-winning draws.
+
+00:01:06.200 --> 00:01:08.250
+Suppose ticket eight is missing.
+
+00:01:08.380 --> 00:01:11.340
+It leaves remainder two, so it used to win with each of
+
+00:01:11.340 --> 00:01:13.910
+the four tickets in the remainder-one basket.
+
+00:01:14.240 --> 00:01:16.310
+Exactly four wins disappear.
+
+00:01:16.900 --> 00:01:18.850
+None of the zero-basket pairs change.
+
+00:01:19.380 --> 00:01:20.910
+Fifteen winning pairs remain.
+
+00:01:21.720 --> 00:01:24.570
+Restore eight, then add a twelfth ticket.
+
+00:01:25.080 --> 00:01:26.750
+Twelve joins the zero basket.
+
+00:01:27.240 --> 00:01:30.410
+Its new winning partners are three, six and nine.
+
+00:01:30.800 --> 00:01:33.420
+Pairing twelve with itself is forbidden because we
+
+00:01:33.420 --> 00:01:34.750
+draw distinct tickets.
+
+00:01:35.280 --> 00:01:37.970
+The new total rises from nineteen to twenty-two.
+
+00:01:38.840 --> 00:01:40.690
+Return to one through eleven.
+
+00:01:41.080 --> 00:01:43.970
+Now a prize requires a sum leaving remainder one.
+
+00:01:44.260 --> 00:01:46.970
+A zero and a one supply twelve pairs.
+
+00:01:47.400 --> 00:01:50.660
+Two remainder-two tickets also work, since two plus two
+
+00:01:50.660 --> 00:01:52.690
+leaves one after division by three.
+
+00:01:53.200 --> 00:01:55.320
+Choosing two different tickets from four gives
+
+00:01:55.320 --> 00:01:56.350
+six more pairs.
+
+00:01:57.240 --> 00:01:59.190
+The remainder-one total is eighteen.
+
+00:01:59.380 --> 00:02:02.760
+For remainder two, choose zero with two or two different
+
+00:02:02.760 --> 00:02:05.590
+remainder-one tickets, again giving eighteen.
+
+00:02:05.920 --> 00:02:08.970
+The three totals are nineteen, eighteen and eighteen.
+
+00:02:09.360 --> 00:02:12.420
+Their sum is fifty-five, exactly the number of unordered
+
+00:02:12.420 --> 00:02:14.070
+pairs of eleven different tickets.

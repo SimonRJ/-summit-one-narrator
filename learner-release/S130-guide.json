@@ -1,0 +1,51 @@
+{
+  "id": "S130",
+  "title": "The printer's stencil order book",
+  "seconds": 129.766667,
+  "chapters": [
+    {
+      "title": "A finished order has two entries",
+      "start": 0.0
+    },
+    {
+      "title": "A fully stocked shop",
+      "start": 16.44
+    },
+    {
+      "title": "An ink does not stick",
+      "start": 32.12
+    },
+    {
+      "title": "Read the book by ink",
+      "start": 45.72
+    },
+    {
+      "title": "A second finish for gold",
+      "start": 62.04
+    },
+    {
+      "title": "Close one station",
+      "start": 77.72
+    },
+    {
+      "title": "Build what remains",
+      "start": 93.88
+    },
+    {
+      "title": "Predict a restock",
+      "start": 111.79
+    }
+  ],
+  "transcript": [
+    "A printer takes orders for a single stencil printed in a single ink. The stencils are an arch, a fan and a shell. The inks are rust, moss, navy and gold. Think of an order as an address with a stencil first and an ink second.",
+    "If all inks work with every stencil, each stencil has four possible finishes. The three rows of the order book give twelve distinct orders. Arch in rust and fan in rust are different finished prints, despite using the same ink bottle.",
+    "Gold ink will not stick to the arch, and only navy or gold can be used on the shell. The fan accepts all four inks. The row lengths are now three, four and two. Add them to get nine possible prints.",
+    "Check the nine orders by choosing an ink first. Rust and moss each work with arch or fan. Navy works with all three shapes. Gold works with fan or shell. Reading down the columns gives two plus two plus three plus two, still nine.",
+    "Each gold print may be smooth or embossed, while every other print stays smooth. Only two old orders used gold, so only those two gain a second finish. Nine smooth orders plus two embossed orders give eleven products.",
+    "Suppose the fan stencil is now sent for repair. How many of the eleven products disappear? Its rust, moss and navy prints each disappear once. Its gold print disappears in both finishes. Removing five leaves six products.",
+    "Three arch orders remain, all smooth. The shell offers navy smooth, gold smooth and gold embossed. Those two sets of three reconstruct six without counting any unavailable fan order. A close look at the restrictions explains why the output is not a simple rectangle of choices.",
+    "The fan stays away but a new coating lets the arch accept gold. All gold prints still offer both finishes. How many new finished products appear? Point to the exact place in the order book where each one belongs."
+  ],
+  "bridge": "Point to the order that changes. Does it acquire a second finish, or is the whole row affected?",
+  "sha256": "26b88895fbc7e4dff13200f79cf5d420700625e638668ea490d16daece9282cf"
+}

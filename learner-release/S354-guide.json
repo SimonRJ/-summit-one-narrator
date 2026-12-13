@@ -1,0 +1,51 @@
+{
+  "id": "S354",
+  "title": "The ribbon seen from either end",
+  "seconds": 132.633333,
+  "chapters": [
+    {
+      "title": "A ribbon of seven beads",
+      "start": 0.0
+    },
+    {
+      "title": "Find the partners",
+      "start": 15.8
+    },
+    {
+      "title": "Choose only the free beads",
+      "start": 32.76
+    },
+    {
+      "title": "Use exactly three copper beads",
+      "start": 48.12
+    },
+    {
+      "title": "Count all patterns with three",
+      "start": 63.48
+    },
+    {
+      "title": "Count ribbons you can turn over",
+      "start": 79.16
+    },
+    {
+      "title": "An even-length ribbon",
+      "start": 95.32
+    },
+    {
+      "title": "Pair the twenty patterns",
+      "start": 111.32
+    }
+  ],
+  "transcript": [
+    "A ribbon holds seven beads, each copper or white. Read it once from the left and once from the right. Some bead patterns look exactly the same both ways. To find them, follow what happens to a particular numbered position when you reverse the ribbon.",
+    "Position one trades with seven, two trades with six, and three trades with five. Position four maps back to itself. Draw an arch over each exchanged pair. In a pattern that looks unchanged, the two beads under each arch must match in colour.",
+    "Pick the colours in the three left positions. Each pick fixes its partner on the right. The middle bead still has an independent choice. Four independent choices between two colours give sixteen patterns that survive the reversal unchanged.",
+    "Every matching pair contributes either zero or two copper beads. For an odd total of three, the centre bead must be copper. That leaves two copper beads to place together under one of the three arches. Exactly three symmetric patterns qualify.",
+    "Before identifying reversals, choose three of the seven positions for the copper beads. Seven times six times five counts ordered selections. Each set of three was selected in six orders, leaving thirty-five different left-to-right patterns.",
+    "Set aside the three symmetric patterns. The other thirty-two come in distinct reversing pairs. Each pair gives one ribbon when only the view from opposite ends changes. Sixteen pairs plus the three single patterns make nineteen ribbon designs.",
+    "Shorten the ribbon to six beads and still use exactly three copper. Every position now has a different partner, with no centre position fixed. Matching pairs could supply only an even number of copper beads, so there are no symmetric patterns with three.",
+    "Choosing three of six positions gives twenty left-to-right patterns. None stayed unchanged in our reversal test. Each ribbon therefore accounts for exactly two readings. Ten six-bead ribbon designs use three copper beads when either end can be read first."
+  ],
+  "bridge": "Which positions are paired by reversal? Separate each self-reversing ribbon from the ordinary pairs.",
+  "sha256": "33d79751898063d8ecf46881e64206581164f66877e658fae5c0c5e82015e760"
+}

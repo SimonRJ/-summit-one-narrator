@@ -1,0 +1,157 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.220
+A gardener needs a rectangle enclosing exactly
+
+00:00:03.220 --> 00:00:04.850
+twenty-four square metres.
+
+00:00:05.320 --> 00:00:07.280
+Both side lengths must be positive whole
+
+00:00:07.280 --> 00:00:08.290
+numbers of metres.
+
+00:00:08.520 --> 00:00:10.710
+Which rectangle uses the least fencing?
+
+00:00:11.500 --> 00:00:14.620
+Make an example first, then show that no eligible pair
+
+00:00:14.620 --> 00:00:16.270
+of sides escaped your search.
+
+00:00:17.080 --> 00:00:20.140
+Call the shorter side the width, allowing the two sides
+
+00:00:20.140 --> 00:00:21.610
+to be equal if possible.
+
+00:00:22.160 --> 00:00:25.060
+If the width were at least five, both sides would be at
+
+00:00:25.060 --> 00:00:27.610
+least five and the area at least twenty-five.
+
+00:00:28.160 --> 00:00:30.300
+Therefore only widths one through four need
+
+00:00:30.300 --> 00:00:31.030
+to be tested.
+
+00:00:31.950 --> 00:00:34.640
+Divide twenty-four by each candidate width.
+
+00:00:34.990 --> 00:00:37.940
+The pairs are one by twenty-four, two by twelve,
+
+00:00:38.110 --> 00:00:40.200
+three by eight and four by six.
+
+00:00:40.810 --> 00:00:42.380
+Each has the required area.
+
+00:00:42.870 --> 00:00:44.670
+Rotating one of these beds does not
+
+00:00:44.670 --> 00:00:46.180
+introduce another perimeter.
+
+00:00:47.310 --> 00:00:49.590
+The first two pairs have perimeters fifty
+
+00:00:49.590 --> 00:00:50.820
+and twenty-eight metres.
+
+00:00:51.230 --> 00:00:53.940
+The next two have twenty-two and twenty metres.
+
+00:00:54.670 --> 00:00:56.970
+Four by six uses the least fencing among
+
+00:00:56.970 --> 00:00:58.020
+the complete list.
+
+00:00:58.390 --> 00:01:01.570
+Its perimeter is twenty metres and its area is still
+
+00:01:01.570 --> 00:01:03.100
+twenty-four square metres.
+
+00:01:03.950 --> 00:01:07.290
+Now the gardener owns exactly twenty metres of fence and
+
+00:01:07.290 --> 00:01:09.920
+wants the largest possible rectangular area.
+
+00:01:10.150 --> 00:01:12.560
+The two adjacent sides must sum to ten.
+
+00:01:12.950 --> 00:01:14.980
+The possible widths are one through five.
+
+00:01:15.270 --> 00:01:17.430
+The matching lengths are nine, eight, seven,
+
+00:01:17.430 --> 00:01:18.400
+six and five.
+
+00:01:19.150 --> 00:01:22.960
+A two-by-eight rectangle encloses sixteen square metres.
+
+00:01:23.330 --> 00:01:26.220
+Move one metre from the long side to the short side,
+
+00:01:26.330 --> 00:01:27.720
+giving three by seven.
+
+00:01:28.130 --> 00:01:30.570
+The perimeter stays twenty and the area
+
+00:01:30.570 --> 00:01:32.020
+rises to twenty-one.
+
+00:01:32.390 --> 00:01:34.710
+The added strip has gained more area than the
+
+00:01:34.710 --> 00:01:35.980
+removed strip costs.
+
+00:01:36.910 --> 00:01:40.700
+The five areas for perimeter twenty are nine, sixteen,
+
+00:01:40.930 --> 00:01:43.680
+twenty-one, twenty-four and twenty-five.
+
+00:01:44.190 --> 00:01:45.820
+The square of side five wins.
+
+00:01:46.590 --> 00:01:49.140
+If the instructions require unequal sides,
+
+00:01:49.490 --> 00:01:52.520
+discard the square and four by six wins instead.
+
+00:01:52.950 --> 00:01:55.680
+An extra condition can change which case is allowed.
+
+00:01:56.590 --> 00:01:58.500
+Try twenty-two metres of fence.
+
+00:01:59.010 --> 00:02:01.100
+The adjacent sides now sum to eleven.
+
+00:02:01.490 --> 00:02:03.380
+They cannot be equal whole numbers.
+
+00:02:03.790 --> 00:02:05.860
+The closest pair is five and six.
+
+00:02:06.470 --> 00:02:09.420
+The areas for widths one to five are ten, eighteen,
+
+00:02:09.630 --> 00:02:11.940
+twenty-four, twenty-eight and thirty,
+
+00:02:12.110 --> 00:02:14.600
+proving thirty square metres is the maximum.

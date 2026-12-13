@@ -1,0 +1,51 @@
+{
+  "id": "S079",
+  "title": "The lunch counter with two queues",
+  "seconds": 131.366667,
+  "chapters": [
+    {
+      "title": "An address for each lunch",
+      "start": 0.0
+    },
+    {
+      "title": "Stop or keep choosing",
+      "start": 15.96
+    },
+    {
+      "title": "Build the soup board",
+      "start": 31.47
+    },
+    {
+      "title": "Join the two queues",
+      "start": 45.71
+    },
+    {
+      "title": "A sold-out square",
+      "start": 61.55
+    },
+    {
+      "title": "A drink that belongs to one queue",
+      "start": 78.03
+    },
+    {
+      "title": "Prove no lunch was lost",
+      "start": 95.31
+    },
+    {
+      "title": "Try moving the offer",
+      "start": 111.47
+    }
+  ],
+  "transcript": [
+    "At a school lunch counter, a ticket goes into exactly one of two queues. A completed ticket records everything the cook must serve. To count tickets, first decide when an order is finished. Different queues can require different numbers of choices.",
+    "One queue sells three different sandwiches. Pick any one and the order is finished. The other queue sells tomato or pumpkin soup, each served with either a round roll or a long roll. Picking just a soup leaves the cook waiting for another choice.",
+    "Give each soup a row and each roll a column. Four squares now have different addresses. Pumpkin with a round roll and tomato with a round roll are different orders even though the rolls match. Count the four whole orders on the board.",
+    "The three sandwich tickets and the four soup tickets share no completed order. One queue ends with a sandwich, the other with soup and a roll. Lay all seven tickets side by side. Multiplying three by four would wrongly put both lunches on every ticket.",
+    "The baker runs out of long rolls only for pumpkin soup because its remaining portions are prepacked. Cross out pumpkin with a long roll. Six orders survive altogether. The tomato row still has two usable squares and the pumpkin row has only one.",
+    "The counter also offers water or juice with every sandwich. Soup tickets stay as they were after the shortage. Each of the three sandwiches now branches into two drink orders, giving six sandwich tickets. Add the three surviving soup tickets to get nine.",
+    "Read a completed ticket backwards. If it names a sandwich, its sandwich and drink recover one of six choices. If it names soup, its soup and roll recover one of three choices. Every legal ticket has one address on just one of the two boards.",
+    "Suppose drinks become available only with soup, while sandwiches return to their original plain tickets. The pumpkin shortage still applies. Draw the revised two boards yourself. Which tickets gain a second version and which tickets stop changing?"
+  ],
+  "bridge": "Does this ticket already name a complete lunch, or does the cook need one more choice?",
+  "sha256": "2ebf6fb4162f4de02f09b18f04689efade3d64023861439230bcbc9f383a7934"
+}

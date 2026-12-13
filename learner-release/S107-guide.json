@@ -1,0 +1,51 @@
+{
+  "id": "S107",
+  "title": "The moving strip behind a harbour window",
+  "seconds": 133.1,
+  "chapters": [
+    {
+      "title": "The window stays, the strip moves",
+      "start": 0.0
+    },
+    {
+      "title": "Number the starting state",
+      "start": 14.84
+    },
+    {
+      "title": "Skip full circuits",
+      "start": 30.2
+    },
+    {
+      "title": "A ticket numbered one",
+      "start": 45.88
+    },
+    {
+      "title": "A handle with two gears",
+      "start": 63.0
+    },
+    {
+      "title": "The picture can mislead",
+      "start": 77.72
+    },
+    {
+      "title": "Pair the unequal clicks",
+      "start": 91.64
+    },
+    {
+      "title": "Test a late photograph",
+      "start": 111.79
+    }
+  ],
+  "transcript": [
+    "A harbour stamp has a window over a loop of five pictures. In order they are an anchor, a boot, a crown, a drum and an eel. A click brings the next picture into the window. Mark the picture you see before touching the handle.",
+    "At the beginning the window shows the crown. Call this zero clicks. One click shows the drum and two show the eel. The labels zero, one and two count movements already made. They do not number the pictures printed on the strip.",
+    "After five clicks the crown returns and the next click works exactly as before. Thirteen clicks contain two complete groups of five and three leftover clicks. Starting at the crown, those three clicks pass drum, eel and then anchor.",
+    "A clerk photographs the initial crown and labels that photograph one. Which picture is in photograph twenty? Only nineteen changes separate photographs one and twenty. Nineteen leaves four clicks after complete circuits. Four clicks from the crown show the boot.",
+    "A second handle alternately moves the strip two places and one place, beginning with two. Keep the same starting crown. The first three readings after clicks are eel, anchor and crown. Is this third click already a complete reset?",
+    "At zero clicks the crown was followed by a two-place move to the eel. At three clicks the crown is followed by a one-place move to the drum. The picture matches, but the next gear differs. A reliable state must record both.",
+    "Each complete pair of clicks advances three places and restores the same next gear. One, two, three and four pairs move the strip by three, six, nine and twelve places. None is a multiple of five. Five pairs advance fifteen places. The complete state returns after ten clicks.",
+    "Use the alternating handle for twenty-three clicks starting at the crown with the two-place gear next. Skip two complete ten-click cycles. Which picture and which next gear remain after the three leftover clicks? Compare both details with the original state."
+  ],
+  "bridge": "If the picture has returned, which gear must also match before you skip an entire cycle?",
+  "sha256": "1e8f20b3db9060c27f252ddfe27182c1980e53e439288a5ef76333685957a4d5"
+}

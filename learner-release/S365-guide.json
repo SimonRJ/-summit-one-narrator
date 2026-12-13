@@ -1,0 +1,51 @@
+{
+  "id": "S365",
+  "title": "Cut the pennant by its baseline",
+  "seconds": 140.333333,
+  "chapters": [
+    {
+      "title": "Three pieces along a pole",
+      "start": 0.0
+    },
+    {
+      "title": "Imagine nine equal intervals",
+      "start": 16.92
+    },
+    {
+      "title": "Remove the temporary seams",
+      "start": 34.36
+    },
+    {
+      "title": "A pin halfway up",
+      "start": 51.16
+    },
+    {
+      "title": "Account for the missing cloth",
+      "start": 66.36
+    },
+    {
+      "title": "Can unequal bases give equal areas?",
+      "start": 83.32
+    },
+    {
+      "title": "A different cut",
+      "start": 99.96
+    },
+    {
+      "title": "Recover the unshaded piece",
+      "start": 118.52
+    }
+  ],
+  "transcript": [
+    "A triangular pennant has area seventy-two square centimetres. Its lower edge has three marked lengths in the ratio two to three to four. Draw straight seams from both marks to the upper tip. Which measurement is shared by the three triangular panels?",
+    "Divide the lower edge into nine equal intervals and join all the division marks to the tip. Each little triangle has one interval for its base and the same perpendicular height to the baseline. Its area is one ninth of seventy-two, or eight square centimetres.",
+    "The first panel uses two little triangles, the next uses three, and the last uses four. Their areas are sixteen, twenty-four and thirty-two square centimetres. The panels have different shapes, yet the number of equal base intervals gives their exact shares.",
+    "Move the common tip down the straight segment to the first seam's base mark. Stop halfway along that segment. Its perpendicular height above the baseline has halved. Each panel with this new tip keeps its base and has half of its former area.",
+    "The new areas are eight, twelve and sixteen, totalling thirty-six. The smaller pennant covers half the old one. Sliding its new tip sideways along a line parallel to the baseline would keep all three areas unchanged, since that motion keeps its height.",
+    "Compare a triangle on the two-interval base with a triangle on the four-interval base. Let the short-base triangle use the full height. Give the long-base triangle half that height. Doubling the base and halving the height cancel, so each triangle has area sixteen.",
+    "Another pennant has area sixty-four and a baseline divided in the ratio three to five. Using the original tip gives areas twenty-four and forty. Lower only the second panel's tip halfway down the dividing seam. Its area becomes twenty while the first remains twenty-four.",
+    "The first full-height panel and the second half-height panel lie on opposite sides of the seam, so their shaded areas do not overlap. Sixty-four minus twenty-four minus twenty leaves twenty square centimetres unshaded. This check keeps the different heights attached to the correct bases."
+  ],
+  "bridge": "Which panel changed height? Mark its base and its own perpendicular height before comparing areas.",
+  "sha256": "28bc2eeb59b246b17276a2642c4262058ef682ac4c687e58b30e529daba8f5d2"
+}

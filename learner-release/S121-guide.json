@@ -1,0 +1,51 @@
+{
+  "id": "S121",
+  "title": "The three sounds on the drum sequencer",
+  "seconds": 129.766667,
+  "chapters": [
+    {
+      "title": "Four places for a sound",
+      "start": 0.0
+    },
+    {
+      "title": "A pattern with some rolling",
+      "start": 15.32
+    },
+    {
+      "title": "Count the quiet alternative",
+      "start": 31.64
+    },
+    {
+      "title": "Exactly one is a different request",
+      "start": 46.84
+    },
+    {
+      "title": "Require both kinds of sound",
+      "start": 61.72
+    },
+    {
+      "title": "Return the double subtraction",
+      "start": 77.72
+    },
+    {
+      "title": "Clip the last switches together",
+      "start": 94.36
+    },
+    {
+      "title": "The roll on a clipped pair",
+      "start": 111.16
+    }
+  ],
+  "transcript": [
+    "A little drum machine has four beat switches in a row. Each can independently be silent, tap once, or play a roll. A pattern is the complete row of four settings. Decide first which patterns a question wants you to keep.",
+    "The conductor asks for at least one roll. A pattern with two or three rolls qualifies as well. Its exact opposite is a pattern with no rolls anywhere. It is easier to give each switch two non-rolling choices than to guess where the first roll might be.",
+    "There are three choices at each of four switches, making eighty-one patterns altogether. With rolls forbidden each switch has two choices, making sixteen patterns. Removing these sixteen leaves sixty-five patterns with at least one roll.",
+    "Now the conductor asks for exactly one roll. Choose its position in four ways. The remaining three switches can each be silent or tap, making eight choices for the rest. Four groups of eight give thirty-two patterns.",
+    "For a new piece there must be at least one tap and at least one roll. Sixteen patterns have no taps. Another sixteen have no rolls. Subtracting both groups from eighty-one removes the all-silent pattern twice, since it belongs to both groups.",
+    "Put that one all-silent pattern back into the arithmetic just once. Eighty-one minus sixteen minus sixteen plus one is fifty. The correction restores the right subtraction count. The all-silent pattern itself is still outside the fifty allowed performances.",
+    "The last two switches must now share one setting. There are only three independent choices to make: the first switch, the second switch, and the clipped pair. Twenty-seven patterns remain possible. Eight contain no roll. Nineteen therefore contain a roll somewhere.",
+    "Keep the clip in place and ask for exactly one rolling beat among the four positions. Can the clipped pair supply that single beat? Cross out any impossible roll locations first. Then count the settings that remain free."
+  ],
+  "bridge": "Does the conductor mean at least one rolling beat or exactly one? Test the pattern against those words.",
+  "sha256": "f070aa2784c739b5349454e253c1ffac4e48bf765e6e326c7aa7129b086d8237"
+}

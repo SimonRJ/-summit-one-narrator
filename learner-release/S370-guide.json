@@ -1,0 +1,51 @@
+{
+  "id": "S370",
+  "title": "The shortest fence for twenty-four plots",
+  "seconds": 139.833333,
+  "chapters": [
+    {
+      "title": "A rectangular seed bed",
+      "start": 0.0
+    },
+    {
+      "title": "Limit the short side",
+      "start": 17.08
+    },
+    {
+      "title": "Pair factors with their partners",
+      "start": 31.95
+    },
+    {
+      "title": "Double the side sums",
+      "start": 47.31
+    },
+    {
+      "title": "Turn the question around",
+      "start": 63.95
+    },
+    {
+      "title": "Bring unequal sides closer",
+      "start": 79.15
+    },
+    {
+      "title": "Settle the maximum",
+      "start": 96.91
+    },
+    {
+      "title": "An odd side sum",
+      "start": 116.59
+    }
+  ],
+  "transcript": [
+    "A gardener needs a rectangle enclosing exactly twenty-four square metres. Both side lengths must be positive whole numbers of metres. Which rectangle uses the least fencing? Make an example first, then show that no eligible pair of sides escaped your search.",
+    "Call the shorter side the width, allowing the two sides to be equal if possible. If the width were at least five, both sides would be at least five and the area at least twenty-five. Therefore only widths one through four need to be tested.",
+    "Divide twenty-four by each candidate width. The pairs are one by twenty-four, two by twelve, three by eight and four by six. Each has the required area. Rotating one of these beds does not introduce another perimeter.",
+    "The first two pairs have perimeters fifty and twenty-eight metres. The next two have twenty-two and twenty metres. Four by six uses the least fencing among the complete list. Its perimeter is twenty metres and its area is still twenty-four square metres.",
+    "Now the gardener owns exactly twenty metres of fence and wants the largest possible rectangular area. The two adjacent sides must sum to ten. The possible widths are one through five. The matching lengths are nine, eight, seven, six and five.",
+    "A two-by-eight rectangle encloses sixteen square metres. Move one metre from the long side to the short side, giving three by seven. The perimeter stays twenty and the area rises to twenty-one. The added strip has gained more area than the removed strip costs.",
+    "The five areas for perimeter twenty are nine, sixteen, twenty-one, twenty-four and twenty-five. The square of side five wins. If the instructions require unequal sides, discard the square and four by six wins instead. An extra condition can change which case is allowed.",
+    "Try twenty-two metres of fence. The adjacent sides now sum to eleven. They cannot be equal whole numbers. The closest pair is five and six. The areas for widths one to five are ten, eighteen, twenty-four, twenty-eight and thirty, proving thirty square metres is the maximum."
+  ],
+  "bridge": "List every possible short side. Which bound proves that the next short side cannot make an admissible rectangle?",
+  "sha256": "985193f4a39472137f097c54cec5d9680745f3934646a46c8dcce4d9c9362ad3"
+}
