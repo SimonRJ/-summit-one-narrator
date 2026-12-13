@@ -17,7 +17,7 @@ Summit One is an independent family project. It is not affiliated with or endors
 | Authentic AMC centre | 19 genuine Upper Primary papers, 2007–2025, one attempt each. | Deployed and frozen |
 | Lesson films | Each of the 283 lessons has its own film, chapters and transcript. Search by session number, topic or film title. The notebook replays the same edition without changing the recorded result. | [Browse the lesson films](lesson-introduction-videos.html) · [See which films have passed final review](lesson-video-review-list.html) |
 | Teaching videos | 72 companion lessons, each with a searchable watch page, chapter guide and printable transcript. [Watch in teaching order](teaching-videos.html). | All 72 available · [editorial review register](docs/teaching-video-review-register-20261116.csv) |
-| Worked solutions | Submitting a lesson answer unlocks its worked solution. 11 of the 194 challenge films are in protected learner storage. Worked solutions are available after an attempt even when there is no film. | [Course review progress](review/course-progress.html) |
+| Worked solutions | Submitting a lesson answer unlocks its worked solution. [Extra challenges](index.html?view=challenges) includes all 42 original films. The other 152 historical sources are [tracked separately](docs/CHALLENGE_RELEASE_20261213.md). Worked solutions are available after an attempt even when there is no film. | [Course review progress](review/course-progress.html) |
 | Optional advanced maths | "Where this maths can lead" pages for the 52 techniques; not assessed. | Deployed |
 
 [Course review progress](review/course-progress.html) uses the current release registers. Earlier inventory counts are dated in [the project history](docs/CURRENT_STATUS.md).
