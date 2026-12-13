@@ -1,0 +1,39 @@
+name: Current edition audiovisual checks
+on:
+  push:
+    branches: [main]
+    paths: ['postproduction/check_current_editions.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0,1,2,3,4,5,6]
+    env:
+      LANE: ${{ matrix.lane }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            docs
+            postproduction
+            data
+            review
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+      - name: Inspect public editions
+        if: matrix.lane < 6
+        run: python3 -I -S postproduction/check_current_editions.py
+      - name: Inspect private challenges
+        if: matrix.lane == 6
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python3 -I -S postproduction/check_current_editions.py
