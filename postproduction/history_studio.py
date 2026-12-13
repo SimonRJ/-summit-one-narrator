@@ -97,8 +97,15 @@ def main():
             if phase=='fetch':fetch(film)
             if phase=='record' and (WORK/(film+'.json')).is_file():
                 print('Recording',film,flush=True)
-                with (WORK/(film+'.log')).open('wb') as f:
-                    result=subprocess.run([sys.executable,'-u',str(Path(__file__).resolve()),'one',film],stdout=f,stderr=f,timeout=2350)
+                os.environ['HF_HUB_DOWNLOAD_TIMEOUT']='120'
+                os.environ['HF_HUB_ETAG_TIMEOUT']='45'
+                for attempt in range(3):
+                    start=time.monotonic()
+                    with (WORK/(film+'.log')).open('wb') as f:
+                        result=subprocess.run([sys.executable,'-u',str(Path(__file__).resolve()),'one',film],stdout=f,stderr=f,timeout=3450)
+                    if not result.returncode or time.monotonic()-start>130 or attempt==2:break
+                    print('Retrying startup',film,result.returncode,flush=True)
+                    time.sleep(15+attempt*25)
                 if result.returncode:
                     for line in (WORK/(film+'.log')).read_text(errors='ignore').splitlines()[-4:]:
                         status=re.match(r'([a-zA-Z.]{1,60}(?:Error|Exception)):',line)
