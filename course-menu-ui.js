@@ -1,4 +1,4 @@
-import {lessonIntroId} from "./lesson-introduction-media.js?v=lesson-films-20261208-challenges";
+import {lessonIntroId} from "./lesson-introduction-media.js?v=course-20261213";
 
 /** Vertical course navigation: green checks mean completed and reviewable. */
 export function mountCourseMenu({navigation,getDone,getCurrent,onContinue,onCompleted,onIntroduction,onView}){
@@ -60,6 +60,7 @@ export function mountCourseMenu({navigation,getDone,getCurrent,onContinue,onComp
         <div class="course-menu-divider" role="separator"></div>
         ${action("profile","Progress & profile","Completion, milestones and results")}
         ${action("review","Completed sessions","Your original answers and working")}
+        ${action("challenges","Extra challenges","Try a problem and watch its solution")}
         ${action("repairs","Repairs & revision","Unresolved problems and techniques")}
         ${action("roadmap","Goals & readiness","Current targets and milestones")}
         ${link("welcome.html?from=dashboard","AMC introduction","What the competition involves")}`;

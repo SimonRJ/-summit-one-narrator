@@ -1,4 +1,4 @@
-import {mountNotebookChallenges} from './notebook-challenges.js';
+import {mountNotebookChallenges} from './notebook-challenges.js?v=challenges-20261213';
 import {enableFigureViewing} from './figure-viewer.js?v=deeper-20261121';
 import {edition as readEdition, questionOrder, renderReviewedLesson, restoreGradedAnswers, lessonFigureImage, enableLessonFilmRetry} from './reviewed-lesson.js?v=study-20261212';
 import {mixedFlashDeck} from './flash-cards.js?v=standalone-cards-20261122';
@@ -20,7 +20,7 @@ import { problemFigure } from "./problem-figures.js";
 import {mountLessonPager} from "./lesson-pager.js?v=responsive-20261113";
 import {learningScreens} from "./lesson-screenflow.js?v=data-audit-20261114";
 import {buildCourseNavigation} from "./course-menu.js?v=menu-20261113";
-import {mountCourseMenu} from "./course-menu-ui.js?v=lesson-films-20261208-challenges";
+import {mountCourseMenu} from "./course-menu-ui.js?v=challenges-20261213";
 import {introMediaSource,lessonIntroId,loadIntroductionCatalogue,introductionGuideHref,assignPublishedLessonFilms} from "./lesson-introduction-media.js?v=course-20261213";
 
 const app=document.getElementById("app");
@@ -150,6 +150,7 @@ function markSolutionPlayback(film, solution, problemId){
   },{once:true});
 }
 function showWorkedSolution(target,solution,problemId){
+  target.classList.add('solution-reading');
   const text=document.createElement('p');
   text.className='math-copy';
   text.textContent=solution.solution_text||solution.spoken_script||'No written solution returned.';
@@ -161,13 +162,53 @@ function showWorkedSolution(target,solution,problemId){
   film.preload='none';
   film.className='worked-solution-film';
   film.setAttribute('aria-label','Worked solution film');
-  film.src=solution.video_url;
-  markSolutionPlayback(film,solution,problemId);
-  const unavailable=document.createElement('p');
+  const title=document.createElement('p');
+  title.className='ch-film-title';
+  title.textContent='Watch the solution';
+  const unavailable=document.createElement('div');
   unavailable.hidden=true;
-  unavailable.textContent='The film could not be played. You can still read the worked solution above.';
-  film.addEventListener('error',()=>{unavailable.hidden=false});
-  target.append(film,unavailable);
+  const status=document.createElement('p');
+  status.setAttribute('role','status');
+  const retry=document.createElement('button');
+  retry.type='button';
+  retry.className='secondary';
+  retry.textContent='Reload film';
+  retry.onclick=async()=>{
+    if(retry.disabled)return;
+    retry.disabled=true;
+    status.textContent='Reconnecting…';
+    try{
+      const {data,error}=await supabase.functions.invoke('get-problem-solution',{body:{problem_id:problemId}});
+      if(!target.isConnected || !target.contains(film))return;
+      if(error||!data?.ok||!data.video_url)throw Error('Film unavailable');
+      showWorkedSolution(target,data,problemId);
+      target.querySelector('video').focus();
+    }catch{
+      status.textContent='Could not reload the film. Check your connection or read the written solution.';
+      retry.disabled=false;
+    }
+  };
+  unavailable.append(status,retry);
+  film.addEventListener('error',()=>{
+    film.hidden=true;
+    unavailable.hidden=false;
+    status.textContent='The film could not play. Reload it or read the written solution.';
+  });
+  markSolutionPlayback(film,solution,problemId);
+  film.src=solution.video_url;
+  const group=document.createElement('div');
+  group.append(title,film,unavailable);
+  if(solution.spoken_script&&solution.spoken_script!==text.textContent){
+    const transcript=document.createElement('details'),caption=document.createElement('summary'),copy=document.createElement('p');
+    caption.textContent='Read the narration';
+    copy.textContent=solution.spoken_script;
+    transcript.append(caption,copy);group.append(transcript);
+  }
+  if(target.hasAttribute('data-solution')){
+    const heading=document.createElement('h3');
+    heading.textContent='Worked solution';
+    target.prepend(group,heading);
+  }else target.append(group);
 }
 
 async function recordVideoEvidence(sessionNumber,videoId,kind,detail={}){
@@ -298,7 +339,7 @@ async function boot(){
     let contiguous=0;while(completedRecords.some(r=>r.session_number===contiguous+1))contiguous++;
     if(contiguous>(progress.completed_sessions||0))progress=await saveProgress({user_id:user.id,completed_sessions:contiguous,current_session:Math.min(372,contiguous+1),xp:contiguous*100,rank:earnedRankBySessions(contiguous),overall_percent:contiguous/372*100});
     assignPublishedLessonFilms(reviewedLessons, await introCatalogue);
-    wireNav();updateNavProgress(); const requestedView=new URLSearchParams(location.search).get("view");if(location.hash==="#repairs"||requestedView==="repairs")await openRepairs();else if(requestedView==="roadmap")await renderRoadmap();else if(requestedView==="review")await renderReview();else if(requestedView==="profile")await renderProfile();else if(requestedView==="technique")renderTechniqueRefresher();else renderHome();
+    wireNav();updateNavProgress(); const requestedView=new URLSearchParams(location.search).get("view");if(location.hash==="#repairs"||requestedView==="repairs")await openRepairs();else if(requestedView==="roadmap")await renderRoadmap();else if(requestedView==="challenges")renderExtras();else if(requestedView==="review")await renderReview();else if(requestedView==="profile")await renderProfile();else if(requestedView==="technique")renderTechniqueRefresher();else renderHome();
   }catch(e){
     app.innerHTML='<section class="panel hero-panel"><h1>Your learning could not load</h1><p role="status">Check your connection and try again.</p><div class="complete-row"><button type="button" class="primary" id="retryLearning">Try again</button><a class="secondary" href="./offline-reader.html">Read a saved lesson</a></div><details><summary>Technical details</summary><p>'+esc(e.message)+'</p></details></section>';
     document.getElementById("retryLearning").onclick=()=>location.reload();
@@ -308,7 +349,7 @@ async function boot(){
 function updateNavProgress(){mainMenu?.refreshProgress()}
 async function navigateMenuView(view){
  await pendingReviewedChange;
- const loadToken=window.SummitLoader?.beginSmall("Opening "+({home:"Learning",profile:"Progress",review:"Completed sessions",repairs:"Repairs",roadmap:"Readiness"}[view]||"section"));
+ const loadToken=window.SummitLoader?.beginSmall("Opening "+({home:"Learning",profile:"Progress",review:"Completed sessions",challenges:"Extra challenges",repairs:"Repairs",roadmap:"Readiness"}[view]||"section"));
  try{
  if(editingSession){
   await saveDraft(editingSession);
@@ -318,6 +359,7 @@ async function navigateMenuView(view){
  activeView=view;
  if(view==="home"){renderHome();return}
  if(view==="profile"){await renderProfile();return}
+ if(view==="challenges"){renderExtras();return}
  if(view==="review"){await renderReview();return}
  if(view==="repairs"){await openRepairs();return}
  if(view==="roadmap"){await renderRoadmap();return}
@@ -930,18 +972,12 @@ function savedMixedAnswer(record,e){
  const solution=question?`<details><summary>See the worked solution</summary><ol>${question.steps.map(step=>`<li>${esc(step)}</li>`).join('')}</ol><p>${esc(question.contrast)}</p></details>`:'';
  return `<article><h3>${esc(e.question_id)}</h3>${e.method?`<p><b>Your method:</b> ${esc(e.method)}</p>`:''}<p><b>Recorded answer:</b> ${esc(e.response)} · ${e.correct?'correct':'needs repair'}${e.used_help?' · supported':''}</p>${solution}${previous?`<button class="ghost" type="button" data-revised-copy="${previous.session_number}">Revisit lesson ${previous.session_number} · ${esc(course[previous.session_number-1].focus)}</button>`:''}</article>`;
 }
-async function renderReview(){
- document.body.classList.remove("lesson-fullscreen","home-focus","lesson-video-review");
- activeView="review";await Promise.all([refreshEvidence(),refreshLessonFilms()]);
- app.innerHTML=`<section class="panel hero-panel"><div class="eyebrow">YOUR MATHEMATICAL NOTEBOOK</div><h1>Completed sessions</h1><p class="muted">The original answers and working are locked. Use a fresh session to show new learning.</p>${[...completedRecords].reverse().map(r=>`<details class="review-detail" data-review-session="${r.session_number}"><summary>Session ${r.session_number} · ${esc(r.summary?.focus||course[r.session_number-1]?.focus||'')} <span class="type-chip">LOCKED</span></summary>${course[r.session_number-1]?.type==="LESSON"?`<button type="button" class="secondary saved-intro" data-video-session="${r.session_number}">${(reviewedLessons.has(r.session_number)||lessonIntroId(r.session_number))?"Watch introduction video":"Review lesson teaching"}</button>`:""}${reviewedLessons.has(r.session_number)?`<button class="secondary" type="button" data-revised-copy="${r.session_number}">Read the lesson and revisit practice</button>`:""}${r.summary?.takeaway?`<p><b>Key idea:</b> ${esc(r.summary.takeaway)}</p>`:""}${r.summary?.watch?`<p><b>Next time:</b> ${esc(r.summary.watch)}</p>`:""}${Object.entries(r.answers||{}).map(([id,a])=>{
- const problem=reviewedQuestions.get(id)||problemIndex.find(entry=>entry.id===id);
- const learning=lessonManifest.find(entry=>entry.id===id);
- const figure=problem ? lessonFigureImage(problem.figure) || originalFigure({...problem,learning}) : '';
- return `<article><h3>${esc(problem?.title||id)}</h3>${figure}<p class="math-copy">${esc(problem?.prompt||'')}</p><p><b>Recorded answer:</b> ${esc(a?.response??a)}</p><p class="math-copy">${esc(r.working?.[id]||'')}</p><button class="ghost saved-solution" data-problem="${esc(id)}" data-session="${r.session_number}">Worked solution</button><div class="saved-solution-content"></div>${r.evidence?.['reasoning:'+id]?`<p><b>Recognition clue:</b> ${esc(r.evidence['reasoning:'+id].clue||'—')}</p><p><b>Plan:</b> ${esc(r.evidence['reasoning:'+id].plan||'—')}</p><p><b>Check or correction:</b> ${esc(r.evidence['reasoning:'+id].check||'—')}</p><p class="muted">${esc(applicationStatus(r.evidence?.['application:'+id]))} · explanation saved for review</p>`:''}</article>`;}).join('')}${Object.values(r.evidence||{}).filter(e=>e?.kind==='mixed_application').map(e=>savedMixedAnswer(r,e)).join('')}${course[r.session_number-1]?.type==="MAWA"?investigationRecordHTML(r,investigationForSession(mawa,r.session_number,r.summary?.investigation_edition,r.summary?.investigation_id)):""}</details>`).join('')||'<p>No completed sessions yet.</p>'}</section>`;
+function renderExtras(standalone=true){
+ if(standalone){activeView="challenges";app.replaceChildren()}
  const challenges=document.createElement('section');
  app.append(challenges);
  mountNotebookChallenges(challenges,{
-  problems:problemIndex,history:attemptHistory,showSolution:showWorkedSolution,
+  standalone,problems:problemIndex,history:attemptHistory,showSolution:showWorkedSolution,
   submit:async(id,response,help)=>{
    const {data,error}=await supabase.functions.invoke('submit-problem-attempt',{body:{problem_id:id,answer_text:response,used_help:help}});
    if(error)throw Error(await learningFunctionError(error,'attempt'));
@@ -956,6 +992,17 @@ async function renderReview(){
    return data;
   }
  });
+}
+
+async function renderReview(){
+ document.body.classList.remove("lesson-fullscreen","home-focus","lesson-video-review");
+ activeView="review";await Promise.all([refreshEvidence(),refreshLessonFilms()]);
+ app.innerHTML=`<section class="panel hero-panel"><div class="eyebrow">YOUR MATHEMATICAL NOTEBOOK</div><h1>Completed sessions</h1><p class="muted">The original answers and working are locked. Use a fresh session to show new learning.</p>${[...completedRecords].reverse().map(r=>`<details class="review-detail" data-review-session="${r.session_number}"><summary>Session ${r.session_number} · ${esc(r.summary?.focus||course[r.session_number-1]?.focus||'')} <span class="type-chip">LOCKED</span></summary>${course[r.session_number-1]?.type==="LESSON"?`<button type="button" class="secondary saved-intro" data-video-session="${r.session_number}">${(reviewedLessons.has(r.session_number)||lessonIntroId(r.session_number))?"Watch introduction video":"Review lesson teaching"}</button>`:""}${reviewedLessons.has(r.session_number)?`<button class="secondary" type="button" data-revised-copy="${r.session_number}">Read the lesson and revisit practice</button>`:""}${r.summary?.takeaway?`<p><b>Key idea:</b> ${esc(r.summary.takeaway)}</p>`:""}${r.summary?.watch?`<p><b>Next time:</b> ${esc(r.summary.watch)}</p>`:""}${Object.entries(r.answers||{}).map(([id,a])=>{
+ const problem=reviewedQuestions.get(id)||problemIndex.find(entry=>entry.id===id);
+ const learning=lessonManifest.find(entry=>entry.id===id);
+ const figure=problem ? lessonFigureImage(problem.figure) || originalFigure({...problem,learning}) : '';
+ return `<article><h3>${esc(problem?.title||id)}</h3>${figure}<p class="math-copy">${esc(problem?.prompt||'')}</p><p><b>Recorded answer:</b> ${esc(a?.response??a)}</p><p class="math-copy">${esc(r.working?.[id]||'')}</p><button class="ghost saved-solution" data-problem="${esc(id)}" data-session="${r.session_number}">Worked solution</button><div class="saved-solution-content"></div>${r.evidence?.['reasoning:'+id]?`<p><b>Recognition clue:</b> ${esc(r.evidence['reasoning:'+id].clue||'—')}</p><p><b>Plan:</b> ${esc(r.evidence['reasoning:'+id].plan||'—')}</p><p><b>Check or correction:</b> ${esc(r.evidence['reasoning:'+id].check||'—')}</p><p class="muted">${esc(applicationStatus(r.evidence?.['application:'+id]))} · explanation saved for review</p>`:''}</article>`;}).join('')}${Object.values(r.evidence||{}).filter(e=>e?.kind==='mixed_application').map(e=>savedMixedAnswer(r,e)).join('')}${course[r.session_number-1]?.type==="MAWA"?investigationRecordHTML(r,investigationForSession(mawa,r.session_number,r.summary?.investigation_edition,r.summary?.investigation_id)):""}</details>`).join('')||'<p>No completed sessions yet.</p>'}</section>`;
+ renderExtras(false);
  enableFigureViewing(app);
  app.querySelectorAll('[data-revised-copy]').forEach(button=>button.onclick=()=>openRevisedCopy(Number(button.dataset.revisedCopy)));
  app.querySelectorAll('.saved-intro').forEach(button=>button.onclick=()=>openLessonIntroductionFromMenu(Number(button.dataset.videoSession)).catch(error=>alert(error.message)));

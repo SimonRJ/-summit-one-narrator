@@ -2,7 +2,7 @@ name: Check live Summit One files
 on:
   workflow_dispatch:
   push:
-    branches: [main, codex/complete-learner-challenges-dec13]
+    branches: [main]
     paths: ['.github/workflows/verify-learner-release.yml', 'tools/check_live_lesson_library.py', 'notebook-challenges.js', 'data/published-lesson-films.json', 'data/recorded-studies.json']
 permissions:
   contents: read
