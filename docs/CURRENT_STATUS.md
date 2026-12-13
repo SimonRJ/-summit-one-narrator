@@ -1,5 +1,11 @@
 # Summit One current status
 
+## Recorded solutions and playback
+
+All 152 historical challenges now have private narrated masters. Their 608 scenes and caption timings passed the [production checks](CHALLENGE_RELEASE_20261213.md). They remain outside the student course while the source links and editorial reviews are open. The archive is unchanged.
+
+All 246 films that were on the listening list completed normal-speed browser playback with sound. The [film report](FILM_REVIEW_20261213.md) includes corrections to two introductions and three protected originals. The [public viewing list](../review/public-film-checks-20261213.csv) links directly to 215 films and records the checks on their current editions. The course progress calculation still requires a separate editorial decision for each film.
+
 ## Extra challenges — 13 December 2026
 
 All 42 original challenges have protected worked films. Choose [Extra challenges](../index.html?view=challenges) from the main menu or open the same exercises in Completed sessions. Each first response is retained. The live test used disposable learners, confirmed playback to the end and verified that viewing cannot add independent credit. The 11 previously approved originals have now passed that final playback test. The [release evidence](CHALLENGE_RELEASE_20261213.md) separates the 31 newly delivered films from the 152 historical records and lists the remaining editorial work.
