@@ -42,7 +42,9 @@ def measure(k):
                     img=ff('-ss',str(t),'-frames:v','1','-vf','scale=380:-2','-c:v','mjpeg','-f','image2pipe')
                     print('WELCOME_FRAME',base64.b64encode(img).decode(),flush=True)
 def score(model,k,lines):
-    its,_=model.transcribe(str(work/(k+'.mp4')),language='en',beam_size=3,condition_on_previous_text=False,word_timestamps=True)
+    import numpy as np
+    pcm=subprocess.check_output(['ffmpeg','-nostdin','-v','error','-i',str(work/(k+'.mp4')),'-vn','-ac','1','-ar','16000','-f','f32le','pipe:1'],stderr=subprocess.DEVNULL)
+    its,_=model.transcribe(np.frombuffer(pcm,dtype='<f4').copy(),language='en',beam_size=3,condition_on_previous_text=False,word_timestamps=False)
     spans=list(its)
     def words(s):return re.findall('[a-z0-9]+',s.lower())
     actual=words(' '.join(s.text for s in spans))
@@ -66,5 +68,6 @@ def main():
 if __name__=='__main__':
     try:main()
     except Exception as e:
+        if os.environ.get('LANE')!='6':traceback.print_exc()
         print('Check failure',type(e).__name__,[t.lineno for t in traceback.extract_tb(e.__traceback__) if t.filename==__file__])
         sys.exit(1)
