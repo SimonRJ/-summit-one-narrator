@@ -2,7 +2,7 @@ name: Check every lesson opening on iPhone, iPad and PC
 on:
   push:
     branches: [main]
-    paths: ['tools/check_lesson_reading_layouts.py', 'data/read-watch-practise*.json', 'read-practice.css']
+    paths: ['tools/check_lesson_reading_layouts.py', 'data/read-watch-practise*.json', 'read-practice.css', 'notebook-challenges.js','challenge-study.css','tools/check_challenge_notebook.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,6 +29,9 @@ jobs:
       - run: python -m pip install playwright==1.58.0
       - if: matrix.profile != 'pc'
         run: python -m playwright install --with-deps webkit
+      - name: Check first answers and protected replay on four widths in both browsers
+        if: matrix.profile == 'iphone-portrait'
+        run: python tools/check_challenge_notebook.py
       - name: Inspect the complete course reader
         run: |
           python -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/server.log" 2>&1 &
