@@ -1,0 +1,34 @@
+name: Check every chapter on both phone layouts
+on:
+  push:
+    branches: [main]
+    paths: ['postproduction/every_chapter.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  phone:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0,1,2,3,4,5]
+    timeout-minutes: 60
+    env:
+      LANE: ${{ matrix.lane }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            docs
+            postproduction
+            data
+            review
+      - name: Play every chapter in portrait and landscape
+        run: |
+          python3 -m venv "$RUNNER_TEMP/browser"
+          "$RUNNER_TEMP/browser/bin/pip" install -q playwright==1.58.0
+          "$RUNNER_TEMP/browser/bin/python" -I postproduction/every_chapter.py
