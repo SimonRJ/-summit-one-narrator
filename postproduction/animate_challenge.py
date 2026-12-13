@@ -82,13 +82,14 @@ def canvas(scene, text, index, count, t, duration):
         else: raise ValueError('Invalid drawing primitive')
     label(d,640,532,headline,39,3,1160,True)
     d.line((80,570,1200,570),ink(6),2)
-    parts=pages(text)
-    stop=0
-    for lines in parts:
-        stop+=len(' '.join(lines).split())/len(text.split())
-        if t<stop:break
-    for n,line in enumerate(lines):
-        label(d,640,631+44*(n-(len(lines)-1)/2),line,33,1)
+    if text is not None:
+        parts=pages(text)
+        stop=0
+        for lines in parts:
+            stop+=len(' '.join(lines).split())/len(text.split())
+            if t<stop:break
+        for n,line in enumerate(lines):
+            label(d,640,631+44*(n-(len(lines)-1)/2),line,33,1)
     d.rectangle((50,697,1230,701),ink(6))
     d.rectangle((50,697,50+1180*(index+t)/count,701),ink(2))
     return im
