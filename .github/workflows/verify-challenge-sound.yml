@@ -1,0 +1,39 @@
+name: Verify challenge sound masters
+on:
+  push:
+    branches: [main]
+    paths: ['production/sound-finish.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            postproduction
+            production
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+      - name: Verify existing review masters and sources
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python3 -I -S postproduction/private_sound_finish.py fetch
+      - run: python3 -I -S postproduction/private_sound_finish.py process
+      - name: Save the matching private edition
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python3 -I -S postproduction/private_sound_finish.py upload
+      - name: Remove temporary recordings
+        if: always()
+        run: |
+          python3 -I -S - <<'PY'
+          import os,pathlib,shutil
+          folder=pathlib.Path(os.environ['RUNNER_TEMP']).resolve()/'private-history'
+          if folder.is_dir() and not folder.is_symlink():shutil.rmtree(folder)
+          PY
