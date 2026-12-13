@@ -97,6 +97,18 @@ def deliver(k,sha):
     with urlopen(req,timeout=100) as result:assert 200<=result.status<300
     assert read_movie(LIVE,k+'.mp4?version='+sha,sha)==new
     print('Matched reviewed file',k,sha,flush=True)
+def verify(plan):
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
+    from check_current_editions import inspect
+    rows=[]
+    assert set(plan['reviewed'])==set(OLD)
+    for k,sha in plan['reviewed'].items():
+        assert board(k)['approved_export']==sha
+        path=obj(LIVE,k+'.mp4?version='+sha)
+        (WORK/(k+'.mp4')).write_bytes(read_movie(LIVE,k+'.mp4?version='+sha,sha))
+        print('METRIC',json.dumps(inspect(k,path,sha),separators=(',',':')),flush=True)
+        rows.append([k,sha])
+    (WORK/'inputs.json').write_text(json.dumps(rows))
 def main():
     os.umask(0o077)
     plan=json.loads((Path(__file__).resolve().parents[1]/'production/sound-finish.json').read_text())
@@ -105,6 +117,9 @@ def main():
             for k in OLD:remaster(k)
         return
     for bucket in [BUCKET,LIVE]:assert access('/storage/v1/bucket/'+bucket)['public'] is False
+    if sys.argv[1]=='verify':
+        if plan['step']=='release':verify(plan)
+        return
     if plan['step']=='review':
         for k in OLD:(fetch if sys.argv[1]=='fetch' else stage)(k)
     elif sys.argv[1]=='upload' and plan['step']=='release':
