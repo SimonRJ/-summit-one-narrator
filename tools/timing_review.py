@@ -14,11 +14,11 @@ def read(name):return json.loads((root/name).read_text())
 reg=read('data/recorded-studies.json')
 reg['lessons'].update(read('data/published-lesson-films.json')['lessons'])
 ids=read('review/timing-queue.json')
-assert len(ids)==len(set(ids))<=100
+assert len(ids)==len(set(ids))<=200
 shard=int(os.environ["LANE"])
 keys=sorted(ids)[shard::10]
 def fetch(url):
-    assert url.startswith('https://github.com/SimonRJ/-summit-one-narrator/releases/download/')
+    assert url.startswith(('https://github.com/SimonRJ/-summit-one-narrator/releases/download/','https://simonrj.github.io/-summit-one-narrator/media/'))
     for i in range(3):
         try:
             with urlopen(Request(url,headers={'User-Agent':'SummitOne-Timed-Text'}),timeout=60) as r:
