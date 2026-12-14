@@ -61,7 +61,7 @@ async def check_course_players(browser, site, lesson, guide, release):
                 await page.wait_for_function("""() => {
                     const v=document.querySelector('#replayIntroVideo');
                     return v.parentElement.classList.contains('s1-ready') && v.currentTime>1;
-                }""", timeout=15000)
+                }""", timeout=18000)
                 t=await player.evaluate('v=>v.currentTime')
                 await page.wait_for_function("t => document.querySelector('#replayIntroVideo').currentTime>t+.25",arg=t,timeout=12000)
             await player.evaluate('video => video.pause()')

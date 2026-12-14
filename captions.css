@@ -22,8 +22,8 @@ body .s1-ready.s1-theatre,body .s1-ready:fullscreen {
 }
 body:has(.s1-theatre) { overflow:hidden }
 body .s1-ready > video:not([hidden]) {
-  position:absolute !important; top:var(--s1-top,0px) !important; left:50% !important;
-  transform:translateX(-50%) !important; width:var(--s1-width,100%) !important;
+  position:absolute !important; top:var(--s1-top,0px) !important; left:calc((100% - var(--s1-width,100%)) / 2) !important;
+  transform:none !important; width:var(--s1-width,100%) !important;
   height:var(--s1-height,75%) !important; aspect-ratio:auto !important;
   max-width:none !important; max-height:none !important; min-height:0 !important;
   display:block !important; object-position:50% top !important; object-fit:cover !important;
