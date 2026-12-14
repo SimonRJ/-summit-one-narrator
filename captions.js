@@ -197,8 +197,9 @@
     for(const [track] of tracks) track.mode='hidden';
     host.append(panel);
     host.classList.add('s1-ready');
-    // Keep the native control attribute for the system media player and fall back on errors.
-    if(!CSS.supports('selector(video::-webkit-media-controls)') && !/AppleWebKit/.test(navigator.userAgent)) v.controls=false;
+    // WebKit also handles taps behind a hidden native controls layer.
+    // Hand taps to one player only, restoring the native player on any error.
+    if(!/Chrome\/|Chromium\/|Edg\//.test(navigator.userAgent)) v.controls=false;
     v.tabIndex=0;
     on(v,'click',e=>{e.preventDefault();toggle()});
     on(v,'keydown',e=>{

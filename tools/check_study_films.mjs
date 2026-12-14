@@ -146,6 +146,25 @@ try {
    await page.locator('.s1-bar input').press('End');
    await page.waitForFunction(()=>{const v=document.querySelector('video');return v.currentTime>=v.duration-.5});
  }
+ // A protected player's text must be supplied by the attempt-gated response.
+ // Exercise both scene formats using invented text only, with no remote calls.
+ for(const current of [true,false]){
+   const [id,row]=Object.entries(scenes).find(([,v])=>v.current===current);
+   const n=row.timing.reduce((a,c)=>a+c[1],0);
+   await page.evaluate(({id,n})=>{
+     const el=document.createElement('div');
+     el.className='s1-player';
+     const v=document.createElement('video');
+     v.summitNarration={id,text:Array(n).fill('example').join(' ')};
+     v.controls=true;v.playsInline=true;
+     el.append(v);
+     document.body.replaceChildren(el);
+     v.src='media/AMC2025Q17-voice-c.mp4';
+   },{id,n});
+   await page.waitForFunction(()=>document.querySelector('.s1-line')?.textContent.includes('example'));
+   const shown=await page.locator('.s1-line').innerText();
+   assert(/^example( example)*$/.test(shown));
+ }
  assert.deepEqual(errors,[]);
  console.log('Student film controls, layout and caption tests passed');
 } catch(e) {
