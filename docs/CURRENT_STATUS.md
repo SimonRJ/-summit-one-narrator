@@ -1,6 +1,12 @@
 # Summit One current status
 
-## Recorded solutions and playback
+## Historical sources and film review — 14 December 2026
+
+The [review record](FILM_REVIEW_20261214.md) resolves the five disputed references. Two question numbers were transposed and three film versions use different inputs. Three other films matched the exact question text and key. Their source links are staged with release approval blank. All 152 historical films remain private.
+
+Eight public films received a full narration check with sampled pictures. Three corrected previews are ready for viewing. The 246 existing films and 152 historical films still need individual uninterrupted viewing. The private editor records decisions against the exact file viewed.
+
+## Recorded solutions and playback — 13 December 2026
 
 All 152 historical challenges now have private narrated masters. Their 608 scenes and caption timings passed the [production checks](CHALLENGE_RELEASE_20261213.md). They remain outside the student course while the source links and editorial reviews are open. The archive is unchanged.
 
