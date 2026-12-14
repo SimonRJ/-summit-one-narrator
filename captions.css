@@ -35,7 +35,7 @@ body .s1-ready > video:not([hidden]) {
 .s1-ready .s1-tools { position:absolute; inset:auto 0 0; padding:0; background:#091422; color:white }
 body .s1-tools .s1-line,body .np-caption .np-sentence {
   color:#fff !important; text-align:center; font-family:'Summit Subtitles',system-ui,sans-serif !important;
-  font-size:clamp(16px,min(2.35vw,3.45cqw),32px) !important; font-weight:600 !important;
+  font-size:clamp(16px,2.35vw,24px) !important; font-weight:600 !important;
   line-height:1.18 !important; letter-spacing:normal; text-wrap:balance; overflow-wrap:anywhere;
 }
 body .s1-tools .s1-line:not([hidden]) {
@@ -66,7 +66,9 @@ body .s1-bar .s1-time { color:#eef5ff !important; white-space:nowrap; margin:0 4
 body .s1-ready :focus-visible { outline:2px solid #7ce8d5 !important; outline-offset:-2px }
 .narrated-player:has(.s1-ready) .np-controls { display:none }
 .np-screen:has(.s1-ready) { aspect-ratio:auto !important; height:auto !important; max-height:none !important }
+body .s1-ready:is(:fullscreen,.s1-theatre) .s1-line { font-size:clamp(16px,2.35vw,36px) !important }
 @container (max-width:420px) {
+  body .s1-tools .s1-line { font-size:16px !important }
   .s1-tools .s1-bar { gap:2px; padding-inline:3px }
   .s1-tools .s1-time { display:none }
   body .s1-tools .s1-line:not([hidden]) { min-height:3.54em }
