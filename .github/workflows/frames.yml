@@ -1,0 +1,38 @@
+name: Caption frame validation
+on:
+  push:
+    branches: ['qa/summit-frame-validation-20261214']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  study:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/media/*.mp4
+            /media/S001-Intro.mp4
+            /media/T02.1.mp4
+            /media/AMCIntroduction.mp4
+            /media/AMC2025Q17-voice-c.mp4
+            !/postproduction/
+            !/docs/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - run: |
+          node tools/frames.mjs
