@@ -10,8 +10,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: [webkit]
-    runs-on: ubuntu-latest
+        option: [current, tap, defer]
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -36,4 +36,10 @@ jobs:
           python -m playwright install --with-deps webkit
       - run: |
           python -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &
+          if [ "${{ matrix.option }}" = tap ]; then
+            sed -i 's/) v.controls=false;/) v.controls=true;/' captions.js
+          fi
+          if [ "${{ matrix.option }}" = defer ]; then
+            sed -i "s/if(!v.isConnected||v.currentSrc!==url||v.error||!data/if(!v.paused\&\&v.currentTime<.3)await new Promise(r=>setTimeout(r,650));if(!v.isConnected||v.currentSrc!==url||v.error||!data/" captions.js
+          fi
           python tools/check_mobile_video.py --engine webkit

@@ -57,12 +57,12 @@ async def check_course_players(browser, site, lesson, guide, release):
              for(const name of ['play','pause','loadedmetadata','playing','waiting','stalled','error','emptied','canplay'])v.addEventListener(name,()=>window.events.push([name,v.currentTime,v.controls,v.paused]));
              }""")
             await player.evaluate('async video => { video.muted = true; await video.play(); }')
-            await page.wait_for_timeout(1700)
+            await page.wait_for_timeout(950)
             print(lesson,replay,await player.evaluate("""v=>[window.events,v.paused,v.currentTime,v.readyState,v.videoWidth,v.controls,v.getBoundingClientRect().toJSON(),v.parentElement.className,document.visibilityState,window.innerWidth,window.innerHeight]"""),flush=True)
             await page.wait_for_function("""id => {
                 const v = document.getElementById(id);
                 return !v.error && v.videoWidth === 1920 && !v.paused && v.currentTime > .2;
-            }""", arg=await player.get_attribute('id'), timeout=3500)
+            }""", arg=await player.get_attribute('id'), timeout=1500)
             await player.evaluate('video => video.pause()')
             if replay:
                 assert await page.evaluate('JSON.stringify(window.fixture.records)') == before
