@@ -227,9 +227,9 @@
         if(v.paused||v.ended||v.error||v.seeking||!v.isConnected||document.hidden)return;
         if(v.readyState>=3&&Math.abs(v.currentTime-before)<.02&&v.playbackRate>0){
           attempts++;
-          // Flush the stuck decoder at its current position without ever
-          // starting a paused video, skipping a phrase or re-requesting a URL.
-          v.currentTime=v.currentTime;
+          // Seeking to the exact same timestamp is ignored by WebKit. Ten
+          // milliseconds is less than one frame in the course recordings.
+          v.currentTime=Math.min(v.duration,v.currentTime+.01);
         }
         checkStart();
       },800);
