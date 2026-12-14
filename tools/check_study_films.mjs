@@ -35,6 +35,21 @@ for(const vtt of fs.readdirSync('media').filter(x=>/^(S00[1-6]-Intro|T\d\d\.[\dE
 assert.equal(count,357);
 for (const row of Object.values(scenes)) assert(row.timing.every(([seconds,n])=>seconds>0&&n>0&&Number.isInteger(n)));
 console.log('Timing checks passed',count,'public films',all.length,'cues and 42 scene records');
+import path from 'node:path';
+import http from 'node:http';
+const root=process.cwd();
+// Match byte range behaviour of the production host for seek tests.
+const mime={'.mjs':'application/javascript','.js':'application/javascript','.css':'text/css','.json':'application/json','.mp4':'video/mp4','.jpg':'image/jpeg','.html':'text/html','.svg':'image/svg+xml','.vtt':'text/vtt','.woff2':'font/woff2','.mp3':'audio/mpeg'};
+const server=http.createServer((req,res)=>{
+ const url=new URL(req.url,'http://localhost');const file=path.resolve(root,'.'+(url.pathname==='/'?'/index.html':url.pathname));
+ if(!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return}
+ try{
+  const size=fs.statSync(file).size;res.setHeader('Content-Type',mime[path.extname(file)]||'text/plain');res.setHeader('Accept-Ranges','bytes');
+  const m=/bytes=(\d+)-(\d*)/.exec(req.headers.range||'');const start=m?Number(m[1]):0,end=m&&m[2]?Math.min(Number(m[2]),size-1):size-1;
+  if(m){res.writeHead(206,{'Content-Range':`bytes ${start}-${end}/${size}`,'Content-Length':end-start+1})}else res.setHeader('Content-Length',size);
+  fs.createReadStream(file,{start,end}).pipe(res);
+ }catch{res.writeHead(404);res.end()}
+});await new Promise(r=>server.listen(8765,'127.0.0.1',r));
 const ROOT='http://127.0.0.1:8765/';
 const mobile=[320,390,768,1366];
 const browser=await (process.argv[2]==='webkit'?webkit:chromium).launch();
@@ -119,10 +134,10 @@ try {
    await page.locator('.s1-bar select').selectOption('1.25');
    assert.equal(await v.evaluate(v=>v.playbackRate),1.25);
    await page.locator('.s1-bar input').press('End');
-   assert(await v.evaluate(v=>v.currentTime>=v.duration-.5));
+   await page.waitForFunction(()=>{const v=document.querySelector('video');return v.currentTime>=v.duration-.5});
  }
  assert.deepEqual(errors,[]);
  console.log('Student film controls, layout and caption tests passed');
 } catch(e) {
  throw e;
-} finally{await browser.close()}
+} finally{await browser.close();server.close()}

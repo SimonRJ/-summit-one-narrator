@@ -21,8 +21,8 @@
         end++;
       }
       if(end<list.length && stop && list.length-stop>=3) end=stop;
-      if(end<list.length && list.length-end===1 && end-offset>3) end--;
-      const at=n=>from+(to-from)*n/list.length;
+      if(end<list.length && list.length-end<=2 && end-offset>=5 && !stop)end=offset+Math.ceil((list.length-offset)/2);
+      const at=n=>from+(to-from)*(list.slice(0,n).join(' ').length/line.length);
       parts.push([at(offset),at(end),list.slice(offset,end).join(' ')]);
       offset=end;
     }
@@ -69,7 +69,7 @@
       read('data/caption-times.json?v=1')
     ]);
     const film=editions.lessons[id]||base.lessons[id], info=index[id];
-    if(!info || !film?.sha256?.startsWith(info.hash) || Math.abs(video.duration-film.seconds)>1.5) return;
+    if(!info || name!==(film?.fileStem||id) || !film?.sha256?.startsWith(info.hash) || Math.abs(video.duration-film.seconds)>1.5) return;
     return [byCount(film.transcript.join(' '),info.cues),.85];
   }
 

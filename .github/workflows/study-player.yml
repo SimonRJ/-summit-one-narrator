@@ -35,5 +35,4 @@ jobs:
           npm install --no-save playwright
           npx playwright install --with-deps ${{ matrix.browser }}
       - run: |
-          python -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &
           node tools/check_study_films.mjs ${{ matrix.browser }}

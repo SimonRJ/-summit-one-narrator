@@ -124,7 +124,11 @@ function renderRepair(el,row,{user,done,reload}){
  }
  if(row.stage===4){el.insertAdjacentHTML('beforeend','<p class="success-note">Supported correction, an independent changed example and a delayed check are recorded. Keep testing the idea in unfamiliar problems.</p>');return}
  const wait=repairWait(row,done);
- if(wait){el.insertAdjacentHTML('beforeend',`<p>Give the idea time to settle. Please ${wait}.</p>`);return}
+ if(wait){
+  const message=wait.startsWith('return on')?'Give the idea time to settle. Please '+wait+'.':
+   'Continue learning. This check unlocks '+wait.slice(7)+'; calendar days do not matter.';
+  el.insertAdjacentHTML('beforeend',`<p>${esc(message)}</p>`);return
+ }
  const history=evidence.history||[];
  const pending=evidence.pending_recall?.stage===row.stage?evidence.pending_recall:null;
  const q=chooseRepairQuestion(row,history,pending);

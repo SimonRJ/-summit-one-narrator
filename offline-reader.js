@@ -1,5 +1,5 @@
 import {enableFigureViewing} from './figure-viewer.js?v=deeper-20261121';
-import {readCard, readingAvailable} from './reviewed-lesson.js?v=study-20261212';
+import {readCard, readingAvailable} from './reviewed-lesson.js?v=study-20261214';
 import {mountLessonModel} from './lesson-models.js?v=powers-20261122';
 
 const status = document.querySelector('#readerStatus');
