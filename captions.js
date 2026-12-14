@@ -215,6 +215,31 @@
     for(const name of ['play','pause','ended','ratechange','volumechange'])on(v,name,state);
     for(const name of ['error','emptied'])on(v,name,dispose);
     on(host,'fullscreenchange',size);
+    // On some WebKit builds a ready inline player can report "playing" but stop
+    // advancing just after its first frame. Only touch a genuinely stalled decoder.
+    let probe,attempts=0;
+    function stopProbe(){clearTimeout(probe)}
+    function checkStart(){
+      stopProbe();
+      if(v.paused||v.ended||v.error||attempts>=2||!v.isConnected||v.currentTime>=4)return;
+      const before=v.currentTime;
+      probe=setTimeout(()=>{
+        if(v.paused||v.ended||v.error||v.seeking||!v.isConnected||document.hidden)return;
+        if(v.readyState>=3&&Math.abs(v.currentTime-before)<.02&&v.playbackRate>0){
+          attempts++;
+          // Flush the stuck decoder at its current position without ever
+          // starting a paused video, skipping a phrase or re-requesting a URL.
+          v.currentTime=v.currentTime;
+        }
+        checkStart();
+      },800);
+    }
+    if(host.matches('.lesson-replay-video,.opening-video-wrap')){
+      on(v,'playing',checkStart);
+      for(const name of ['pause','ended','waiting','seeking'])on(v,name,stopProbe);
+      controller.signal.addEventListener('abort',stopProbe,{once:true});
+      checkStart();
+    }
     resize.observe(host);
     resize.observe(panel);
     state();
