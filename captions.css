@@ -82,3 +82,21 @@ body .s1-ready:is(:fullscreen,.s1-theatre) .s1-line { font-size:clamp(16px,2.35v
 @media (orientation:landscape) and (max-height:500px) {
   .rwl .rwl-film .opening-video-wrap.s1-ready { height:100cqh; min-height:0 }
 }
+
+/* Keep the question to think about beside the film on shorter computer screens. */
+@media (min-width:1000px) and (min-height:560px) and (max-height:860px) {
+  .rwl .lesson-screen-stage .rwl-film:has(.s1-ready) {
+    display:grid; grid-template-columns:minmax(0,2.3fr) minmax(14rem,1fr);
+    grid-template-rows:auto auto auto; align-content:center;
+    gap:0 1.5rem; max-width:68rem; padding-block:8px;
+  }
+  .rwl .rwl-film .opening-video-wrap.s1-ready {
+    grid-area:1 / 1 / 4 / 2; place-self:center; width:min(100%,calc((100dvh - 290px)*1.58));
+  }
+  .rwl .rwl-film:has(.s1-ready) > :is(.eyebrow,h2,.rwl-video-note) {
+    grid-column:2; text-align:left; margin:0; align-self:center;
+  }
+  .rwl .rwl-film:has(.s1-ready) > .eyebrow { align-self:end }
+  .rwl .rwl-film:has(.s1-ready) > h2 { padding-block:.65rem; font-size:1.25rem }
+  .rwl .rwl-film:has(.s1-ready) > .rwl-video-note { align-self:start; line-height:1.45 }
+}

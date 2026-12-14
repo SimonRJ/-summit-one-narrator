@@ -91,7 +91,7 @@ const staticFiles = [
   "./exam-diagnostics.js?v=study-20261212",
   "./welcome.html",
   "./lesson-video-chapters.js?v=chapter-seek-20261122",
-  "./welcome.js?v=course-films-target-clock-20261125",
+  "./welcome.js?v=study-20261214",
   "./welcome.css?v=chapter-navigation-20261122",
   "./transfer-practice.js?v=study-20261212",
   "./learning-support.js?v=study-20261214",
