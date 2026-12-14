@@ -1,0 +1,19 @@
+name: Verify published Lesson 179 media
+on:
+  push:
+    branches: ['qa/verify-s179-20261214']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - run: |
+          set -eo pipefail
+          curl --fail --silent --show-error --location --retry 3 --max-time 120 'https://github.com/SimonRJ/-summit-one-narrator/releases/download/lesson-film-s179-cc8e2f36cf71/S179.mp4' -o S179.mp4
+          echo 'cc8e2f36cf71b1a075fd92bcb49caf84baa51c7e1dffeaa9ce5cf24b43f15dad  S179.mp4' | sha256sum --check
+          python -m pip install imageio-ffmpeg
+          player=$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')
+          "$player" -v error -xerror -i S179.mp4 -map 0:v:0 -map 0:a:0 -f null -
+          echo "Verified complete video and audio decode for S179"
