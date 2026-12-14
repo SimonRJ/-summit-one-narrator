@@ -1,20 +1,21 @@
+import {covered} from './playback-coverage.js?v=study-20261214';
 import {mountNotebookChallenges} from './notebook-challenges.js?v=challenges-20261213';
 import {enableFigureViewing} from './figure-viewer.js?v=deeper-20261121';
-import {edition as readEdition, questionOrder, renderReviewedLesson, restoreGradedAnswers, lessonFigureImage, enableLessonFilmRetry} from './reviewed-lesson.js?v=study-20261212';
+import {edition as readEdition, questionOrder, renderReviewedLesson, restoreGradedAnswers, lessonFigureImage, enableLessonFilmRetry} from './reviewed-lesson.js?v=study-20261214';
 import {mixedFlashDeck} from './flash-cards.js?v=standalone-cards-20261122';
 import {wordingHTML} from './recognition.js?v=recognition-20261113';
 import {workshopEdition,workshopStudies} from './workshop-studies.js?v=workshops-20261122';
 import {bridgeHTML,mountPractice,practice} from './transfer-practice.js?v=study-20261212';
-import {allRows,queueLessonRepairs,renderRepairs,mountInvestigationReview,rubricHTML} from './learning-support.js?v=study-20261212';
+import {allRows,queueLessonRepairs,renderRepairs,mountInvestigationReview,rubricHTML} from './learning-support.js?v=study-20261214';
 import {mountFlashCards,flashReviewed} from './flash-ui.js?v=standalone-cards-20261122';
 import {selectOriginalProblems,familySeen,reasoningReady,applicationStatus,mountReasoning,originalFigure,LEARNING_VERSION} from './original-learning.js?v=upper-primary-audit-20261114';
 import {introductionHTML,lessonPlan,investigationIntroHTML,investigationWarmupHTML,investigationForSession,investigationRecordHTML,currentInvestigationEdition,firstInvestigationEdition} from './session-intros.js?v=study-20261212';
 
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 import { supabase, loadProgress, saveProgress, signOut, currentUser, upsertSession } from "./supabase-client.js?v=study-20261212";
-import { mountNarratedPlayer } from "./lesson-player.js";
+import { mountNarratedPlayer } from "./lesson-player.js?v=study-20261214";
 import {methods,skillFor,recallState} from "./curriculum.js?v=study-20261212";
-import {lessonCard,mountCheck,mountRetrieval,readinessHTML} from "./learning-ui.js?v=study-20261212";
+import {lessonCard,mountCheck,mountRetrieval,readinessHTML} from "./learning-ui.js?v=study-20261214";
 import {advancedConnectionHTML} from "./advanced-connections.js?v=technique-transfers-20261121";
 import { problemFigure } from "./problem-figures.js";
 import {mountLessonPager} from "./lesson-pager.js?v=responsive-20261113";
@@ -195,9 +196,13 @@ function showWorkedSolution(target,solution,problemId){
     status.textContent='The film could not play. Reload it or read the written solution.';
   });
   markSolutionPlayback(film,solution,problemId);
+  film.summitNarration={id:problemId,text:solution.spoken_script};
   film.src=solution.video_url;
   const group=document.createElement('div');
-  group.append(title,film,unavailable);
+  const frame=document.createElement('div');
+  frame.className='s1-player';
+  frame.append(film);
+  group.append(title,frame,unavailable);
   if(solution.spoken_script&&solution.spoken_script!==text.textContent){
     const transcript=document.createElement('details'),caption=document.createElement('summary'),copy=document.createElement('p');
     caption.textContent='Read the narration';
@@ -554,7 +559,11 @@ async function startSession(s){
     const stage=Number(sessionDraft.summary.lesson_stage);
     activeStage=Number.isInteger(stage)&&stage>=-1&&stage<=4?stage:-1;
     activeLessonPanel=Math.max(0,Number(sessionDraft.summary.lesson_panel)||0);
-  }else{activeStage=0;activeLessonPanel=0;}
+  }else{
+    const stage=s.type==='MAWA'?sessionDraft.summary.investigation_stage:0;
+    activeStage=Number.isInteger(stage)&&stage>=0&&stage<=4?stage:0;
+    activeLessonPanel=0;
+  }
   editingSession=s;
   if(s.type==='LESSON'&&reviewedLessons.has(s.slot)){
     const l=reviewedLessons.get(s.slot),previous=sessionDraft.summary.problems||[];
@@ -618,7 +627,34 @@ function renderMawaSession(s){
     <nav class="stage-nav" aria-label="MAWA stages">${["Start","Discover","Try","Transfer","Check"].map((x,i)=>`<button data-stage="${i}" class="${i===activeStage?"active":""}">${i+1}. ${x}</button>`).join("")}</nav>
     <section id="stage" class="panel stage"></section>
   </section>`;
-  document.querySelectorAll("[data-stage]").forEach(b=>b.onclick=async()=>{try{await saveDraft(s);activeStage=Number(b.dataset.stage);renderMawaSession(s)}catch(e){alert(e.message)}});
+  let navigating=false;
+  const draft=sessionDraft;
+  async function moveTo(page){
+    if(navigating||page<0||page>4||draft!==sessionDraft)return;
+    if(activeStage===1&&page>1&&!flashReviewed(draft,currentMawa.id)){
+      alert("Finish the five quick decisions and read the recap, then grow the investigation.");
+      return;
+    }
+    navigating=true;
+    const old=activeStage;
+    draft.summary.investigation_stage=page;
+    try{
+      await saveDraft(s);
+      if(draft!==sessionDraft||editingSession!==s||!el.isConnected)return;
+      activeStage=page;
+      renderMawaSession(s);
+      const title=app.querySelector('#stage h2');
+      if(title){title.tabIndex=-1;title.focus()}
+    }catch(e){
+      draft.summary.investigation_stage=old;
+      if(sessionDraft===draft)rememberDraft();
+      alert('Could not save your place. '+e.message);
+    }finally{navigating=false}
+  }
+  app.querySelectorAll("[data-stage]").forEach(b=>{
+    if(+b.dataset.stage===activeStage)b.setAttribute("aria-current","step");
+    b.onclick=()=>moveTo(+b.dataset.stage);
+  });
   const el=document.getElementById("stage"), item=currentMawa;
   if(activeStage===0){
     const previous=completedRecords.find(record=>record.session_number===s.slot-7);
@@ -631,12 +667,12 @@ function renderMawaSession(s){
   if(activeStage===1)mountFlashCards(el.querySelector('#investigationCards'),{id:item.id,visit:1+Math.floor((Math.floor(s.slot/7)-1)/20),slot:s.slot,investigation:true,draft:sessionDraft,save:()=>saveDraft(s)});
   if(activeStage===2){
     const recorded=Boolean(sessionDraft.evidence.mawa_base?.status);
-    el.innerHTML=`<div class="stage-number">STAGE 3 · INDEPENDENT INVESTIGATION</div><h2>Solve the investigation</h2>
+    el.innerHTML=`<div class="stage-number">STAGE 3 · NOTEBOOK INVESTIGATION</div><h2>Solve the investigation</h2>
       <p class="muted">Work on paper or in a maths notebook. Use a table, diagram, calculation or proof as needed. There is no written response to type into the app.</p>
       <div class="problem-card"><div class="math-copy">${esc(item.prompt)}</div>
       <details class="mawa-paper-hint"><summary>Show a hint if you are stuck</summary><p class="math-copy">${esc(item.hint)}</p></details>
       <button id="recordMawa" class="primary" ${recorded?"disabled":""}>${recorded?"Attempt recorded":"I have attempted this problem on paper"}</button>
-      <div id="mawaMsg" class="attempt-feedback" ${recorded?"":"hidden"}>Notebook attempt recorded; check your mathematical work against the model in the last stage.</div></div>
+      <div id="mawaMsg" class="attempt-feedback" ${recorded?"":"hidden"}>Notebook attempt recorded. Compare your work with the model in the last stage.</div></div>
       <div class="complete-row"><button id="backStage" class="ghost">Back</button><button id="nextStage" class="primary">Transfer</button></div>`;
     document.getElementById("recordMawa").onclick=async event=>{
       event.target.disabled=true;
@@ -662,10 +698,45 @@ function renderMawaSession(s){
   if(activeStage===4){
     const ready=Boolean(sessionDraft.evidence.mawa_base?.status&&sessionDraft.evidence.mawa_extension?.status);
     el.innerHTML=`<div class="stage-number">STAGE 5 · PROOF CHECK</div><h2>Check</h2><p class="muted">Score the evidence, not confidence. This is a practice rubric, not an official MAWA admissions score.</p><div class="problem-card"><details ${ready?"":"hidden"}><summary>Compare with model reasoning</summary><p class="solution-panel" style="display:block">${esc(item.solution)}</p>${item.transfer_solution?`<h4>Check the new setting</h4><p class="math-copy">${esc(item.transfer_solution)}</p>`:""}<p class="muted"><b>Common trap:</b> ${esc(item.trap)}</p></details>${rubricHTML()}<div class="check-grid"><label class="answer-label">Result 0–3<input id="rResult" type="number" min="0" max="3" value="" required></label><label class="answer-label">Method 0–3<input id="rMethod" type="number" min="0" max="3" value="" required></label><label class="answer-label">Proof / completeness 0–3<input id="rProof" type="number" min="0" max="3" value="" required></label><label class="answer-label">Clarity 0–1<input id="rClarity" type="number" min="0" max="1" value="" required></label></div></div><div class="complete-row"><span class="muted">${ready?"Investigation and extension recorded.":"Record both the investigation and extension before completion."}</span><button id="completeMawa" class="primary" ${ready?"":"disabled"}>Complete and lock Session ${s.slot}</button></div>`;
+    const scores=draft.summary.mawa_self_scores??={};
+    const note=document.createElement('p');
+    note.className='muted';
+    note.setAttribute('role','status');
+    el.querySelector('.check-grid').after(note);
+    function proofFocus(){
+      const missing=['rResult','rMethod','rProof','rClarity'].some(id=>scores[id]==null);
+      note.textContent=!ready?'Compare both notebook attempts with the model before scoring.':
+        missing?'Give yourself credit only for steps you can find in your notebook.':
+        scores.rResult<3?'Try one small case where you can list every possibility. Check it against your answer.':
+        scores.rMethod<3?'Point to the step that makes the problem simpler. Why does that step work?':
+        scores.rProof<3?'Try to find a missing case. Show why your cases cover every possibility exactly once.':
+        scores.rClarity<1?'Label the diagram and finish with a sentence answering the question.':
+        draft.evidence.mawa_hint?.used?'Try the extension again tomorrow with the hint closed.':
+        'Change one condition. Predict whether your proof still works, then test it.';
+    }
+    el.querySelectorAll('.check-grid input').forEach(input=>{
+      input.disabled=!ready;
+      input.value=scores[input.id]??'';
+      input.oninput=()=>{
+        if(input.value===''||!input.checkValidity())delete scores[input.id];
+        else scores[input.id]=input.valueAsNumber;
+        proofFocus();
+      };
+    });
+    proofFocus();
     if(ready)document.getElementById("completeMawa").onclick=async()=>{if(!["rResult","rMethod","rProof","rClarity"].every(id=>{const x=document.getElementById(id);return x.value!==""&&x.checkValidity()})){alert("Enter each rubric score after comparing the reasoning.");return}const rubric={result:Number(document.getElementById("rResult").value),method:Number(document.getElementById("rMethod").value),proof:Number(document.getElementById("rProof").value),clarity:Number(document.getElementById("rClarity").value)};sessionDraft.summary={...sessionDraft.summary,review_status:"self_reviewed_not_independently_verified",focus:item.title,type:"MAWA",phase:s.phase,investigation_id:item.id,rubric,total:rubric.result+rubric.method+rubric.proof+rubric.clarity};const button=document.getElementById("completeMawa");button.disabled=true;try{await completeSpecialSession(s)}catch(e){alert("Could not finish saving: "+e.message);button.disabled=false}};
   }
-  const next=document.getElementById("nextStage");if(next)next.onclick=async()=>{if(activeStage===1&&!flashReviewed(sessionDraft,item.id)){alert("Finish the five quick decisions and read the recap, then grow the investigation.");return}await saveDraft(s);activeStage=Math.min(4,activeStage+1);renderMawaSession(s)};
-  const back=document.getElementById("backStage");if(back)back.onclick=async()=>{try{await saveDraft(s);activeStage=Math.max(0,activeStage-1);renderMawaSession(s)}catch(e){alert(e.message)}};
+  const hint=el.querySelector('.problem-card details');
+  if(hint&&(activeStage===1||activeStage===2)){
+    hint.addEventListener('toggle',()=>{
+      if(hint.open&&!draft.evidence.mawa_hint&&draft===sessionDraft){
+        draft.evidence.mawa_hint={used:true,stage:activeStage};
+        rememberDraft();
+      }
+    });
+  }
+  const next=el.querySelector("#nextStage");if(next)next.onclick=()=>moveTo(activeStage+1);
+  const back=el.querySelector("#backStage");if(back)back.onclick=()=>moveTo(activeStage-1);
 }
 async function completeSpecialSession(s){
  clearTimeout(autosaveTimer);await queueLessonRepairs(user.id,s.slot,sessionDraft,progress.completed_sessions||0);
@@ -713,7 +784,7 @@ function renderLessonOpening(el,s){
   });
   let marked=false;
   video.addEventListener("timeupdate",()=>{
-   if(marked||!video.duration||video.currentTime/video.duration<.8)return;
+   if(marked||!covered(video))return;
    marked=true;recordVideoEvidence(s.slot,id+"-Intro","lesson_intro",{position_seconds:video.currentTime,duration_seconds:video.duration,completed_80_percent:true,media_mode:"finished_video"}).catch(()=>{});
   });
  }else mountFallback();

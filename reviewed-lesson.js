@@ -1,3 +1,4 @@
+import {covered} from './playback-coverage.js?v=study-20261214';
 import {enableFigureViewing} from './figure-viewer.js?v=deeper-20261121';
 import {exampleMethods} from './example-methods.js?v=course-review-20261122-a';
 import {mountLessonModel} from './lesson-models.js?v=powers-20261122';
@@ -138,7 +139,7 @@ export function renderReviewedLesson({app,s,l,questions,draft,locked=false,video
    enableFigureViewing(stage);
    mountLessonModel(stage.querySelector('[data-lesson-model]'), l);
   }
-  else if(page===1){stage.innerHTML=`<article class="opening-film rwl-film"><div class="eyebrow">WATCH THE IDEA IN ACTION</div><h2>${escape(l.videoTitle||s.focus)}</h2>${l.filmUse==="technique"?`<p class="muted">Technique film from lesson ${escape(l.videoId)}.</p>`:""}<div class="opening-video-wrap">${video()}</div><p class="muted rwl-video-note">${escape(l.bridge)}${filmGuide ? ` <a target="_blank" rel="noopener" href="${escape(filmGuide)}" aria-label="Chapters and transcript (opens in a new tab)">Chapters and transcript</a>` : ''}</p></article>`;const film=stage.querySelector('video');if(film){let watched=0,last=null,marked=false;film.addEventListener('timeupdate',()=>{const t=film.currentTime;if(!film.paused&&last!==null&&t>=last&&t-last<2)watched+=t-last;last=t;if(!marked&&film.duration>0&&watched>=.8*film.duration){marked=true;recordWatch({position_seconds:t,duration_seconds:film.duration,completed_80_percent:true,media_mode:'finished_video'})}});enableLessonFilmRetry(film,stage.querySelector('.rwl-video-note'))}}
+  else if(page===1){stage.innerHTML=`<article class="opening-film rwl-film"><div class="eyebrow">WATCH THE IDEA IN ACTION</div><h2>${escape(l.videoTitle||s.focus)}</h2>${l.filmUse==="technique"?`<p class="muted">Technique film from lesson ${escape(l.videoId)}.</p>`:""}<div class="opening-video-wrap">${video()}</div><p class="muted rwl-video-note">${escape(l.bridge)}${filmGuide ? ` <a target="_blank" rel="noopener" href="${escape(filmGuide)}" aria-label="Chapters and transcript (opens in a new tab)">Chapters and transcript</a>` : ''}</p></article>`;const film=stage.querySelector('video');if(film){let marked=false;film.addEventListener('timeupdate',()=>{const t=film.currentTime;if(!marked&&covered(film)){marked=true;recordWatch({position_seconds:t,duration_seconds:film.duration,completed_80_percent:true,media_mode:'finished_video'})}});enableLessonFilmRetry(film,stage.querySelector('.rwl-video-note'))}}
   else if(page===questions.length+2){
    const graded=questions.map(q=>draft.answers[q.id]).filter(a=>typeof a?.correct==='boolean');
    const correct=graded.filter(a=>a.correct).length;

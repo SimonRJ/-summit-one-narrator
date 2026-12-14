@@ -11,15 +11,44 @@ export async function queueLessonRepairs(userId,slot,draft,done){
  for(const [key,e] of Object.entries(draft.evidence||{}))if(e?.correct===false&&methods[e.skill_id])await queueRepair({userId,sourceType:'lesson',sourceRef:`${slot}:${key}`,sourceLabel:`Session ${slot} · ${e.role||e.kind||'check'}`,skillId:e.skill_id,done});
 }
 const hash=s=>[...s].reduce((a,c)=>(Math.imul(a,31)+c.charCodeAt(0))>>>0,7);
+const threeDays=3*86400000;
+export function repairTiming(done,now=Date.now()){
+ return {due:Math.min(372,done+3),after:done+3>372?now+threeDays:null};
+}
+export function repairWait(row,done,now=Date.now()){
+ if(row.stage!==3)return '';
+ // Previously saved checks can refer to sessions beyond the end of the course.
+ const after=row.evidence?.recall_after_ms || (row.due_after_session>372?Date.parse(row.updated_at)+threeDays:0);
+ if(after)return now>=after?'':'return on '+new Date(after).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZone:'Australia/Perth'})+' Perth time';
+ if(row.due_after_session>372||done>=row.due_after_session)return '';
+ const n=row.due_after_session-done;
+ return 'return after '+n+' more completed '+(n===1?'session':'sessions');
+}
 export async function renderRepairs(el,{user,done,records=[]}){
  // Backfill errors recorded before this feature existed; duplicates never reset progress.
- for(const r of records)await queueLessonRepairs(user.id,r.session_number,r,done);
- const rows=await allRows(()=>supabase.from('learning_repairs').select('*').eq('user_id',user.id).order('created_at'));
- const active=rows.filter(r=>r.stage<4),ready=active.filter(r=>r.stage!==3||done>=r.due_after_session);
- el.innerHTML=`<section class="panel hero-panel"><div class="eyebrow">TURN A MISTAKE INTO A TOOL</div><h1>Repair and remember</h1><p>Choose the main difficulty → solve with support → solve changed values independently → repeat the check after three more completed sessions.</p><p>${ready.length} ready now · ${active.length-ready.length} waiting for a delayed check · ${rows.length-active.length} repair cycles completed.</p><p class="muted">A repaired technique is progress, not a promise of an exam score. These checks use familiar methods with changed values; unfamiliar full papers provide separate evidence.</p><div id="repairList"></div></section>`;
+ const fetchRows=()=>allRows(()=>supabase.from('learning_repairs').select('*').eq('user_id',user.id).order('created_at').order('id'));
+ let rows=await fetchRows();
+ const known=new Set(rows.filter(r=>r.source_type==='lesson').map(r=>r.source_ref+'|'+r.skill_id));
+ const added=[];
+ for(const r of records){
+  for(const [key,e] of Object.entries(r.evidence||{})){
+   if(e?.correct!==false||!methods[e.skill_id])continue;
+   const ref=r.session_number+':'+key,identity=ref+'|'+e.skill_id;
+   if(known.has(identity))continue;
+   known.add(identity);
+   added.push({user_id:user.id,source_type:'lesson',source_ref:ref,source_label:'Session '+r.session_number+' · '+(e.role||e.kind||'check'),skill_id:e.skill_id,due_after_session:done});
+  }
+ }
+ for(let i=0;i<added.length;i+=100){
+  const {error}=await supabase.from('learning_repairs').upsert(added.slice(i,i+100),{onConflict:'user_id,source_type,source_ref,skill_id',ignoreDuplicates:true});
+  if(error)throw error;
+ }
+ if(added.length)rows=await fetchRows();
+ const active=rows.filter(r=>r.stage<4),ready=active.filter(r=>!repairWait(r,done));
+ el.innerHTML=`<section class="panel hero-panel"><div class="eyebrow">TURN A MISTAKE INTO A TOOL</div><h1>Repair and remember</h1><p>Choose the main difficulty → solve with support → solve changed values independently → repeat the check after three more completed sessions. If fewer than three sessions remain when you earn the check, return in three days.</p><p>${ready.length} ready now · ${active.length-ready.length} waiting for a delayed check · ${rows.length-active.length} repair cycles completed.</p><p class="muted">A repaired technique is progress, not a promise of an exam score. These checks use familiar methods with changed values; unfamiliar full papers provide separate evidence.</p><div id="repairList"></div></section>`;
  const list=el.querySelector('#repairList');if(!rows.length){list.innerHTML='<p>No saved repairs yet. Mistakes from lessons and new exam submissions will appear here.</p>';return}
  for(const row of [...active,...rows.filter(r=>r.stage===4)]){
-  const card=document.createElement('details');card.className='review-detail';card.innerHTML=`<summary>${esc(row.source_label)} · ${row.stage===4?'repair cycle completed':row.stage===3&&done<row.due_after_session?`return after ${row.due_after_session-done} more sessions`:'ready'}</summary><div class="repair-content"></div>`;list.append(card);
+  const card=document.createElement('details');card.className='review-detail';card.innerHTML=`<summary>${esc(row.source_label)} · ${row.stage===4?'repair cycle completed':repairWait(row,done)||'ready'}</summary><div class="repair-content"></div>`;list.append(card);
   let loaded=false;card.ontoggle=()=>{if(card.open&&!loaded){loaded=true;renderRepair(card.querySelector('.repair-content'),row,{user,done,reload:()=>renderRepairs(el,{user,done})})}};
   if(new URLSearchParams(location.search).get('repair')===row.source_ref){card.open=true;card.ontoggle();card.scrollIntoView({block:'start'});}
  }
@@ -94,7 +123,12 @@ function renderRepair(el,row,{user,done,reload}){
   return;
  }
  if(row.stage===4){el.insertAdjacentHTML('beforeend','<p class="success-note">Supported correction, an independent changed example and a delayed check are recorded. Keep testing the idea in unfamiliar problems.</p>');return}
- if(row.stage===3&&done<row.due_after_session){el.insertAdjacentHTML('beforeend',`<p>Continue learning. This check unlocks after ${row.due_after_session-done} more completed sessions; calendar days do not matter.</p>`);return}
+ const wait=repairWait(row,done);
+ if(wait){
+  const message=wait.startsWith('return on')?'Give the idea time to settle. Please '+wait+'.':
+   'Continue learning. This check unlocks '+wait.slice(7)+'; calendar days do not matter.';
+  el.insertAdjacentHTML('beforeend',`<p>${esc(message)}</p>`);return
+ }
  const history=evidence.history||[];
  const pending=evidence.pending_recall?.stage===row.stage?evidence.pending_recall:null;
  const q=chooseRepairQuestion(row,history,pending);
@@ -109,13 +143,14 @@ function renderRepair(el,row,{user,done,reload}){
   const success=e.correct&&!e.used_help;
   const next=row.stage===1?2:success?(row.stage===2?3:4):2;
   const message=document.createElement('p');
-  message.textContent=next===3?'Return for a delayed check after three more completed sessions.':next===4?'Delayed check passed.':row.stage===1?'Now try a changed example without help.':'Read the correction, then try another example without help.';
+  message.textContent=next===3?(done>369?'Come back in three days and try a fresh example from memory.':'Return for a delayed check after three more completed sessions.'):next===4?'Delayed check passed.':row.stage===1?'Now try a changed example without help.':'Read the correction, then try another example without help.';
   panel.append(message);
   const button=document.createElement('button');button.className='primary';button.textContent='Save repair step';panel.append(button);
   button.onclick=async()=>{
    button.disabled=true;
    const {pending_recall,...completedEvidence}=row.evidence;
-   try{await save({stage:next,due_after_session:next===3?done+3:done,evidence:{...completedEvidence,history:[...history,{...e,session:done,prompt:q.prompt}]}})}
+   const timing=repairTiming(done);
+   try{await save({stage:next,due_after_session:next===3?timing.due:done,evidence:{...completedEvidence,recall_after_ms:next===3?timing.after:null,history:[...history,{...e,session:done,prompt:q.prompt}]}})}
    catch(err){message.textContent=err.message;button.disabled=false}
   };
  };
