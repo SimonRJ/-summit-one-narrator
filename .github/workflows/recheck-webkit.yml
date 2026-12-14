@@ -1,0 +1,39 @@
+name: Validate saved lessons on mobile WebKit
+on:
+  push:
+    branches: ['qa/recheck-all-webkit-20261214']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  study:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/media/*.mp4
+            /media/S001-Intro.mp4
+            /media/T02.1.mp4
+            /media/AMCIntroduction.mp4
+            /media/AMC2025Q17-voice-c.mp4
+            !/postproduction/
+            !/docs/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.58.0
+          python -m playwright install --with-deps webkit
+      - run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &
+          python tools/check_replay_webkit.py --engine webkit --shards 8 --shard ${{ matrix.shard }}
