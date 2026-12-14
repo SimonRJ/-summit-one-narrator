@@ -177,8 +177,11 @@
     }
     function replayPhrase(){
       const cue=cueAt(v.currentTime*1000)||cues[0];
-      v.currentTime=cue[0]/1000;
+      // Start within the user gesture before seeking. Mobile WebKit can undo
+      // a seek if play() is requested immediately after the new position.
       if(v.paused)toggle();
+      v.currentTime=cue[0]/1000;
+      update();
     }
     function switchMode() {
       caption.hidden=!caption.hidden;
