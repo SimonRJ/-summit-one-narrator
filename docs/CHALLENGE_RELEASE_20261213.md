@@ -2,6 +2,8 @@
 
 13 December 2026 · [Open the challenge notebook](https://simonrj.github.io/-summit-one-narrator/index.html?view=challenges) · [Open the course](https://simonrj.github.io/-summit-one-narrator/)
 
+The [14 December follow-up](FILM_REVIEW_20261214.md) resolves the five reference conflicts and records three staged source matches. No historical edition has been enabled.
+
 ## What the learner can do
 
 Open **Menu → Extra challenges** to start with the first unanswered problem. The same problems are in **Completed sessions → Extra challenge practice**. The learner can work on paper, enter an answer, and tick **I used help** when appropriate. Questions that need a proof or more than one result ask the learner to compare with the worked solution.
@@ -36,7 +38,7 @@ All 152 final MP4s are 1280 × 720 at 30 frames per second and run for 81 minute
 | [Source check](../review/check_challenge_sources.sql) | 75 of 80 Upper Primary references agree on mathematical content. Only three meet the direct text and answer rule. The other 72 in that group required comparison with a scan, a figure or differently worded text. A further 72 records have Middle Primary references only. |
 | [Archive fingerprints](AUTHENTIC_AMC_FREEZE.md) | The 19 paper records, 570 question records and 152 linked records are unchanged. No student sitting was started. |
 
-Five references to the 2024 Upper Primary paper conflict with the historical labels. Two appear transposed and three use different inputs. The discrepancy concerns the links. It does not establish an error in the paper. Matching an answer alone is insufficient to connect a film to a sealed paper.
+The original labels conflicted with five 2024 Upper Primary references. The subsequent private review corrected two transposed numbers and excluded three variants. The discrepancy concerns the links. It does not establish an error in the paper. Matching an answer alone is insufficient to connect a film to a sealed paper.
 
 The historical movies remain in the private review bucket. No exam links have been activated. A student must never be shown a solution for an unseen question or a movie for a different edition. The sealed-result checks and the authentic paper interface remain unchanged.
 
