@@ -1,6 +1,6 @@
 // A welcome is optional. This page never writes learner evidence or starts an exam.
 const video=document.querySelector('#welcomeVideo');
-// Keep the poster clean until the learner chooses playback. Native controls stay available afterwards.
+// Keep the poster clean until the learner chooses playback. Use native controls until the caption player takes over.
 video.controls=false;
 const watch=document.querySelector('#watchWelcome');
 const skip=document.querySelector('#skipWelcome');
@@ -11,7 +11,7 @@ function say(message,error=false){status.textContent=message;status.classList.to
 watch.addEventListener('click',async()=>{
   if(!video.paused){video.pause();say('Paused. Take your time.');return}
   try{
-    watch.disabled=true;video.controls=true;say('Opening your AMC introduction…');
+    watch.disabled=true;if(!video.closest('.s1-ready'))video.controls=true;say('Opening your AMC introduction…');
     if(video.error)video.load();
     if(video.ended)video.currentTime=0;
     await video.play();
@@ -22,7 +22,7 @@ watch.addEventListener('click',async()=>{
   }finally{watch.disabled=false}
 });
 video.addEventListener('play',()=>{
-  video.controls=true;
+  if(!video.closest('.s1-ready'))video.controls=true;
   watch.textContent='Pause introduction';
 });
 video.addEventListener('pause',()=>{if(!video.ended)watch.textContent='Continue watching'});
