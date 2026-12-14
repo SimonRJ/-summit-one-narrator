@@ -1,0 +1,39 @@
+name: Study player checks
+on:
+  push:
+    branches: ['qa/summit-study-20261214']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  study:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/media/*.mp4
+            /media/S001-Intro.mp4
+            /media/T02.1.mp4
+            /media/AMCIntroduction.mp4
+            /media/AMC2025Q17-voice-c.mp4
+            !/postproduction/
+            !/docs/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &
+          node tools/check_study_films.mjs ${{ matrix.browser }}
