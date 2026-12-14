@@ -103,7 +103,7 @@ const staticFiles = [
   "./",
   "./index.html",
   "./captions.js?v=study-20261214b",
-  "./captions.css?v=study-20261214",
+  "./captions.css?v=study-20261214b",
   "./playback-coverage.js?v=study-20261214",
   "./teaching-videos.html",
   "./lesson-introduction-videos.html",
