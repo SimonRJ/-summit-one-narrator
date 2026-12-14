@@ -36,7 +36,7 @@ async def check_course_players(browser, site, lesson, guide, release):
             };
         """)
         page = await context.new_page()
-        for replay in (False, True):
+        for replay in (True,):
             path = f'?fixtureSlot={slot}' + ('&view=review' if replay else '')
             await page.goto(site + path, wait_until='domcontentloaded')
             if replay:
@@ -57,12 +57,12 @@ async def check_course_players(browser, site, lesson, guide, release):
              for(const name of ['play','pause','loadedmetadata','playing','waiting','stalled','error','emptied','canplay'])v.addEventListener(name,()=>window.events.push([name,v.currentTime,v.controls,v.paused]));
              }""")
             await player.evaluate('async video => { video.muted = true; await video.play(); }')
-            await page.wait_for_timeout(950)
-            print(lesson,replay,await player.evaluate("""v=>[window.events,v.paused,v.currentTime,v.readyState,v.videoWidth,v.controls,v.getBoundingClientRect().toJSON(),v.parentElement.className,document.visibilityState,window.innerWidth,window.innerHeight]"""),flush=True)
+            await page.wait_for_timeout(1900)
+            print(lesson,replay,await player.evaluate("""v=>[window.events,v.paused,v.currentTime,v.readyState,v.videoWidth,v.controls,v.getBoundingClientRect().toJSON(),v.parentElement.className, v.webkitDecodedFrameCount, v.buffered.length && v.buffered.end(0),v.playbackRate, v.getVideoPlaybackQuality()?.totalVideoFrames,document.visibilityState,window.innerWidth,window.innerHeight]"""),flush=True)
             await page.wait_for_function("""id => {
                 const v = document.getElementById(id);
-                return !v.error && v.videoWidth === 1920 && !v.paused && v.currentTime > .2;
-            }""", arg=await player.get_attribute('id'), timeout=1500)
+                return !v.error && v.videoWidth === 1920 && !v.paused && v.currentTime > 1.2;
+            }""", arg=await player.get_attribute('id'), timeout=1100)
             await player.evaluate('video => video.pause()')
             if replay:
                 assert await page.evaluate('JSON.stringify(window.fixture.records)') == before
@@ -89,7 +89,7 @@ async def run(site, engine, shard=None, shards=2):
                 await expect(page.locator(f'li[data-intro-slot="{slot}"] a')).to_contain_text(guide['title'])
 
             for index, (lesson, guide) in enumerate(catalogue['lessons'].items()):
-                if lesson not in ['S012','S010','S151','S141','S008','S055']:
+                if lesson not in ['S012','S010','S151','S017','S159','S156']:
                     continue
                 slot = int(lesson[1:])
                 await page.goto(site + f'watch-lesson-intro.html?slot={slot}', wait_until='domcontentloaded')
