@@ -1,7 +1,8 @@
 name: Study player checks
 on:
-  push:
-    branches: ['qa/summit-study-20261214']
+  pull_request:
+    branches: [main]
+    paths: ['captions.*','learning-ui.js','learning-support.js','curriculum.js','tools/check_study_films.mjs','data/caption-times.json','data/solution-scenes.json']
   workflow_dispatch:
 permissions:
   contents: read

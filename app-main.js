@@ -6,7 +6,7 @@ import {mixedFlashDeck} from './flash-cards.js?v=standalone-cards-20261122';
 import {wordingHTML} from './recognition.js?v=recognition-20261113';
 import {workshopEdition,workshopStudies} from './workshop-studies.js?v=workshops-20261122';
 import {bridgeHTML,mountPractice,practice} from './transfer-practice.js?v=study-20261212';
-import {allRows,queueLessonRepairs,renderRepairs,mountInvestigationReview,rubricHTML} from './learning-support.js?v=study-20261214';
+import {allRows,queueLessonRepairs,renderRepairs,mountInvestigationReview,rubricHTML} from './learning-support.js?v=study-20261214c';
 import {mountFlashCards,flashReviewed} from './flash-ui.js?v=standalone-cards-20261122';
 import {selectOriginalProblems,familySeen,reasoningReady,applicationStatus,mountReasoning,originalFigure,LEARNING_VERSION} from './original-learning.js?v=upper-primary-audit-20261114';
 import {introductionHTML,lessonPlan,investigationIntroHTML,investigationWarmupHTML,investigationForSession,investigationRecordHTML,currentInvestigationEdition,firstInvestigationEdition} from './session-intros.js?v=study-20261212';
@@ -14,8 +14,8 @@ import {introductionHTML,lessonPlan,investigationIntroHTML,investigationWarmupHT
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 import { supabase, loadProgress, saveProgress, signOut, currentUser, upsertSession } from "./supabase-client.js?v=study-20261212";
 import { mountNarratedPlayer } from "./lesson-player.js?v=study-20261214";
-import {methods,skillFor,recallState} from "./curriculum.js?v=study-20261212";
-import {lessonCard,mountCheck,mountRetrieval,readinessHTML} from "./learning-ui.js?v=study-20261214";
+import {methods,skillFor,recallState} from "./curriculum.js?v=study-20261214c";
+import {lessonCard,mountCheck,mountRetrieval,readinessHTML} from "./learning-ui.js?v=study-20261214c";
 import {advancedConnectionHTML} from "./advanced-connections.js?v=technique-transfers-20261121";
 import { problemFigure } from "./problem-figures.js";
 import {mountLessonPager} from "./lesson-pager.js?v=responsive-20261113";
@@ -307,7 +307,21 @@ async function refreshEvidence(){
  completedRecords=records.map(r=>({...r,summary:{...r.summary,skill_id:r.summary?.skill_id||skillFor(course[r.session_number-1]||{},taxonomy)}}));recentExams=exams;
 }
 async function openRepairs(){document.body.classList.remove("home-focus");await refreshEvidence();await renderRepairs(app,{user,done:progress.completed_sessions||0,records:completedRecords});}
-async function renderRoadmap(){document.body.classList.remove("home-focus");await refreshEvidence();app.innerHTML=readinessHTML({records:completedRecords,taxonomy,progress,milestones,exams:recentExams});}
+async function renderRoadmap(){
+ document.body.classList.remove("home-focus");
+ activeView="roadmap";
+ await refreshEvidence();
+ const last=completedRecords.findLast(r=>r.summary?.type==="MAWA"&&r.summary.rubric);
+ let reviews=[];
+ if(last){
+  try{
+   const result=await supabase.from('investigation_reviews').select('session_number,rubric,reviewed_at')
+    .eq('user_id',user.id).eq('session_number',last.session_number).order('reviewed_at',{ascending:false}).limit(1);
+   if(!result.error)reviews=result.data||[];
+  }catch{ /* The labelled self-review is available if the review service is offline. */ }
+ }
+ if(activeView==="roadmap")app.innerHTML=readinessHTML({records:completedRecords,taxonomy,progress,milestones,exams:recentExams,reviews});
+}
 async function boot(){
   try{
     user=await currentUser();
@@ -486,7 +500,7 @@ function renderTechniqueRefresher(){
  const m=methods[skill]||{};
  const videos=teachingFor(session).slice(0,2);
  const previouslyCompleted=completedRecords.some(r=>r.session_number===slot);
- app.innerHTML=`<section class="panel hero-panel technique-review"><div class="eyebrow">POST-EXAM LEARNING REVIEW · SESSION ${slot}</div><h1>${esc(session.focus)}</h1><p>Revisit the mathematical idea behind this problem, without using the original exam answer as a template.</p><p class="muted">${previouslyCompleted?"This session has previously been completed; your original records remain locked.":"This session lies in the learning pathway. Viewing this explanation does not skip ahead or mark it completed."}</p><div class="complete-row"><a class="ghost" href="tests.html">Back to Exams</a><a class="secondary" href="index.html?view=review">My completed-session notebook</a><a class="secondary" href="./">Continue the learning pathway</a></div></section>
+ app.innerHTML=`<section class="panel hero-panel technique-review"><div class="eyebrow">${p.get("from")==="roadmap"?"TECHNIQUE REVIEW":"POST-EXAM LEARNING REVIEW"} · SESSION ${slot}</div><h1>${esc(session.focus)}</h1><p>Try to recall the first step before you read the worked example. Then change one number and predict how the answer changes.</p><p class="muted">${previouslyCompleted?"This session has previously been completed; your original records remain locked.":"This session lies in the learning pathway. Viewing this explanation does not skip ahead or mark it completed."}</p><div class="complete-row">${p.get("from")==="roadmap"?'<a class="ghost" href="index.html?view=roadmap">Back to Readiness</a>':'<a class="ghost" href="tests.html">Back to Exams</a>'}<a class="secondary" href="index.html?view=review">My completed-session notebook</a><a class="secondary" href="./">Continue the learning pathway</a></div></section>
  <section class="panel learning-refresher"><div class="eyebrow">WHAT, WHY AND WHERE</div>${introductionHTML(session,course,taxonomy)}</section>
  <section class="panel learning-refresher"><div class="eyebrow">THE RELEVANT TECHNIQUE</div>${lessonCard(skill,lessonPlan(session,course,taxonomy))}<h3>Key reasoning</h3><p class="math-copy">${esc(m.idea||"Represent the situation, identify the key constraint, and explain why your method covers every case.")}</p><h3>What to watch for</h3><p class="math-copy">${esc(m.trap||"Check the original conditions and validate your answer another way.")}</p></section>
  <section class="panel learning-refresher"><h2>Related teaching and worked examples</h2><div class="technique-review-videos">${videos.map((t,i)=>`<article class="teaching-item"><h3>${esc(t.title)}</h3><div id="techniqueVideo${i}" class="lesson-player-slot"></div><details><summary>Read the full explanation</summary><p class="math-copy">${esc(t.transcript)}</p></details></article>`).join("")||'<p class="muted">The written technique above is available for this session.</p>'}</div></section>

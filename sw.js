@@ -1,5 +1,5 @@
 const scope = new URL(self.registration.scope);
-const CACHE="summit-one-study-20261214b";
+const CACHE="summit-one-study-20261214c";
 const cachePrefix = scope.pathname + ':summit-one-';
 const cacheName = scope.pathname + ':' + CACHE;
 const reader = new URL('offline-reader.html', scope).href;
@@ -94,7 +94,7 @@ const staticFiles = [
   "./welcome.js?v=study-20261214",
   "./welcome.css?v=chapter-navigation-20261122",
   "./transfer-practice.js?v=study-20261212",
-  "./learning-support.js?v=study-20261214",
+  "./learning-support.js?v=study-20261214c",
   "./exam-rules.js?v=split-20261113",
   "./flash-cards.js?v=standalone-cards-20261122",
   "./flash-ui.js?v=standalone-cards-20261122",
@@ -102,8 +102,8 @@ const staticFiles = [
   "./data/lesson-challenges.json?v=upper-primary-audit-20261114",
   "./",
   "./index.html",
-  "./captions.js?v=study-20261214b",
-  "./captions.css?v=study-20261214b",
+  "./captions.js?v=study-20261214c",
+  "./captions.css?v=study-20261214c",
   "./playback-coverage.js?v=study-20261214",
   "./teaching-videos.html",
   "./lesson-introduction-videos.html",
@@ -115,7 +115,7 @@ const staticFiles = [
   "./boot-loader.css?v=cinematic-20261113",
   "./main.css?v=worked-films-20261122",
   "./summit-polish.css?v=craft-20261121",
-  "./app-main.js?v=study-20261214b",
+  "./app-main.js?v=study-20261214c",
   "./workshop-studies.js?v=workshops-20261122",
   "./course-menu.js?v=menu-20261113",
   "./course-menu-ui.js?v=challenges-20261213",
@@ -129,12 +129,13 @@ const staticFiles = [
   "./advanced-counting.js?v=technique-transfers-20261121",
   "./advanced-geometry.js?v=technique-transfers-20261121",
   "./curriculum.js?v=study-20261212",
-  "./learning-ui.js?v=study-20261214",
+  "./curriculum.js?v=study-20261214c",
+  "./learning-ui.js?v=study-20261214c",
   "./session-intros.js?v=study-20261212",
   "./lesson-journeys.js?v=recognition-20261113",
   "./problem-figures.js",
   "./login.html",
-  "./login.js?v=study-20261212",
+  "./login.js?v=study-20261214c",
   "./supabase-client.js?v=study-20261212",
   "./tests.html",
   "./tests.js?v=exam-save-20261212",

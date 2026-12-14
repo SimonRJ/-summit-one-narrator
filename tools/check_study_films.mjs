@@ -107,6 +107,19 @@ try {
  assert.deepEqual(study.slice(3,5),['','']);
  assert(study[5].includes('61/70')&&study[5].includes('break your argument'));
  console.log('MAWA reopen, zero score, hint, repair scheduling and personal practice passed');
+ const plan=await page.evaluate(async()=>{
+   const {nextPractice,revisionPriorities}=await import('./learning-ui.js');
+   const last={session_number:7,summary:{type:'MAWA',rubric:{result:3,method:3,proof:3,clarity:1}}};
+   const marked={session_number:7,rubric:{result:3,method:3,proof:0,clarity:1}};
+   const records=['DIG-01','ALG-01','DIG-02'].map((id,i)=>({session_number:i+1,summary:{type:'LESSON',skill_id:id},evidence:{}}));
+   records.push({session_number:5,evidence:{answer:{kind:'retrieval',skill_id:'ALG-01',correct:false,independent:true}}});
+   return [nextPractice([last],[],[marked]),nextPractice([last],[],[{...marked,session_number:1}]),
+     revisionPriorities(records,['DIG-01','ALG-01','DIG-02'].map(id=>({id})),7).map(x=>x.id)];
+ });
+ assert(plan[0].includes('parent or tutor review')&&plan[0].includes('break your argument'));
+ assert(plan[1].includes('notebook self-review')&&!plan[1].includes('break your argument'));
+ assert.deepEqual(plan[2],['ALG-01','DIG-01','DIG-02']);
+ console.log('Revision ranking and MAWA review selection passed');
  for(const path of ['watch-intro-s001.html','watch-t02-1.html','watch-amc-2025-q17.html','welcome.html']){
    await page.goto(ROOT+path,{waitUntil:'domcontentloaded'});
    if(path==='welcome.html')await page.locator('#watchWelcome').click();
@@ -128,11 +141,20 @@ try {
      sizes.set(width,view[1]);
      assert(view[0].includes('Summit Subtitles')&&view[1]>=16&&view[2]>125&&view[3]>65&&view.slice(4).every(n=>n<2));
    }
+   await v.evaluate(v=>{v.currentTime=13});
+   await page.waitForFunction(()=>!document.querySelector('video').seeking);
+   await page.locator('.s1-repeat').click();
+   await page.waitForFunction(()=>{const v=document.querySelector('video');return !v.paused&&!v.seeking&&v.readyState>=2});
+   const landing=await v.evaluate(v=>v.currentTime);
+   console.log('Phrase replay',path,landing);
+   assert(landing>7 && landing<13.4);
+   await page.waitForFunction(t=>document.querySelector('video').currentTime>t+.15,landing);
+   await v.evaluate(v=>v.pause());
    await page.locator('.s1-mode').click();
    assert(await page.locator('.s1-line').isHidden());
    await page.locator('.s1-mode').click();
    await page.locator('.s1-play').click();
-   await page.waitForFunction(()=>!document.querySelector('video').paused&&document.querySelector('video').currentTime>1.25);
+   await page.waitForFunction(t=>{const v=document.querySelector('video');return !v.paused&&v.currentTime>t+.25},landing);
    await page.locator('.s1-play').click();
    assert(await v.evaluate(v=>v.paused));
    await page.locator('video').click();
@@ -164,6 +186,8 @@ try {
    await page.waitForFunction(()=>document.querySelector('.s1-line')?.textContent.includes('example'));
    const shown=await page.locator('.s1-line').innerText();
    assert(/^example( example)*$/.test(shown));
+   const style=await page.locator('.s1-line').evaluate(el=>[getComputedStyle(el).fontFamily,parseFloat(getComputedStyle(el).fontSize)]);
+   assert(style[0].includes('Summit Subtitles')&&Math.abs(style[1]-sizes.get(1366))<.1);
  }
  assert.deepEqual(errors,[]);
  console.log('Student film controls, layout and caption tests passed');

@@ -58,7 +58,12 @@ try{
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1));
   await page.screenshot({path:`qa-screenshots/${mobile?'mobile':'desktop'}-pyramid-review.png`,fullPage:true});
   // Real login module with an isolated SDK stub; no learner credentials or records.
-  await page.goto('http://127.0.0.1:4181/login.html');await page.locator('#loginName').fill('fixture');await page.locator('#password').fill('fixture-only');await page.locator('#password').press('Enter');await page.waitForURL('**/welcome.html?from=login');
+  await page.goto('http://127.0.0.1:4181/login.html');await page.locator('#loginName').fill('fixture');await page.locator('#password').fill('fixture-only');
+  await page.locator('#showPassword').check();
+  assert.equal(await page.locator('#password').getAttribute('type'),'text');
+  await page.locator('#showPassword').uncheck();
+  assert.equal(await page.locator('#password').getAttribute('type'),'password');
+  await page.locator('#password').press('Enter');await page.waitForURL('**/welcome.html?from=login');
   await page.locator('#skipWelcome').click();await page.waitForURL('http://127.0.0.1:4181/');
   await page.goto('http://127.0.0.1:4181/login.html');await page.waitForURL('http://127.0.0.1:4181/');
   const rejectedWrites=await page.evaluate(async()=>{

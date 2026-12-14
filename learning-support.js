@@ -1,6 +1,6 @@
 import {causes} from './exam-diagnostics.js?v=study-20261212';
 import {supabase} from './supabase-client.js?v=study-20261212';
-import {methods,exercise,checkAnswer} from './curriculum.js?v=study-20261212';
+import {methods,exercise,checkAnswer} from './curriculum.js?v=study-20261214c';
 import {practice,mountPractice,escapeHTML as esc} from './transfer-practice.js?v=study-20261212';
 export async function allRows(makeQuery){const all=[];for(let start=0;;start+=500){const {data,error}=await makeQuery().range(start,start+499);if(error)throw error;all.push(...data);if(data.length<500)return all;}}
 export async function queueRepair({userId,sourceType,sourceRef,sourceLabel,skillId,done=0}){
@@ -45,9 +45,11 @@ export async function renderRepairs(el,{user,done,records=[]}){
  }
  if(added.length)rows=await fetchRows();
  const active=rows.filter(r=>r.stage<4),ready=active.filter(r=>!repairWait(r,done));
- el.innerHTML=`<section class="panel hero-panel"><div class="eyebrow">TURN A MISTAKE INTO A TOOL</div><h1>Repair and remember</h1><p>Choose the main difficulty → solve with support → solve changed values independently → repeat the check after three more completed sessions. If fewer than three sessions remain when you earn the check, return in three days.</p><p>${ready.length} ready now · ${active.length-ready.length} waiting for a delayed check · ${rows.length-active.length} repair cycles completed.</p><p class="muted">A repaired technique is progress, not a promise of an exam score. These checks use familiar methods with changed values; unfamiliar full papers provide separate evidence.</p><div id="repairList"></div></section>`;
+ el.innerHTML=`<section class="panel hero-panel"><div class="eyebrow">TURN A MISTAKE INTO A TOOL</div><h1>Repair and remember</h1><p>Find where you got stuck. Try a worked example, solve a new problem on your own and check it again three sessions later. If fewer than three sessions remain when you earn the check, return in three days.</p><p>${ready.length} ready now · ${active.length-ready.length} waiting for a delayed check · ${rows.length-active.length} repair cycles completed.</p><p class="muted">A repaired technique is progress, not a promise of an exam score. These checks use familiar methods with changed values; unfamiliar full papers provide separate evidence.</p><div id="repairList"></div></section>`;
  const list=el.querySelector('#repairList');if(!rows.length){list.innerHTML='<p>No saved repairs yet. Mistakes from lessons and new exam submissions will appear here.</p>';return}
- for(const row of [...active,...rows.filter(r=>r.stage===4)]){
+ // Surface due independent work before new corrections. Waiting items still open by deep link.
+ const pending=active.filter(r=>repairWait(r,done));
+ for(const row of [...ready.sort((a,b)=>b.stage-a.stage),...pending,...rows.filter(r=>r.stage===4)]){
   const card=document.createElement('details');card.className='review-detail';card.innerHTML=`<summary>${esc(row.source_label)} · ${row.stage===4?'repair cycle completed':repairWait(row,done)||'ready'}</summary><div class="repair-content"></div>`;list.append(card);
   let loaded=false;card.ontoggle=()=>{if(card.open&&!loaded){loaded=true;renderRepair(card.querySelector('.repair-content'),row,{user,done,reload:()=>renderRepairs(el,{user,done})})}};
   if(new URLSearchParams(location.search).get('repair')===row.source_ref){card.open=true;card.ontoggle();card.scrollIntoView({block:'start'});}
@@ -110,7 +112,7 @@ function renderRepair(el,row,{user,done,reload}){
   (evidence.correction&&evidence.correction!==correction?`<p><b>Saved correction:</b> ${esc(evidence.correction)}</p>`:'');
  el.innerHTML=row.stage===0||row.stage===1||row.stage===4?notes:'';
  if(row.stage===0){
-  el.insertAdjacentHTML('beforeend',`<form class="repair-form"><label class="answer-label">Where did you get stuck?<select name="cause" required><option value="">Choose the main difficulty</option>${Object.entries(causes).map(([x,[label]])=>`<option value="${x}" ${row.classification===x?'selected':''}>${esc(x)}</option>`).join('')}</select></label><button class="primary">Start practice</button><p role="status"></p></form>`);
+  el.insertAdjacentHTML('beforeend',`<form class="repair-form"><label class="answer-label">Where did you get stuck?<select name="cause" required><option value="">Choose the main difficulty</option>${Object.entries(causes).map(([x,[label]])=>`<option value="${x}" ${row.classification===x?'selected':''}>${esc(label)}</option>`).join('')}</select></label><button class="primary">Start practice</button><p role="status"></p></form>`);
   el.querySelector('form').onsubmit=async event=>{
    event.preventDefault();
    const form=event.currentTarget,button=form.querySelector('button');
