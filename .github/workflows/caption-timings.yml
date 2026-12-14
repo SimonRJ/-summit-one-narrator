@@ -17,10 +17,10 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
-            data
-            production/t01-studio
-            review/timing-queue.json
-            tools/timing_review.py
+            /data/
+            /production/t01-studio/
+            /review/timing-queue.json
+            /tools/timing_review.py
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
