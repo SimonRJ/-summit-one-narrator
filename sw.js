@@ -1,5 +1,5 @@
 const scope = new URL(self.registration.scope);
-const CACHE="summit-one-challenges-20261213";
+const CACHE="summit-one-study-20261214";
 const cachePrefix = scope.pathname + ':summit-one-';
 const cacheName = scope.pathname + ':' + CACHE;
 const reader = new URL('offline-reader.html', scope).href;
@@ -81,7 +81,7 @@ const staticFiles = [
   "./figures/read-practice/S355.svg",
   "./figures/read-practice/S362.svg",
   "./figures/read-practice/S368.svg",
-  "./reviewed-lesson.js?v=study-20261212",
+  "./reviewed-lesson.js?v=study-20261214",
   "./data/read-watch-practise.json?v=lesson-films-20261203l",
   "./read-practice.css?v=tablet-readings-20261125",
   "./coverage.html",
@@ -94,7 +94,7 @@ const staticFiles = [
   "./welcome.js?v=course-films-target-clock-20261125",
   "./welcome.css?v=chapter-navigation-20261122",
   "./transfer-practice.js?v=study-20261212",
-  "./learning-support.js?v=study-20261212",
+  "./learning-support.js?v=study-20261214",
   "./exam-rules.js?v=split-20261113",
   "./flash-cards.js?v=standalone-cards-20261122",
   "./flash-ui.js?v=standalone-cards-20261122",
@@ -102,6 +102,9 @@ const staticFiles = [
   "./data/lesson-challenges.json?v=upper-primary-audit-20261114",
   "./",
   "./index.html",
+  "./captions.js?v=study-20261214",
+  "./captions.css?v=study-20261214",
+  "./playback-coverage.js?v=study-20261214",
   "./teaching-videos.html",
   "./lesson-introduction-videos.html",
   "./lesson-introduction-videos.css?v=course-20261213",
@@ -112,7 +115,7 @@ const staticFiles = [
   "./boot-loader.css?v=cinematic-20261113",
   "./main.css?v=worked-films-20261122",
   "./summit-polish.css?v=craft-20261121",
-  "./app-main.js?v=challenges-20261213",
+  "./app-main.js?v=study-20261214",
   "./workshop-studies.js?v=workshops-20261122",
   "./course-menu.js?v=menu-20261113",
   "./course-menu-ui.js?v=challenges-20261213",
@@ -120,13 +123,13 @@ const staticFiles = [
   "./lesson-introduction-media.js?v=course-20261213",
   "./lesson-pager.js?v=responsive-20261113",
   "./lesson-screenflow.js?v=data-audit-20261114",
-  "./lesson-player.js",
+  "./lesson-player.js?v=study-20261214",
   "./advanced-connections.js?v=technique-transfers-20261121",
   "./advanced-number.js?v=technique-transfers-20261121",
   "./advanced-counting.js?v=technique-transfers-20261121",
   "./advanced-geometry.js?v=technique-transfers-20261121",
   "./curriculum.js?v=study-20261212",
-  "./learning-ui.js?v=study-20261212",
+  "./learning-ui.js?v=study-20261214",
   "./session-intros.js?v=study-20261212",
   "./lesson-journeys.js?v=recognition-20261113",
   "./problem-figures.js",

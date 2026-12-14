@@ -1,3 +1,4 @@
+import {covered} from './playback-coverage.js?v=study-20261214';
 const LOCAL_TTS_MODEL="onnx-community/Kokoro-82M-v1.0-ONNX";
 const LOCAL_VOICE="af_heart", LOCAL_SPEED=1.02, LOCAL_DB="summit-one-secure-audio-v1";
 let localTtsPromise=null;
@@ -53,7 +54,7 @@ export function mountNarratedPlayer(host,{title="",transcript="",audioUrl="",vid
   host.className="narrated-player";
   host.innerHTML=`
     <div class="np-screen">
-      <video class="np-video" controls playsinline preload="metadata" ${videoUrl?`src="${videoUrl}"`:""} ${videoUrl?"":"hidden"}></video>
+      <div class="s1-player"><video class="np-video" controls playsinline preload="metadata" ${videoUrl?`src="${html(videoUrl)}"`:""} ${videoUrl?"":"hidden"}></video></div>
       <div class="np-fallback" ${videoUrl?"hidden":""}>
         <div class="np-visual"><div class="np-label">${html(title)}</div><p class="np-audio-note">Listen, pause, and build the example in your notebook.</p></div>
         <div class="np-caption"><div class="np-sentence"></div><div class="np-glowword" aria-hidden="true"></div></div>
@@ -64,14 +65,15 @@ export function mountNarratedPlayer(host,{title="",transcript="",audioUrl="",vid
       <label>Speed <select class="np-speed"><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label>
       <span class="np-time">0:00</span>
     </div>
-    <audio class="np-audio" preload="metadata" ${audioUrl?`src="${audioUrl}"`:""}></audio>
+    <audio class="np-audio" preload="metadata" ${audioUrl?`src="${html(audioUrl)}"`:""}></audio>
     <details class="np-transcript"><summary>Transcript</summary><p>${html(transcript)}</p></details>
     <div class="np-status"></div>`;
   const video=host.querySelector(".np-video"),fallback=host.querySelector(".np-fallback"),audio=host.querySelector(".np-audio");
+  if(/^(K\d{3}|N\d\.\d{2})$/.test(cacheKey)) video.summitNarration={id:cacheKey,text:transcript};
   const play=host.querySelector(".np-play"),replay=host.querySelector(".np-replay"),speed=host.querySelector(".np-speed");
   const sent=host.querySelector(".np-sentence"),glow=host.querySelector(".np-glowword"),time=host.querySelector(".np-time"),status=host.querySelector(".np-status");
   const sentenceStarts=[];let k=0;for(const s of sentences){sentenceStarts.push(k);k+=s.trim().split(/\s+/).length}
-  let listened=0,previousTime=0;
+
   let media=videoUrl?video:audio,localNeeded=!videoUrl&&!audioUrl,localLoading=false,watchMarked=false,lastPersist=0,resumeApplied=false;
 
   function activateFallback(message){
@@ -84,12 +86,13 @@ export function mountNarratedPlayer(host,{title="",transcript="",audioUrl="",vid
   function persistPosition(){
     if(!cacheKey||!Number.isFinite(media.currentTime))return;
     const d=durationOf();
-    if(d>0&&media.currentTime/d>.92)localStorage.removeItem(resumeKey);
-    else localStorage.setItem(resumeKey,String(media.currentTime));
+    try{if(d>0&&media.currentTime/d>.92)localStorage.removeItem(resumeKey);
+    else localStorage.setItem(resumeKey,String(media.currentTime))}catch{}
   }
   function applyResume(){
     if(resumeApplied||!cacheKey)return;resumeApplied=true;
-    const saved=Number(localStorage.getItem(resumeKey)||0),d=durationOf();
+    let saved;try{saved=Number(localStorage.getItem(resumeKey)||0)}catch{return}
+    const d=durationOf();
     if(Number.isFinite(saved)&&saved>2&&saved<d-8)media.currentTime=saved;
   }
   function render(){
@@ -102,8 +105,7 @@ export function mountNarratedPlayer(host,{title="",transcript="",audioUrl="",vid
     }
     const m=Math.floor(current/60),s=Math.floor(current%60);time.textContent=`${m}:${String(s).padStart(2,"0")}`;
     play.textContent=media.paused?"Play":"Pause";
-    if(!media.paused&&current>=previousTime&&current-previousTime<2)listened+=current-previousTime;previousTime=current;
-    if(!watchMarked&&dur>0&&listened/dur>=.8){
+    if(!watchMarked&&covered(media)){
       watchMarked=true;
       try{onWatch?.({completed_80_percent:true,position_seconds:Number(current.toFixed(1)),duration_seconds:Number(dur.toFixed(1)),media_mode:media===video?"finished_video":"kokoro_fallback"})}catch{}
     }
@@ -132,7 +134,7 @@ export function mountNarratedPlayer(host,{title="",transcript="",audioUrl="",vid
     el.addEventListener("timeupdate",render);
     el.addEventListener("loadedmetadata",()=>{if(el===media){applyResume();render()}});
     el.addEventListener("play",render);el.addEventListener("pause",()=>{persistPosition();render()});
-    el.addEventListener("ended",()=>{localStorage.removeItem(resumeKey);render()});
+    el.addEventListener("ended",()=>{try{localStorage.removeItem(resumeKey)}catch{}render()});
   }
   video.addEventListener("error",()=>activateFallback("Finished lesson video is not available yet. Using the secure Kokoro fallback."));
   audio.addEventListener("error",()=>{if(media!==audio)return;localNeeded=true;audio.removeAttribute("src");audio.load();status.textContent="Audio asset unavailable; press Play to prepare secure Kokoro narration on this device.";play.disabled=false;replay.disabled=false});

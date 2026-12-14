@@ -59,6 +59,32 @@ export function mountRetrieval(el,options){
  }else el.innerHTML='<h3>Bring back an older idea</h3>'+cards;
  ids.forEach((id,i)=>mountCheck(el.querySelector('#recall-'+i),{...options,id}));
 }
+export function nextPractice(records,exams){
+ const recent=pattern=>exams.find(e=>pattern.test(e.exam_id)&&Number.isFinite(e.score)&&e.max_score>0);
+ const a=recent(/^summit-amc-speed-/),b=recent(/^summit-amc-depth-/);
+ const r=recent(/^(summit-rossmoyne-|rossmoyne-original-)/);
+ const mawa=records.filter(x=>x.summary?.type==='MAWA'&&x.summary.rubric).at(-1)?.summary;
+ const marks=e=>e?' · '+Number(e.score)+'/'+Number(e.max_score)+' marks':'';
+ const focus=mawa?.rubric;
+ const proof=!focus?'Start with the smallest cases. What stays the same as the numbers grow?':
+    focus.result<3?'Check your rule against the smallest and largest allowed cases.':
+    focus.method<3?'Show the step that connects your examples to a general rule.':
+    focus.proof<3?'Try to break your argument. Which case could you have missed, and why is it covered?':
+    focus.clarity<1?'Label what each symbol represents and finish with a conclusion.':
+    'Change a condition and decide which part of your proof needs to change.';
+ return '<h2>What to practise next</h2><p class="muted">Use one goal at a time. Marks come from your latest submitted practice in each group.</p><ul>'+
+   '<li><b>AMC Part A'+marks(a)+'</b> · '+(!a?'Use a fresh set to measure accuracy over 20 questions.':
+    a.score<a.max_score?'Redo the first missed question without the clock. Check the wording and units before trying to go faster.':
+    'Aim for another perfect set in 20 minutes. Reserve time for a quick estimate of each answer.')+'</li>'+
+   '<li><b>AMC Part B'+marks(b)+'</b> · '+(!b?'Practise questions 21–30 in 40 minutes. Start by looking for a useful pattern.':
+    b.score<b.max_score?'Choose one missed problem. Draw or list the smallest cases, then solve a changed version without the model.':
+    'Choose a hard integer question and verify the result with a second method.')+'</li>'+
+   '<li><b>Rossmoyne'+marks(r)+'</b> · '+(!r?'For a new puzzle, sketch the constraints before calculating.':
+    r.score<r.max_score?'Pick one error and mark each condition on a diagram or table. Check the remaining possibilities against every condition.':
+    'Solve an unfamiliar variant and explain why each rejected option fails.')+'</li>'+
+   '<li><b>MAWA'+(focus?' · notebook self-review':'')+'</b> · '+proof+'</li></ul>'+
+   '<p><a href="index.html?view=repairs">Work on a saved mistake</a></p>';
+}
 export function readinessHTML({records,taxonomy,progress,milestones,exams=[],now=Date.now()}){
  const done=progress.completed_sessions||0,skills=taxonomy.categories.flatMap(c=>c.subskills),retained=skills.filter(s=>recallState(records,s.id).retained),taught=new Set(records.map(r=>r.summary?.skill_id).filter(Boolean));
  const perthMidnight=day=>Date.parse(day+'T00:00:00+08:00');
@@ -97,6 +123,7 @@ export function readinessHTML({records,taxonomy,progress,milestones,exams=[],now
  <h2>Three study sessions this week</h2><ol><li>Open your next course session. Try the opening example on paper before you reveal the steps.</li><li>Continue along the path. When an investigation appears, draw or tabulate a small case first, then explain what stays true as it grows.</li><li>Choose one goal for today. For AMC speed, use <a href="tests.html?section=speed">Part A</a>. For the harder questions, use <a href="tests.html?section=depth">Part B</a>. In the lead-up to the school entrance test, use <a href="tests.html?section=rossmoyne">Rossmoyne practice</a>. Keep the last few minutes for one correction.</li></ol>
  <h2>Your ${first?'2027':'2028'} AMC study plan</h2><p>${first?'By session 104 you will have met all 52 techniques. Sessions 105–152 revisit them in harder and mixed problems.':'Session 360 is your second AMC milestone. Use the later mixed workshops to practise switching methods. Revisit one error from a timed set, then solve a fresh problem using that method.'}</p><p>${practicePlan}</p><div class="profile-grid"><div class="panel profile-stat"><b>${remaining}</b><span>${first?'sessions to the first AMC milestone':'sessions to the second AMC milestone'}</span></div><div class="panel profile-stat"><b>${first?(pace??'—'):availableSlots}</b><span>${first?'average sessions/week needed by 3 August':officialSecond?'study slots before the 2028 AMC at three a week':'study slots before August 2028 at three a week'}</span></div><div class="panel profile-stat"><b>${retained.length} / 52</b><span>techniques retained on delayed checks</span></div><div class="panel profile-stat"><b>${perfect.size}</b><span>different authentic AMC papers with a perfect first sitting</span></div></div><p class="muted">A technique counts as retained after correct, unassisted answers on changed examples at least four completed sessions apart. Use that evidence to decide which methods to practise next.</p>
  ${transferEvidenceHTML(records)}<h2>What to work on next</h2><div class="readiness-list">${skills.filter(s=>taught.has(s.id)&&!recallState(records,s.id).retained).slice(0,6).map(s=>`<p><b>${esc(s.name)}</b><br><span class="muted">${recallState(records,s.id).last?.correct===false?'Rebuild the method, then try a fresh example.':'Needs successful delayed recall.'}</span></p>`).join('')||(taught.size?'<p>Your introduced techniques have evidence of delayed recall. Try using them on an unfamiliar problem.</p>':'<p>Complete the opening lessons to start building a personal revision queue.</p>')}</div>
+ ${nextPractice(records,exams)}
  <p>For a 20-minute speed check, choose an unopened <a href="tests.html?section=speed">Part A set</a>. For a 40-minute challenge, try <a href="tests.html?section=depth">Part B</a>. Save a full paper for a separate 60-minute sitting.</p><p><a class="secondary" href="coverage.html">Explore the 570-question coverage map</a></p><h2>Parent check-in · about ten minutes each week</h2><ol><li>Ask the learner to explain one solution without reading it. Ask “why does that step work?” and “how do you know you found all cases?”</li><li>Choose one mistake to repair. Classify it as reading, modelling, method, calculation or checking. Solve a changed example later.</li><li>Look for success on unfamiliar problems, including the easier questions. Repeated high marks on a remembered paper are useful practice but weaker readiness evidence.</li><li>Keep a fresh recent paper for a supervised 60-minute rehearsal nearer the AMC. Aim for three different perfect papers, with complete reasoning, as a long-term practice goal.</li></ol>
  <p class="muted">${recent.length?'Recent AMC papers: '+recent.map(e=>`${esc(e.metadata?.title||e.exam_id)} ${e.score}/135`).join(' · '):'No completed AMC papers in recent history yet.'}</p><p class="footer-note">Use the organisers’ linked pages for dates and entry arrangements for your intake.</p></section>`;
 }
