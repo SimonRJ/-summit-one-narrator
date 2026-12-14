@@ -20,8 +20,8 @@
         if(end-offset>=4 && /[,.?!;:]$/.test(list[end-1])) stop=end;
         end++;
       }
-      if(end<list.length && stop && list.length-stop>=3) end=stop;
-      if(end<list.length && list.length-end<=2 && end-offset>=5 && !stop)end=offset+Math.ceil((list.length-offset)/2);
+      if(end<list.length && stop && list.length-stop>=3 && stop-offset>3) end=stop;
+      if(end<list.length && list.length-end<=2 && end-offset>=5)end=offset+Math.ceil((list.length-offset)/2);
       const at=n=>from+(to-from)*(list.slice(0,n).join(' ').length/line.length);
       parts.push([at(offset),at(end),list.slice(offset,end).join(' ')]);
       offset=end;
@@ -57,10 +57,10 @@
         pos+=ms[i]*scale;
         return [t,t+seconds*1000*scale,count];
       });
-      return [byCount(privateFilm.text,spans),scene.current ? .792 : .85];
+      return [byCount(privateFilm.text,spans),scene.current ? .79 : .835];
     }
     if(/^(S00[1-6]-Intro|T\d\d\.[\dE]|AMCIntroduction|AMC2025Q17-voice-c)$/.test(name)){
-      return [parseVtt(await read('media/'+name+'.vtt?v=study-20261214','text')),name.includes('Q17')?1:.85];
+      return [parseVtt(await read('media/'+name+'.vtt?v=study-20261214','text')),name.includes('Q17') ? 1 : name.startsWith('S00') ? .815 : .835];
     }
     const id=name.match(/^S\d{3}/)?.[0];
     if(!id) return;
@@ -70,9 +70,38 @@
     ]);
     const film=editions.lessons[id]||base.lessons[id], info=index[id];
     if(!info || name!==(film?.fileStem||id) || !film?.sha256?.startsWith(info.hash) || Math.abs(video.duration-film.seconds)>1.5) return;
-    return [byCount(film.transcript.join(' '),info.cues),.85];
+    return [byCount(film.transcript.join(' '),info.cues),name.includes("Illustrated") ? .825 : .85];
   }
 
+  // Borrow short silences first. When two phrases touch, rebalance the shared
+  // boundary locally so a short number or sentence doesn't flash past.
+  function readable(cues,limit) {
+    const result=[];
+    for(const [a,b,text] of cues) {
+      const prior=result.at(-1);
+      if(prior && a-prior[1]<260 && b-prior[0]<4200 &&
+          (prior[1]-prior[0]<720 || b-a<720) && prior[2].length+text.length<53) {
+        prior[1]=b; prior[2]+=' '+text;
+      } else result.push([a,b,text]);
+    }
+    const need=c=>Math.max(770,c[2].length*41);
+    for(let i=0;i<result.length;i++){
+      const c=result[i], p=result[i-1], n=result[i+1];
+      const min=need(c);
+      let deficit=()=>Math.max(0,min-(c[1]-c[0]));
+      c[1]+=Math.min(deficit(),Math.max(0,(n?.[0]??limit)-c[1]));
+      c[0]-=Math.min(deficit(),Math.max(0,c[0]-(p?.[1]??0)));
+      if(p && deficit()>0) {
+        const take=Math.min(deficit(),Math.max(0,p[1]-p[0]-need(p)));
+        p[1]-=take;c[0]-=take;
+      }
+      if(n && deficit()>0) {
+        const take=Math.min(deficit(),Math.max(0,n[1]-n[0]-need(n)));
+        c[1]+=take;n[0]+=take;
+      }
+    }
+    return result;
+  }
   const attached=new WeakMap();
   const fmt=t=> Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
   function present(v,host,cues,visible) {
@@ -200,7 +229,7 @@
     try{
       const data=await timing(v,url);
       if(!v.isConnected||v.currentSrc!==url||v.error||!data?.[0]?.length)return;
-      const dispose=present(v,host,...data);
+      const dispose=present(v,host,readable(data[0],v.duration*1000),data[1]);
       attached.set(v,dispose);
     }catch{ /* Keep controls, the original picture and the written transcript available. */ }
     finally{

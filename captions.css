@@ -35,7 +35,7 @@ body .s1-ready > video:not([hidden]) {
 .s1-ready .s1-tools { position:absolute; inset:auto 0 0; padding:0; background:#091422; color:white }
 body .s1-tools .s1-line,body .np-caption .np-sentence {
   color:#fff !important; text-align:center; font-family:'Summit Subtitles',system-ui,sans-serif !important;
-  font-size:clamp(16px,2.65cqw,34px) !important; font-weight:600 !important;
+  font-size:clamp(16px,min(2.35vw,3.45cqw),32px) !important; font-weight:600 !important;
   line-height:1.18 !important; letter-spacing:normal; text-wrap:balance; overflow-wrap:anywhere;
 }
 body .s1-tools .s1-line:not([hidden]) {

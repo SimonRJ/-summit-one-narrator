@@ -10,7 +10,7 @@ assert(covered({duration:100,played:{length:2,start:i=>[0,50][i],end:i=>[40,90][
 const clips={...data('recorded-studies').lessons,...data('published-lesson-films').lessons};
 const times=data('caption-times'),scenes=data('solution-scenes');
 const sandbox={};
-vm.runInNewContext(read('captions.js').split('  const attached=')[0]+'globalThis.test={byCount,parseVtt};})();',sandbox);
+vm.runInNewContext(read('captions.js').split('  const attached=')[0]+'globalThis.test={byCount,parseVtt,readable};})();',sandbox);
 assert.equal(Object.keys(times).length,277);
 assert.equal(Object.keys(scenes).length,42);
 let count=0;
@@ -19,7 +19,7 @@ for(const [id,clip] of Object.entries(clips)){
  const meta=times[id];
  assert(clip.sha256.startsWith(meta.hash),id);
  const spoken=clip.transcript.join(' ').trim().replace(/\s+/g,' ');
- const cues=sandbox.test.byCount(spoken,meta.cues);
+ const cues=sandbox.test.readable(sandbox.test.byCount(spoken,meta.cues),clip.seconds*1000);
  assert.equal(cues.map(c=>c[2]).join(' '),spoken,id);
  assert(cues.every(([a,b],i)=>a>=0&&a<b&&(!i||a>=cues[i-1][1]-0.01)),id);
  assert(cues.at(-1)[1]<=1000*clip.seconds+750,id);
@@ -27,12 +27,15 @@ for(const [id,clip] of Object.entries(clips)){
  count++;
 }
 for(const vtt of fs.readdirSync('media').filter(x=>/^(S00[1-6]-Intro|T\d\d\.[\dE]|AMCIntroduction|AMC2025Q17-voice-c)\.vtt$/.test(x))){
- const cues=sandbox.test.parseVtt(read('media/'+vtt));
+ const raw=sandbox.test.parseVtt(read('media/'+vtt));
+ const cues=sandbox.test.readable(raw,raw.at(-1)[1]);
+ assert.equal(cues.map(c=>c[2]).join(' '),raw.map(c=>c[2]).join(' '));
  assert(cues.length>2&&cues.every(([a,b,line])=>a>=0&&b>a&&line),vtt);
  all.push(...cues);
  count++;
 }
 assert.equal(count,357);
+assert(all.every(([a,b,line])=>b-a>=700 && line.length*1000/(b-a)<=32));
 for (const row of Object.values(scenes)) assert(row.timing.every(([seconds,n])=>seconds>0&&n>0&&Number.isInteger(n)));
 console.log('Timing checks passed',count,'public films',all.length,'cues and 42 scene records');
 import path from 'node:path';
@@ -57,6 +60,7 @@ try {
  const page=await browser.newPage({serviceWorkers:'block'});
  page.setDefaultTimeout(12000);
  const errors=[];
+ const sizes=new Map();
  page.on('pageerror',e=>{console.log('pageerror',e.message);errors.push(e.message)});
  page.on('dialog',d=>{console.log('dialog',d.message());d.dismiss()});
  await page.route('**/*',r=>{
@@ -120,6 +124,8 @@ try {
        return [getComputedStyle(cc).fontFamily,parseFloat(getComputedStyle(cc).fontSize),t.width,t.height,t.bottom-l.top,l.bottom-b.top,bar.scrollWidth-bar.clientWidth,document.documentElement.scrollWidth-innerWidth];
      });
      console.log(path,width,JSON.stringify(view));
+     if(sizes.has(width)) assert(Math.abs(sizes.get(width)-view[1])<.1);
+     sizes.set(width,view[1]);
      assert(view[0].includes('Summit Subtitles')&&view[1]>=16&&view[2]>125&&view[3]>65&&view.slice(4).every(n=>n<2));
    }
    await page.locator('.s1-mode').click();
@@ -129,6 +135,10 @@ try {
    await page.waitForFunction(()=>!document.querySelector('video').paused&&document.querySelector('video').currentTime>1.25);
    await page.locator('.s1-play').click();
    assert(await v.evaluate(v=>v.paused));
+   await page.locator('video').click();
+   await page.waitForFunction(()=>!document.querySelector('video').paused);
+   await page.locator('video').click();
+   await page.waitForFunction(()=>document.querySelector('video').paused);
    await page.locator('.s1-audio').click();
    assert(await v.evaluate(v=>v.muted));
    await page.locator('.s1-bar select').selectOption('1.25');
