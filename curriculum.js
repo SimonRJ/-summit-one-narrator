@@ -133,7 +133,9 @@ export function evidenceFor(records,id){
 }
 export function recallState(records,id){
  const ev=evidenceFor(records,id),last=ev.at(-1),wins=ev.filter(e=>e.correct&&e.independent);
- const retained=wins.some(a=>wins.some(b=>b.session-a.session>=4&&b.question_id&&a.question_id&&b.question_id!==a.question_id&&a.expected!=null&&b.expected!=null&&!checkAnswer(a.expected,b.expected)));
+ // A later error or use of support resets current evidence. Preserve historical wins.
+ const streak=ev.slice(1+ev.findLastIndex(e=>e.correct!==true||e.independent!==true));
+ const retained=streak.some(a=>streak.some(b=>b.session-a.session>=4&&b.question_id&&a.question_id&&b.question_id!==a.question_id&&a.expected!=null&&b.expected!=null&&!checkAnswer(a.expected,b.expected)));
  return {last,retained:retained&&last?.correct===true&&last.independent===true,wins:wins.length,due:last?last.session+(last.correct?last.independent?7:3:2):null};
 }
 // Pick a different problem and result from the most recent check. When possible,

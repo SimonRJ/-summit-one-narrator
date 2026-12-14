@@ -19,6 +19,12 @@ assert(!recallState([rec(1,2),rec(5,3,false)],'ALG-01').retained);
 assert(!recallState([rec(1,2,true,true,'5'),rec(5,3,true,true,'5')],'ALG-01').retained);
 assert(recallState([rec(1,2),rec(5,3)],'ALG-01').retained);
 assert(!recallState([rec(1,2),rec(5,3),rec(8,4,true,false)],'ALG-01').retained);
+for(const setback of [rec(8,4,true,false),rec(8,4,false)]){
+ const history=[rec(1,2),rec(5,3),setback,rec(10,5)];
+ assert(!recallState(history,'ALG-01').retained);
+ assert(!recallState([...history,rec(14,5)],'ALG-01').retained);
+ assert(recallState([...history,rec(14,6)],'ALG-01').retained);
+}
 // Follow every teaching session as a learner who answers the delayed checks unaided.
 const recallCourse=[];
 for(const session of sessions){

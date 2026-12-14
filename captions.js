@@ -121,6 +121,14 @@
     const audio=find('.s1-audio'),speed=find('select'),mode=find('.s1-mode'),expand=find('.s1-expand');
     const label=(b,s)=>{b.title=s;b.setAttribute('aria-label',s)};
     const controller=new AbortController();
+    // A separate button leaves tap-to-pause on the picture and the CC toggle intact.
+    const repeat=document.createElement('button');
+    repeat.type='button';
+    repeat.className='s1-repeat';
+    repeat.textContent='↶';
+    label(repeat,'Replay the last phrase (R)');
+    repeat.onclick=replayPhrase;
+    play.after(repeat);
     const on=(el,event,fn)=>el.addEventListener(event,fn,{signal:controller.signal});
     const full=()=>document.fullscreenElement===host||host.classList.contains('s1-theatre');
     function size() {
@@ -133,9 +141,19 @@
       v.style.setProperty('--s1-top',Math.max(0,(area-width/ratio)/2)+'px');
       label(expand,full()?'Exit full screen':'Full screen');
     }
+    function cueAt(t){
+      let lo=0,hi=cues.length;
+      while(lo<hi){
+        const mid=(lo+hi)>>>1;
+        if(cues[mid][0]<=t)lo=mid+1;
+        else hi=mid;
+      }
+      return cues[lo-1];
+    }
     function update() {
       const t=v.currentTime*1000;
-      const line=cues.find(([start,end])=>t>=start&&t<end)?.[2]||'';
+      const cue=cueAt(t);
+      const line=cue&&t<cue[1]?cue[2]:'';
       if(caption.textContent!==line) caption.textContent=line;
       seek.max=v.duration;
       seek.value=v.currentTime;
@@ -156,6 +174,11 @@
     function toggle() {
       if(v.paused) v.play().catch(()=>{ if(v.error) dispose() });
       else v.pause();
+    }
+    function replayPhrase(){
+      const cue=cueAt(v.currentTime*1000)||cues[0];
+      v.currentTime=cue[0]/1000;
+      if(v.paused)toggle();
     }
     function switchMode() {
       caption.hidden=!caption.hidden;
@@ -201,11 +224,18 @@
     // Hand taps to one player only, restoring the native player on any error.
     if(!/Chrome\/|Chromium\/|Edg\//.test(navigator.userAgent)) v.controls=false;
     v.tabIndex=0;
+    const oldKeys=v.getAttribute('aria-keyshortcuts');
+    v.setAttribute('aria-keyshortcuts','Space Enter ArrowLeft ArrowRight R C F');
+    controller.signal.addEventListener('abort',()=>{
+      if(oldKeys===null)v.removeAttribute('aria-keyshortcuts');
+      else v.setAttribute('aria-keyshortcuts',oldKeys);
+    },{once:true});
     on(v,'click',e=>{e.preventDefault();toggle()});
     on(v,'keydown',e=>{
-      if(![' ','Enter','ArrowRight','ArrowLeft','c','f'].includes(e.key))return;
+      if(e.altKey||e.metaKey||e.ctrlKey||![' ','Enter','ArrowRight','ArrowLeft','r','c','f'].includes(e.key))return;
       e.preventDefault();
-      if(e.key==='c')switchMode();
+      if(e.key==='r')replayPhrase();
+      else if(e.key==='c')switchMode();
       else if(e.key==='f')fullscreen();
       else if(e.key.startsWith('Arrow'))v.currentTime=Math.max(0,Math.min(v.duration,v.currentTime+(e.key==='ArrowLeft'?-5:5)));
       else toggle();
